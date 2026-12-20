@@ -1,6 +1,20 @@
 #include "internal.h"
+
+#ifdef SG_STANDALONE
+/* A GPU driver needs the C library it was linked with, which is not here. */
+sg_error sg_cl_open(sg_runtime *rt) { (void)rt; return SG_UNAVAILABLE; }
+void sg_cl_close(sg_cl *c) { (void)c; }
+sg_error sg_cl_profile(const sg_runtime *rt, uint64_t *dispatches, uint64_t *ns) {
+    (void)rt; (void)dispatches; (void)ns;
+    return SG_INVALID;
+}
+sg_error sg_cl_run(sg_runtime *rt, const sg_program *p, const sg_plane *initial,
+                   const sg_plane *launches, unsigned lanes, sg_step *trace) {
+    (void)rt; (void)p; (void)initial; (void)launches; (void)lanes; (void)trace;
+    return SG_UNAVAILABLE;
+}
+#else
 #include <dlfcn.h>
-#include <stdio.h>
 
 #define SG_KERNEL(...) #__VA_ARGS__
 static const char kernel[] =
@@ -43,6 +57,7 @@ struct sg_cl {
 #define DECL(ret, name, ...) ret (*name)(__VA_ARGS__);
     FUNCTIONS(DECL)
 #undef DECL
+    U in[74+13*SG_TICKS+SG_WIRES+12*SG_BATCH]; /* the largest possible request */
 };
 
 void sg_cl_close(sg_cl *c) {
@@ -52,7 +67,7 @@ void sg_cl_close(sg_cl *c) {
     if (c->queue) c->ReleaseCommandQueue(c->queue);
     if (c->context) c->ReleaseContext(c->context);
     if (c->lib) dlclose(c->lib);
-    free(c);
+    sg_unmap(c, sizeof *c);
 }
 
 sg_error sg_cl_profile(const sg_runtime *rt, uint64_t *dispatches, uint64_t *ns) {
@@ -63,7 +78,7 @@ sg_error sg_cl_profile(const sg_runtime *rt, uint64_t *dispatches, uint64_t *ns)
 }
 
 sg_error sg_cl_open(sg_runtime *rt) {
-    sg_cl *c = rt->cl = calloc(1, sizeof(*c));
+    sg_cl *c = rt->cl = sg_map(sizeof *c);
     if (!c) return SG_NOMEM;
 #ifdef __APPLE__
     c->lib = dlopen("/System/Library/Frameworks/OpenCL.framework/OpenCL", RTLD_NOW);
@@ -101,13 +116,14 @@ sg_error sg_cl_open(sg_runtime *rt) {
     if (c->BuildProgram(c->program, 1, &dev, "-cl-std=CL1.2", NULL, NULL)) {
         char log[8192] = {0};
         c->GetProgramBuildInfo(c->program, dev, 0x1183, sizeof(log)-1, log, NULL);
-        fprintf(stderr, "OpenCL build: %s\n", log);
+        sg_warn("OpenCL build: %s\n", log);
         return SG_DEVICE_ERROR;
     }
     c->route = c->CreateKernel(c->program, "route", &err);
     return err ? SG_DEVICE_ERROR : SG_OK;
 }
 
+typedef char trace_layout[sizeof(sg_step) == 36*sizeof(U) ? 1 : -1];
 static void plane(U *dest, const sg_plane *v) { memcpy(dest, v, sizeof *v); }
 
 /* Check returned drives, including delayed arrivals, and each local edge.
@@ -143,12 +159,10 @@ static sg_error check_readback(const sg_program *p, const sg_plane *initial,
 
 sg_error sg_cl_run(sg_runtime *rt, const sg_program *p, const sg_plane *initial,
                    const sg_plane *launches, unsigned lanes, sg_step *trace) {
-    _Static_assert(sizeof(sg_step) == 36*sizeof(U), "OpenCL trace ABI");
     if (!lanes || lanes > SG_BATCH || (lanes > 1 && !launches)) return SG_INVALID;
     sg_cl *c = rt->cl;
     size_t words = 74 + 13*p->ticks + p->wires + (launches ? lanes*12 : 0);
-    U *in = malloc(words*sizeof(U));
-    if (!in) return SG_NOMEM;
+    U *in = c->in;
     in[0] = p->ticks;
     in[1] = 0;
     plane(in+2, &p->east);
@@ -199,6 +213,6 @@ cleanup:
     if (event) c->ReleaseEvent(event);
     for (unsigned k = 0; k < 3; ++k)
         if (buffers[k]) c->ReleaseMemObject(buffers[k]);
-    free(in);
     return result;
 }
+#endif

@@ -2,8 +2,7 @@
 #define SG_INTERNAL_H
 
 #include "sg.h"
-#include <stdlib.h>
-#include <string.h>
+#include <string.h> /* memcpy, memmove, memset, memcmp */
 
 #define TRY(call) do { sg_error sg_rc_ = (call); if (sg_rc_ != SG_OK) return sg_rc_; } while (0)
 
@@ -34,6 +33,10 @@ typedef struct {
     unsigned ticks;
 } sg_tape;
 
+/* Output: a file once the buffer fills or is flushed, or text with fd -1. */
+typedef struct { char *buf; size_t size, used, total; int fd; bool failed; } sg_text;
+enum { SG_UTC = 24, SG_PATH = 4352 }; /* longer than any path a kernel accepts */
+
 typedef struct sg_cl sg_cl;
 typedef struct sg_aie sg_aie;
 struct sg_runtime {
@@ -56,6 +59,21 @@ static inline unsigned pop8(uint8_t x) { return (unsigned)__builtin_popcount(x);
 static inline unsigned permute(unsigned i, sg_order order) {
     return order == SG_HIGH_FIRST ? i : ((i & 1) << 2) | (i & 2) | (i >> 2);
 }
+#define SG_FORMAT(f, args) __attribute__((format(printf, f, args)))
+void *sg_map(size_t size);
+void sg_unmap(void *p, size_t size);
+int sg_fresh(const char *name, char *end, unsigned start);
+size_t sg_len(const char *s);
+bool sg_equal(const char *a, const char *b);
+bool sg_starts(const char *s, const char *with);
+const char *sg_last(const char *s, char c);
+bool sg_number(const char *s, uint64_t max, uint64_t *out);
+bool sg_flush(sg_text *t);
+void sg_print(sg_text *t, const char *f, ...) SG_FORMAT(2, 3);
+size_t sg_format(char *out, size_t size, const char *f, ...) SG_FORMAT(3, 4);
+void sg_warn(const char *f, ...) SG_FORMAT(1, 2);
+void sg_utc(char out[SG_UTC], uint64_t seconds);
+
 uint8_t sg_place(uint8_t word, sg_order order);
 uint8_t sg_lesson_word(sg_order order, unsigned lesson);
 uint8_t sg_rails(const sg_plane *field, unsigned base);

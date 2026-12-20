@@ -8,13 +8,13 @@ The native runtime learns which bit of an eight-bit input a fixed output copies.
 
 ## Run it
 
-From a checkout, with a C11 compiler, POSIX system libraries and Make:
+From a checkout, with a C compiler and Make:
 
 ```sh
 make
 ```
 
-The [native demo](src/main.c) uses NEON on ARM64. Other supported hosts use the scalar C reference. `make all` builds `build/sg` and `build/libsg.a` without running them. The compiler, executable, tests, benchmark and capture readers have no Python dependency. `make dist` creates `build/spacio-ghosto-native.tar.gz`, a standalone source kit with the C runtime, examples, tests, replay data, original Lean sources and license. The full checkout also preserves the original research scripts.
+The [native demo](src/main.c) uses NEON on ARM64. Other supported hosts use the scalar C reference. `make all` builds `build/sg` and `build/libsg.a` without running them. The program brings its own hashing, formatting, memory and page handling. It asks the operating system only for kernel calls, stack protection and, on request, a GPU driver. On Linux `make standalone` builds one file that links no library at all. [What it stands on](RUNTIME.md#what-it-stands-on) lists the rest. The build and its tests need neither Python nor an archive tool. `make dist` creates `build/spacio-ghosto-native.tar.gz`, a standalone source kit with the C runtime, examples, tests, replay data, original Lean sources and license. The full checkout also preserves the original research scripts.
 
 The demo cycles a nine-switch machine, tests all 256 queries after each trusted lesson, then runs a separate fault-tolerant session. That session withholds answers through a disagreement, installs the corrected pin and checks all 256 answers.
 
@@ -63,14 +63,15 @@ Matching final states alone cannot establish that a record stayed frozen. Logica
 ## Verification
 
 ```sh
-make test       # exhaustive native tests, restarts, history log and AIE model
-make replay     # Moto CPU preflights, PowerVR traces and paired AIE tensors; needs xz
+make test       # own library functions, exhaustive native tests, restarts, history log, AIE model
+make replay     # Moto CPU preflights, PowerVR traces and paired AIE tensors
 make check      # demo, test and replay
 make sanitize   # repeat check with address and undefined-behavior sanitizers
 make gpu        # explicit local OpenCL GPU tests, requires an available GPU
 make bench      # paired ARM64 timing observations
 make proofs     # run the original Lean sources directly, with Lean 4.23.0
 make dist       # independent native source archive under build/
+make standalone # Linux only: build/sg-standalone, one static file without a C library
 ```
 
 Use `make proofs LEAN=/path/to/lean` if Lean is outside `PATH`. These are proofs about the published models. The C implementation is checked by differential and exhaustive tests. The native targets do not run the historical proof-mutation harnesses. No Make target submits a job to a phone. `make android ANDROID_CC=/path/to/aarch64-linux-android34-clang` cross-compiles the executable and the original one-frame client.

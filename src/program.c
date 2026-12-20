@@ -25,10 +25,10 @@ sg_error sg_open(sg_runtime **out, sg_backend backend) {
 #ifndef __aarch64__
     if (backend == SG_NEON) return SG_UNAVAILABLE;
 #endif
-    sg_runtime *rt = calloc(1, sizeof(*rt));
+    sg_runtime *rt = sg_map(sizeof *rt);
     if (!rt) return SG_NOMEM;
     rt->backend = backend;
-    strcpy(rt->device, sg_backend_name(backend));
+    sg_format(rt->device, sizeof rt->device, "%s", sg_backend_name(backend));
     sg_error rc = SG_OK;
     if (backend == SG_OPENCL) rc = sg_cl_open(rt);
     if (backend == SG_AIE_MODEL || backend == SG_AIE_DEVICE) rc = sg_aie_open(rt);
@@ -41,7 +41,7 @@ void sg_close(sg_runtime *rt) {
     if (!rt) return;
     sg_cl_close(rt->cl);
     sg_aie_close(rt->aie);
-    free(rt);
+    sg_unmap(rt, sizeof *rt);
 }
 
 void sg_reset(sg_program *p, unsigned ticks) {
@@ -58,11 +58,11 @@ void sg_reset(sg_program *p, unsigned ticks) {
 
 sg_program *sg_program_new(unsigned ticks) {
     if (!ticks || ticks > SG_TICKS) return NULL;
-    sg_program *p = malloc(sizeof(*p));
+    sg_program *p = sg_map(sizeof *p);
     if (p) sg_reset(p, ticks);
     return p;
 }
-void sg_program_free(sg_program *p) { free(p); }
+void sg_program_free(sg_program *p) { sg_unmap(p, sizeof *p); }
 
 sg_error sg_grid(sg_program *p, unsigned w, unsigned h) {
     if (!p || !h || !(w == 1 || w == 2 || w == 3 || w == 6)) return SG_INVALID;

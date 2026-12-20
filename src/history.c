@@ -16,7 +16,7 @@
 enum { ORDER = 4, ROUNDS, COUNT, STATUS, CANDIDATES, REPORTS, BACKEND = 12, ZERO,
        RAW = 14, EPOCH = 20, SEQ = 24, TIME = 32, CIRCUIT = 40, TRACE = 72,
        BODY = 104, WINDOW = 4 };
-_Static_assert(SG_LOG_ENTRY == BODY+sizeof(sg_digest), "log entry layout");
+typedef char entry_layout[SG_LOG_ENTRY == BODY+sizeof(sg_digest) ? 1 : -1];
 
 static void put_le(uint8_t *p, uint64_t v, unsigned n) {
     for (unsigned i = 0; i < n; ++i) p[i] = (uint8_t)(v >> (8*i));
@@ -28,9 +28,15 @@ static uint64_t get_le(const uint8_t *p, unsigned n) {
 }
 
 static void words(sg_sha *h, const uint64_t *w, unsigned n) {
-    uint8_t buf[sizeof(sg_step)];
-    for (unsigned i = 0; i < n; ++i) put_le(buf+8*i, w[i], 8);
-    sg_sha_add(h, buf, 8*n);
+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    sg_sha_add(h, w, 8*(size_t)n);
+#else
+    for (unsigned i = 0; i < n; ++i) {
+        uint8_t buf[8];
+        put_le(buf, w[i], 8);
+        sg_sha_add(h, buf, 8);
+    }
+#endif
 }
 
 /* Called after the audit of every circuit an observation runs. Covers the
@@ -194,15 +200,9 @@ typedef struct {
     sg_error agrees;
 } store;
 
-static char *witness_path(const sg_log *log) {
-    if (log->witness) return strdup(log->witness);
-    size_t n = strlen(log->path);
-    char *name = malloc(n+6);
-    if (name) {
-        memcpy(name, log->path, n);
-        memcpy(name+n, ".head", 6);
-    }
-    return name;
+static bool witness_path(const sg_log *log, char name[SG_PATH]) {
+    return sg_format(name, SG_PATH, "%s%s", log->witness ? log->witness : log->path,
+                     log->witness ? "" : ".head") < SG_PATH;
 }
 
 static int open_file(const char *path, int how) {
@@ -271,8 +271,8 @@ static void close_store(store *s) {
 static sg_error open_store(const sg_log *log, enum access how, store *s) {
     *s = (store){.fd = -1, .held = -1};
     if (!log || !log->path || !*log->path || (log->witness && !*log->witness)) return SG_INVALID;
-    char *name = witness_path(log);
-    if (!name) return SG_NOMEM;
+    char name[SG_PATH];
+    if (!witness_path(log, name)) return SG_IO;
     struct stat info;
     sg_error rc = SG_IO;
     s->fd = open_file(log->path, how == READ ? O_RDONLY : how == WRITE ? O_RDWR : O_RDWR|O_CREAT);
@@ -293,7 +293,6 @@ static sg_error open_store(const sg_log *log, enum access how, store *s) {
         if (s->agrees == SG_WITNESS && !s->w.turn && !s->entries && !s->torn) s->agrees = SG_OK;
         if (how == READ) lock(s->fd, LOCK_UN);
     }
-    free(name);
     if (rc) close_store(s);
     return rc;
 }
@@ -306,10 +305,12 @@ static int settle(int fd) {
 }
 
 static int settle_parent(const char *path) {
-    const char *cut = strrchr(path, '/');
-    char *dir = cut ? strndup(path, cut == path ? 1 : (size_t)(cut-path)) : strdup(".");
-    int fd = dir ? open(dir, O_RDONLY|O_CLOEXEC) : -1;
-    free(dir);
+    const char *cut = sg_last(path, '/');
+    char dir[SG_PATH] = ".";
+    size_t n = cut == path ? 1 : (size_t)(cut-path);
+    if (cut && n >= sizeof dir) return -1;
+    if (cut) memcpy(dir, path, n);
+    int fd = open(dir, O_RDONLY|O_CLOEXEC);
     if (fd < 0) return -1;
     int rc = fsync(fd);
     close(fd);
@@ -322,11 +323,9 @@ static bool declare(const sg_log *log, store *s, const witness *w) {
     s->w = *w;
     s->w.turn = turn;
     if (s->held >= 0) return put_witness(s->held, &s->w) && !settle(s->held);
-    char *name = witness_path(log);
-    bool ok = name && (s->held = open_file(name, O_RDWR|O_CREAT|O_EXCL)) >= 0 &&
-              put_witness(s->held, &s->w) && !settle(s->held) && !settle_parent(name);
-    free(name);
-    return ok;
+    char name[SG_PATH];
+    return witness_path(log, name) && (s->held = open_file(name, O_RDWR|O_CREAT|O_EXCL)) >= 0 &&
+           put_witness(s->held, &s->w) && !settle(s->held) && !settle_parent(name);
 }
 
 static sg_error append(sg_runtime *rt, const sg_log *log, store *s, sg_order order, bool renew,

@@ -4,9 +4,10 @@
 #include "internal.h"
 #include <errno.h>
 #include <fcntl.h>
-#include <stdio.h>
+#include <stdio.h> /* rename */
 #include <sys/file.h>
 #include <sys/stat.h>
+#include <time.h>
 #include <unistd.h>
 
 /* Fixed little-endian format, independent of ABI padding. The checksum
@@ -68,10 +69,12 @@ sg_error sg_load(const char *path, sg_session *out) {
     return load(path, out, false);
 }
 
-static sg_error publish(const char *path, char *tmp, const sg_session *s) {
+static sg_error publish(const char *path, char *tmp, char *end, const sg_session *s) {
     uint8_t buf[SIZE];
     encode(s, buf);
-    int fd = mkstemp(tmp);
+    struct timespec now = {0};
+    (void)clock_gettime(CLOCK_REALTIME, &now);
+    int fd = sg_fresh(tmp, end, (unsigned)now.tv_nsec);
     if (fd < 0) return SG_IO;
     bool ok = write(fd, buf, SIZE) == SIZE && !fsync(fd);
     if (close(fd)) ok = false;
@@ -84,11 +87,10 @@ sg_error sg_update(sg_runtime *rt, const char *path, sg_order order, const sg_ro
                    size_t count, sg_session *out, sg_stats *stats) {
     if (!rt || !path || !*path || !out || (unsigned)order > SG_HIGH_FIRST || !rounds ||
         !count || count > 3) return SG_INVALID;
-    size_t n = strlen(path);
-    char *name = malloc(n+12);
-    if (!name) return SG_NOMEM;
-    memcpy(name, path, n);
-    strcpy(name+n, ".lock");
+    char name[SG_PATH];
+    size_t n = sg_len(path);
+    if (n+12 > sizeof name) return SG_IO;
+    sg_format(name, sizeof name, "%s.lock", path);
     int fd = open(name, O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC, 0600);
     sg_error rc = SG_IO;
     struct stat info;
@@ -99,14 +101,13 @@ sg_error sg_update(sg_runtime *rt, const char *path, sg_order order, const sg_ro
         rc = load(path, &s, true);
         if (!rc && s.order != order) rc = SG_INVALID;
         if (!rc) rc = sg_observe(rt, &s, rounds, count, &measured);
-        strcpy(name+n, ".tmp.XXXXXX");
-        if (!rc) rc = publish(path, name, &s);
+        memcpy(name+n, ".tmp.", 5);
+        if (!rc) rc = publish(path, name, name+n+5, &s);
         if (!rc) {
             *out = s;
             if (stats) *stats = measured;
         }
     }
     if (fd >= 0) close(fd);
-    free(name);
     return rc;
 }

@@ -1,5 +1,5 @@
-#define _POSIX_C_SOURCE 200809L
 #include "check.h"
+#include "xz.h"
 
 static sg_runtime *rt;
 typedef struct { uint64_t hash, visits, copies; } proof;
@@ -84,29 +84,76 @@ static void cpu(const char *path, unsigned order) {
     printf("%s: 128 trace checksums and counts, 65536 answers matched\n", path);
 }
 
-/* Only fixed archive names are passed to the xz decompressor. */
-static FILE *archive(const char *name, char *line, size_t size) {
-    char command[256];
-    CHECK(snprintf(command, sizeof command, "xz -dc research/ca_routing/%s.xz", name) < 256);
-    FILE *stream = popen(command, "r");
-    CHECK(stream && fgets(line, size, stream) && strchr(line, '\n'));
-    return stream;
+/* A decoded capture and the part not read yet. */
+static uint8_t file[1 << 17], text[8 << 20];
+static const uint8_t *at, *stop;
+
+static size_t slurp(const char *name) {
+    char path[256];
+    CHECK(snprintf(path, sizeof path, "research/ca_routing/%s.xz", name) < 256);
+    FILE *f = fopen(path, "rb");
+    CHECK(f);
+    size_t n = fread(file, 1, sizeof file, f);
+    CHECK(n < sizeof file && !ferror(f) && !fclose(f));
+    return n;
 }
 
-static void end(FILE *f) { CHECK(fgetc(f) == EOF && !ferror(f) && pclose(f) == 0); }
+static void archive(const char *name) {
+    size_t n = xz_decode(file, slurp(name), text, sizeof text);
+    CHECK(n != SIZE_MAX);
+    at = text;
+    stop = text+n;
+}
+
+static const uint8_t *take(size_t n) {
+    CHECK((size_t)(stop-at) >= n);
+    at += n;
+    return at-n;
+}
+
+static const char *line(void) {
+    const uint8_t *end = memchr(at, '\n', (size_t)(stop-at));
+    CHECK(end);
+    text[end-text] = 0;
+    return (const char *)take((size_t)(end-at)+1);
+}
+
+/* Any flipped bit anywhere in a capture must be refused. */
+static void damage(const char *name) {
+    size_t n = slurp(name);
+    CHECK(xz_decode(file, n, text, sizeof text) != SIZE_MAX);
+    for (size_t i = 0; i < 8*n; ++i) {
+        file[i/8] ^= (uint8_t)(1u << (i%8));
+        CHECK(xz_decode(file, n, text, sizeof text) == SIZE_MAX);
+        file[i/8] ^= (uint8_t)(1u << (i%8));
+    }
+    for (size_t i = 0; i < n; ++i) CHECK(xz_decode(file, i, text, sizeof text) == SIZE_MAX);
+    /* A consistent checksum does not excuse an index that misstates a size. */
+    uint8_t *foot = file+n-12, *index = foot-4*(xz_le(foot+4, 4)+1);
+    for (uint8_t *p = index+2; p < index+4; ++p) {
+        *p ^= 1;
+        uint64_t sum = xz_crc(index, (size_t)(foot-index)-4, 0xedb88320);
+        for (unsigned i = 0; i < 4; ++i) foot[(int)i-4] = (uint8_t)(sum >> (8*i));
+        CHECK(xz_decode(file, n, text, sizeof text) == SIZE_MAX);
+        *p ^= 1;
+    }
+    printf("%s: %zu flipped bits and %zu truncations refused\n", name, 8*n, n);
+}
 
 static void paired(void) {
     static const char *names[] = {"pair-00","pair-01","pair-02","pair-03","pair-04","disable-east","repeat"};
-    static uint8_t body[1717200], packet[SG_PACKET], out[SG_TENSOR], previous[SG_TENSOR];
-    static char header[262144];
+    enum { BODY = 1717200 };
+    static uint8_t packet[SG_PACKET], out[SG_TENSOR], previous[SG_TENSOR];
     for (unsigned j = 0; j < 7; ++j) {
         char name[80];
         snprintf(name, sizeof name, "paired/%s", names[j]);
-        FILE *f = archive(name, header, sizeof header);
-        CHECK(fgets(header, sizeof header, f) && strstr(header, "\"released\":true") &&
+        archive(name);
+        line();
+        const char *header = line();
+        CHECK(strstr(header, "\"released\":true") &&
               strstr(header, "\"wait\":1,\"dequeued\":1,\"buffers_matched\":true"));
-        CHECK(fread(body, 1, sizeof body, f) == sizeof body);
-        end(f);
+        const uint8_t *body = take(BODY);
+        CHECK(at == stop);
         for (unsigned i = 0; i < SG_PIXELS; ++i) {
             unsigned k = (i/120)*1920+(i%120)*4;
             CHECK(body[k+480] == 160 && body[k+1] == 128 && body[k+481] == 128);
@@ -121,7 +168,7 @@ static void paired(void) {
         }
         sg_aie_weights(packet, j == 5);
         OK(sg_aie_model(NULL, packet, out));
-        memcpy(previous, body+sizeof(body)-SG_TENSOR, SG_TENSOR);
+        memcpy(previous, body+BODY-SG_TENSOR, SG_TENSOR);
         CHECK(!memcmp(previous, out, sizeof out));
     }
     printf("paired Moto AIE: seven loop-66 tensors, %u bytes matched; four frame boundaries\n",
@@ -259,10 +306,10 @@ static void identify(sg_program *p, unsigned lane) {
 }
 
 static void gpu(const char *name, bool is_parity) {
-    char line[2048];
-    FILE *f = archive(name, line, sizeof line);
-    CHECK(strstr(line, "PowerVR BXM-8-256") && strstr(line, "\"lanes\":2048") &&
-          strstr(line, "\"command\":4592,\"status\":0"));
+    archive(name);
+    const char *head = line();
+    CHECK(strstr(head, "PowerVR BXM-8-256") && strstr(head, "\"lanes\":2048") &&
+          strstr(head, "\"command\":4592,\"status\":0"));
     unsigned ticks = 0, links = 0, determined = 0, wrong[2] = {0};
     for (unsigned lane = 0; lane < 2048; ++lane) {
         sg_program *p = &rt->program;
@@ -272,7 +319,7 @@ static void gpu(const char *name, bool is_parity) {
         else disjunction(p, mode, row/16, row%16);
         OK(sg_execute(rt, p, &(sg_plane){{0}}, rt->trace, SG_TICKS, NULL));
         uint32_t words[960];
-        CHECK(fread(words, sizeof(*words), 960, f) == 960);
+        memcpy(words, take(sizeof words), sizeof words);
         for (unsigned t = 0; t < p->ticks; ++t) {
             const sg_step *s = rt->trace+t;
             CHECK(words[3*t] == s->active.w[0] && words[3*t+1] == s->bits.w[0] &&
@@ -293,7 +340,7 @@ static void gpu(const char *name, bool is_parity) {
             wrong[lane/1024] += (words[3*(52+14*q+13)] >> 31) != parity(target,q);
         }
     }
-    end(f);
+    CHECK(at == stop);
     CHECK(ticks == (is_parity ? 565248 : 281088) && links == (is_parity ? 884736 : 334080));
     printf("%s: %u steps, %u scheduled, 7864320 bytes matched\n", name, ticks, links);
     if (is_parity) {
@@ -306,6 +353,7 @@ int main(void) {
     OK(sg_open(&rt, HOST));
     cpu("research/ca_work/moto/stdout.txt", SG_LOW_FIRST);
     cpu("research/ca_work/crossover/stdout.txt", SG_HIGH_FIRST);
+    damage("paired/after");
     paired();
     gpu("physical/gpu", false);
     gpu("physical/gpu-confirm", false);

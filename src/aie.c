@@ -71,7 +71,7 @@ sg_error sg_aie_model(void *user, const uint8_t packet[SG_PACKET], uint8_t out[S
 }
 
 sg_error sg_aie_open(sg_runtime *rt) {
-    sg_aie *a = rt->aie = calloc(1, sizeof(*a));
+    sg_aie *a = rt->aie = sg_map(sizeof *a);
     if (!a) return SG_NOMEM;
     sg_aie_weights(a->packet, false);
     memset(a->packet+SG_PIXELS, 32, SG_PIXELS);
@@ -82,7 +82,7 @@ sg_error sg_aie_open(sg_runtime *rt) {
     }
     return SG_OK;
 }
-void sg_aie_close(sg_aie *a) { free(a); }
+void sg_aie_close(sg_aie *a) { sg_unmap(a, sizeof *a); }
 
 sg_error sg_attach_aie(sg_runtime *rt, sg_submit submit, void *user) {
     if (!rt || rt->backend != SG_AIE_DEVICE || !submit) return SG_INVALID;

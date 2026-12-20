@@ -4,7 +4,7 @@
 
 ## Checks
 
-`make check` runs [the demo](../src/main.c), [native tests](../tests/test.c), [history log tests](../tests/history.c) and [capture readers](../tests/replay.c). `make sanitize` repeated all of them with AddressSanitizer and UndefinedBehaviorSanitizer. The [history log](#history-log) was added and checked after the other results on this page. A separate ThreadSanitizer build passed `test`. Clang static analysis emitted no findings. A build with `-U__aarch64__` exercised the scalar-only branch on the same machine. `otool -tvV` showed `shl.2d`, `ext.16b`, `eor.16b` in the routing code and `cmtst.16b` in the reader. The main executable linked to `libSystem`; OpenCL is loaded on request.
+`make check` runs [the demo](../src/main.c), [library replacement tests](../tests/system.c), [native tests](../tests/test.c), [history log tests](../tests/history.c) and [capture readers](../tests/replay.c). `make sanitize` repeated all of them with AddressSanitizer and UndefinedBehaviorSanitizer. The [history log](#history-log) and the [replacements for library functions](#standing-alone) were added and checked after the other results on this page. A separate ThreadSanitizer build passed `test`. Clang static analysis emitted no findings. A build with `-U__aarch64__` exercised the scalar-only branch on the same machine. `otool -tvV` showed `shl.2d`, `ext.16b`, `eor.16b` in the routing code and `cmtst.16b` in the reader. The main executable linked to `libSystem`; OpenCL is loaded on request.
 
 * The first native gate test failed: the late B launch used slot 5, which restored the word. Slot 4 reproduced `43, 283, 139, 187, 43` with outputs `0, 1, 1, 0`. The clean teaching demo deferred `224, 128, 0, 0` of the 256 requests after successive lessons.
 * Every raw 12-bit history was tested in each placement, with a separate truth table for triplet majorities. The native reference pushes future events and the NEON implementation pulls past occupancy. Every active, switch and pending word agreed in 6,590,464 steps across the single-bank, three-bank and continuation comparisons. A separate 616-step AIE model comparison brought the host suite total to 6,591,080.
@@ -46,7 +46,52 @@ The last row is the limit of a witness that the same person can write. `status` 
 
 `status` on the 100,000-entry log had a peak resident size of 1.4 MB. The earlier execution path showed no measurable slowdown.
 
-The log has run only on macOS. The `fsync` branch used elsewhere passed the same tests there, but no Linux or Android build of it was made. The Android binaries described below predate the log. A killed process is not a power failure; none was tested.
+At that commit the log had run only on macOS. [Linux followed](#standing-alone). The Android binaries described below predate the log, and no newer ones were built. A killed process is not a power failure; none was tested.
+
+## Standing alone
+
+The program was then taken off the C library, with commit `0a2d1a4` as the reference. [What it stands on](../RUNTIME.md#what-it-stands-on) describes the result. macOS runs used the machine above. Linux runs used Debian, GCC 14.2.0 and kernel 7.0.14 in a container on it. Intel binaries ran there under emulation.
+
+**What was possible.** On macOS a static program without `libSystem` was killed at launch (exit 137), and the linker refused a dynamic one. One that loads the library and imports nothing ran. `sg` went from 52 imported symbols to 24: 17 kernel calls, three for the GPU driver, and four for stack protection and the error number. `make standalone` on Linux has none. Its demo made 7 kernel calls and opened no file; the normal build made 35 and opened two.
+
+**Same behavior.** Random command sequences ran through the old and the new binary, with damaged files, unusable paths and malformed arguments among them. Output, exit codes and files were compared after masking clocks and the hashes that cover them. Both then read the same files with nothing masked.
+
+| Host | Commands | Unmasked readings | Differences |
+|---|---:|---:|---:|
+| macOS, ARM64 | 3,043 | 8,388 | 0 |
+| Linux, ARM64, normal and standalone | 5,524 | 14,904 | 0 |
+| Linux, x86-64, standalone | 462 | 1,248 | 0 |
+
+Two differences are intended. Output that cannot be written now gives exit code 1; a short one was lost with exit code 0. When both streams share a pipe, results now precede messages, as they always did on a terminal.
+
+**Same results.** [The tests](../tests/system.c) compare 400,000 memory operations, 2,000,000 sets of numbers, strings and formats, 160,902 dates and 2,000 digest lengths with the host's library or the portable version. The [capture decoder](../tests/xz.h) equaled `xz` on all 35 archives in this repository (82,286,713 bytes) and on 400 generated ones, and gave the same verdict on 3,000 damaged ones. `make check` and `make sanitize` passed on macOS and Linux, `make test` as x86_64 on macOS, and `make gpu` on the M4. The tests caught all 68 planted faults. The comparison, damage and timing harnesses are not part of this repository.
+
+**Interruption.** On Linux 924 of 1,200 writers were killed, on macOS 49 of 200. The log and witness were valid after each, and no acknowledged entry was lost.
+
+**Speed.** Medians, old and new alternating, nothing else running:
+
+| macOS | Before | After |
+|---|---:|---:|
+| One recovery of three rounds, in memory | 18.4 us | 18.0 us |
+| One 616-tick execution with audit | 10.42 us | 10.38 us |
+| SHA-256 | 263 MB/s | 3,102 MB/s |
+| `status`, whole process | 1,004 us | 971 us |
+| `verify`, 100,101 entries | 111 ms | 49 ms |
+| `history`, 100,101 entries | 256 ms | 91 ms |
+| `replay`, 60 entries | 41.1 ms | 7.2 ms |
+| `renew` with disk flushes | 10.0 ms | 9.0 ms |
+| Size of `sg` | 89,360 bytes | 88,816 bytes |
+
+| Linux, ARM64 | Before | Normal | Standalone |
+|---|---:|---:|---:|
+| `status`, whole process | 145 us | 135 us | 66 us |
+| `demo`, whole process | 206 us | 197 us | 121 us |
+| `replay`, 60 entries | 77.2 ms | 76.5 ms | 78.1 ms |
+| Size | 77,424 bytes | 142,640 bytes | 73,712 bytes |
+
+A generic Linux build has no SHA-256 instructions; with `-march=armv8-a+crypto` the normal build replayed the 60 entries in 5.8 ms. Its file grew because 1.3 KB more code crossed a 64 KB alignment boundary. Two things are slower. Reserving and releasing a runtime takes 8.1 us instead of 1.7 us, once per process, for pages that end at a guard. The decoder takes 20 ms where `xz` takes 12 ms on the largest GPU capture, in `make replay` only.
+
+Two measurements changed the code. The first memory functions were up to 1.8 times slower than the system's on large blocks and were rewritten. Compiling as C99 slowed an execution by 2%, because only C11 lets the compiler assume that loops end; the default flags therefore stayed at C11.
 
 ## Hardware and replay boundaries
 

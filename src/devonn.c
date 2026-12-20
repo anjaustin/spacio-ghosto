@@ -2,14 +2,11 @@
  * automatic retry or signal a client with unconfirmed device completion. */
 #define _DARWIN_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
-#include "sg.h"
+#include "internal.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <inttypes.h>
 #include <spawn.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include <sys/socket.h>
 #include <sys/wait.h>
 #include <time.h>
@@ -30,9 +27,14 @@ static bool send_all(int fd, const uint8_t *data, size_t n) {
     return true;
 }
 
+static bool contains(const char *s, const char *what) {
+    for (; *s; ++s) if (sg_starts(s, what)) return true;
+    return false;
+}
+
 static bool receive(int fd, const char *id, uint8_t *tensor) {
     const size_t limit = BODY+HEADER+1;
-    uint8_t *reply = malloc(limit);
+    uint8_t *reply = sg_map(limit);
     if (!reply) return false;
     size_t used = 0;
     bool ok = false;
@@ -45,18 +47,19 @@ static bool receive(int fd, const char *id, uint8_t *tensor) {
     }
     if (used <= BODY+1 || used >= limit) goto end;
     size_t head = used-BODY-1;
-    if (reply[head] != '\n' || memchr(reply, '\n', head) || memchr(reply, 0, head)) goto end;
+    for (size_t i = 0; i < head; ++i) if (!reply[i] || reply[i] == '\n') goto end;
+    if (reply[head] != '\n') goto end;
     reply[head] = 0;
     char prefix[192];
-    snprintf(prefix, sizeof prefix, "{\"target_build\":\"motorola/devonn_g_sys/devonn:14/"
+    sg_format(prefix, sizeof prefix, "{\"target_build\":\"motorola/devonn_g_sys/devonn:14/"
              "U1TO34.1-157-5/2804ae-5eee1:user/release-keys\",\"request_id\":\"%s\",", id);
-    if (strncmp((char *)reply, prefix, strlen(prefix)) ||
-        !strstr((char *)reply, "\"wait\":1,\"dequeued\":1,\"buffers_matched\":true,\"released\":true,"))
+    if (!sg_starts((char *)reply, prefix) ||
+        !contains((char *)reply, "\"wait\":1,\"dequeued\":1,\"buffers_matched\":true,\"released\":true,"))
         goto end;
     memcpy(tensor, reply+used-SG_TENSOR, SG_TENSOR);
     ok = true;
 end:
-    free(reply);
+    sg_unmap(reply, limit);
     return ok;
 }
 
@@ -70,7 +73,7 @@ sg_error sg_devonn_submit(void *user, const uint8_t packet[SG_PACKET],
     struct timespec now;
     if (clock_gettime(CLOCK_MONOTONIC, &now)) return SG_IO;
     char id[33];
-    snprintf(id, sizeof id, "%016" PRIx64 "%08x%08x",
+    sg_format(id, sizeof id, "%016" PRIx64 "%08x%08x",
              (uint64_t)now.tv_sec*1000000000+now.tv_nsec, (unsigned)getpid(), remaining);
     int pair[2];
     if (socketpair(AF_UNIX, SOCK_STREAM, 0, pair)) return SG_IO;

@@ -70,7 +70,8 @@ sg_error sg_read(sg_runtime *rt, uint8_t physical, sg_order order, const uint8_t
     sg_program *p = &rt->program;
     TRY(sg_compile_reader(p));
     if (rt->backend == SG_OPENCL) {
-        sg_step *traces = malloc(SG_BATCH*SG_QUERY_TICKS*sizeof(*traces));
+        const size_t size = SG_BATCH*SG_QUERY_TICKS*sizeof(sg_step);
+        sg_step *traces = sg_map(size);
         if (!traces) return SG_NOMEM;
         sg_error rc = SG_OK;
         while (count && !rc) {
@@ -80,7 +81,7 @@ sg_error sg_read(sg_runtime *rt, uint8_t physical, sg_order order, const uint8_t
             out += n;
             count -= n;
         }
-        free(traces);
+        sg_unmap(traces, size);
         return rc;
     }
     for (size_t j = 0; j < count; ++j) {

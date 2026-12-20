@@ -4,16 +4,17 @@ Run `make all` from the project root or an extracted native source kit. The outp
 
 ## Build and verify
 
-The host build uses a C11 compiler with Clang or GCC builtins, Make, `ar`, POSIX process and file APIs, `flock` and a dynamic loader. `make` builds and runs the demo. An ARM64 build selects NEON by default. Change `BUILD` when switching compiler or flags, for example `make BUILD=build/debug CFLAGS='-O0 -g' all`.
+The host build uses Clang or GCC, Make, `ar` and the system headers. The source is C99 with their builtins; the default flags select C11, which measured 2% faster. No package has to be installed. `make` builds and runs the demo. An ARM64 build selects NEON by default. Change `BUILD` when switching compiler or flags, for example `make BUILD=build/debug CFLAGS='-O0 -g' all`.
 
 | Command | Dependencies and scope |
 |---|---|
-| `make test` | Native tests, [history log tests](tests/history.c) and a C peer for the AIE stream protocol. No hardware client runs. |
-| `make check` | Demo, tests and archived replay. Install the `xz` command for replay. Run from the directory containing `research/`. |
+| `make test` | [The functions that replace the C library](tests/system.c), compared with the one on this host, then native tests, [history log tests](tests/history.c) and a C peer for the AIE stream protocol. No hardware client runs. |
+| `make check` | Demo, tests and archived replay. The captures are read by [a decoder in this repository](tests/xz.h). Run from the directory containing `research/`. |
 | `make gpu` | A GPU with a usable OpenCL driver and OpenCL C 1.2 compiler. Runs local dispatches. |
 | `make sanitize` | A compiler and runtimes supporting AddressSanitizer and UndefinedBehaviorSanitizer. |
 | `make bench` | ARM64 NEON. Prints paired monotonic-clock observations; `make -s bench` suppresses build command lines. |
 | `make proofs` | Lean 4.23.0 with `Std`. Set `LEAN` to the executable path if needed. |
+| `make standalone` | Linux on ARM64 or x86-64. Produces `build/sg-standalone`, a static file that links no library. It has every command and executor except OpenCL. Cross-compile with `CC=x86_64-linux-gnu-gcc`. |
 | `make android` | Android NDK. Set `ANDROID_CC` to `aarch64-linux-android34-clang`. Produces `build/sg-android` and `build/devonn` without deployment. |
 | `make dist` | `tar` with gzip support. Produces `build/spacio-ghosto-native.tar.gz`. Extract it into a fresh directory and run `make check` inside `spacio-ghosto-native/`. |
 
@@ -64,7 +65,7 @@ For pin 0 that gives `000000000111`. In the C API, store each triplet in the low
 
 Two valid, matching reports authorize immediately. One valid report and one impossible report also authorize under the same premise. Two different valid reports need a third. Supplying three rounds together always runs the full recovery clock. A decision cannot retract an answer issued by a separate trusted learner.
 
-`ask` accepts 1–256 decimal bytes or bytes with a lowercase `0x` prefix, each from 0 through 255. `all` enumerates the 256 byte values. Each output line is `decimal_input result`. A completed `hold` or `conflict` query exits successfully. Exit code 2 indicates an invalid command or input. Other execution failures return 1. Inspect the status or answer text before acting on a successful command.
+`ask` accepts 1–256 decimal bytes or bytes with a lowercase `0x` prefix, each from 0 through 255. `all` enumerates the 256 byte values. Each output line is `decimal_input result`. A completed `hold` or `conflict` query exits successfully. Exit code 2 indicates an invalid command or input. Other execution failures return 1, including results that could not be written. Inspect the status or answer text before acting on a successful command.
 
 ```sh
 build/sg observe build/first.sgs 111111000111 000000000111
@@ -152,6 +153,8 @@ To keep every observation, name a log instead. This fragment continues the examp
 ```
 
 Set `.witness` to a full file path to keep the head elsewhere. `entry.state` is an ordinary session for `sg_query`. The fourth argument of `sg_log_append` starts a new epoch. Pass an `sg_clock` to record the time. `sg_log_replay` recovers every tick of an entry, and `sg_log_verify` with a runtime runs all of them again. The [header](include/sg.h) states each contract.
+
+`libsg.a` expects `memcpy`, `memmove`, `memset` and `memcmp` from the program that contains it, as every C compiler does, and [kernel calls](RUNTIME.md#what-it-stands-on) from the system.
 
 ### Failure handling
 

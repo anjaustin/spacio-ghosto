@@ -4,7 +4,7 @@
 
 The native library runs finite synchronous switching programs. Its persistent service solves the eight-pin identification experiment. The one-fault guarantee requires a stationary hidden pin, reliable circuitry and at most one arbitrary observation round across the entire session. Two agreeing bad rounds can select an incorrect pin. Start a new file when the physical source changes.
 
-Run `make` for the native demo and `make check` for verification (C11, Make and `xz`). From a fresh directory the following uses three separate processes to learn, recover and answer:
+Run `make` for the native demo and `make check` for verification. From a fresh directory the following uses three separate processes to learn, recover and answer:
 
 ```sh
 build/sg observe state.sgs 111111000111 000000000111
@@ -24,6 +24,7 @@ build/sg ask state.sgs 0 1 2 255
 | Commit → restart | [storage.c](src/storage.c) | Versioned evidence, placement, reports and all switch bits |
 | Observation → history | [history.c](src/history.c), [sha256.c](src/sha256.c) | Raw rounds, the decision, circuit and trace digests, the preceding hash, the witnessed head |
 | Query → answer | [reader.c](src/reader.c) | Eight working switches, a byte stream and one answer code per byte |
+| Program → kernel | [system.c](src/system.c), [memory.c](src/memory.c), [linux.c](src/linux.c) | Pages, files, the clock and formatted text |
 
 Use one `sg_runtime` per concurrent caller. A runtime owns scratch storage. An `sg_session` owns the knowledge and can move between executors. `sg_observe` stages a transition in private memory. Failed computations leave the previous session intact. The file interface `sg_update` also holds a writer lock over the read, transition and publication. `sg_load` and `sg_query` are read-only. Discard outputs on errors.
 
@@ -84,6 +85,27 @@ Use `sg_probe` for a 22-tick instrumented query on any executor, including NEON.
 Writers use a sibling `.lock` file, a private temporary file in the same directory, `fsync` on its contents, then `rename`. Readers see a complete old or new file. Use a trusted local directory with cooperating writers. The implementation makes no power-loss durability guarantee for the parent directory. Keep persistent sessions outside `build/` when running `make clean`.
 
 See the [verification record](journal/native_turbo.md) for coverage, measurements and reproduction commands.
+
+## What it stands on
+
+`sg` contains its own SHA-256, number and date formatting, argument parsing, memory copying and page allocation. What remains comes from the operating system:
+
+| Needed for | Calls |
+|---|---|
+| Files | `open` `close` `read` `write` `pread` `pwrite` `fstat` `fsync` `ftruncate` `flock` `fcntl` `rename` `unlink` |
+| Memory and time | `mmap` `mprotect` `munmap` `clock_gettime` |
+| Stack protection, error number | Supplied by the system and the compiler |
+| `--backend opencl` only | `dlopen` `dlsym` `dlclose`, then the GPU driver |
+
+The AIE device transport, which is in the library but not in `sg`, also starts a process and talks to it over a socket.
+
+macOS refuses to start a program that does not load `libSystem`, and only that library is a stable way into its kernel. `sg` therefore loads it and uses nothing else from it. Linux has a stable kernel interface. There `make standalone` adds [its own entry point and calls](src/linux.c) and links nothing: the file runs where no C library is installed. It loads at a fixed address, unlike the normal build. A GPU driver needs the C library it was built with, so `--backend opencl` reports `backend unavailable`.
+
+SHA-256 uses the ARMv8 instructions when the compiler targets a processor that has them, as it does by default on a Mac. A generic ARM64 build uses the portable version; add `-march=armv8-a+crypto` to `CFLAGS` for the faster one. On Linux that made `replay` 13 times faster. Both give the same digests.
+
+`sg_map` takes pages from the kernel, places each object against an inaccessible page, and returns the pages on release. Writing past the object or using it afterwards stops the program. This holds in normal builds, not only under a sanitizer. Opening a runtime or creating a custom program reserves its pages once. After that only an OpenCL query and an AIE device frame reserve more, for their buffers.
+
+Results are written when the buffer fills and at the end, always before any message on standard error. If they cannot be written, `sg` returns 1.
 
 ## History
 
