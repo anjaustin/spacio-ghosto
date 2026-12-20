@@ -267,7 +267,13 @@ static void tamper(void) {
     static sg_step trace[SG_TICKS];
     unsigned ticks;
     CHECK(sg_log_replay(host, &there, 2, trace, SG_TICKS, &ticks) == SG_FOREIGN);
-    CHECK(!unlink(other) && !unlink(lent) && !unlink(path) && !unlink(held));
+    /* Without its witness only a hash speaks for it, and that does not cover running it. */
+    sg_digest copied = info.head;
+    CHECK(!unlink(lent));
+    CHECK(sg_log_verify(host, &there, &copied, NULL, NULL, &info) == SG_FOREIGN);
+    CHECK(info.foreign == 1 && !info.witnessed && info.anchor == n-1);
+    OK(sg_log_verify(NULL, &there, &copied, NULL, NULL, &info));
+    CHECK(!unlink(other) && !unlink(path) && !unlink(held));
     printf("tamper: %u bit flips, reordering, forged decisions, circuits and traces; "
            "anchored rollback and rewrite\n", 8*n*E);
 }
@@ -477,6 +483,21 @@ static void witnessing(void) {
         OK(check(&info));
         CHECK(!info.torn && info.entries == n+(cut == E));
         CHECK(fetch(lent, w, sizeof w) == sizeof done && !(w[8] > w[SLOT+8] ? w[4] : w[SLOT+4]));
+    }
+    /* Some file systems keep the length an interrupted append gained through
+     * a power cut, but not its data, which reads as zeros. */
+    static uint8_t zeroed[MOST*E];
+    for (unsigned kept = 0; kept < E; kept += 8) {
+        memcpy(zeroed, log, n*E);
+        memset(zeroed+(n-1)*E+kept, 0, E-kept);
+        store(lent, done, sizeof done);
+        store(other, zeroed, n*E);
+        CHECK(check(&info) == SG_CORRUPT);
+        store(lent, open_, sizeof open_);
+        CHECK(check(&info) == SG_OK && info.torn == E && info.entries == n-1 && info.witnessed);
+        OK(sg_log_append(host, &there, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL));
+        OK(check(&info));
+        CHECK(!info.torn && info.entries == n);
     }
     /* Damage to one slot never locks out an intact log. A witness that is
      * empty, foreign, or a link is refused and left as it was. */

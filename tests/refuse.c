@@ -42,8 +42,8 @@ static unsigned wrong, calls, when;
 static bool now(unsigned kind) { return wrong == kind && ++calls == when; }
 static uint8_t other(uint8_t y) { return y == SG_YES ? SG_NO : SG_YES; }
 
-static sg_error bad_gate(sg_runtime *rt, uint16_t *state, unsigned a, unsigned b, unsigned *y) {
-    sg_error rc = sg_gate(rt, state, a, b, y);
+static sg_error bad_gate(sg_runtime *rt, uint16_t *state, unsigned *y) {
+    sg_error rc = sg_gate(rt, state, y);
     if (now(GATE)) *y ^= 1;
     if (now(STATE)) *state ^= 1;
     return rc;
@@ -71,7 +71,7 @@ static sg_error bad_probe(sg_runtime *rt, const sg_session *s, uint8_t x, sg_ans
 #define sg_predict bad_predict
 #define sg_query bad_query
 #define sg_probe bad_probe
-#define main sg_main
+#define main program_main /* the program calls sg_main */
 #include "../src/main.c"
 #undef main
 #undef sg_probe
@@ -79,12 +79,30 @@ static sg_error bad_probe(sg_runtime *rt, const sg_session *s, uint8_t x, sg_ans
 #undef sg_predict
 #undef sg_gate
 
-#undef _DEFAULT_SOURCE /* the headers gave it a value */
-#define encode encode_state
-#define load load_state
-#include "../src/storage.c"
-#undef load
-#undef encode
+/* A state file as RUNTIME.md lays it out, written here and not by the
+ * library, so that the two must agree. */
+enum { DATA = 72, SIZE = DATA+4 };
+static uint32_t crc(const uint8_t *buf) {
+    uint32_t r = UINT32_MAX;
+    for (unsigned i = 0; i < DATA; ++i) {
+        r ^= buf[i];
+        for (unsigned b = 0; b < 8; ++b) r = r >> 1 ^ (r & 1 ? 0xedb88320u : 0);
+    }
+    return ~r;
+}
+static void encode_state(const sg_session *s, uint8_t buf[SIZE]) {
+    memcpy(buf, "SGS1", 4);
+    buf[4] = s->order;
+    buf[5] = s->rounds;
+    buf[6] = s->status;
+    buf[7] = s->candidates;
+    for (unsigned j = 0; j < 3; ++j) memcpy(buf+8+4*j, s->raw[j].samples, 4);
+    for (unsigned j = 0; j < 3; ++j) buf[20+j] = s->reports[j];
+    buf[23] = 0;
+    for (unsigned j = 0; j < 48; ++j) buf[24+j] = (uint8_t)(s->field.w[j/8] >> (8*(j%8)));
+    uint32_t sum = crc(buf);
+    for (unsigned j = 0; j < 4; ++j) buf[DATA+j] = (uint8_t)(sum >> (8*j));
+}
 
 static sg_runtime *rt;
 static sg_round truth[3];

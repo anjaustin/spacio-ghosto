@@ -8,10 +8,11 @@ The host build uses Clang or GCC, Make, `ar` and the system headers. The source 
 
 | Command | Dependencies and scope |
 |---|---|
-| `make test` | [The functions that replace the C library](tests/system.c), compared with the one on this host, then native tests, [wrong results, each of which must be refused](tests/refuse.c), [history log tests](tests/history.c), [a power cut or failure at every disk operation](tests/crash.c), [every command, option and exit code](tests/cli.c) and C peers, intact and faulty, for the AIE stream protocol. No hardware client runs. |
+| `make test` | A check that `libsg.a` exports the functions of the header and nothing else, [every argument the interface refuses](tests/api.c) through the header alone, [the functions that replace the C library](tests/system.c), compared with the one on this host, then native tests, [wrong results, each of which must be refused](tests/refuse.c), [each call to the system failing, interrupted or cut short in turn](tests/fail.c), [each call between the library's modules failing in turn](tests/inside.c), [history log tests](tests/history.c), [a power cut or failure at every disk operation](tests/crash.c), [every command, option and exit code](tests/cli.c) and C peers, intact and faulty, for the AIE stream protocol. No hardware client runs. |
 | `make check` | Demo, tests and archived replay. The captures are read by [a decoder in this repository](tests/xz.h). Run from the directory containing `research/`. |
 | `make gpu` | A GPU with a usable OpenCL driver and OpenCL C 1.2 compiler. Runs local dispatches. |
 | `make sanitize` | A compiler and runtimes supporting AddressSanitizer and UndefinedBehaviorSanitizer. |
+| `make header-check` | A C++ compiler. Builds and runs [a C++ program](tests/header.cpp) against the header and `libsg.a`. |
 | `make bench` | ARM64 NEON. Prints paired monotonic-clock observations; `make -s bench` suppresses build command lines. |
 | `make proofs` | Lean 4.23.0 with `Std`. Set `LEAN` to the executable path if needed. |
 | `make standalone` | Linux on ARM64 or x86-64. Produces `build/sg-standalone`, a static file that links no library. It has every command and executor except OpenCL. Cross-compile with `CC=x86_64-linux-gnu-gcc`. `make standalone-check` also runs the history and command tests with it. |
@@ -154,7 +155,7 @@ To keep every observation, name a log instead. This fragment continues the examp
 
 Set `.witness` to a full file path to keep the head elsewhere. `entry.state` is an ordinary session for `sg_query`. The fourth argument of `sg_log_append` starts a new epoch. Pass an `sg_clock` to record the time. `sg_log_replay` recovers every tick of an entry, and `sg_log_verify` with a runtime runs all of them again. The [header](include/sg.h) states each contract.
 
-`libsg.a` expects `memcpy`, `memmove`, `memset` and `memcmp` from the program that contains it, as every C compiler does, and [kernel calls](RUNTIME.md#what-it-stands-on) from the system.
+`libsg.a` expects `memcpy`, `memmove`, `memset` and `memcmp` from the program that contains it, as every C compiler does, and [kernel calls](RUNTIME.md#what-it-stands-on) from the system. It exports the functions of the header and no other name, so it cannot collide with the program's own. The header compiles as C++ with C linkage, and `SG_VERSION_MAJOR`, `SG_VERSION_MINOR` and `SG_VERSION_PATCH` give its version, 0.1.0.
 
 ### Failure handling
 

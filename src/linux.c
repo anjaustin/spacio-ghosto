@@ -66,6 +66,13 @@ ssize_t pwrite(int fd, const void *p, size_t n, off_t at) {
 }
 int fstat(int fd, struct stat *s) { return (int)CALL(SYS_fstat, fd, s, 0, 0, 0, 0); }
 int fsync(int fd) { return (int)CALL(SYS_fsync, fd, 0, 0, 0, 0, 0); }
+int fcntl(int fd, int command, ...) {
+    va_list args;
+    va_start(args, command);
+    long arg = va_arg(args, long);
+    va_end(args);
+    return (int)CALL(SYS_fcntl, fd, command, arg, 0, 0, 0);
+}
 int flock(int fd, int how) { return (int)CALL(SYS_flock, fd, how, 0, 0, 0, 0); }
 int ftruncate(int fd, off_t n) { return (int)CALL(SYS_ftruncate, fd, n, 0, 0, 0, 0); }
 int rename(const char *from, const char *to) {

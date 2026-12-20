@@ -3,36 +3,31 @@
 #define _DARWIN_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
 #include "internal.h"
+#include "system.h"
 #include <errno.h>
-#include <fcntl.h>
 #include <inttypes.h>
-#include <spawn.h>
-#include <sys/socket.h>
-#include <sys/wait.h>
-#include <time.h>
-#include <unistd.h>
 
 extern char **environ;
 
 enum { BODY = 1717200, HEADER = 256*1024 };
 
 static void close_pair(const int fd[2]) {
-    close(fd[0]);
-    close(fd[1]);
+    sg_os.close(fd[0]);
+    sg_os.close(fd[1]);
 }
 
 /* Clear of the standard streams, and not inherited. */
 static bool private_pair(int fd[2]) {
-    if (socketpair(AF_UNIX, SOCK_STREAM, 0, fd)) return false;
+    if (sg_os.socketpair(AF_UNIX, SOCK_STREAM, 0, fd)) return false;
     if (fd[0] > 2 && fd[1] > 2 &&
-        !fcntl(fd[0], F_SETFD, FD_CLOEXEC) && !fcntl(fd[1], F_SETFD, FD_CLOEXEC)) return true;
+        !sg_os.fcntl(fd[0], F_SETFD, FD_CLOEXEC) && !sg_os.fcntl(fd[1], F_SETFD, FD_CLOEXEC)) return true;
     close_pair(fd);
     return false;
 }
 
 static bool send_all(int fd, const uint8_t *data, size_t n) {
     while (n) {
-        ssize_t sent = send(fd, data, n, MSG_NOSIGNAL);
+        ssize_t sent = sg_os.send(fd, data, n, MSG_NOSIGNAL);
         if (sent < 0 && errno == EINTR) continue;
         if (sent <= 0) return false;
         data += sent;
@@ -53,7 +48,7 @@ static bool receive(int fd, const char *id, uint8_t *tensor) {
     size_t used = 0;
     bool ok = false;
     while (used < limit) {
-        ssize_t n = read(fd, reply+used, limit-used);
+        ssize_t n = sg_os.read(fd, reply+used, limit-used);
         if (n < 0 && errno == EINTR) continue;
         if (n < 0) goto end;
         if (!n) break;
@@ -85,7 +80,7 @@ sg_error sg_devonn_submit(void *user, const uint8_t packet[SG_PACKET],
     unsigned remaining = d->frames_left-1;
     d->frames_left = 0;
     struct timespec now;
-    if (clock_gettime(CLOCK_MONOTONIC, &now)) return SG_IO;
+    if (sg_os.clock_gettime(CLOCK_MONOTONIC, &now)) return SG_IO;
     char id[33];
     sg_format(id, sizeof id, "%016" PRIx64 "%08x%08x",
              (uint64_t)now.tv_sec*1000000000+now.tv_nsec, (unsigned)getpid(), remaining);
@@ -99,23 +94,23 @@ sg_error sg_devonn_submit(void *user, const uint8_t packet[SG_PACKET],
         return SG_IO;
     }
     posix_spawn_file_actions_t actions;
-    if (posix_spawn_file_actions_init(&actions)) goto fail;
+    if (sg_os.spawn_init(&actions)) goto fail;
     pid_t pid;
     char *const args[] = {(char *)d->client, "network", NULL};
-    int failed = posix_spawn_file_actions_adddup2(&actions, in[1], STDIN_FILENO) ||
-                 posix_spawn_file_actions_adddup2(&actions, out[1], STDOUT_FILENO) ||
-                 posix_spawn(&pid, d->client, &actions, NULL, args, environ);
-    posix_spawn_file_actions_destroy(&actions);
+    int failed = sg_os.spawn_dup2(&actions, in[1], STDIN_FILENO) ||
+                 sg_os.spawn_dup2(&actions, out[1], STDOUT_FILENO) ||
+                 sg_os.spawn(&pid, d->client, &actions, NULL, args, environ);
+    sg_os.spawn_destroy(&actions);
     if (failed) goto fail;
-    close(in[1]);
-    close(out[1]);
+    sg_os.close(in[1]);
+    sg_os.close(out[1]);
     bool sent = send_all(in[0], (const uint8_t *)id, 32) && send_all(in[0], packet, SG_PACKET);
-    close(in[0]);
+    sg_os.close(in[0]);
     bool ok = sent && receive(out[0], id, tensor);
-    close(out[0]);
+    sg_os.close(out[0]);
     int status;
     pid_t waited;
-    do { waited = waitpid(pid, &status, 0); } while (waited < 0 && errno == EINTR);
+    do { waited = sg_os.waitpid(pid, &status, 0); } while (waited < 0 && errno == EINTR);
     if (!ok || waited != pid || !WIFEXITED(status) || WEXITSTATUS(status)) return SG_DEVICE_ERROR;
     d->frames_left = remaining;
     return SG_OK;

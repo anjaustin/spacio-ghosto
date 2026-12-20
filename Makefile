@@ -3,11 +3,13 @@ LEAN ?= lean
 CFLAGS ?= -O3
 # The source is C99. C11 also lets the compiler assume that loops end, which
 # measured 2% faster.
-FLAGS = -std=c11 -Wall -Wextra -Werror -Iinclude -Isrc $(CPPFLAGS) $(CFLAGS)
+FLAGS = -std=c11 -Wall -Wextra -Werror -fvisibility=hidden -Iinclude -Isrc $(CPPFLAGS) $(CFLAGS)
 LIBS = -ldl $(LDLIBS)
 MODULES = program cpu compiler reader session storage sha256 history opencl aie learning devonn system
 OBJECTS = $(addprefix $(BUILD)/,$(addsuffix .o,$(MODULES)))
 LIB = $(BUILD)/libsg.a
+PARTS = $(BUILD)/parts.a
+OBJCOPY ?= objcopy
 SG = $(BUILD)/sg
 # What the compiler itself calls. Empty keeps the versions of the C library.
 MEMORY = $(BUILD)/memory.o
@@ -18,7 +20,7 @@ FLAGS_FILE = $(BUILD)/flags
 COMMAND := $(CC) $(FLAGS) $(LDFLAGS) $(LIBS) $(MEMORY)
 
 .PHONY: demo all test check replay proofs sanitize bench gpu clean android standalone
-.PHONY: standalone-check dist force
+.PHONY: standalone-check dist force exports header-check
 demo: $(SG)
 	$(SG) demo
 
@@ -40,20 +42,30 @@ $(FLAGS_FILE): force | $(BUILD)
 	  ! ls $(BUILD)/*.o >/dev/null 2>&1 || sleep 1; \
 	  echo '$(subst ','\'',$(COMMAND))' >$@; }
 
-$(BUILD)/%.o: src/%.c src/internal.h include/sg.h Makefile $(FLAGS_FILE) | $(BUILD)
+$(BUILD)/%.o: src/%.c src/internal.h src/system.h include/sg.h Makefile $(FLAGS_FILE) | $(BUILD)
 	$(CC) $(FLAGS) -c $< -o $@
 
 $(BUILD)/opencl.o: src/route.cl.h
 
-$(LIB): $(OBJECTS) Makefile
+# Every module with its internals, for sg and the tests.
+$(PARTS): $(OBJECTS) Makefile
 	$(RM) $@.tmp
 	ZERO_AR_DATE=1 $(AR) rcs $@.tmp $(OBJECTS)
+	mv $@.tmp $@
+
+# One object that exports only what include/sg.h declares. The linker of
+# Darwin makes the hidden symbols local by itself.
+$(LIB): $(OBJECTS) Makefile
+	$(CC) -r -nostdlib $(OBJECTS) -o $(BUILD)/libsg.o
+	$(if $(filter Darwin,$(shell uname -s)),,$(OBJCOPY) --localize-hidden $(BUILD)/libsg.o)
+	$(RM) $@.tmp
+	ZERO_AR_DATE=1 $(AR) rcs $@.tmp $(BUILD)/libsg.o
 	mv $@.tmp $@
 
 # Or the compiler would turn these loops into calls to the functions they are.
 $(BUILD)/memory.o $(BUILD)/system.o: FLAGS += -ffreestanding
 
-$(SG): $(BUILD)/main.o $(MEMORY) $(LIB) $(FLAGS_FILE)
+$(SG): $(BUILD)/main.o $(MEMORY) $(PARTS) $(FLAGS_FILE)
 	$(CC) $(FLAGS) $(LDFLAGS) $(filter %.o %.a,$^) $(LIBS) -o $@
 
 # Linux only: one static file that links no library, not even the C library.
@@ -68,13 +80,33 @@ standalone-check: standalone $(BUILD)/history $(BUILD)/cli
 	$(BUILD)/cli $(BUILD)/sg-standalone
 
 # Some tests include a module, to reach or replace parts of it.
-$(BUILD)/%: tests/%.c $(LIB) tests/check.h tests/xz.h $(wildcard src/*.c) $(FLAGS_FILE)
-	$(CC) $(FLAGS) $(LDFLAGS) $< $(LIB) $(LIBS) -o $@
+$(BUILD)/%: tests/%.c $(PARTS) tests/check.h tests/xz.h $(wildcard src/*.c src/*.h) $(FLAGS_FILE)
+	$(CC) $(FLAGS) $(LDFLAGS) $< $(PARTS) $(LIBS) -o $@
 
-test: $(SG) $(BUILD)/system $(BUILD)/test $(BUILD)/refuse $(BUILD)/history $(BUILD)/crash $(BUILD)/cli
+# This one sees only the public header and library.
+$(BUILD)/api: tests/api.c $(LIB) include/sg.h $(FLAGS_FILE)
+	$(CC) -std=c11 -Wall -Wextra -Werror -Iinclude $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $< $(LIB) $(LIBS) -o $@
+
+# Names that begin with two underscores belong to the compiler: a sanitizer adds some.
+exports: $(LIB)
+	@nm -g $(LIB) | awk '$$2 ~ /^[TDBSC]$$/ && $$3 !~ /^__/ {sub(/^_/, "", $$3); print $$3}' | sort >$(BUILD)/exported
+	@grep -o 'sg_[a-z_]*(' include/sg.h | tr -d '(' | sort -u >$(BUILD)/declared
+	@cmp $(BUILD)/exported $(BUILD)/declared
+	@echo "libsg.a: exports the $$(wc -l <$(BUILD)/declared | tr -d ' ') functions of sg.h, nothing else"
+
+# Needs a C++ compiler: the header is C++ too, with C linkage.
+header-check: $(LIB)
+	$(CXX) -std=c++11 -Wall -Wextra -Werror -Iinclude $(LDFLAGS) tests/header.cpp $(LIB) $(LIBS) -o $(BUILD)/header
+	$(BUILD)/header
+
+test: $(SG) exports $(BUILD)/api $(BUILD)/system $(BUILD)/test $(BUILD)/refuse $(BUILD)/fail \
+      $(BUILD)/inside $(BUILD)/history $(BUILD)/crash $(BUILD)/cli
+	$(BUILD)/api
 	$(BUILD)/system
 	$(BUILD)/test $(SG)
 	$(BUILD)/refuse
+	$(BUILD)/fail $(BUILD)/test
+	$(BUILD)/inside
 	$(BUILD)/history $(SG)
 	$(BUILD)/crash
 	$(BUILD)/cli $(SG)
@@ -88,7 +120,8 @@ gpu: $(BUILD)/test
 bench: $(BUILD)/bench
 	$(BUILD)/bench
 
-check: demo test replay
+# The tests come first: the demo stands on what they check.
+check: test demo replay
 
 sanitize:
 	$(MAKE) BUILD=$(BUILD)/sanitize CFLAGS="-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all" MEMORY= check
@@ -100,7 +133,7 @@ proofs:
 # checkout. Include only the binary observations consumed by the C replays.
 KIT = spacio-ghosto-native
 FILES = Makefile LICENSE RUNTIME.md USAGE.md lean-toolchain include/sg.h \
-        $(wildcard src/*.c src/*.h tests/*.c tests/*.h research/ca_*/*.lean journal/native_*.md) \
+        $(wildcard src/*.c src/*.h tests/*.c tests/*.h tests/*.cpp research/ca_*/*.lean journal/native_*.md) \
         research/aie_file_input/devonn.c \
         research/ca_work/moto/stdout.txt research/ca_work/crossover/stdout.txt \
         research/ca_routing/physical/gpu.xz research/ca_routing/physical/gpu-confirm.xz \

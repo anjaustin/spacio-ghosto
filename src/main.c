@@ -1,13 +1,15 @@
 #define _POSIX_C_SOURCE 200809L
 #include "internal.h"
+#include "system.h"
 #include <inttypes.h>
-#include <time.h>
 
+/* The functions here are not static. Tests compile this file into
+ * themselves, and coverage tools count a static function once per copy. */
 static char page[16384];
 static sg_text out;
 static const char *witnesses; /* the SG_WITNESS directory */
 
-static void status(const sg_session *s) {
+void status(const sg_session *s) {
     static const char *const states[] = {"hold", "ready", "conflict"};
     sg_print(&out, "rounds=%u order=%s status=%s candidates=0x%02x", s->rounds,
            s->order == SG_HIGH_FIRST ? "high" : "low", states[s->status], s->candidates);
@@ -15,18 +17,18 @@ static void status(const sg_session *s) {
     sg_print(&out, "\n");
 }
 
-static void activity(const sg_stats *m) {
+void activity(const sg_stats *m) {
     sg_print(&out, "ticks=%" PRIu64 " idle=%" PRIu64 " visits=%" PRIu64 " footprint=%" PRIu64
            " scheduled=%" PRIu64 " fired=%" PRIu64 " frames=%" PRIu64 "\n",
            m->ticks, m->idle, m->visits, m->footprint, m->scheduled, m->fired, m->frames);
 }
 
-static sg_error demo(sg_runtime *rt, sg_order order) {
+sg_error demo(sg_runtime *rt, sg_order order) {
     uint16_t state = 43;
     sg_print(&out, "backend=%s device=%s\n", sg_backend_name(rt->backend), sg_device_name(rt));
     for (unsigned i = 0; i < 4; ++i) {
         unsigned a, before = state;
-        TRY(sg_gate(rt, &state, 0, 0, &a));
+        TRY(sg_gate(rt, &state, &a));
         sg_print(&out, "00: %u -> %u, answer=%u\n", before, state, a);
         if (a != (i == 1 || i == 2)) return SG_MISMATCH;
     }
@@ -70,7 +72,7 @@ static sg_error demo(sg_runtime *rt, sg_order order) {
     return SG_OK;
 }
 
-static sg_error parse(int argc, char **argv, sg_round rounds[3]) {
+sg_error parse(int argc, char **argv, sg_round rounds[3]) {
     if (argc < 1 || argc > 3) return SG_INVALID;
     for (int j = 0; j < argc; ++j) {
         if (sg_len(argv[j]) != 12) return SG_INVALID;
@@ -83,7 +85,7 @@ static sg_error parse(int argc, char **argv, sg_round rounds[3]) {
     return SG_OK;
 }
 
-static sg_error observe(sg_runtime *rt, sg_order order, int argc, char **argv) {
+sg_error observe(sg_runtime *rt, sg_order order, int argc, char **argv) {
     sg_round rounds[3] = {0};
     TRY(parse(argc-1, argv+1, rounds));
     sg_session s;
@@ -94,9 +96,9 @@ static sg_error observe(sg_runtime *rt, sg_order order, int argc, char **argv) {
     return SG_OK;
 }
 
-static void hex(const sg_digest *d) { for (unsigned i = 0; i < 32; ++i) sg_print(&out, "%02x", d->b[i]); }
+void hex(const sg_digest *d) { for (unsigned i = 0; i < 32; ++i) sg_print(&out, "%02x", d->b[i]); }
 
-static void describe(const sg_entry *e) {
+void describe(const sg_entry *e) {
     char when[SG_UTC] = "unknown";
     if (e->time_ns) sg_utc(when, e->time_ns/1000000000);
     sg_print(&out, "entry=%" PRIu64 " epoch=%" PRIu32 " added=%u clock=%s backend=%s hash=",
@@ -107,7 +109,7 @@ static void describe(const sg_entry *e) {
 }
 
 /* SG_WITNESS names a directory that holds the witness of every log. */
-static const sg_log *log_at(const char *path) {
+const sg_log *log_at(const char *path) {
     static char name[4096];
     static sg_log log;
     const char *cut = sg_last(path, '/');
@@ -119,14 +121,14 @@ static const sg_log *log_at(const char *path) {
     return &log;
 }
 
-static uint64_t wall_clock(void *user) {
+uint64_t wall_clock(void *user) {
     struct timespec now;
     (void)user;
-    return !clock_gettime(CLOCK_REALTIME, &now) && now.tv_sec > 0 ?
+    return !sg_os.clock_gettime(CLOCK_REALTIME, &now) && now.tv_sec > 0 ?
            (uint64_t)now.tv_sec*1000000000+(uint64_t)now.tv_nsec : 0;
 }
 
-static sg_error record(sg_runtime *rt, sg_order order, bool renew, int argc, char **argv) {
+sg_error record(sg_runtime *rt, sg_order order, bool renew, int argc, char **argv) {
     sg_round rounds[3] = {0};
     TRY(parse(argc-1, argv+1, rounds));
     sg_entry e;
@@ -137,14 +139,14 @@ static sg_error record(sg_runtime *rt, sg_order order, bool renew, int argc, cha
     return SG_OK;
 }
 
-static void show(void *user, const sg_entry *e) { (void)user; describe(e); }
+void show(void *user, const sg_entry *e) { (void)user; describe(e); }
 
-static sg_error history(const char *path) {
+sg_error history(const char *path) {
     sg_log_info info;
     return sg_log_verify(NULL, log_at(path), NULL, show, NULL, &info);
 }
 
-static void report(const sg_log_info *info) {
+void report(const sg_log_info *info) {
     sg_print(&out, "verified=%" PRIu64 " epochs=%" PRIu64 " witnessed=%s foreign=%" PRIu64
            " clock_reversals=%" PRIu64 " torn_bytes=%u head=", info->entries, info->epochs,
            info->witnessed ? "yes" : "no", info->foreign, info->clock_reversals, info->torn);
@@ -153,14 +155,14 @@ static void report(const sg_log_info *info) {
     sg_print(&out, "\n");
 }
 
-static sg_error adopt(const char *path) {
+sg_error adopt(const char *path) {
     sg_log_info info;
     sg_error rc = sg_log_adopt(log_at(path), &info);
     report(&info);
     return rc;
 }
 
-static sg_error verify(sg_runtime *rt, int argc, char **argv) {
+sg_error verify(sg_runtime *rt, int argc, char **argv) {
     if (argc < 1 || argc > 2) return SG_INVALID;
     sg_digest anchor;
     if (argc == 2) {
@@ -179,7 +181,7 @@ static sg_error verify(sg_runtime *rt, int argc, char **argv) {
 }
 
 /* A state file, or a log at its head or at any earlier entry. */
-static sg_error load(const char *path, uint64_t at, sg_session *s) {
+sg_error load(const char *path, uint64_t at, sg_session *s) {
     sg_error rc = at == SG_LOG_HEAD ? sg_load(path, s) : SG_CORRUPT;
     if (rc != SG_CORRUPT) return rc;
     sg_entry e;
@@ -188,7 +190,7 @@ static sg_error load(const char *path, uint64_t at, sg_session *s) {
     return SG_OK;
 }
 
-static sg_error ask(sg_runtime *rt, uint64_t at, int argc, char **argv) {
+sg_error ask(sg_runtime *rt, uint64_t at, int argc, char **argv) {
     if (argc < 2 || argc > 257) return SG_INVALID;
     sg_session s;
     TRY(load(argv[0], at, &s));
@@ -210,7 +212,7 @@ static sg_error ask(sg_runtime *rt, uint64_t at, int argc, char **argv) {
     return SG_OK;
 }
 
-static int usage(void) {
+int usage(void) {
     sg_warn("sg [--backend neon|scalar|opencl|aie-model] [--order low|high] [--at ENTRY]\n"
                     "   demo | observe FILE 12BITS [12BITS ...] | status FILE | ask FILE BYTE...|all\n"
                     "   record|renew LOG 12BITS [12BITS ...] | history LOG | adopt LOG\n"
@@ -219,7 +221,7 @@ static int usage(void) {
     return 2;
 }
 
-int main(int argc, char **argv, char **envp) {
+int sg_main(int argc, char **argv, char **envp) {
 #ifdef __aarch64__
     sg_backend backend = SG_NEON;
 #else
@@ -267,10 +269,9 @@ int main(int argc, char **argv, char **envp) {
         } else rc = SG_INVALID;
         written = sg_flush(&out);
         if (backend == SG_OPENCL) {
-            uint64_t n, ns;
-            if (!sg_cl_profile(rt, &n, &ns))
-                sg_warn("%s: dispatches=%" PRIu64 " kernel_ns=%" PRIu64 "\n",
-                        sg_device_name(rt), n, ns);
+            uint64_t n = 0, ns = 0;
+            (void)sg_cl_profile(rt, &n, &ns); /* cannot fail on an open OpenCL runtime */
+            sg_warn("%s: dispatches=%" PRIu64 " kernel_ns=%" PRIu64 "\n", sg_device_name(rt), n, ns);
         }
     }
     sg_close(rt);
@@ -281,3 +282,5 @@ int main(int argc, char **argv, char **envp) {
                         "there,\nand you trust the log as it stands, run: sg adopt LOG\n");
     return rc == SG_INVALID ? usage() : 1;
 }
+
+int main(int argc, char **argv, char **envp) { return sg_main(argc, argv, envp); }

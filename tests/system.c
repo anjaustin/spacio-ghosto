@@ -1,14 +1,20 @@
 #define _DARWIN_C_SOURCE
 #define _DEFAULT_SOURCE
 #include "check.h"
+#include "system.h"
 #include <errno.h>
 #include <fcntl.h>
+#include <limits.h>
 #include <signal.h>
 #include <sys/resource.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
+#ifdef __aarch64__
+static uint64_t dczid; /* what memset is told the processor reports */
+#define DCZID(x) ((x) = dczid)
+#endif
 #define OWN(name) own_##name
 #include "../src/memory.c"
 #ifdef __ARM_FEATURE_SHA2
@@ -31,12 +37,41 @@ static uint64_t seed = 88172645463325252u;
 static uint64_t draw(void) { seed ^= seed << 13; seed ^= seed >> 7; return seed ^= seed << 17; }
 static int sign(int x) { return (x > 0)-(x < 0); }
 
+#ifdef __APPLE__
+/* Exits, so that what a build records at exit is still recorded. */
+static void trapped(int which) { exit(which == SIGTRAP || which == SIGILL ? 0 : 1); }
+static bool stops(bool fill) {
+    fflush(stdout);
+    pid_t pid = fork();
+    int status;
+    CHECK(pid >= 0);
+    if (!pid) {
+        signal(SIGTRAP, trapped);
+        signal(SIGILL, trapped);
+        uint8_t a[8] = {0}, b[9] = {0};
+        volatile size_t n = sizeof b, room = sizeof a;
+        if (fill) own___memset_chk(a, 1, n, room);
+        else own___memcpy_chk(a, b, n, room);
+        _exit(2);
+    }
+    CHECK(waitpid(pid, &status, 0) == pid);
+    return WIFEXITED(status) && !WEXITSTATUS(status);
+}
+#endif
+
 static void memory(void) {
     enum { MOST = 1 << 17, ROOM = MOST+512 };
     static uint8_t start[ROOM], a[ROOM], b[ROOM];
     uint64_t cases = 0;
     for (unsigned i = 0; i < ROOM; ++i) start[i] = (uint8_t)draw();
+#ifdef __aarch64__
+    uint64_t real;
+    __asm__("mrs %0, dczid_el0" : "=r"(real));
+#endif
     for (unsigned k = 0; k < 400000; ++k) {
+#ifdef __aarch64__
+        dczid = k%2 ? real : 16; /* or clearing by cache line refused */
+#endif
         size_t n = k < 330*256 ? k/256 : k%64 ? draw()%1200 : draw()%MOST;
         size_t span = n < 1200 ? 2048 : ROOM, d = draw()%(span-n), s = draw()%(span-n);
         if (k%3) s = d+draw()%200 < span-n ? d+draw()%64 : s; /* near and overlapping */
@@ -52,10 +87,17 @@ static void memory(void) {
             memcpy(b+s, b+d, n);
             CHECK(!memcmp(a, b, span));
         }
-        int v = (int)(draw()%600)-300;
+        int v = k/2%2 ? 0 : (int)(draw()%600)-300;
         CHECK(own_memset(a+d, v, n) == a+d);
         memset(b+d, v, n);
         CHECK(!memcmp(a, b, span));
+#ifdef __APPLE__
+        if (k%7 == 3) {
+            own_bzero(a+s, n);
+            memset(b+s, 0, n);
+            CHECK(!memcmp(a, b, span));
+        }
+#endif
         memcpy(a, start, span);
         memcpy(b, start, span);
         if (n && k%2) b[d+draw()%n] ^= (uint8_t)(1u << draw()%8);
@@ -64,6 +106,17 @@ static void memory(void) {
         ++cases;
     }
     printf("memory: %" PRIu64 " moves, copies, fills and comparisons up to %u bytes\n", cases, MOST);
+#ifdef __aarch64__
+    if (real & 16) puts("memory: this processor refuses clearing by cache line; zero fills also as if not");
+    else printf("memory: this processor clears %u bytes at once; zero fills also as if it refused\n",
+                4u << (real & 15));
+#endif
+#ifdef __APPLE__
+    uint8_t to[8], from[8] = {1, 2, 3, 4, 5, 6, 7, 8};
+    CHECK(own___memcpy_chk(to, from, 8, 8) == to && !memcmp(to, from, 8));
+    CHECK(own___memset_chk(to, 9, 8, 8) == to && to[0] == 9 && to[7] == 9 && stops(false) && stops(true));
+    puts("memory: a checked copy or fill past its room stops the process");
+#endif
 }
 
 /* What the command line accepted through strtoull. */
@@ -84,6 +137,10 @@ static void text(void) {
         if (k%4 > 1 && n > 2) { a[0] = '0'; a[1] = 'x'; }
         uint64_t max = k%3 ? UINT64_MAX-1 : k%2 ? 255 : draw(), v = 0;
         unsigned long long w = 0;
+        if (k < 16) { /* limits below a single digit */
+            snprintf(a, sizeof a, k < 8 ? "%u" : "0x%x", k%8*2);
+            max = k%8;
+        }
         bool good = sg_number(a, max, &v);
         CHECK(good == before(a, max, &w) && (!good || v == w));
         memcpy(b, a, sizeof b);
@@ -94,12 +151,19 @@ static void text(void) {
         unsigned u = (unsigned)(draw() >> draw()%64);
         unsigned long l = (unsigned long)(draw() >> draw()%64);
         unsigned long long q = draw() >> draw()%64;
+        int sign = k%2 ? -1 : 1, i = k%1009 ? sign*(int)(u >> 1) : INT_MIN;
+        long sl = sign*(long)(l >> 1);
+        long long sq = k%1013 ? sign*(long long)(q >> 1) : LLONG_MIN;
         size_t size = k%4 ? sizeof x : 1+draw()%60;
-#define FORMAT "%s|%u|%x|%02x|%06x|%08x|%lu|%lx|%llu|%llx|%016llx|%04llu|%02u", \
-               a, u, u, u & 255, u, u, l, l, q, q, q, q, u
+#define FORMAT "%s|%u|%x|%02x|%06x|%08x|%lu|%lx|%llu|%llx|%016llx|%04llu|%02u|%d|%ld|%lld|%05d|" \
+               "%08lld|%1d|%%", a, u, u, u & 255, u, u, l, l, q, q, q, q, u, i, sl, sq, i % 1000, \
+               sq % 100000, i % 10
         int want = snprintf(x, size, FORMAT);
         CHECK(sg_format(y, size, FORMAT) == (size_t)want && !strcmp(x, y));
     }
+    /* A conversion of a type not known here ends the text before it. */
+    char y[8];
+    CHECK(sg_format(y, sizeof y, "a%cb", 'x') == 1 && !strcmp(y, "a"));
     unsigned dates = 0;
     for (uint64_t s = 0; s < UINT64_MAX/1000000000; s += 1+draw()%(s < 6000000000 ? 90000 : 900000), ++dates) {
         char x[40], y[SG_UTC];
@@ -109,6 +173,11 @@ static void text(void) {
         CHECK(!strcmp(x, y));
     }
     printf("text: 2000000 numbers, strings and formats, %u dates from 1970 to 2554\n", dates);
+}
+
+static ssize_t nothing(int fd, const void *p, size_t n) {
+    (void)fd; (void)p; (void)n;
+    return 0;
 }
 
 static void output(void) {
@@ -127,6 +196,13 @@ static void output(void) {
     CHECK(m == n && !memcmp(all, got, n) && !close(fd[0]));
     sg_print(&t, "lost");
     CHECK(!sg_flush(&t) && t.failed && !sg_flush(&t));
+    /* A write that takes nothing and reports no error. */
+    sg_system real = sg_os;
+    sg_os.write = nothing;
+    t = (sg_text){.buf = buf, .size = sizeof buf, .fd = 1};
+    sg_print(&t, "x");
+    CHECK(!sg_flush(&t) && t.failed);
+    sg_os = real;
     /* A file that may hold 5 bytes takes part of a write, then refuses. */
     FILE *f = tmpfile();
     struct rlimit old, few;
@@ -196,6 +272,33 @@ static void digests(void) {
            accelerated ? "ARMv8 instructions" : "no ARMv8 instructions in this build");
 }
 
+/* The directory flushed after a name changes, as the system table sees it. */
+static char opened[SG_PATH+8];
+static int seen(const char *path, int flags, ...) {
+    (void)flags;
+    snprintf(opened, sizeof opened, "%s", path);
+    errno = ENOENT;
+    return -1;
+}
+static void directories(void) {
+    static const char *const cases[][2] = {
+        {"state", "."}, {"/state", "/"}, {"a/b/state", "a/b"}, {"/a/state", "/a"}, {"a//state", "a/"},
+    };
+    sg_system real = sg_os;
+    sg_os.open = seen;
+    for (unsigned i = 0; i < sizeof cases/sizeof *cases; ++i) {
+        *opened = 0;
+        CHECK(sg_settle_name(cases[i][0]) == -1 && !strcmp(opened, cases[i][1]));
+    }
+    char longer[SG_PATH+2];
+    memset(longer, 'a', sizeof longer-1);
+    longer[sizeof longer-1] = 0;
+    longer[SG_PATH] = '/'; /* a directory one byte too long for its buffer */
+    *opened = 0;
+    CHECK(sg_settle_name(longer) == -1 && !*opened);
+    sg_os = real;
+}
+
 static void files(void) {
     char dir[] = "/tmp/sg-fresh.XXXXXX", name[64], other[64];
     CHECK(mkdtemp(dir));
@@ -213,7 +316,9 @@ static void files(void) {
     CHECK(access(other, F_OK));
     snprintf(other, sizeof other, "%s/f.fffffe", dir);
     CHECK(!unlink(other) && !rmdir(dir) && sg_fresh(name, end, 0) < 0);
-    puts("files: a fresh name skips what exists, follows no link and is private");
+    directories();
+    puts("files: a fresh name skips what exists, follows no link and is private; "
+         "a changed name flushes its own directory");
 }
 
 int main(void) {

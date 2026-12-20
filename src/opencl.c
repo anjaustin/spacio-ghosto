@@ -14,6 +14,7 @@ sg_error sg_cl_run(sg_runtime *rt, const sg_program *p, const sg_plane *initial,
     return SG_UNAVAILABLE;
 }
 #else
+#include "system.h"
 #include <dlfcn.h>
 
 #define SG_KERNEL(...) #__VA_ARGS__
@@ -66,7 +67,7 @@ void sg_cl_close(sg_cl *c) {
     if (c->program) c->ReleaseProgram(c->program);
     if (c->queue) c->ReleaseCommandQueue(c->queue);
     if (c->context) c->ReleaseContext(c->context);
-    if (c->lib) dlclose(c->lib);
+    if (c->lib) sg_os.dlclose(c->lib);
     sg_unmap(c, sizeof *c);
 }
 
@@ -78,19 +79,22 @@ sg_error sg_cl_profile(const sg_runtime *rt, uint64_t *dispatches, uint64_t *ns)
 }
 
 sg_error sg_cl_open(sg_runtime *rt) {
+#if __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
+    return SG_UNAVAILABLE; /* the kernel reads its buffers as little-endian words */
+#endif
     sg_cl *c = rt->cl = sg_map(sizeof *c);
     if (!c) return SG_NOMEM;
 #ifdef __APPLE__
-    c->lib = dlopen("/System/Library/Frameworks/OpenCL.framework/OpenCL", RTLD_NOW);
+    c->lib = sg_os.dlopen("/System/Library/Frameworks/OpenCL.framework/OpenCL", RTLD_NOW);
 #else
-    c->lib = dlopen("libOpenCL.so.1", RTLD_NOW);
-    if (!c->lib) c->lib = dlopen("libOpenCL.so", RTLD_NOW);
+    c->lib = sg_os.dlopen("libOpenCL.so.1", RTLD_NOW);
+    if (!c->lib) c->lib = sg_os.dlopen("libOpenCL.so", RTLD_NOW);
 #ifdef __ANDROID__
-    if (!c->lib) c->lib = dlopen("/vendor/lib64/libOpenCL.so", RTLD_NOW);
+    if (!c->lib) c->lib = sg_os.dlopen("/vendor/lib64/libOpenCL.so", RTLD_NOW);
 #endif
 #endif
     if (!c->lib) return SG_UNAVAILABLE;
-#define LOAD(ret, name, ...) c->name = (ret (*)(__VA_ARGS__))dlsym(c->lib, "cl" #name); \
+#define LOAD(ret, name, ...) c->name = (ret (*)(__VA_ARGS__))sg_os.dlsym(c->lib, "cl" #name); \
                              if (!c->name) return SG_UNAVAILABLE;
     FUNCTIONS(LOAD)
 #undef LOAD
@@ -101,8 +105,7 @@ sg_error sg_cl_open(sg_runtime *rt) {
         if (!c->GetDeviceIDs(platforms[i], 4, 1, &dev, NULL)) break; /* GPU only */
         dev = NULL;
     }
-    if (!dev || *(const uint8_t *)&(U){1} != 1 ||
-        c->GetDeviceInfo(dev, 0x1026, sizeof little, &little, NULL) || !little)
+    if (!dev || c->GetDeviceInfo(dev, 0x1026, sizeof little, &little, NULL) || !little)
         return SG_UNAVAILABLE;
     if (c->GetDeviceInfo(dev, 0x102b, sizeof rt->device, rt->device, NULL)) return SG_DEVICE_ERROR;
     int err;

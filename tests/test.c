@@ -229,8 +229,22 @@ static sg_error bad_tensor(void *user, const uint8_t *packet, uint8_t *out) {
 
 /* This executable also acts as a local, device-free peer for the real
  * one-frame stream protocol. The model computes the reply from stdin. */
+/* The transport cannot be cancelled: a client that never sees the end of
+ * its input waits for ever, and so does its caller. Both get a deadline. */
+static void late(int which) {
+    static const char say[] = "AIE transport: no reply within 60 s\n";
+    (void)which;
+    (void)!write(2, say, sizeof say-1);
+    _exit(1);
+}
+static void deadline(void) {
+    signal(SIGALRM, late);
+    alarm(60);
+}
+
 static int peer(void) {
     static uint8_t packet[SG_PACKET], body[1717201];
+    deadline();
     const char *set = getenv("SG_PEER_FAULT");
     unsigned fault = set ? (unsigned)atoi(set) : 0;
     char id[33] = {0};
@@ -274,6 +288,7 @@ static void model(const char *exe) {
     OK(sg_attach_aie(rt, bad_tensor, NULL));
     CHECK(sg_observe(rt, &b, r, 3, NULL) == SG_MISMATCH && b.rounds == 0);
     sg_devonn client = {exe, 1};
+    deadline();
     OK(sg_attach_aie(rt, sg_devonn_submit, &client));
     sg_program *p = sg_program_new(2);
     CHECK(p);
@@ -299,6 +314,7 @@ static void model(const char *exe) {
     CHECK(!unsetenv("SG_PEER_FAULT"));
     client = (sg_devonn){"/nonexistent", 3};
     CHECK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, NULL) == SG_IO && !client.frames_left);
+    alarm(0);
     sg_program_free(p);
     sg_close(rt);
     puts("AIE model: 463 frames, 616 complete steps, 256 corrected answers; bad transport rejected");

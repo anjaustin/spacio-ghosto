@@ -97,7 +97,7 @@ sg_error sg_read(sg_runtime *rt, uint8_t physical, sg_order order, const uint8_t
                  uint8_t *out, size_t count);
 sg_error sg_fixed(uint8_t physical, sg_order order, const uint8_t *x, uint8_t *out,
                   size_t count);
-sg_error sg_gate(sg_runtime *rt, uint16_t *state, unsigned a, unsigned b, unsigned *answer);
+sg_error sg_gate(sg_runtime *rt, uint16_t *state, unsigned *answer);
 
 sg_error sg_cl_open(sg_runtime *rt);
 void sg_cl_close(sg_cl *cl);

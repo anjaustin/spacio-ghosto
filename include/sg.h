@@ -5,6 +5,18 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#define SG_VERSION_MAJOR 0
+#define SG_VERSION_MINOR 1
+#define SG_VERSION_PATCH 0
+
+/* libsg.a exports what this header declares, and nothing else. */
+#ifdef __cplusplus
+extern "C" {
+#endif
+#ifdef __GNUC__
+#pragma GCC visibility push(default)
+#endif
+
 /* Sites are numbered from the southwest, then east along each row. */
 enum { SG_WORDS = 6, SG_SITES = 64 * SG_WORDS, SG_TICKS = 640, SG_WIRES = 2048 };
 typedef struct { uint64_t w[SG_WORDS]; } sg_plane;
@@ -95,7 +107,9 @@ enum { SG_PROBE_TICKS = 22 };
 sg_error sg_probe(sg_runtime *rt, const sg_session *s, uint8_t x, sg_answer *answer,
                   sg_step trace[SG_PROBE_TICKS], sg_stats *stats);
 sg_error sg_load(const char *path, sg_session *out);
-/* Serialized, atomic read-modify-write. Creates the session on first observation. */
+/* Serialized, atomic read-modify-write. Creates the session on first observation.
+ * Success means the new state reached storage under its name. On SG_IO the
+ * previous file is put back if possible: the same rounds may be submitted again. */
 sg_error sg_update(sg_runtime *rt, const char *path, sg_order order, const sg_round *rounds,
                    size_t count, sg_session *out, sg_stats *stats);
 
@@ -155,4 +169,10 @@ sg_error sg_log_verify(sg_runtime *rt, const sg_log *log, const sg_digest *ancho
 /* Trust a log that has no witness as it now stands. Never replaces one. */
 sg_error sg_log_adopt(const sg_log *log, sg_log_info *info);
 
+#ifdef __GNUC__
+#pragma GCC visibility pop
+#endif
+#ifdef __cplusplus
+}
+#endif
 #endif

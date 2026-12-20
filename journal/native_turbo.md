@@ -131,6 +131,55 @@ A lesson of the separate [teaching interface](../RUNTIME.md#learning-and-authori
 
 `make check` now executes 95.4% of the lines, 99.2% together with the GPU runs. Decisions are covered less: 79.8% and 83.3%. Most of what remains is bad arguments from a library caller and failures of the system or GPU driver. `make check` and `make sanitize` passed on macOS and Linux, `make test` as x86_64 on macOS and `make standalone-check` on Linux, and all 110 planted faults were still caught.
 
+## Every line and every decision
+
+An audit after commit `5917fee` traced the remaining gaps to five causes. The state file was flushed less carefully than the log. Nothing stood between the code and the operating system, so no test could make a system call fail. Nothing separated the public interface from the internals. The log was read one entry at a time. Every size is fixed when compiling. The first four were addressed; the sizes are still fixed. The hosts are those of [Standing alone](#standing-alone).
+
+**One seam.** Every kernel and loader call now goes through [one table](../src/system.h). [A new test](../tests/fail.c) replaces its entries and makes each call of 21 operations fail, be interrupted or transfer half, in turn: 1,755 runs on macOS, 1,143 on Linux. A simulated GPU driver and misbehaving device clients run through the same table. [Another test](../tests/inside.c) does the same to 9,073 calls between the library's own modules, which nothing outside can make fail. [A third](../tests/api.c) sees only `sg.h` and `libsg.a` and makes 113 calls that must be refused. `libsg.a` now exports the 31 functions of the header and no other name; `make test` checks this, and `make header-check` builds [a C++ program](../tests/header.cpp) against them.
+
+**Coverage.** llvm-cov over `make check` alone, every file in `src/`:
+
+| `make check` | `5917fee` | Now |
+|---|---:|---:|
+| Lines | 95.4%: 95 of 2,074 not run | 100%: 2,134 |
+| Decisions | 79.8%: 430 of 2,125 outcomes not taken | 100%: 2,189 |
+| Regions | 87.5%: 453 of 3,612 not run | 100%: 3,691 |
+| Functions | 98.2%: 3 of 170 not run | 100%: 174 |
+
+llvm-cov scores a static function that several test programs compile into themselves by its best single copy, not by all of them together. So that its report counts what the tests do, [main.c](../src/main.c) has no static functions, and a test compiles into itself only the module whose calls it replaces. The one decision that depends on the processor, clearing memory a cache line at a time, is taken both ways by telling `memset` what another processor would report.
+
+**Defects found.**
+
+| Defect | Effect | Now |
+|---|---|---|
+| A state file renamed into place without flushing its directory, and with `fsync` alone on macOS | Under the macOS rules of the [simulated disk](../tests/crash.c), a power cut after the first acknowledged update left no file | `F_FULLFSYNC`, then the directory. If the directory cannot be flushed, the previous file is put back and `SG_IO` returned |
+| A witness read cut short | Taken for no witness | `SG_IO` |
+| An interrupted `F_FULLFSYNC` | Fell back to `fsync`, which leaves the data in the drive's cache | Repeated |
+
+[The test of failing calls](../tests/fail.c) also caught a mistake in the new handling of zeroed entries before it was committed: an append over one, with a witness that could not be opened, called the log damaged instead of reporting `SG_IO`. The planted faults exposed three weaknesses of the tests. The simulated disk counted an operation that failed and was then repeated successfully as never acknowledged, so an `adopt` that skipped its flush on the second attempt went unnoticed. Two faults in the device transport made `make check` wait for ever instead of failing, and a fault in `memset` did the same by hanging the demo before the memory test ran. The transport test and its client now stop after 60 seconds with a message, and `make check` runs the tests before the demo. Seventeen faults were restated because their code had moved behind the table. All 110 were then caught, each by a failing test and none by a timeout.
+
+GCC found four mistakes in the new tests and the static analyzer two, such as a 4-step buffer passed where the interface requires 22. The gate circuit lost two inputs that were always zero. OpenCL now requires a little-endian host when compiling.
+
+**Speed.** Medians, old and new alternating three times, nothing else running. Ranges give the three medians:
+
+| macOS | `5917fee` | Now |
+|---|---:|---:|
+| `sg_update`, one round | 132 to 156 us | 7.1 to 7.6 ms |
+| `sg_log_append`, one round | 6.98 to 6.99 ms | 6.98 ms |
+| Load the newest of 100,101 entries, 4,001 times | 17.5 to 17.6 us | 17.5 to 17.6 us |
+| Load the oldest of 100,101 entries | 37.4 to 38.1 ms | 12.3 to 12.8 ms |
+| `sg_log_verify`, 100,101 entries | 46.8 to 47.9 ms | 14.5 to 14.9 ms |
+| Reads by `verify`, 100,101 entries | 100,104 | 421 |
+| Size of `sg` | 88,864 bytes | 121,792 bytes |
+| Code in `sg` | 58,572 bytes | 60,944 bytes |
+| A program that observes once, linked with `libsg.a` | 88,040 bytes | 104,984 bytes |
+
+A state update now costs what an append costs, because both ask the drive to write its cache. Walking the log reads 240 entries at a time. The file `sg` grew by two 16 KB pages: its code crossed a page boundary, and the table of system calls is its first initialized writable data, which needs a page of its own. `libsg.a` is now one object, so a program takes all of it unless the linker strips what is unused; with `-Wl,-dead_strip` the small program has 29,248 bytes of code, 584 more than before. Clearing a cache line at a time stayed. A recovery in memory took 17.8 to 18.0 us with it and 18.2 to 18.4 us without, and clearing 1 MiB 7.3 to 7.7 us against 12.3 to 12.4. Resetting a 616-tick program over and over was slower with it: 858 to 918 ns against 666 to 674.
+
+`make check`, `make sanitize` and `make header-check` passed on macOS and Linux, `make test` as x86_64 on macOS, `make standalone-check` on Linux for ARM64 and x86-64, and `make gpu` on the M4. The static analyzer and strict C99 found nothing in the 26 files that build on macOS. The kit from `make dist` passed `make check`. [A workflow](../.github/workflows/check.yml) repeats `check`, `sanitize`, `standalone-check` and `header-check` on macOS and on Ubuntu for x86-64 and ARM64 after every push. It has not run yet.
+
+**Not covered.** The GPU code runs in `make check` against a simulated driver; only `make gpu` runs it on a GPU. No device was contacted and no real power cut was made.
+
 ## Hardware and replay boundaries
 
 `make gpu` on the **Apple M4 GPU** completed 63,088 dispatches. The sum of OpenCL event end minus start was 903,160,908 ns in this run. The tests compared 6,590,464 complete steps with the scalar reference, plus the clean bypass, reader, installation and fault checks. These event intervals omit host preparation and transfer. The run shared the machine with other checks.

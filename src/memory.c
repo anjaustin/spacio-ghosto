@@ -2,6 +2,9 @@
 #include <stdint.h>
 #ifdef __aarch64__
 #include <arm_neon.h>
+#ifndef DCZID /* a test may show memset another processor */
+#define DCZID(x) __asm__("mrs %0, dczid_el0" : "=r"(x))
+#endif
 #endif
 #if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC optimize("no-tree-loop-distribute-patterns") /* or memset calls memset */
@@ -90,7 +93,7 @@ void *OWN(memset)(void *to, int value, size_t n) {
         d += 64-(uintptr_t)d%64;
 #ifdef __aarch64__
         uint64_t lines; /* 4: the processor clears 64 bytes at once */
-        __asm__("mrs %0, dczid_el0" : "=r"(lines));
+        DCZID(lines);
         if (!v && lines == 4)
             for (; end-d > 64; d += 64) __asm__ volatile("dc zva, %0" : : "r"(d) : "memory");
 #endif

@@ -2,17 +2,13 @@
 #define _DEFAULT_SOURCE
 #define _POSIX_C_SOURCE 200809L
 #include "internal.h"
+#include "system.h"
 #include <errno.h>
-#include <fcntl.h>
-#include <stdio.h> /* rename */
-#include <sys/file.h>
-#include <sys/stat.h>
-#include <time.h>
-#include <unistd.h>
 
 /* Fixed little-endian format, independent of ABI padding. The checksum
  * detects accidental damage. A state file is not an authenticated message. */
 enum { DATA = 72, SIZE = DATA+4 };
+typedef char field_layout[sizeof(sg_plane) == 48 ? 1 : -1]; /* bytes 24 to 71 */
 static uint32_t crc(const uint8_t *buf) {
     uint32_t r = UINT32_MAX;
     for (unsigned i = 0; i < DATA; ++i) {
@@ -38,16 +34,18 @@ static void encode(const sg_session *s, uint8_t buf[SIZE]) {
     for (unsigned j = 0; j < 4; ++j) buf[DATA+j] = sum >> (8*j);
 }
 
-static sg_error load(const char *path, sg_session *out, bool create) {
-    int fd = open(path, O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC);
-    if (fd < 0) return create && errno == ENOENT ? SG_OK : SG_IO;
+/* With `absent`, a missing file is no error and sets it. */
+static sg_error load(const char *path, sg_session *out, bool *absent) {
+    int fd = sg_os.open(path, O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC);
+    if (fd < 0 && absent && errno == ENOENT) *absent = true;
+    if (fd < 0) return absent && *absent ? SG_OK : SG_IO;
     uint8_t buf[SIZE];
     struct stat info;
     sg_error rc = SG_OK;
-    if (fstat(fd, &info) || !S_ISREG(info.st_mode)) rc = SG_IO;
+    if (sg_os.fstat(fd, &info) || !S_ISREG(info.st_mode)) rc = SG_IO;
     else if (info.st_size != SIZE) rc = SG_CORRUPT;
-    else if (read(fd, buf, SIZE) != SIZE) rc = SG_IO;
-    if (close(fd)) return SG_IO;
+    else if (sg_os.read(fd, buf, SIZE) != SIZE) rc = SG_IO;
+    if (sg_os.close(fd)) return SG_IO;
     if (rc) return rc;
     if (memcmp(buf, "SGS1", 4) || buf[23]) return SG_CORRUPT;
     uint32_t sum = crc(buf);
@@ -66,20 +64,32 @@ static sg_error load(const char *path, sg_session *out, bool create) {
 
 sg_error sg_load(const char *path, sg_session *out) {
     if (!path || !*path || !out) return SG_INVALID;
-    return load(path, out, false);
+    return load(path, out, NULL);
 }
 
-static sg_error publish(const char *path, char *tmp, char *end, const sg_session *s) {
+/* A private file with the new contents, flushed, then put in place. */
+static bool replace(const char *path, char *tmp, char *end, const sg_session *s) {
     uint8_t buf[SIZE];
     encode(s, buf);
     struct timespec now = {0};
-    (void)clock_gettime(CLOCK_REALTIME, &now);
+    (void)sg_os.clock_gettime(CLOCK_REALTIME, &now);
     int fd = sg_fresh(tmp, end, (unsigned)now.tv_nsec);
-    if (fd < 0) return SG_IO;
-    bool ok = write(fd, buf, SIZE) == SIZE && !fsync(fd);
-    if (close(fd)) ok = false;
-    if (ok && !rename(tmp, path)) return SG_OK;
-    unlink(tmp);
+    if (fd < 0) return false;
+    bool ok = sg_os.write(fd, buf, SIZE) == SIZE && !sg_settle(fd);
+    if (sg_os.close(fd)) ok = false;
+    if (ok && !sg_os.rename(tmp, path)) return true;
+    sg_os.unlink(tmp);
+    return false;
+}
+
+/* Success means the new state reached storage, under its name. A failure
+ * puts back what was there before, if it can, so that the caller may submit
+ * the rounds again. Without `before` there was no file. */
+static sg_error publish(const char *path, char *tmp, char *end, const sg_session *s,
+                        const sg_session *before) {
+    if (!replace(path, tmp, end, s)) return SG_IO;
+    if (!sg_settle_name(path)) return SG_OK;
+    if (before ? replace(path, tmp, end, before) : !sg_os.unlink(path)) (void)sg_settle_name(path);
     return SG_IO;
 }
 
@@ -91,23 +101,25 @@ sg_error sg_update(sg_runtime *rt, const char *path, sg_order order, const sg_ro
     size_t n = sg_len(path);
     if (n+12 > sizeof name) return SG_IO;
     sg_format(name, sizeof name, "%s.lock", path);
-    int fd = open(name, O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC, 0600);
+    int fd = sg_os.open(name, O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC, 0600);
     sg_error rc = SG_IO;
     struct stat info;
-    if (fd >= 0 && !fstat(fd, &info) && S_ISREG(info.st_mode) && !flock(fd, LOCK_EX)) {
-        sg_session s;
+    if (fd >= 0 && !sg_os.fstat(fd, &info) && S_ISREG(info.st_mode) && !sg_lock(fd, LOCK_EX)) {
+        sg_session s, before;
         sg_stats measured;
+        bool absent = false;
         sg_start(&s, order);
-        rc = load(path, &s, true);
+        rc = load(path, &s, &absent);
+        before = s;
         if (!rc && s.order != order) rc = SG_INVALID;
         if (!rc) rc = sg_observe(rt, &s, rounds, count, &measured);
         memcpy(name+n, ".tmp.", 5);
-        if (!rc) rc = publish(path, name, name+n+5, &s);
+        if (!rc) rc = publish(path, name, name+n+5, &s, absent ? NULL : &before);
         if (!rc) {
             *out = s;
             if (stats) *stats = measured;
         }
     }
-    if (fd >= 0) close(fd);
+    if (fd >= 0) sg_os.close(fd);
     return rc;
 }

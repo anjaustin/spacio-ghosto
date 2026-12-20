@@ -63,10 +63,12 @@ Matching final states alone cannot establish that a record stayed frozen. Logica
 ## Verification
 
 ```sh
-make test       # own library functions, exhaustive native tests, wrong results, history log, power cuts, every command
+make test       # exports, refused arguments, own library functions, exhaustive native tests, wrong results,
+                # every failing system call and internal call, history log, power cuts, every command
 make replay     # Moto CPU preflights, PowerVR traces and paired AIE tensors
 make check      # demo, test and replay
 make sanitize   # repeat check with address and undefined-behavior sanitizers
+make header-check # build a C++ program against the header and library
 make gpu        # explicit local OpenCL GPU tests, requires an available GPU
 make bench      # paired ARM64 timing observations
 make proofs     # run the original Lean sources directly, with Lean 4.23.0

@@ -183,14 +183,15 @@ sg_error sg_compile_recovery(sg_program *p, const sg_session *s, unsigned first)
     return SG_OK;
 }
 
-sg_error sg_gate(sg_runtime *rt, uint16_t *state, unsigned a, unsigned b, unsigned *answer) {
-    if (!rt || !state || !answer || a > 1 || b > 1) return SG_INVALID;
+/* The gate with both inputs zero: each launches in slot four, the
+ * state-changing symbol. Slot five would restore the grid. */
+sg_error sg_gate(sg_runtime *rt, uint16_t *state, unsigned *answer) {
+    if (!rt || !state || !answer) return SG_INVALID;
     sg_program *p = &rt->program;
     sg_reset(p, 12);
     TRY(sg_grid(p, 3, 3));
-    TRY(sg_drive(p, a ? 0 : 4, 1));
-    /* Slot four is the state-changing symbol. Slot five restores the grid. */
-    TRY(sg_drive(p, b ? 1 : 4, 3));
+    TRY(sg_drive(p, 4, 1));
+    TRY(sg_drive(p, 4, 3));
     TRY(sg_drive(p, 2, 0));
     TRY(sg_drive(p, 6, 0));
     TRY(sg_drive(p, 7, 2));
