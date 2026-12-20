@@ -102,6 +102,19 @@ static void describe(const sg_entry *e) {
     status(&e->state);
 }
 
+/* SG_WITNESS names a directory that holds the witness of every log. */
+static const sg_log *log_at(const char *path) {
+    static char name[4096];
+    static sg_log log;
+    const char *dir = getenv("SG_WITNESS"), *cut = strrchr(path, '/');
+    log = (sg_log){.path = path};
+    if (dir && *dir) {
+        int n = snprintf(name, sizeof name, "%s/%s.head", dir, cut ? cut+1 : path);
+        log.witness = n < (int)sizeof name ? name : "";
+    }
+    return &log;
+}
+
 static uint64_t wall_clock(void *user) {
     struct timespec now;
     (void)user;
@@ -114,20 +127,33 @@ static sg_error record(sg_runtime *rt, sg_order order, bool renew, int argc, cha
     TRY(parse(argc-1, argv+1, rounds));
     sg_entry e;
     sg_stats m;
-    TRY(sg_log_append(rt, argv[0], order, renew, rounds, argc-1, wall_clock, NULL, &e, &m));
+    TRY(sg_log_append(rt, log_at(argv[0]), order, renew, rounds, argc-1, wall_clock, NULL, &e, &m));
     describe(&e);
     activity(&m);
     return SG_OK;
 }
 
+static void show(void *user, const sg_entry *e) { (void)user; describe(e); }
+
 static sg_error history(const char *path) {
-    sg_entry e;
-    TRY(sg_log_load(path, SG_LOG_HEAD, &e));
-    for (uint64_t i = 0, last = e.seq; i <= last; ++i) {
-        TRY(sg_log_load(path, i, &e));
-        describe(&e);
-    }
-    return SG_OK;
+    sg_log_info info;
+    return sg_log_verify(NULL, log_at(path), NULL, show, NULL, &info);
+}
+
+static void report(const sg_log_info *info) {
+    printf("verified=%" PRIu64 " epochs=%" PRIu64 " witnessed=%s foreign=%" PRIu64
+           " clock_reversals=%" PRIu64 " torn_bytes=%u head=", info->entries, info->epochs,
+           info->witnessed ? "yes" : "no", info->foreign, info->clock_reversals, info->torn);
+    hex(&info->head);
+    if (info->anchor != SG_LOG_HEAD) printf(" anchor=%" PRIu64, info->anchor);
+    putchar('\n');
+}
+
+static sg_error adopt(const char *path) {
+    sg_log_info info;
+    sg_error rc = sg_log_adopt(log_at(path), &info);
+    report(&info);
+    return rc;
 }
 
 static sg_error verify(sg_runtime *rt, int argc, char **argv) {
@@ -141,12 +167,8 @@ static sg_error verify(sg_runtime *rt, int argc, char **argv) {
         }
     }
     sg_log_info info;
-    sg_error rc = sg_log_verify(rt, argv[0], argc == 2 ? &anchor : NULL, &info);
-    printf("verified=%" PRIu64 " epochs=%" PRIu64 " clock_reversals=%" PRIu64 " torn_bytes=%u head=",
-           info.entries, info.epochs, info.clock_reversals, info.torn);
-    hex(&info.head);
-    if (info.anchor != SG_LOG_HEAD) printf(" anchor=%" PRIu64, info.anchor);
-    putchar('\n');
+    sg_error rc = sg_log_verify(rt, log_at(argv[0]), argc == 2 ? &anchor : NULL, NULL, NULL, &info);
+    report(&info);
     return rc;
 }
 
@@ -155,7 +177,7 @@ static sg_error load(const char *path, uint64_t at, sg_session *s) {
     sg_error rc = at == SG_LOG_HEAD ? sg_load(path, s) : SG_CORRUPT;
     if (rc != SG_CORRUPT) return rc;
     sg_entry e;
-    TRY(sg_log_load(path, at, &e));
+    TRY(sg_log_load(log_at(path), at, &e));
     *s = e.state;
     return SG_OK;
 }
@@ -192,7 +214,8 @@ static sg_error ask(sg_runtime *rt, uint64_t at, int argc, char **argv) {
 static int usage(void) {
     fprintf(stderr, "sg [--backend neon|scalar|opencl|aie-model] [--order low|high] [--at ENTRY]\n"
                     "   demo | observe FILE 12BITS [12BITS ...] | status FILE | ask FILE BYTE...|all\n"
-                    "   record|renew LOG 12BITS [12BITS ...] | history LOG | verify LOG [HASH]\n"
+                    "   record|renew LOG 12BITS [12BITS ...] | history LOG | adopt LOG\n"
+                    "   verify LOG [HASH] | replay LOG [HASH]\n"
                     "   status and ask also read a LOG, at its head or at --at ENTRY\n");
     return 2;
 }
@@ -231,7 +254,9 @@ int main(int argc, char **argv) {
         else if (!strcmp(*argv, "record")) rc = record(rt, order, false, argc-1, argv+1);
         else if (!strcmp(*argv, "renew")) rc = record(rt, order, true, argc-1, argv+1);
         else if (argc == 2 && !strcmp(*argv, "history")) rc = history(argv[1]);
-        else if (!strcmp(*argv, "verify")) rc = verify(rt, argc-1, argv+1);
+        else if (argc == 2 && !strcmp(*argv, "adopt")) rc = adopt(argv[1]);
+        else if (!strcmp(*argv, "verify")) rc = verify(NULL, argc-1, argv+1);
+        else if (!strcmp(*argv, "replay")) rc = verify(rt, argc-1, argv+1);
         else if (argc == 2 && !strcmp(*argv, "status")) {
             sg_session s;
             rc = load(argv[1], at, &s);
@@ -247,5 +272,8 @@ int main(int argc, char **argv) {
     sg_close(rt);
     if (!rc) return ferror(stdout) ? 1 : 0;
     fprintf(stderr, "sg: %s: %s\n", sg_backend_name(backend), sg_error_text(rc));
+    if (rc == SG_WITNESS)
+        fprintf(stderr, "The witness is LOG.head, or in the SG_WITNESS directory. If it was never "
+                        "there,\nand you trust the log as it stands, run: sg adopt LOG\n");
     return rc == SG_INVALID ? usage() : 1;
 }

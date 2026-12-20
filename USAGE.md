@@ -33,6 +33,8 @@ record LOG ROUND [ROUND [ROUND]]
 renew LOG ROUND [ROUND [ROUND]]
 history LOG
 verify LOG [HASH]
+replay LOG [HASH]
+adopt LOG
 ```
 
 Omitting the command runs `demo`. Paths are local files. Use a private, writable directory and a new `.sgs` filename per source. `observe` creates it on the first successful update. Later observations must use the same order. The saved order controls reads. A session holds at most three rounds, including previous calls.
@@ -84,10 +86,19 @@ build/sg renew build/example.sgl 111111000111 111111000111
 build/sg history build/example.sgl
 build/sg ask build/example.sgl 8              # 8 1, the second source is pin 3
 build/sg --at 1 ask build/example.sgl 8       # 8 0, the first was pin 0
-build/sg --backend scalar verify build/example.sgl
+build/sg verify build/example.sgl
+build/sg --backend scalar replay build/example.sgl
 ```
 
-`verify` runs every entry again on the chosen executor. Save the printed `head` elsewhere and pass it back as `verify LOG HASH` to detect a log that was rolled back or rewritten. The [history format](RUNTIME.md#history) lists what the hashes do and do not establish. Delete nothing by hand: removing an entry breaks the chain. A log needs no `.lock` file.
+Every append also saves the expected head in `LOG.head`, and every command above checks it. An edited, shortened, extended or replaced log is refused. Keep the two files together when moving or copying a log. `verify` checks the entire history without running a circuit; `replay` also runs every entry again on the chosen executor.
+
+The default catches accidents and changes to one file. To catch someone who can write both, keep the heads where they cannot write:
+
+```sh
+export SG_WITNESS=/path/to/another/trust/domain
+```
+
+All commands then use that existing directory, one `NAME.head` per log. To move an existing log's protection there, run `verify` first, copy its `.head` file, then set the variable. [What the witness does and does not establish](RUNTIME.md#the-witness).
 
 ## Call the C library
 
@@ -132,7 +143,8 @@ The result is `0 1`. For durable sessions, call `sg_update` with the path and ne
 
 * `SG_SEALED`: the session already has a terminal result. Preserve it. Use a new path for a different source.
 * `SG_CORRUPT`: the saved length, checksum, evidence or reconstructed field failed validation. Restore a known-good copy. `observe` refuses to replace a damaged file.
-* `SG_FOREIGN`: this build compiles a different circuit from the one recorded. Verify the chain without a runtime, or replay with the original build.
+* `SG_WITNESS`: the log is not the one its witness names, or the witness is missing. Nothing was changed. Check `SG_WITNESS` and restore the matching pair. Use `adopt` only for a log that never had a witness and that you trust as it stands.
+* `SG_FOREIGN`: this build compiles a different circuit from the one recorded. `verify` still applies. Reproducing the ticks needs the original build.
 * `SG_IO`: check the directory, file access and space. A session path must refer to a regular file. Updates require permission to create a sibling temporary file and lock.
 * `SG_UNAVAILABLE` or `SG_DEVICE_ERROR`: the requested executor could not run. There is no automatic fallback. A validated saved session can be opened using an explicit alternative backend.
 * `SG_COLLISION`, `SG_FROZEN`, `SG_PENDING` or `SG_MISMATCH`: discard the outputs. For custom clocks check the injection times, delayed destinations, protections and final drain. `SG_LIMIT` can also indicate an exhausted frame budget.

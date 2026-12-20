@@ -10,6 +10,8 @@ __pycache__/
 *.sgs
 *.sgs.lock
 *.sgs.tmp.*
+*.sgl
+*.sgl.head
 /audit-trial/
 /audit-pairs/
 /ca-local/

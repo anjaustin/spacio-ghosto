@@ -17,7 +17,8 @@ typedef enum { SG_REJECT, SG_NO, SG_YES, SG_DEFER } sg_answer;
 typedef enum { SG_HOLD, SG_READY, SG_CONFLICT } sg_status;
 typedef enum {
     SG_OK, SG_INVALID, SG_LIMIT, SG_COLLISION, SG_FROZEN, SG_PENDING, SG_MISMATCH,
-    SG_SEALED, SG_CORRUPT, SG_IO, SG_UNAVAILABLE, SG_DEVICE_ERROR, SG_NOMEM, SG_FOREIGN
+    SG_SEALED, SG_CORRUPT, SG_IO, SG_UNAVAILABLE, SG_DEVICE_ERROR, SG_NOMEM, SG_FOREIGN,
+    SG_WITNESS
 } sg_error;
 typedef struct {
     uint64_t ticks, idle, visits, scheduled, fired, frames;
@@ -112,32 +113,46 @@ typedef struct {
     sg_session state;       /* after this entry */
     sg_digest circuit, trace, hash;
 } sg_entry;
+/* The witness is a small file holding the head the log must have. Every append
+ * updates it and every read requires it, so a log that was edited, shortened,
+ * extended or replaced by itself is refused. Its place decides what it
+ * proves: keep it where whoever might alter the log cannot write. NULL means
+ * `path` plus ".head", which exposes accidents and single-file tampering. */
+typedef struct { const char *path, *witness; } sg_log;
 typedef struct {
     uint64_t entries, epochs, clock_reversals;
-    uint64_t anchor; /* position of the supplied hash, else SG_LOG_HEAD */
-    unsigned torn;   /* trailing bytes of an append that never completed */
+    uint64_t foreign; /* entries rerun here that another circuit recorded */
+    uint64_t anchor;  /* position of the supplied hash, else SG_LOG_HEAD */
+    unsigned torn;    /* trailing bytes of an append that never completed */
+    bool witnessed;
     sg_digest head;
 } sg_log_info;
 /* Read while the writer lock is held, so competing writers stay in order.
  * Returns nanoseconds since the Unix epoch. NULL records no time. */
 typedef uint64_t (*sg_clock)(void *user);
-/* Success means the entry reached storage. To sign or timestamp a history,
- * do so to `out->hash` and keep the result outside this file. */
-sg_error sg_log_append(sg_runtime *rt, const char *path, sg_order order, bool renew,
+/* Success means the entry reached storage. SG_WITNESS, here and below: the
+ * witness is missing or names another head. Nothing was changed. */
+sg_error sg_log_append(sg_runtime *rt, const sg_log *log, sg_order order, bool renew,
                        const sg_round *rounds, size_t count, sg_clock clock, void *user,
                        sg_entry *out, sg_stats *stats);
-/* State after any entry, or after the last with SG_LOG_HEAD. Runs no circuit. */
-sg_error sg_log_load(const char *path, uint64_t seq, sg_entry *out);
+/* State after any entry, or after the last with SG_LOG_HEAD. Runs no circuit.
+ * Older entries are checked through the chain up to the witnessed head. */
+sg_error sg_log_load(const sg_log *log, uint64_t seq, sg_entry *out);
 /* Every tick of one entry, on any executor. SG_TICKS steps always suffice. An
  * early installation follows its recovery run, with that circuit's own sites. */
-sg_error sg_log_replay(sg_runtime *rt, const char *path, uint64_t seq, sg_step *trace,
+sg_error sg_log_replay(sg_runtime *rt, const sg_log *log, uint64_t seq, sg_step *trace,
                        size_t capacity, unsigned *ticks);
-/* Check the entire chain and every decision. With a runtime, also run every
- * entry again: SG_FOREIGN if this build compiles a different circuit,
- * SG_MISMATCH if the same circuit gives another trace. On failure `entries`
- * is the offending position. Only an `anchor`, a hash saved elsewhere, can
- * expose a chain that was rolled back or rewritten as a whole. */
-sg_error sg_log_verify(sg_runtime *rt, const char *path, const sg_digest *anchor,
-                       sg_log_info *info);
+/* Check every entry, every decision and the witness. Pass NULL for `rt`
+ * normally. With a runtime also run every entry again: SG_MISMATCH if the
+ * same circuit gives another trace. An entry from another circuit is only
+ * counted, since the witness vouches for it. On failure `entries` is the
+ * offending position. `visit` sees each entry before the final verdict.
+ * `anchor` requires a hash saved by other means; with one, a copy without any
+ * witness is accepted, but entries after that hash are not vouched for. */
+typedef void (*sg_log_visit)(void *user, const sg_entry *entry);
+sg_error sg_log_verify(sg_runtime *rt, const sg_log *log, const sg_digest *anchor,
+                       sg_log_visit visit, void *user, sg_log_info *info);
+/* Trust a log that has no witness as it now stands. Never replaces one. */
+sg_error sg_log_adopt(const sg_log *log, sg_log_info *info);
 
 #endif

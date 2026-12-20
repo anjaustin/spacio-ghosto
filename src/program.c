@@ -5,7 +5,8 @@ const char *sg_error_text(sg_error e) {
         "ok", "invalid input or wiring", "circuit capacity exceeded", "occupied injection",
         "protected site visited", "undrained circuit", "inconsistent computation",
         "session sealed", "invalid saved state", "storage error", "backend unavailable",
-        "device execution failed", "out of memory", "recorded by a different circuit"
+        "device execution failed", "out of memory", "recorded by a different circuit",
+        "history does not match its witness"
     };
     return (unsigned)e < sizeof(messages)/sizeof(*messages) ? messages[e] : "unknown error";
 }

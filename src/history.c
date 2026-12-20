@@ -153,8 +153,7 @@ static sg_error decode(const uint8_t *buf, uint64_t seq, sg_entry *e) {
 }
 
 /* Constant work at any history length. Checks each entry of the epoch up
- * to `seq` against its predecessor's hash. Checking all of them in turn
- * checks the entire chain. */
+ * to `seq` against its predecessor's hash. */
 static sg_error read_entry(int fd, uint64_t seq, sg_entry *out) {
     uint8_t buf[WINDOW*SG_LOG_ENTRY];
     unsigned last = seq < WINDOW ? (unsigned)seq : WINDOW-1, i = last;
@@ -174,32 +173,128 @@ static sg_error read_entry(int fd, uint64_t seq, sg_entry *out) {
     return SG_OK;
 }
 
+/* The witness holds the only head the log may have. Before an append it
+ * names the next head too, so an interrupted append leaves one of two known
+ * logs and a truncated or extended log is never mistaken for one. Writes
+ * alternate between two slots: a torn write leaves the other intact. */
+enum { PENDING = 4, TURN = 8, ENTRIES = 16, HEAD = 24, NEXT = 56, SEAL = 88, SLOT = SEAL+32 };
+typedef struct {
+    uint64_t turn, entries;
+    sg_digest head, next;
+    bool pending;
+} witness;
+
+enum access { READ, WRITE, CREATE };
+typedef struct {
+    int fd, held; /* the log and its witness, -1 if absent */
+    uint64_t entries;
+    unsigned torn;
+    sg_digest head;
+    witness w;
+    sg_error agrees;
+} store;
+
+static char *witness_path(const sg_log *log) {
+    if (log->witness) return strdup(log->witness);
+    size_t n = strlen(log->path);
+    char *name = malloc(n+6);
+    if (name) {
+        memcpy(name, log->path, n);
+        memcpy(name+n, ".head", 6);
+    }
+    return name;
+}
+
+static int open_file(const char *path, int how) {
+    return open(path, how|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC, 0600);
+}
+
+static sg_digest seal(const uint8_t *buf) {
+    sg_sha h;
+    sg_sha_start(&h);
+    sg_sha_add(&h, buf, SEAL);
+    return sg_sha_end(&h);
+}
+
+static bool put_witness(int fd, witness *w) {
+    uint8_t buf[SLOT] = "SGW1";
+    ++w->turn;
+    buf[PENDING] = w->pending;
+    put_le(buf+TURN, w->turn, 8);
+    put_le(buf+ENTRIES, w->entries, 8);
+    memcpy(buf+HEAD, &w->head, 32);
+    memcpy(buf+NEXT, &w->next, 32);
+    sg_digest sum = seal(buf);
+    memcpy(buf+SEAL, &sum, 32);
+    return pwrite(fd, buf, sizeof buf, (off_t)(w->turn%2*SLOT)) == (ssize_t)sizeof buf;
+}
+
+/* No witness is SG_WITNESS. A file that is not one is SG_CORRUPT. */
+static sg_error get_witness(int fd, witness *w) {
+    struct stat info;
+    if (fstat(fd, &info)) return SG_IO;
+    if (!S_ISREG(info.st_mode)) return SG_CORRUPT;
+    for (unsigned i = 0; i < 2; ++i) {
+        uint8_t buf[SLOT];
+        if (pread(fd, buf, sizeof buf, i*SLOT) != (ssize_t)sizeof buf) continue;
+        sg_digest sum = seal(buf);
+        uint64_t turn = get_le(buf+TURN, 8);
+        if (memcmp(buf, "SGW1", 4) || memcmp(&sum, buf+SEAL, 32) || turn <= w->turn) continue;
+        *w = (witness){.turn = turn, .entries = get_le(buf+ENTRIES, 8), .pending = buf[PENDING]};
+        memcpy(&w->head, buf+HEAD, 32);
+        memcpy(&w->next, buf+NEXT, 32);
+    }
+    return w->turn ? SG_OK : info.st_size ? SG_CORRUPT : SG_WITNESS;
+}
+
+static bool agrees(const store *s) {
+    const witness *w = &s->w;
+    if (s->entries == w->entries && !memcmp(&s->head, &w->head, 32)) return !s->torn || w->pending;
+    return w->pending && !s->torn && s->entries == w->entries+1 && !memcmp(&s->head, &w->next, 32);
+}
+
 static int lock(int fd, int how) {
     int rc;
     do rc = flock(fd, how); while (rc && errno == EINTR);
     return rc;
 }
 
-/* A partial tail is an append that never reported success. Anything that
- * does not begin like an entry is someone else's file: leave it alone.
- * Readers release the lock at once, since whole entries never change. */
-static sg_error open_log(const char *path, bool write, int *out, uint64_t *entries, unsigned *torn) {
-    int fd = open(path, (write ? O_RDWR|O_CREAT : O_RDONLY)|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC, 0600);
-    if (fd < 0) return SG_IO;
+static void close_store(store *s) {
+    if (s->held >= 0) close(s->held);
+    if (s->fd >= 0) close(s->fd);
+}
+
+/* Anything that does not begin like an entry is someone else's file: leave
+ * it alone. Log and witness are read under one lock. Readers then release
+ * it, since whole entries never change. `agrees` is left to the caller so
+ * that damage inside the log can be reported first. */
+static sg_error open_store(const sg_log *log, enum access how, store *s) {
+    *s = (store){.fd = -1, .held = -1};
+    if (!log || !log->path || !*log->path || (log->witness && !*log->witness)) return SG_INVALID;
+    char *name = witness_path(log);
+    if (!name) return SG_NOMEM;
     struct stat info;
     sg_error rc = SG_IO;
-    if (!fstat(fd, &info) && S_ISREG(info.st_mode) && !lock(fd, write ? LOCK_EX : LOCK_SH) &&
-        !fstat(fd, &info)) {
-        *entries = (uint64_t)info.st_size/SG_LOG_ENTRY;
-        *torn = (unsigned)(info.st_size%SG_LOG_ENTRY);
-        uint8_t head[4];
-        size_t n = *torn < 4 ? *torn : 4;
-        if (pread(fd, head, n, info.st_size-*torn) == (ssize_t)n)
-            rc = memcmp(head, "SGL1", n) || (!write && !*entries) ? SG_CORRUPT : SG_OK;
-        if (!write) lock(fd, LOCK_UN);
+    s->fd = open_file(log->path, how == READ ? O_RDONLY : how == WRITE ? O_RDWR : O_RDWR|O_CREAT);
+    if (s->fd >= 0 && !fstat(s->fd, &info) && S_ISREG(info.st_mode) &&
+        !lock(s->fd, how == READ ? LOCK_SH : LOCK_EX) && !fstat(s->fd, &info)) {
+        s->entries = (uint64_t)info.st_size/SG_LOG_ENTRY;
+        s->torn = (unsigned)(info.st_size%SG_LOG_ENTRY);
+        off_t end = info.st_size-s->torn;
+        uint8_t magic[4];
+        size_t n = s->torn < 4 ? s->torn : 4;
+        if (pread(s->fd, magic, n, end) == (ssize_t)n &&
+            (!s->entries || pread(s->fd, &s->head, 32, end-32) == 32))
+            rc = memcmp(magic, "SGL1", n) || (how != CREATE && !s->entries) ? SG_CORRUPT : SG_OK;
+        s->held = open_file(name, how == READ ? O_RDONLY : O_RDWR);
+        s->agrees = s->held >= 0 ? get_witness(s->held, &s->w) : errno == ENOENT ? SG_WITNESS : SG_IO;
+        if (!s->agrees && !agrees(s)) s->agrees = SG_WITNESS;
+        /* A new log has nothing to witness yet. */
+        if (s->agrees == SG_WITNESS && !s->w.turn && !s->entries && !s->torn) s->agrees = SG_OK;
+        if (how == READ) lock(s->fd, LOCK_UN);
     }
-    if (rc) close(fd);
-    else *out = fd;
+    free(name);
+    if (rc) close_store(s);
     return rc;
 }
 
@@ -221,10 +316,25 @@ static int settle_parent(const char *path) {
     return rc;
 }
 
-static sg_error append(sg_runtime *rt, int fd, uint64_t n, const char *path, sg_order order,
-                       bool renew, const sg_round *rounds, size_t count, sg_clock clock,
-                       void *user, sg_entry *e, sg_stats *stats) {
-    if (n) TRY(read_entry(fd, n-1, e));
+/* Make a witness state durable, creating the file if needed. */
+static bool declare(const sg_log *log, store *s, const witness *w) {
+    uint64_t turn = s->w.turn;
+    s->w = *w;
+    s->w.turn = turn;
+    if (s->held >= 0) return put_witness(s->held, &s->w) && !settle(s->held);
+    char *name = witness_path(log);
+    bool ok = name && (s->held = open_file(name, O_RDWR|O_CREAT|O_EXCL)) >= 0 &&
+              put_witness(s->held, &s->w) && !settle(s->held) && !settle_parent(name);
+    free(name);
+    return ok;
+}
+
+static sg_error append(sg_runtime *rt, const sg_log *log, store *s, sg_order order, bool renew,
+                       const sg_round *rounds, size_t count, sg_clock clock, void *user,
+                       sg_entry *e, sg_stats *stats) {
+    uint64_t n = s->entries;
+    if (n) TRY(read_entry(s->fd, n-1, e));
+    TRY(s->agrees);
     sg_digest prev = e->hash;
     if (!n || renew) {
         if (e->epoch == UINT32_MAX) return SG_LIMIT;
@@ -239,82 +349,131 @@ static sg_error append(sg_runtime *rt, int fd, uint64_t n, const char *path, sg_
     uint8_t buf[SG_LOG_ENTRY];
     encode(e, &prev, buf);
     off_t end = (off_t)(n*SG_LOG_ENTRY);
-    if (!n && settle_parent(path)) return SG_IO;
-    /* Also covers any shorter fragment left by an interrupted append. */
-    if (pwrite(fd, buf, sizeof buf, end) == (ssize_t)sizeof buf && !settle(fd)) return SG_OK;
+    if (!n && settle_parent(log->path)) return SG_IO;
+    witness intent = {.entries = n, .head = prev, .next = e->hash, .pending = true};
+    if (!declare(log, s, &intent)) return SG_IO;
+    /* Also covers any shorter fragment left by an interrupted append. The
+     * last write needs no flush: losing it leaves the intent, which names
+     * this entry. */
+    if (pwrite(s->fd, buf, sizeof buf, end) == (ssize_t)sizeof buf && !settle(s->fd)) {
+        s->w = (witness){.turn = s->w.turn, .entries = n+1, .head = e->hash};
+        if (put_witness(s->held, &s->w)) return SG_OK;
+    }
     /* Withdraw it: a caller told of failure may submit the evidence again. */
-    (void)!ftruncate(fd, end);
+    (void)!ftruncate(s->fd, end);
     return SG_IO;
 }
 
-sg_error sg_log_append(sg_runtime *rt, const char *path, sg_order order, bool renew,
+sg_error sg_log_append(sg_runtime *rt, const sg_log *log, sg_order order, bool renew,
                        const sg_round *rounds, size_t count, sg_clock clock, void *user,
                        sg_entry *out, sg_stats *stats) {
-    if (!rt || !path || !*path || (unsigned)order > SG_HIGH_FIRST || !rounds || !count ||
-        count > 3 || !out) return SG_INVALID;
+    if (!rt || (unsigned)order > SG_HIGH_FIRST || !rounds || !count || count > 3 || !out)
+        return SG_INVALID;
     for (size_t j = 0; j < count; ++j)
         for (unsigned h = 0; h < 4; ++h) if (rounds[j].samples[h] > 7) return SG_INVALID;
-    int fd;
-    uint64_t n;
-    unsigned torn;
-    TRY(open_log(path, true, &fd, &n, &torn));
+    store s;
+    TRY(open_store(log, CREATE, &s));
     sg_entry e = {0};
     sg_stats measured;
-    sg_error rc = append(rt, fd, n, path, order, renew, rounds, count, clock, user, &e, &measured);
-    close(fd);
+    sg_error rc = append(rt, log, &s, order, renew, rounds, count, clock, user, &e, &measured);
+    close_store(&s);
     if (rc) return rc;
     *out = e;
     if (stats) *stats = measured;
     return SG_OK;
 }
 
-static sg_error open_read(const char *path, int *fd, uint64_t *entries, unsigned *torn) {
-    return path && *path ? open_log(path, false, fd, entries, torn) : SG_INVALID;
+/* The witnessed head vouches for every entry whose hash leads to it. */
+static sg_error load(const store *s, uint64_t seq, sg_entry *out) {
+    if (seq == SG_LOG_HEAD) seq = s->entries-1;
+    if (seq >= s->entries) return SG_INVALID;
+    sg_entry e;
+    TRY(read_entry(s->fd, seq, &e));
+    sg_digest hash = e.hash;
+    while (++seq < s->entries) {
+        uint8_t buf[SG_LOG_ENTRY];
+        if (pread(s->fd, buf, sizeof buf, (off_t)(seq*SG_LOG_ENTRY)) != (ssize_t)sizeof buf)
+            return SG_IO;
+        hash = chain(&hash, buf);
+        if (memcmp(&hash, buf+BODY, sizeof hash)) return SG_CORRUPT;
+    }
+    if (memcmp(&hash, &s->head, sizeof hash)) return SG_CORRUPT;
+    TRY(s->agrees);
+    *out = e;
+    return SG_OK;
 }
 
-sg_error sg_log_load(const char *path, uint64_t seq, sg_entry *out) {
-    int fd;
-    uint64_t n;
-    unsigned torn;
+sg_error sg_log_load(const sg_log *log, uint64_t seq, sg_entry *out) {
     if (!out) return SG_INVALID;
-    TRY(open_read(path, &fd, &n, &torn));
-    if (seq == SG_LOG_HEAD) seq = n-1;
-    sg_error rc = seq < n ? read_entry(fd, seq, out) : SG_INVALID;
-    close(fd);
+    store s;
+    TRY(open_store(log, READ, &s));
+    sg_error rc = load(&s, seq, out);
+    close_store(&s);
     return rc;
 }
 
-sg_error sg_log_replay(sg_runtime *rt, const char *path, uint64_t seq, sg_step *trace,
+sg_error sg_log_replay(sg_runtime *rt, const sg_log *log, uint64_t seq, sg_step *trace,
                        size_t capacity, unsigned *ticks) {
     if (!rt || !trace || !ticks) return SG_INVALID;
     sg_entry e;
-    TRY(sg_log_load(path, seq, &e));
+    TRY(sg_log_load(log, seq, &e));
     sg_tape tape = {.copy = trace, .capacity = capacity};
     TRY(replay(rt, &e, &tape));
     *ticks = tape.ticks;
     return SG_OK;
 }
 
-sg_error sg_log_verify(sg_runtime *rt, const char *path, const sg_digest *anchor,
-                       sg_log_info *info) {
-    int fd;
-    uint64_t n, clock = 0;
-    if (!info) return SG_INVALID;
-    *info = (sg_log_info){.anchor = SG_LOG_HEAD};
-    TRY(open_read(path, &fd, &n, &info->torn));
-    sg_error rc = SG_OK;
-    while (info->entries < n) {
+static sg_error walk(sg_runtime *rt, const store *s, const sg_digest *anchor,
+                     sg_log_visit visit, void *user, sg_log_info *info) {
+    uint64_t clock = 0;
+    info->torn = s->torn;
+    while (info->entries < s->entries) {
         sg_entry e;
-        rc = read_entry(fd, info->entries, &e);
-        if (!rc && rt) rc = replay(rt, &e, &(sg_tape){0});
-        if (rc) break;
+        TRY(read_entry(s->fd, info->entries, &e));
+        if (rt) {
+            sg_error rc = replay(rt, &e, &(sg_tape){0});
+            if (rc == SG_FOREIGN) ++info->foreign;
+            else TRY(rc);
+        }
         ++info->entries;
         info->epochs = (uint64_t)e.epoch+1;
         info->head = e.hash;
         if (anchor && !memcmp(anchor, &e.hash, sizeof e.hash)) info->anchor = e.seq;
         if (e.time_ns && e.time_ns < clock) ++info->clock_reversals;
         if (e.time_ns) clock = e.time_ns;
+        if (visit) visit(user, &e);
     }
-    close(fd);
-    return !rc && anchor && info->anchor == SG_LOG_HEAD ? SG_CORRUPT : rc;
+    return memcmp(&info->head, &s->head, 32) ? SG_CORRUPT : SG_OK;
+}
+
+sg_error sg_log_verify(sg_runtime *rt, const sg_log *log, const sg_digest *anchor,
+                       sg_log_visit visit, void *user, sg_log_info *info) {
+    if (!info) return SG_INVALID;
+    *info = (sg_log_info){.anchor = SG_LOG_HEAD};
+    store s;
+    TRY(open_store(log, READ, &s));
+    sg_error rc = walk(rt, &s, anchor, visit, user, info);
+    info->witnessed = !rc && !s.agrees;
+    if (!rc && anchor && info->anchor == SG_LOG_HEAD) rc = SG_CORRUPT;
+    /* A copy may travel without its witness. A hash then speaks for it. */
+    if (!rc && s.agrees && (!anchor || s.held >= 0)) rc = s.agrees;
+    if (!rc && info->foreign && !info->witnessed) rc = SG_FOREIGN;
+    close_store(&s);
+    return rc;
+}
+
+sg_error sg_log_adopt(const sg_log *log, sg_log_info *info) {
+    if (!info) return SG_INVALID;
+    *info = (sg_log_info){.anchor = SG_LOG_HEAD};
+    store s;
+    TRY(open_store(log, WRITE, &s));
+    sg_error rc = walk(NULL, &s, NULL, NULL, NULL, info);
+    if (!rc && s.agrees == SG_WITNESS && !s.w.turn) {
+        witness w = {.entries = s.entries, .head = s.head, .pending = s.torn != 0};
+        s.agrees = declare(log, &s, &w) ? SG_OK : SG_IO;
+    }
+    if (!rc) rc = s.agrees;
+    info->witnessed = !rc;
+    close_store(&s);
+    return rc;
 }
