@@ -70,8 +70,9 @@ $(SG): $(BUILD)/main.o $(MEMORY) $(PARTS) $(FLAGS_FILE)
 
 # Linux only: one static file that links no library, not even the C library.
 # It has every command and executor except OpenCL, whose driver needs one.
+# Fortified headers call the C library's checked copies, so they are off.
 standalone: | $(BUILD)
-	$(CC) $(FLAGS) -DSG_STANDALONE -ffreestanding -fstack-protector-strong -static -nostdlib \
+	$(CC) $(FLAGS) -DSG_STANDALONE -U_FORTIFY_SOURCE -ffreestanding -fstack-protector-strong -static -nostdlib \
 	  $(LDFLAGS) $(addprefix src/,$(addsuffix .c,main $(filter-out devonn,$(MODULES)) memory linux)) \
 	  -o $(BUILD)/sg-standalone
 
