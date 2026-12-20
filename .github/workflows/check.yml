@@ -11,7 +11,16 @@ jobs:
   macos:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      # Plain git, because actions/checkout cannot fetch SHA-256 object ids.
+      - name: checkout
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git clone --quiet --no-checkout --filter=blob:none "https://github.com/$GITHUB_REPOSITORY.git" .
+          git fetch --quiet --filter=blob:none origin "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
       - run: make check
       - run: make sanitize
       - run: make header-check
@@ -23,7 +32,16 @@ jobs:
         runner: [ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      # Plain git, because actions/checkout cannot fetch SHA-256 object ids.
+      - name: checkout
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git clone --quiet --no-checkout --filter=blob:none "https://github.com/$GITHUB_REPOSITORY.git" .
+          git fetch --quiet --filter=blob:none origin "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
       - run: make check
       - run: make sanitize
       - run: make standalone-check
