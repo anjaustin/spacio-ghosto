@@ -1,0 +1,8 @@
+# The offline checks compare source bytes and archived payloads.
+* text=auto eol=lf
+*.xz binary
+*.gz binary
+*.wav binary
+*.filters binary
+*.mix binary
+*.weights binary

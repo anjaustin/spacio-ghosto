@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.lake/
+*.olean
+*.ilean
+/build/
+/audit-trial/
+/audit-pairs/
+/ca-local/
+/ca-android/
+/ca-new-run/
+/tools/android/platform-tools/
+*.img
+*.so
