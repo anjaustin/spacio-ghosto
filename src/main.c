@@ -2,6 +2,7 @@
 #include <errno.h>
 #include <inttypes.h>
 #include <stdio.h>
+#include <time.h>
 
 static void status(const sg_session *s) {
     static const char *const states[] = {"hold", "ready", "conflict"};
@@ -66,14 +67,19 @@ static sg_error demo(sg_runtime *rt, sg_order order) {
     return SG_OK;
 }
 
-static sg_error observe(sg_runtime *rt, sg_order order, int argc, char **argv) {
-    if (argc < 2 || argc > 4) return SG_INVALID;
-    sg_round rounds[3] = {0};
-    for (int j = 1; j < argc; ++j) {
+static sg_error parse(int argc, char **argv, sg_round rounds[3]) {
+    if (argc < 1 || argc > 3) return SG_INVALID;
+    for (int j = 0; j < argc; ++j) {
         if (strlen(argv[j]) != 12 || strspn(argv[j], "01") != 12) return SG_INVALID;
         for (unsigned k = 0; k < 12; ++k)
-            rounds[j-1].samples[k/3] |= (argv[j][k]-'0') << (k%3);
+            rounds[j].samples[k/3] |= (argv[j][k]-'0') << (k%3);
     }
+    return SG_OK;
+}
+
+static sg_error observe(sg_runtime *rt, sg_order order, int argc, char **argv) {
+    sg_round rounds[3] = {0};
+    TRY(parse(argc-1, argv+1, rounds));
     sg_session s;
     sg_stats m;
     TRY(sg_update(rt, argv[0], order, rounds, argc-1, &s, &m));
@@ -82,10 +88,89 @@ static sg_error observe(sg_runtime *rt, sg_order order, int argc, char **argv) {
     return SG_OK;
 }
 
-static sg_error ask(sg_runtime *rt, int argc, char **argv) {
+static void hex(const sg_digest *d) { for (unsigned i = 0; i < 32; ++i) printf("%02x", d->b[i]); }
+
+static void describe(const sg_entry *e) {
+    char when[32] = "unknown";
+    time_t t = (time_t)(e->time_ns/1000000000);
+    struct tm *utc = e->time_ns ? gmtime(&t) : NULL;
+    if (utc) strftime(when, sizeof when, "%Y-%m-%dT%H:%M:%SZ", utc);
+    printf("entry=%" PRIu64 " epoch=%" PRIu32 " added=%u clock=%s backend=%s hash=",
+           e->seq, e->epoch, e->count, when, sg_backend_name(e->backend));
+    hex(&e->hash);
+    printf("\n  ");
+    status(&e->state);
+}
+
+static uint64_t wall_clock(void *user) {
+    struct timespec now;
+    (void)user;
+    return timespec_get(&now, TIME_UTC) && now.tv_sec > 0 ?
+           (uint64_t)now.tv_sec*1000000000+(uint64_t)now.tv_nsec : 0;
+}
+
+static sg_error record(sg_runtime *rt, sg_order order, bool renew, int argc, char **argv) {
+    sg_round rounds[3] = {0};
+    TRY(parse(argc-1, argv+1, rounds));
+    sg_entry e;
+    sg_stats m;
+    TRY(sg_log_append(rt, argv[0], order, renew, rounds, argc-1, wall_clock, NULL, &e, &m));
+    describe(&e);
+    activity(&m);
+    return SG_OK;
+}
+
+static sg_error history(const char *path) {
+    sg_entry e;
+    TRY(sg_log_load(path, SG_LOG_HEAD, &e));
+    for (uint64_t i = 0, last = e.seq; i <= last; ++i) {
+        TRY(sg_log_load(path, i, &e));
+        describe(&e);
+    }
+    return SG_OK;
+}
+
+static sg_error verify(sg_runtime *rt, int argc, char **argv) {
+    if (argc < 1 || argc > 2) return SG_INVALID;
+    sg_digest anchor;
+    if (argc == 2) {
+        if (strlen(argv[1]) != 64 || strspn(argv[1], "0123456789abcdef") != 64) return SG_INVALID;
+        for (unsigned i = 0; i < 32; ++i) {
+            char byte[3] = {argv[1][2*i], argv[1][2*i+1], 0};
+            anchor.b[i] = (uint8_t)strtoul(byte, NULL, 16);
+        }
+    }
+    sg_log_info info;
+    sg_error rc = sg_log_verify(rt, argv[0], argc == 2 ? &anchor : NULL, &info);
+    printf("verified=%" PRIu64 " epochs=%" PRIu64 " clock_reversals=%" PRIu64 " torn_bytes=%u head=",
+           info.entries, info.epochs, info.clock_reversals, info.torn);
+    hex(&info.head);
+    if (info.anchor != SG_LOG_HEAD) printf(" anchor=%" PRIu64, info.anchor);
+    putchar('\n');
+    return rc;
+}
+
+/* A state file, or a log at its head or at any earlier entry. */
+static sg_error load(const char *path, uint64_t at, sg_session *s) {
+    sg_error rc = at == SG_LOG_HEAD ? sg_load(path, s) : SG_CORRUPT;
+    if (rc != SG_CORRUPT) return rc;
+    sg_entry e;
+    TRY(sg_log_load(path, at, &e));
+    *s = e.state;
+    return SG_OK;
+}
+
+static bool number(const char *arg, unsigned long long max, unsigned long long *out) {
+    char *end;
+    errno = 0;
+    *out = strtoull(arg, &end, !strncmp(arg, "0x", 2) ? 16 : 10);
+    return !errno && !*end && *out <= max && *arg >= '0' && *arg <= '9';
+}
+
+static sg_error ask(sg_runtime *rt, uint64_t at, int argc, char **argv) {
     if (argc < 2 || argc > 257) return SG_INVALID;
     sg_session s;
-    TRY(sg_load(argv[0], &s));
+    TRY(load(argv[0], at, &s));
     uint8_t x[256], y[256];
     int n = argc-1;
     if (n == 1 && !strcmp(argv[1], "all")) {
@@ -93,10 +178,8 @@ static sg_error ask(sg_runtime *rt, int argc, char **argv) {
         for (int i = 0; i < n; ++i) x[i] = i;
     } else {
         for (int i = 0; i < n; ++i) {
-            char *end, *arg = argv[i+1];
-            errno = 0;
-            unsigned long v = strtoul(arg, &end, !strncmp(arg, "0x", 2) ? 16 : 10);
-            if (errno || !*arg || *end || v > 255 || *arg < '0' || *arg > '9') return SG_INVALID;
+            unsigned long long v;
+            if (!number(argv[i+1], 255, &v)) return SG_INVALID;
             x[i] = v;
         }
     }
@@ -107,8 +190,10 @@ static sg_error ask(sg_runtime *rt, int argc, char **argv) {
 }
 
 static int usage(void) {
-    fprintf(stderr, "sg [--backend neon|scalar|opencl|aie-model] [--order low|high]\n"
-                    "   demo | observe FILE 12BITS [12BITS ...] | status FILE | ask FILE BYTE...|all\n");
+    fprintf(stderr, "sg [--backend neon|scalar|opencl|aie-model] [--order low|high] [--at ENTRY]\n"
+                    "   demo | observe FILE 12BITS [12BITS ...] | status FILE | ask FILE BYTE...|all\n"
+                    "   record|renew LOG 12BITS [12BITS ...] | history LOG | verify LOG [HASH]\n"
+                    "   status and ask also read a LOG, at its head or at --at ENTRY\n");
     return 2;
 }
 
@@ -119,6 +204,7 @@ int main(int argc, char **argv) {
     sg_backend backend = SG_SCALAR;
 #endif
     sg_order order = SG_LOW_FIRST;
+    uint64_t at = SG_LOG_HEAD;
     ++argv; --argc;
     while (argc >= 2 && !strncmp(*argv, "--", 2)) {
         if (!strcmp(*argv, "--order")) {
@@ -129,6 +215,10 @@ int main(int argc, char **argv) {
             for (backend = SG_SCALAR; backend < SG_AIE_DEVICE; ++backend)
                 if (!strcmp(argv[1], sg_backend_name(backend))) break;
             if (backend == SG_AIE_DEVICE) return usage();
+        } else if (!strcmp(*argv, "--at")) {
+            unsigned long long v;
+            if (!number(argv[1], SG_LOG_HEAD-1, &v)) return usage();
+            at = v;
         } else return usage();
         argc -= 2; argv += 2;
     }
@@ -137,10 +227,14 @@ int main(int argc, char **argv) {
     if (!rc) {
         if (!argc || (argc == 1 && !strcmp(*argv, "demo"))) rc = demo(rt, order);
         else if (!strcmp(*argv, "observe")) rc = observe(rt, order, argc-1, argv+1);
-        else if (!strcmp(*argv, "ask")) rc = ask(rt, argc-1, argv+1);
+        else if (!strcmp(*argv, "ask")) rc = ask(rt, at, argc-1, argv+1);
+        else if (!strcmp(*argv, "record")) rc = record(rt, order, false, argc-1, argv+1);
+        else if (!strcmp(*argv, "renew")) rc = record(rt, order, true, argc-1, argv+1);
+        else if (argc == 2 && !strcmp(*argv, "history")) rc = history(argv[1]);
+        else if (!strcmp(*argv, "verify")) rc = verify(rt, argc-1, argv+1);
         else if (argc == 2 && !strcmp(*argv, "status")) {
             sg_session s;
-            rc = sg_load(argv[1], &s);
+            rc = load(argv[1], at, &s);
             if (!rc) status(&s);
         } else rc = SG_INVALID;
         if (backend == SG_OPENCL) {

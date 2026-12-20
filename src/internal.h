@@ -25,6 +25,15 @@ struct sg_program {
     sg_link links[SG_WIRES + 1]; /* one-based lists */
 };
 
+/* Digests, and optionally copies, every circuit run while installed. */
+typedef struct { uint32_t h[8]; uint64_t bytes; uint8_t tail[64]; } sg_sha;
+typedef struct {
+    sg_sha circuit, trace;
+    sg_step *copy;
+    size_t capacity;
+    unsigned ticks;
+} sg_tape;
+
 typedef struct sg_cl sg_cl;
 typedef struct sg_aie sg_aie;
 struct sg_runtime {
@@ -32,6 +41,7 @@ struct sg_runtime {
     char device[160];
     sg_cl *cl;
     sg_aie *aie;
+    sg_tape *tape;
     sg_program program;
     sg_step trace[SG_TICKS];
 };
@@ -60,6 +70,11 @@ sg_error sg_compile_lesson(sg_program *p, uint8_t drive, uint8_t samples);
 sg_error sg_compile_clean(sg_program *p, const sg_learner *s, uint8_t samples);
 sg_error sg_compile_recovery(sg_program *p, const sg_session *s, unsigned first);
 sg_error sg_accept(sg_session *s, unsigned first, const sg_step *trace);
+sg_error sg_rebuild(sg_session *s);
+sg_error sg_tape_add(sg_tape *tape, const sg_program *p, const sg_step *trace);
+void sg_sha_start(sg_sha *c);
+void sg_sha_add(sg_sha *c, const void *data, size_t n);
+sg_digest sg_sha_end(sg_sha *c);
 sg_error sg_read(sg_runtime *rt, uint8_t physical, sg_order order, const uint8_t *x,
                  uint8_t *out, size_t count);
 sg_error sg_fixed(uint8_t physical, sg_order order, const uint8_t *x, uint8_t *out,

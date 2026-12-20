@@ -33,6 +33,8 @@ build/sg ask build/example.sgs 0 1 2 255    # answers 0, 1, 0, 1
 
 Each command is a new process. `observe` commits one to three rounds atomically. `ask` reads the installed field without modifying it. A ready or contradictory session is sealed. `--order high` selects `F0 CC AA 69` for every observation in a session. `--backend scalar`, `--backend neon`, `--backend opencl` and `--backend aie-model` select an executor explicitly. Put options before the command.
 
+`record`, `renew`, `history` and `verify` keep a hash-chained log of every observation instead. Any past state or tick can be [reconstructed from it](RUNTIME.md#history), and a new epoch continues after a session is sealed. See [the commands](USAGE.md#keep-the-whole-history).
+
 The recovery guarantee assumes one fixed hidden pin, reliable wiring and at most one bad observation round. The example uses disposable storage under `build/`. Keep real sessions elsewhere: `make clean` removes that directory.
 
 ## Execution and evidence

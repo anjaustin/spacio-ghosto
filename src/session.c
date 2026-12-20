@@ -45,24 +45,33 @@ static uint8_t feasible(const sg_session *s) {
     return (a & b) | (a & c) | (b & c);
 }
 
-sg_error sg_validate(const sg_session *s) {
-    if (!s) return SG_INVALID;
+/* Order and raw rounds determine everything else. No circuit runs here, so
+ * the result can veto a saved file or an executor. */
+sg_error sg_rebuild(sg_session *s) {
     if (s->order > SG_HIGH_FIRST || s->rounds > 3) return SG_CORRUPT;
-    sg_plane expected = {{0}};
+    s->field = (sg_plane){{0}};
     for (unsigned j = 0; j < 3; ++j) {
         for (unsigned h = 0; h < 4; ++h)
             if (s->raw[j].samples[h] > (j < s->rounds ? 7 : 0)) return SG_CORRUPT;
-        uint8_t report = j < s->rounds ? expected_bank(&s->raw[j], j*SG_BANK, &expected) : 0;
-        if (report != s->reports[j]) return SG_CORRUPT;
+        s->reports[j] = j < s->rounds ? expected_bank(&s->raw[j], j*SG_BANK, &s->field) : 0;
     }
     uint8_t eligible = feasible(s);
-    unsigned status = !eligible ? SG_CONFLICT : pop8(eligible) == 1 ? SG_READY : SG_HOLD;
-    if (status != s->status || s->candidates != sg_place(eligible, s->order)) return SG_CORRUPT;
-    if (s->rounds == 3 || status == SG_READY)
+    s->status = !eligible ? SG_CONFLICT : pop8(eligible) == 1 ? SG_READY : SG_HOLD;
+    s->candidates = sg_place(eligible, s->order);
+    if (s->rounds == 3 || s->status == SG_READY)
         for (unsigned i = 0; i < 8; ++i)
             if (!(eligible & (1u << i)))
-                for (unsigned j = 0; j < 3; ++j) put(&expected, SG_FINAL+5*i+j);
-    return memcmp(&s->field, &expected, sizeof expected) ? SG_CORRUPT : SG_OK;
+                for (unsigned j = 0; j < 3; ++j) put(&s->field, SG_FINAL+5*i+j);
+    return SG_OK;
+}
+
+sg_error sg_validate(const sg_session *s) {
+    if (!s) return SG_INVALID;
+    sg_session want = *s;
+    TRY(sg_rebuild(&want));
+    return want.status != s->status || want.candidates != s->candidates ||
+           memcmp(want.reports, s->reports, sizeof want.reports) ||
+           memcmp(&want.field, &s->field, sizeof want.field) ? SG_CORRUPT : SG_OK;
 }
 
 /* Check both raw voter rails, snapshot rails, checkpoint and final taps

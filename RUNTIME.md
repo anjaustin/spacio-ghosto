@@ -22,6 +22,7 @@ build/sg ask state.sgs 0 1 2 255
 | Executor → audit | [cpu.c](src/cpu.c), [opencl.c](src/opencl.c), [aie.c](src/aie.c) | Occupancy, updated switches and pending traffic at every tick |
 | Audit → authorization | [session.c](src/session.c) | Validated dual voter rails, frozen bank reports, vote taps and installed field |
 | Commit → restart | [storage.c](src/storage.c) | Versioned evidence, placement, reports and all switch bits |
+| Observation → history | [history.c](src/history.c), [sha256.c](src/sha256.c) | Raw rounds, the decision, circuit and trace digests, the preceding hash |
 | Query → answer | [reader.c](src/reader.c) | Eight working switches, a byte stream and one answer code per byte |
 
 Use one `sg_runtime` per concurrent caller. A runtime owns scratch storage. An `sg_session` owns the knowledge and can move between executors. `sg_observe` stages a transition in private memory. Failed computations leave the previous session intact. The file interface `sg_update` also holds a writer lock over the read, transition and publication. `sg_load` and `sg_query` are read-only. Discard outputs on errors.
@@ -83,6 +84,31 @@ Use `sg_probe` for a 22-tick instrumented query on any executor, including NEON.
 Writers use a sibling `.lock` file, a private temporary file in the same directory, `fsync` on its contents, then `rename`. Readers see a complete old or new file. Use a trusted local directory with cooperating writers. The implementation makes no power-loss durability guarantee for the parent directory. Keep persistent sessions outside `build/` when running `make clean`.
 
 See the [verification record](journal/native_turbo.md) for coverage, measurements and reproduction commands.
+
+## History
+
+A log keeps every observation instead of only the latest state. `SGL1` is a sequence of 136-byte entries with no file header. [history.c](src/history.c) appends them and never rewrites a completed one.
+
+| Bytes | Content |
+|---|---|
+| 0–13 | Magic, order, rounds so far, rounds added, status, candidates, three reports, executor, zero |
+| 14–19 | The added rounds, 12 bits each in a 16-bit word |
+| 20–39 | Epoch, entry number, clock in nanoseconds since 1970 |
+| 40–71 | SHA-256 of every compiled circuit that ran: geometry, drives, protections and links |
+| 72–103 | SHA-256 of all three planes at every tick |
+| 104–135 | SHA-256 of the preceding entry's hash and bytes 0–103 |
+
+The machine is deterministic, so the inputs are the history. Order and raw rounds reproduce the field without running a circuit. Running the entry again reproduces every tick, on any executor, and must match both digests. An epoch is one session with its own one-bad-round budget. `renew` starts the next epoch on a blank field, including after a conflict or an unfinished session. The earlier evidence stays in the chain. This clears the field from the host; the cellular rule does not erase its own records.
+
+`sg_log_load` reads at most four entries at any history length, rebuilds the state and checks it against the recorded decision. It trusts the hash immediately before that epoch. `sg_log_verify` checks the whole chain, and with a runtime runs every entry again. A build that compiles a different circuit reports `SG_FOREIGN`: the chain and decisions still verify without a runtime, but ticks need the original build.
+
+What the hashes do not establish:
+
+* **Origin.** Anyone can compute a valid chain. Rolling back or rewriting the entire log leaves a valid log. Save a head hash somewhere the log's writer cannot change, then pass it to `verify`. Sign that hash, or submit it to a timestamp authority, to add identity or trusted time. Such statements cover the hash, so they belong outside the file.
+* **Time.** The clock field is whatever the local clock claimed. Entry numbers give the order. `verify` counts backward steps.
+* **Physical execution.** A trace digest can be computed by any executor. It detects disagreement, not whether a particular device ran.
+
+A writer holds `flock` on the log while it reads the head, runs the circuit, reads the clock and appends. It returns success after `F_FULLFSYNC` on Darwin or `fsync` elsewhere; creating a log also syncs its directory. A trailing fragment was never acknowledged. Readers ignore it and the next append replaces it. Any other unrecognized content is refused and left untouched. If a writer dies before replying, its entry may still have landed: read the head before submitting the same evidence again.
 
 ## Attribution
 

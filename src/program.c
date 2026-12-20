@@ -5,7 +5,7 @@ const char *sg_error_text(sg_error e) {
         "ok", "invalid input or wiring", "circuit capacity exceeded", "occupied injection",
         "protected site visited", "undrained circuit", "inconsistent computation",
         "session sealed", "invalid saved state", "storage error", "backend unavailable",
-        "device execution failed", "out of memory"
+        "device execution failed", "out of memory", "recorded by a different circuit"
     };
     return (unsigned)e < sizeof(messages)/sizeof(*messages) ? messages[e] : "unknown error";
 }
@@ -175,5 +175,6 @@ sg_error sg_execute(sg_runtime *rt, const sg_program *p, const sg_plane *initial
     case SG_AIE_MODEL: TRY(sg_aie_run(rt, p, initial, trace, stats)); break;
     default: return SG_UNAVAILABLE;
     }
-    return sg_audit(p, initial, trace, stats);
+    TRY(sg_audit(p, initial, trace, stats));
+    return rt->tape ? sg_tape_add(rt->tape, p, trace) : SG_OK;
 }

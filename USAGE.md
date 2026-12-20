@@ -22,13 +22,17 @@ The native kit omits the historical scripts. It contains the exact captures cons
 ## Command reference
 
 ```text
-build/sg [--backend neon|scalar|opencl|aie-model] [--order low|high] COMMAND
+build/sg [--backend neon|scalar|opencl|aie-model] [--order low|high] [--at ENTRY] COMMAND
 
 demo
 observe FILE ROUND [ROUND [ROUND]]
 status FILE
 ask FILE BYTE [BYTE ...]
 ask FILE all
+record LOG ROUND [ROUND [ROUND]]
+renew LOG ROUND [ROUND [ROUND]]
+history LOG
+verify LOG [HASH]
 ```
 
 Omitting the command runs `demo`. Paths are local files. Use a private, writable directory and a new `.sgs` filename per source. `observe` creates it on the first successful update. Later observations must use the same order. The saved order controls reads. A session holds at most three rounds, including previous calls.
@@ -69,6 +73,22 @@ build/sg ask build/first.sgs 0xAA 0x69
 
 The first query prints `170 defer`. After recovery the last two lines are `170 0` and `105 1`. Run the example once per fresh path. The sibling `.lock` file coordinates writers; leave it in place. Keep valuable state outside `build/` because `make clean` deletes that directory.
 
+### Keep the whole history
+
+`record` works like `observe` but appends to a log. `renew` starts a new epoch in the same log, for a new source or after a conflict. `status` and `ask` read a log at its head, or after any earlier entry with `--at`.
+
+```sh
+build/sg record build/example.sgl 111111000111
+build/sg record build/example.sgl 000000000111 000000000111
+build/sg renew build/example.sgl 111111000111 111111000111
+build/sg history build/example.sgl
+build/sg ask build/example.sgl 8              # 8 1, the second source is pin 3
+build/sg --at 1 ask build/example.sgl 8       # 8 0, the first was pin 0
+build/sg --backend scalar verify build/example.sgl
+```
+
+`verify` runs every entry again on the chosen executor. Save the printed `head` elsewhere and pass it back as `verify LOG HASH` to detect a log that was rolled back or rewritten. The [history format](RUNTIME.md#history) lists what the hashes do and do not establish. Delete nothing by hand: removing an entry breaks the chain. A log needs no `.lock` file.
+
 ## Call the C library
 
 Save this example as `build/client.c` after `make all`. It uses the in-memory session and deliberately submits a disagreement before the correcting round. The `sg_answer` codes differ from the printed bit values: `SG_NO` is 1 and `SG_YES` is 2.
@@ -106,12 +126,13 @@ cc -std=c11 -O3 -Iinclude build/client.c build/libsg.a -ldl -o build/client
 build/client
 ```
 
-The result is `0 1`. For durable sessions, call `sg_update` with the path and new rounds, then `sg_load` in a later process. Treat the session as read-only between API calls. Use `sg_probe` with a `sg_step[SG_PROBE_TICKS]` buffer and an `sg_stats` object to record the complete 22-tick reader. The returned `sg_answer` describes the question; the function return value describes execution success.
+The result is `0 1`. For durable sessions, call `sg_update` with the path and new rounds, then `sg_load` in a later process. To keep every observation use `sg_log_append` and `sg_log_load`; `sg_log_replay` recovers every tick of an entry. Treat the session as read-only between API calls. Use `sg_probe` with a `sg_step[SG_PROBE_TICKS]` buffer and an `sg_stats` object to record the complete 22-tick reader. The returned `sg_answer` describes the question; the function return value describes execution success.
 
 ### Failure handling
 
 * `SG_SEALED`: the session already has a terminal result. Preserve it. Use a new path for a different source.
 * `SG_CORRUPT`: the saved length, checksum, evidence or reconstructed field failed validation. Restore a known-good copy. `observe` refuses to replace a damaged file.
+* `SG_FOREIGN`: this build compiles a different circuit from the one recorded. Verify the chain without a runtime, or replay with the original build.
 * `SG_IO`: check the directory, file access and space. A session path must refer to a regular file. Updates require permission to create a sibling temporary file and lock.
 * `SG_UNAVAILABLE` or `SG_DEVICE_ERROR`: the requested executor could not run. There is no automatic fallback. A validated saved session can be opened using an explicit alternative backend.
 * `SG_COLLISION`, `SG_FROZEN`, `SG_PENDING` or `SG_MISMATCH`: discard the outputs. For custom clocks check the injection times, delayed destinations, protections and final drain. `SG_LIMIT` can also indicate an exhausted frame budget.

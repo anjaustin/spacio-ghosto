@@ -3,7 +3,7 @@ LEAN ?= lean
 CFLAGS ?= -O3
 FLAGS = -std=c11 -Wall -Wextra -Werror -Iinclude -Isrc $(CPPFLAGS) $(CFLAGS)
 LIBS = -ldl $(LDLIBS)
-MODULES = program cpu compiler reader session storage opencl aie learning devonn
+MODULES = program cpu compiler reader session storage sha256 history opencl aie learning devonn
 OBJECTS = $(addprefix $(BUILD)/,$(addsuffix .o,$(MODULES)))
 LIB = $(BUILD)/libsg.a
 SG = $(BUILD)/sg
@@ -39,8 +39,9 @@ $(SG): $(BUILD)/main.o $(LIB)
 $(BUILD)/%: tests/%.c $(LIB) tests/check.h
 	$(CC) $(FLAGS) $(LDFLAGS) $< $(LIB) $(LIBS) -o $@
 
-test: $(SG) $(BUILD)/test
+test: $(SG) $(BUILD)/test $(BUILD)/history
 	$(BUILD)/test $(SG)
+	$(BUILD)/history $(SG)
 
 replay: $(BUILD)/replay
 	$(BUILD)/replay
