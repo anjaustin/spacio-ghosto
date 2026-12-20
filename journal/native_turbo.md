@@ -4,7 +4,7 @@
 
 ## Checks
 
-`make check` runs [the demo](../src/main.c), [library replacement tests](../tests/system.c), [native tests](../tests/test.c), [history log tests](../tests/history.c), [simulated power cuts](../tests/crash.c), [command line tests](../tests/cli.c) and [capture readers](../tests/replay.c). `make sanitize` repeated all of them with AddressSanitizer and UndefinedBehaviorSanitizer. The [history log](#history-log), the [replacements for library functions](#standing-alone) and the [power cut and command line tests](#closing-the-test-gaps) were added and checked, in that order, after the other results on this page. A separate ThreadSanitizer build passed `test`. Clang static analysis emitted no findings. A build with `-U__aarch64__` exercised the scalar-only branch on the same machine. `otool -tvV` showed `shl.2d`, `ext.16b`, `eor.16b` in the routing code and `cmtst.16b` in the reader. The main executable linked to `libSystem`; OpenCL is loaded on request.
+`make check` runs [the demo](../src/main.c), [library replacement tests](../tests/system.c), [native tests](../tests/test.c), [wrong results](../tests/refuse.c), [history log tests](../tests/history.c), [simulated power cuts](../tests/crash.c), [command line tests](../tests/cli.c) and [capture readers](../tests/replay.c). `make sanitize` repeated all of them with AddressSanitizer and UndefinedBehaviorSanitizer. The [history log](#history-log), the [replacements for library functions](#standing-alone) the [power cut and command line tests](#closing-the-test-gaps) and the [tests of wrong results](#checks-that-had-never-fired) were added and checked, in that order, after the other results on this page. A separate ThreadSanitizer build passed `test`. Clang static analysis emitted no findings. A build with `-U__aarch64__` exercised the scalar-only branch on the same machine. `otool -tvV` showed `shl.2d`, `ext.16b`, `eor.16b` in the routing code and `cmtst.16b` in the reader. The main executable linked to `libSystem`; OpenCL is loaded on request.
 
 * The first native gate test failed: the late B launch used slot 5, which restored the word. Slot 4 reproduced `43, 283, 139, 187, 43` with outputs `0, 1, 1, 0`. The clean teaching demo deferred `224, 128, 0, 0` of the 256 requests after successive lessons.
 * Every raw 12-bit history was tested in each placement, with a separate truth table for triplet majorities. The native reference pushes future events and the NEON implementation pulls past occupancy. Every active, switch and pending word agreed in 6,590,464 steps across the single-bank, three-bank and continuation comparisons. A separate 616-step AIE model comparison brought the host suite total to 6,591,080.
@@ -97,7 +97,7 @@ Two measurements changed the code. The first memory functions were up to 1.8 tim
 
 An audit of commit `6fdf40b` planted 25 faults in the command line, file formats, flushes and device transport, and ran only `make check`. It caught 3. The hosts below are those of the previous section.
 
-**New tests.** [One](../tests/cli.c) runs `sg` 185 times and compares output, messages, exit codes and files for every command and option. [The other](../tests/crash.c) compiles the state file and log code against a simulated disk. At each disk operation it cuts the power, tears a write or makes the operation fail, then reads every combination of flushed and unflushed names and contents that could remain: 1,900 disks for the state file and 8,600 for the log. Each was readable, and no acknowledged entry was missing. The bytes of all three file formats are now fixed by digests of files that earlier builds also wrote. `make check` now catches all 110 faults planted so far, those of the audit and of the previous section among them. It executes 91.1% of the lines in `src/`, before 85.4%. Of the 184 lines left, 136 belong to the OpenCL executor, which `make gpu` runs, and 30 to the batch reader.
+**New tests.** [One](../tests/cli.c) runs `sg` 185 times and compares output, messages, exit codes and files for every command and option. [The other](../tests/crash.c) compiles the state file and log code against a simulated disk. At each disk operation it cuts the power, tears a write or makes the operation fail, then reads every combination of flushed and unflushed names and contents that could remain: 1,900 disks for the state file and 8,600 for the log. Each was readable, and no acknowledged entry was missing. The bytes of all three file formats are now fixed by digests of files that earlier builds also wrote. `make check` now catches all 110 faults planted so far, those of the audit and of the previous section among them. At that point it executed 91.1% of the lines in `src/`, before 85.4%. Of the 184 lines left, 157 were GPU code that `make gpu` runs, five were GPU statistics printed by `sg --backend opencl`, and 22 were run by neither.
 
 **Two defects found.** Both are older than these tests.
 
@@ -113,6 +113,23 @@ A separate program without any code from this repository showed the same: 55 of 
 `make check` and `make sanitize` passed on macOS and Linux, `make test` as x86_64 on macOS, `make standalone-check` on Linux for ARM64 and x86-64, and `make gpu` on the M4.
 
 **Not covered.** The simulated disk keeps or loses what was not flushed. It does not model a file system that lengthens a file before its data arrives, which could leave zeros as the last, unacknowledged entry. With zeros put there, `verify` and the next append refused the log; removing those 136 bytes by hand restored it. No real power cut was made.
+
+## Checks that had never fired
+
+An executed line is not a tested one. After commit `baaa2ad`, 284 comparisons that refuse something or handle a failure had never gone the other way in `make check` or `make gpu`. Switched off all at once, both still passed. Of these, 32 refuse a wrong result and 24 refuse invalid contents of a saved file. Those 56 now fire in `make check`. Each was then switched off alone:
+
+| Switched off alone | Checks | Noticed by `make check` |
+|---|---:|---:|
+| Wrong result of an executor | 32 | 32 |
+| Invalid contents of a state file or log | 24 | 19 |
+
+The other five are in the log decoder and have another check behind them that refuses the same entry. One of them, the limit of three rounds, also prevents a write beyond the end of an array; the sanitizers report that write when it is removed.
+
+[The new test](../tests/refuse.c) runs each circuit correctly and then changes one bit of the trace. For all 709,632 bits of a three-round recovery, acceptance refused 3,464 and the independent check of the field 372 more. The session was right in every other case. An instrumented read was refused or right for each of 25,344 bits. Of 17,496 replies of an AIE device for one site, 76 were accepted, all of them right. A simulated GPU driver returned good and bad lanes in every combination. [Log entries](../tests/history.c) with valid hashes broke one rule each. [Reads](../tests/crash.c) of state files, logs and witnesses failed, or returned one wrong bit: 25,024 of these never gave a wrong answer.
+
+A lesson of the separate [teaching interface](../RUNTIME.md#learning-and-authorization) checks its taps and exclusions, not every switch. A program outside this repository left one switch wrong after one lesson and taught the others correctly, in 49,152 cases. The error was refused at once in 2,048, by a later lesson in 28,304, and changed no answer in the other 18,800.
+
+`make check` now executes 95.4% of the lines, 99.2% together with the GPU runs. Decisions are covered less: 79.8% and 83.3%. Most of what remains is bad arguments from a library caller and failures of the system or GPU driver. `make check` and `make sanitize` passed on macOS and Linux, `make test` as x86_64 on macOS and `make standalone-check` on Linux, and all 110 planted faults were still caught.
 
 ## Hardware and replay boundaries
 

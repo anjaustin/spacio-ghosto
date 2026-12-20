@@ -220,6 +220,7 @@ static void recovery(sg_runtime *rt) {
     }
 }
 
+static void faults(sg_runtime *rt);
 static sg_error bad_tensor(void *user, const uint8_t *packet, uint8_t *out) {
     (void)user; (void)packet;
     memset(out, 0, SG_TENSOR);
@@ -265,6 +266,7 @@ static void model(const char *exe) {
     sg_answer result;
     OK(sg_probe(rt, &b, 0xaa, &result, probe, &m));
     CHECK(m.visits == 33 && result == SG_NO);
+    faults(rt);
     sg_close(rt);
     OK(sg_open(&rt, SG_AIE_DEVICE));
     sg_start(&b, SG_LOW_FIRST);
@@ -356,7 +358,8 @@ static void faults(sg_runtime *rt) {
     for (unsigned i = 0; i < 2; ++i)
         for (unsigned j = 0; j < 3; ++j) s.field.w[(SG_FINAL+5*i+j)/64] ^= bit(SG_FINAL+5*i+j);
     CHECK(sg_validate(&s) == SG_CORRUPT);
-    puts("faults: ports, bounds, collision, drain, repeated write, freeze, invalid raw, field mutations");
+    printf("faults on %s: ports, bounds, collision, drain, repeated write, freeze, invalid raw, "
+           "field mutations\n", sg_backend_name(rt->backend));
 }
 
 static pid_t start(const char *exe, const char *mode, const char *path, const char *arg,
@@ -430,6 +433,7 @@ int main(int argc, char **argv) {
     OK(sg_open(&scalar, SG_SCALAR));
     OK(sg_open(&host, gpu ? SG_OPENCL : HOST));
     for (unsigned i = 0; i < 256; ++i) questions[i] = i;
+    faults(scalar);
     faults(host);
     readers(host);
     clean(host);

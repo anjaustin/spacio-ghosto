@@ -63,7 +63,7 @@ Matching final states alone cannot establish that a record stayed frozen. Logica
 ## Verification
 
 ```sh
-make test       # own library functions, exhaustive native tests, history log, power cuts, every command
+make test       # own library functions, exhaustive native tests, wrong results, history log, power cuts, every command
 make replay     # Moto CPU preflights, PowerVR traces and paired AIE tensors
 make check      # demo, test and replay
 make sanitize   # repeat check with address and undefined-behavior sanitizers

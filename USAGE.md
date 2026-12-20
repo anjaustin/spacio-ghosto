@@ -8,7 +8,7 @@ The host build uses Clang or GCC, Make, `ar` and the system headers. The source 
 
 | Command | Dependencies and scope |
 |---|---|
-| `make test` | [The functions that replace the C library](tests/system.c), compared with the one on this host, then native tests, [history log tests](tests/history.c), [a power cut or failure at every disk operation](tests/crash.c), [every command, option and exit code](tests/cli.c) and C peers, intact and faulty, for the AIE stream protocol. No hardware client runs. |
+| `make test` | [The functions that replace the C library](tests/system.c), compared with the one on this host, then native tests, [wrong results, each of which must be refused](tests/refuse.c), [history log tests](tests/history.c), [a power cut or failure at every disk operation](tests/crash.c), [every command, option and exit code](tests/cli.c) and C peers, intact and faulty, for the AIE stream protocol. No hardware client runs. |
 | `make check` | Demo, tests and archived replay. The captures are read by [a decoder in this repository](tests/xz.h). Run from the directory containing `research/`. |
 | `make gpu` | A GPU with a usable OpenCL driver and OpenCL C 1.2 compiler. Runs local dispatches. |
 | `make sanitize` | A compiler and runtimes supporting AddressSanitizer and UndefinedBehaviorSanitizer. |

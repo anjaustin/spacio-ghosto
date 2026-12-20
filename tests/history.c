@@ -272,6 +272,103 @@ static void tamper(void) {
            "anchored rollback and rewrite\n", 8*n*E);
 }
 
+/* An entry as an attacker would write it: the decision that follows from the
+ * rounds, under any counts, epoch and order. `rehash` then completes it. */
+static void compose(uint8_t *log, unsigned at, unsigned epoch, unsigned rounds, unsigned count) {
+    sg_session s;
+    sg_start(&s, SG_LOW_FIRST);
+    s.rounds = rounds;
+    for (unsigned j = 0; j < rounds; ++j) s.raw[j] = code(8);
+    OK(sg_rebuild(&s));
+    uint8_t *e = memset(log+at*E, 0, E);
+    memcpy(e, "SGL1", 4);
+    e[4] = s.order;
+    e[5] = rounds;
+    e[6] = count;
+    e[7] = s.status;
+    e[8] = s.candidates;
+    memcpy(e+9, s.reports, 3);
+    for (unsigned j = 0; j < count; ++j) { e[14+2*j] = 0; e[15+2*j] = 14; } /* 0, 0, 0, 7 */
+    e[20] = epoch;
+    e[24] = at;
+}
+
+/* Entries that break one rule each and are consistent in everything else. */
+static void forgeries(void) {
+    static uint8_t log[MOST*E], bad[MOST*E];
+    sg_log_info info;
+    sg_entry e;
+    /* Hold after one round, then ready after two; a whole epoch; the start of one. */
+    compose(log, 0, 0, 1, 1);
+    compose(log, 1, 0, 2, 1);
+    compose(log, 2, 1, 3, 3);
+    compose(log, 3, 2, 1, 1);
+    rehash(log, 0, 4);
+    store(other, log, 4*E);
+    OK(sg_log_adopt(&there, &info));
+    OK(sg_log_verify(NULL, &there, NULL, NULL, NULL, &info));
+    CHECK(info.entries == 4 && info.epochs == 3);
+    static const struct { uint8_t entry, at, value; } rule[] = {
+        {1, 0, 's'}, {1, 1, 's'}, {1, 2, 's'}, {1, 3, '2'}, /* the four letters */
+        {1, 12, 5}, {3, 12, 255},  /* no such executor */
+        {3, 4, 2}, {1, 4, 1},      /* no such order; another one within an epoch */
+        {3, 6, 0}, {2, 6, 4},      /* no rounds, too many */
+        {3, 15, 16+14}, {3, 16, 1}, {3, 19, 128} /* evidence beyond the rounds */
+    };
+    for (unsigned k = 0; k < sizeof rule/sizeof *rule; ++k) {
+        memcpy(bad, log, 4*E);
+        bad[rule[k].entry*E+rule[k].at] = rule[k].value;
+        rehash(bad, rule[k].entry, 4);
+        store(other, bad, 4*E);
+        CHECK(sg_log_verify(NULL, &there, NULL, NULL, NULL, &info) == SG_CORRUPT);
+        CHECK(info.entries == rule[k].entry);
+    }
+    for (unsigned k = 0; k < 5; ++k) {
+        memcpy(bad, log, 4*E);
+        unsigned at = 3;
+        if (k == 0) compose(bad, 3, 2, 0, 0);           /* an entry without any round */
+        if (k == 1) compose(bad, at = 2, 0, 3, 1);      /* a third report after the decision */
+        if (k == 2) compose(bad, at = 0, 0, 2, 1);      /* a history without a beginning */
+        if (k == 3) { compose(bad, at = 2, 1, 3, 3); bad[2*E+5] = bad[2*E+6] = 4; }
+        if (k == 4) {                                   /* two reports on hold, then two more */
+            sg_session s = {.rounds = 2, .raw = {code(11), code(8)}};
+            OK(sg_rebuild(&s));
+            CHECK(s.status == SG_HOLD);
+            compose(bad, 2, 1, 2, 2);
+            memcpy(bad+2*E+9, s.reports, 3);
+            bad[2*E+7] = s.status;
+            bad[2*E+8] = s.candidates;
+            bad[2*E+14] = 63;
+            compose(bad, 3, 1, 2, 2);
+            bad[3*E+5] = 4;
+        }
+        rehash(bad, at < 2 ? at : 2, 4);
+        store(other, bad, 4*E);
+        CHECK(sg_log_verify(NULL, &there, NULL, NULL, NULL, &info) == SG_CORRUPT && info.entries == at);
+    }
+    /* An epoch has no more than three entries, so its first is always near. */
+    for (unsigned i = 0; i < 6; ++i) compose(bad, i, 0, i ? 2 : 1, 1);
+    rehash(bad, 0, 6);
+    store(other, bad, 6*E);
+    for (unsigned i = 4; i < 6; ++i) CHECK(sg_log_load(&there, i, &e) == SG_CORRUPT);
+    /* Damage after the entry that is read: the head no longer vouches for it. */
+    store(other, log, 4*E);
+    OK(sg_log_load(&there, 0, &e));
+    for (unsigned i = E; i < 4*E; ++i) {
+        memcpy(bad, log, 4*E);
+        bad[i] ^= 1;
+        store(other, bad, 4*E);
+        CHECK(sg_log_load(&there, 0, &e) == SG_CORRUPT);
+    }
+    /* Something that is not a file in the place of the witness. */
+    store(other, log, 4*E);
+    CHECK(!unlink(lent) && !mkdir(lent, 0700));
+    CHECK(sg_log_verify(NULL, &there, NULL, NULL, NULL, &info) == SG_CORRUPT && info.entries == 4);
+    CHECK(!rmdir(lent) && !unlink(other));
+    printf("forgeries: %u entries with valid hashes that break one rule, damage after the one read\n",
+           (unsigned)(sizeof rule/sizeof *rule)+7);
+}
+
 static void refusals(void) {
     static uint8_t log[MOST*E], now[MOST*E];
     unsigned n = sample(log);
@@ -483,6 +580,7 @@ int main(int argc, char **argv) {
     pinned();
     reconstruct();
     tamper();
+    forgeries();
     refusals();
     witnessing();
     processes(argv[1]);

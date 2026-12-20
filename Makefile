@@ -71,9 +71,10 @@ standalone-check: standalone $(BUILD)/history $(BUILD)/cli
 $(BUILD)/%: tests/%.c $(LIB) tests/check.h tests/xz.h $(wildcard src/*.c) $(FLAGS_FILE)
 	$(CC) $(FLAGS) $(LDFLAGS) $< $(LIB) $(LIBS) -o $@
 
-test: $(SG) $(BUILD)/system $(BUILD)/test $(BUILD)/history $(BUILD)/crash $(BUILD)/cli
+test: $(SG) $(BUILD)/system $(BUILD)/test $(BUILD)/refuse $(BUILD)/history $(BUILD)/crash $(BUILD)/cli
 	$(BUILD)/system
 	$(BUILD)/test $(SG)
+	$(BUILD)/refuse
 	$(BUILD)/history $(SG)
 	$(BUILD)/crash
 	$(BUILD)/cli $(SG)

@@ -151,7 +151,27 @@ static int disk_unlink(const char *path) {
     return unlink(path);
 }
 
+/* A read can fail too, or return one wrong bit. Number `blind` does, 0 for
+ * none: with `lie` negative it fails, otherwise that bit is changed. */
+static unsigned reads, blind;
+static int lie;
+static size_t seen; /* bytes returned by that read */
+static ssize_t altered(void *p, ssize_t n) {
+    if (++reads != blind) return n;
+    if (lie < 0) {
+        errno = EIO;
+        return -1;
+    }
+    seen = n > 0 ? (size_t)n : 0;
+    if ((size_t)lie < 8*seen) ((uint8_t *)p)[lie/8] ^= (uint8_t)(1u << lie%8);
+    return n;
+}
+static ssize_t disk_pread(int fd, void *p, size_t n, off_t at) { return altered(p, pread(fd, p, n, at)); }
+static ssize_t disk_read(int fd, void *p, size_t n) { return altered(p, read(fd, p, n)); }
+
 #define open(...) disk_open(__VA_ARGS__)
+#define read(fd, p, n) disk_read(fd, p, n)
+#define pread(fd, p, n, at) disk_pread(fd, p, n, at)
 #define close(fd) disk_close(fd)
 #define write(fd, p, n) disk_write(fd, p, n)
 #define pwrite(fd, p, n, at) disk_pwrite(fd, p, n, at)
@@ -169,6 +189,8 @@ static int disk_unlink(const char *path) {
 #undef load
 #include "../src/history.c"
 #undef open
+#undef read
+#undef pread
 #undef close
 #undef write
 #undef pwrite
@@ -381,6 +403,64 @@ static void check_adopt(bool reported, bool names_lost) {
     OK(add());
 }
 
+/* Run with each read failing in turn, then with each bit of each read wrong.
+ * A failure is reported as one. A wrong bit may pass unnoticed only where it
+ * changes nothing that is returned, which `act` itself checks. */
+static unsigned failed, lies;
+static void misread(sg_error (*act)(void), bool writes) {
+    for (blind = 1; ; ++blind) {
+        lie = -1;
+        reads = 0;
+        sg_error rc = act();
+        if (reads < blind) {
+            OK(rc);
+            break;
+        }
+        CHECK(rc == SG_IO);
+        ++failed;
+        seen = 1;
+        for (lie = 0; !writes && (size_t)lie < 8*seen; ++lie) {
+            reads = 0;
+            rc = act();
+            CHECK(!rc || rc == SG_CORRUPT || rc == SG_WITNESS);
+            /* The head as read is compared with the entries, not only with
+             * the witness. Nothing else is read in 32 bytes. */
+            if (seen == 32) CHECK(rc == SG_CORRUPT);
+            lies += seen > 0;
+        }
+    }
+    blind = 0;
+}
+static sg_error read_state(void) {
+    sg_session s;
+    sg_error rc = sg_load(path, &s);
+    CHECK(rc || same(&s, &new));
+    CHECK(lie < 0 || blind != reads || rc);
+    return rc;
+}
+static sg_entry known[4];
+static unsigned position;
+static sg_error read_log(void) {
+    sg_entry e;
+    sg_error rc = sg_log_load(&here, position, &e);
+    const sg_entry *k = known+position;
+    CHECK(rc || (same(&e.state, &k->state) && !memcmp(&e.hash, &k->hash, 32) && e.seq == k->seq &&
+                 e.epoch == k->epoch && e.time_ns == k->time_ns && e.count == k->count &&
+                 !memcmp(&e.circuit, &k->circuit, 32) && !memcmp(&e.trace, &k->trace, 32)));
+    return rc;
+}
+static sg_error read_all(void) {
+    sg_log_info info;
+    sg_error rc = sg_log_verify(NULL, &here, NULL, NULL, NULL, &info);
+    CHECK(rc || (info.entries == had && info.witnessed && !info.torn && !memcmp(&info.head, heads+had-1, 32)));
+    return rc;
+}
+static sg_error append_blind(void) {
+    sg_error rc = add();
+    CHECK(!rc || log_unchanged());
+    return rc;
+}
+
 int main(int argc, char **argv) {
     CHECK(argc == 1);
     CHECK(snprintf(dir, sizeof dir, "%s.crash.XXXXXX", argv[0]) < (int)sizeof dir && mkdtemp(dir));
@@ -390,6 +470,11 @@ int main(int argc, char **argv) {
     NAME(disk.name[0].path, "%s", path);
     unsigned steps_taken = 0;
     for (had = 0; had < 3; ++had) steps_taken = sweep(prepare_state, update, check_state, state_unchanged);
+    had = 2;
+    prepare_state();
+    OK(update());
+    misread(read_state, false);
+    CHECK(failed == 1 && lies == 8*SIZE);
     remove_all();
     CHECK(!unlink(guard));
     printf("state file: %u disks left by faults at each of up to %u operations, all readable\n",
@@ -415,6 +500,20 @@ int main(int argc, char **argv) {
         remove_all();
     }
     CHECK(!rmdir(apart));
+    NAME(disk.name[1].path, "%s.head", path);
+    here.witness = NULL;
+    failed = lies = 0;
+    had = 3;
+    prepare_log();
+    for (position = 0; position < had; ++position) OK(sg_log_load(&here, position, known+position));
+    for (position = 0; position < had; ++position) misread(read_log, false);
+    misread(read_all, false);
+    misread(append_blind, true);
+    CHECK(!unlink(disk.name[1].path));
+    misread(adopt, true);
+    remove_all();
+    printf("reads: %u that failed were reported, %u with a wrong bit never gave a wrong answer\n",
+           failed, lies);
     printf("log: %u disks left by faults at each of up to %u operations, none lost an acknowledged entry\n",
            cases, steps_taken);
     sg_close(rt);
