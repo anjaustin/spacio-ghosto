@@ -16,6 +16,20 @@ extern char **environ;
 
 enum { BODY = 1717200, HEADER = 256*1024 };
 
+static void close_pair(const int fd[2]) {
+    close(fd[0]);
+    close(fd[1]);
+}
+
+/* Clear of the standard streams, and not inherited. */
+static bool private_pair(int fd[2]) {
+    if (socketpair(AF_UNIX, SOCK_STREAM, 0, fd)) return false;
+    if (fd[0] > 2 && fd[1] > 2 &&
+        !fcntl(fd[0], F_SETFD, FD_CLOEXEC) && !fcntl(fd[1], F_SETFD, FD_CLOEXEC)) return true;
+    close_pair(fd);
+    return false;
+}
+
 static bool send_all(int fd, const uint8_t *data, size_t n) {
     while (n) {
         ssize_t sent = send(fd, data, n, MSG_NOSIGNAL);
@@ -75,25 +89,30 @@ sg_error sg_devonn_submit(void *user, const uint8_t packet[SG_PACKET],
     char id[33];
     sg_format(id, sizeof id, "%016" PRIx64 "%08x%08x",
              (uint64_t)now.tv_sec*1000000000+now.tv_nsec, (unsigned)getpid(), remaining);
-    int pair[2];
-    if (socketpair(AF_UNIX, SOCK_STREAM, 0, pair)) return SG_IO;
-    sg_error rc = SG_IO;
-    if (pair[0] <= 2 || pair[1] <= 2 ||
-        fcntl(pair[0], F_SETFD, FD_CLOEXEC) || fcntl(pair[1], F_SETFD, FD_CLOEXEC)) goto fail;
+    /* The client waits for the end of its input. On macOS a reader sometimes
+     * misses shutdown() on a shared socket, so its input has one of its own,
+     * which is closed. */
+    int in[2], out[2];
+    if (!private_pair(in)) return SG_IO;
+    if (!private_pair(out)) {
+        close_pair(in);
+        return SG_IO;
+    }
     posix_spawn_file_actions_t actions;
     if (posix_spawn_file_actions_init(&actions)) goto fail;
     pid_t pid;
     char *const args[] = {(char *)d->client, "network", NULL};
-    int failed = posix_spawn_file_actions_adddup2(&actions, pair[1], STDIN_FILENO) ||
-                 posix_spawn_file_actions_adddup2(&actions, pair[1], STDOUT_FILENO) ||
+    int failed = posix_spawn_file_actions_adddup2(&actions, in[1], STDIN_FILENO) ||
+                 posix_spawn_file_actions_adddup2(&actions, out[1], STDOUT_FILENO) ||
                  posix_spawn(&pid, d->client, &actions, NULL, args, environ);
     posix_spawn_file_actions_destroy(&actions);
     if (failed) goto fail;
-    close(pair[1]);
-    bool sent = send_all(pair[0], (const uint8_t *)id, 32) && send_all(pair[0], packet, SG_PACKET);
-    shutdown(pair[0], SHUT_WR);
-    bool ok = sent && receive(pair[0], id, tensor);
-    close(pair[0]);
+    close(in[1]);
+    close(out[1]);
+    bool sent = send_all(in[0], (const uint8_t *)id, 32) && send_all(in[0], packet, SG_PACKET);
+    close(in[0]);
+    bool ok = sent && receive(out[0], id, tensor);
+    close(out[0]);
     int status;
     pid_t waited;
     do { waited = waitpid(pid, &status, 0); } while (waited < 0 && errno == EINTR);
@@ -101,7 +120,7 @@ sg_error sg_devonn_submit(void *user, const uint8_t packet[SG_PACKET],
     d->frames_left = remaining;
     return SG_OK;
 fail:
-    close(pair[0]);
-    close(pair[1]);
-    return rc;
+    close_pair(in);
+    close_pair(out);
+    return SG_IO;
 }

@@ -82,7 +82,7 @@ Use `sg_probe` for a 22-tick instrumented query on any executor, including NEON.
 
 `SGS1` is 76 bytes: magic, four bytes for order/round count/status/logical candidates, twelve packed triplets, three physical reports, one reserved zero, six little-endian 64-bit switch words and a little-endian CRC-32. The loader rejects a length, version, checksum, evidence or field mismatch. It validates without executing previous lessons. CRC detects accidental changes; it provides no authentication or rollback protection.
 
-Writers use a sibling `.lock` file, a private temporary file in the same directory, `fsync` on its contents, then `rename`. Readers see a complete old or new file. Use a trusted local directory with cooperating writers. The implementation makes no power-loss durability guarantee for the parent directory. Keep persistent sessions outside `build/` when running `make clean`.
+Writers use a sibling `.lock` file, a private temporary file in the same directory, `fsync` on its contents, then `rename`. Readers see a complete old or new file. Use a trusted local directory with cooperating writers. The implementation makes no power-loss durability guarantee for the parent directory. Keep persistent sessions outside the build directory, which `make clean` removes.
 
 See the [verification record](journal/native_turbo.md) for coverage, measurements and reproduction commands.
 
@@ -97,7 +97,7 @@ See the [verification record](journal/native_turbo.md) for coverage, measurement
 | Stack protection, error number | Supplied by the system and the compiler |
 | `--backend opencl` only | `dlopen` `dlsym` `dlclose`, then the GPU driver |
 
-The AIE device transport, which is in the library but not in `sg`, also starts a process and talks to it over a socket.
+The AIE device transport, which is in the library but not in `sg`, also starts a process and talks to it over a pair of sockets, one for each direction.
 
 macOS refuses to start a program that does not load `libSystem`, and only that library is a stable way into its kernel. `sg` therefore loads it and uses nothing else from it. Linux has a stable kernel interface. There `make standalone` adds [its own entry point and calls](src/linux.c) and links nothing: the file runs where no C library is installed. It loads at a fixed address, unlike the normal build. A GPU driver needs the C library it was built with, so `--backend opencl` reports `backend unavailable`.
 
@@ -130,7 +130,7 @@ A hash chain cannot show that its own end is missing. Every log therefore has a 
 2. It appends the entry and flushes the log.
 3. It marks the intended head as current, then reports success.
 
-Every read requires an exact match. A shortened, extended, edited or replaced log is refused with the error `SG_WITNESS` or `SG_CORRUPT`, and so is a log whose witness is missing. Only between steps 1 and 3 may the log hold either named head, with or without a fragment of the new entry. Those are the states an interruption can leave; neither entry nor fragment was acknowledged, and the next append proceeds from there. Records alternate between two checksummed slots, so a torn witness write leaves the previous one usable.
+Every read requires an exact match. A shortened, extended, edited or replaced log is refused with the error `SG_WITNESS` or `SG_CORRUPT`, and so is a log whose witness is missing. Only between steps 1 and 3 may the log hold either named head, with or without a fragment of the new entry. Those are the states an interruption can leave; neither entry nor fragment was acknowledged, and the next append proceeds from there. Records alternate between two checksummed slots, so a torn witness write leaves the previous one usable. A witness whose very first record was never completed counts as none.
 
 **The location of the witness decides what it proves.** The default is `LOG.head` beside the log. That exposes accidents, partial restores and changes to either file alone. Someone who can write both can replace both with a consistent pair. Set the environment variable `SG_WITNESS` to a directory they cannot write, such as another account, a mounted share or removable storage, and the same commands keep every witness there. Only the CLI reads that variable; the library takes the location in `sg_log.witness`. Logs sharing that directory need distinct names. A missing directory is an error; nothing falls back to the default. `adopt` creates a witness for a log that has none, as it then stands. It never replaces one.
 
@@ -143,7 +143,7 @@ What this does not establish:
 * **Time.** The clock field is whatever the local clock claimed. Entry numbers give the order. `verify` counts backward steps.
 * **Physical execution.** A trace digest can be computed by any executor. It detects disagreement, not whether a particular device ran.
 
-A writer holds `flock` on the log throughout. Flushes use `F_FULLFSYNC` on Darwin and `fsync` elsewhere; creating either file also syncs its directory. Unrecognized content in either file is refused and left untouched. If a writer dies before replying, its entry may still have landed: read the head before submitting the same evidence again. The [verification record](journal/native_turbo.md#history-log) lists the mutations, interruptions and timings that were tested.
+A writer holds `flock` on the log throughout. Flushes use `F_FULLFSYNC` on Darwin and `fsync` elsewhere; creating either file also syncs its directory. Unrecognized content in either file is refused and left untouched. If a writer dies before replying, its entry may still have landed: read the head before submitting the same evidence again. The [verification record](journal/native_turbo.md#history-log) lists the mutations, interruptions, [simulated power cuts](journal/native_turbo.md#closing-the-test-gaps) and timings that were tested.
 
 ## Attribution
 

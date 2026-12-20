@@ -4,17 +4,17 @@ Run `make all` from the project root or an extracted native source kit. The outp
 
 ## Build and verify
 
-The host build uses Clang or GCC, Make, `ar` and the system headers. The source is C99 with their builtins; the default flags select C11, which measured 2% faster. No package has to be installed. `make` builds and runs the demo. An ARM64 build selects NEON by default. Change `BUILD` when switching compiler or flags, for example `make BUILD=build/debug CFLAGS='-O0 -g' all`.
+The host build uses Clang or GCC, Make, `ar` and the system headers. The source is C99 with their builtins; the default flags select C11, which measured 2% faster. No package has to be installed. `make` builds and runs the demo. An ARM64 build selects NEON by default. A change of compiler or flags rebuilds everything. To keep both builds, name another directory, for example `make BUILD=build/debug CFLAGS='-O0 -g' all`. `make clean` removes the directory `BUILD` names, `build` by default, and refuses one that `make` did not create.
 
 | Command | Dependencies and scope |
 |---|---|
-| `make test` | [The functions that replace the C library](tests/system.c), compared with the one on this host, then native tests, [history log tests](tests/history.c) and a C peer for the AIE stream protocol. No hardware client runs. |
+| `make test` | [The functions that replace the C library](tests/system.c), compared with the one on this host, then native tests, [history log tests](tests/history.c), [a power cut or failure at every disk operation](tests/crash.c), [every command, option and exit code](tests/cli.c) and C peers, intact and faulty, for the AIE stream protocol. No hardware client runs. |
 | `make check` | Demo, tests and archived replay. The captures are read by [a decoder in this repository](tests/xz.h). Run from the directory containing `research/`. |
 | `make gpu` | A GPU with a usable OpenCL driver and OpenCL C 1.2 compiler. Runs local dispatches. |
 | `make sanitize` | A compiler and runtimes supporting AddressSanitizer and UndefinedBehaviorSanitizer. |
 | `make bench` | ARM64 NEON. Prints paired monotonic-clock observations; `make -s bench` suppresses build command lines. |
 | `make proofs` | Lean 4.23.0 with `Std`. Set `LEAN` to the executable path if needed. |
-| `make standalone` | Linux on ARM64 or x86-64. Produces `build/sg-standalone`, a static file that links no library. It has every command and executor except OpenCL. Cross-compile with `CC=x86_64-linux-gnu-gcc`. |
+| `make standalone` | Linux on ARM64 or x86-64. Produces `build/sg-standalone`, a static file that links no library. It has every command and executor except OpenCL. Cross-compile with `CC=x86_64-linux-gnu-gcc`. `make standalone-check` also runs the history and command tests with it. |
 | `make android` | Android NDK. Set `ANDROID_CC` to `aarch64-linux-android34-clang`. Produces `build/sg-android` and `build/devonn` without deployment. |
 | `make dist` | `tar` with gzip support. Produces `build/spacio-ghosto-native.tar.gz`. Extract it into a fresh directory and run `make check` inside `spacio-ghosto-native/`. |
 

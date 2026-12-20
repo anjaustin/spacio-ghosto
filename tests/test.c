@@ -2,6 +2,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include "check.h"
 #include <fcntl.h>
+#include <signal.h>
 #include <spawn.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
@@ -228,16 +229,23 @@ static sg_error bad_tensor(void *user, const uint8_t *packet, uint8_t *out) {
 /* This executable also acts as a local, device-free peer for the real
  * one-frame stream protocol. The model computes the reply from stdin. */
 static int peer(void) {
-    static uint8_t packet[SG_PACKET], body[1717200];
+    static uint8_t packet[SG_PACKET], body[1717201];
+    const char *set = getenv("SG_PEER_FAULT");
+    unsigned fault = set ? (unsigned)atoi(set) : 0;
     char id[33] = {0};
     CHECK(fread(id, 1, 32, stdin) == 32 && strspn(id, "0123456789abcdef") == 32);
     CHECK(fread(packet, 1, SG_PACKET, stdin) == SG_PACKET && fgetc(stdin) == EOF);
-    OK(sg_aie_model(NULL, packet, body+sizeof(body)-SG_TENSOR));
-    printf("{\"target_build\":\"motorola/devonn_g_sys/devonn:14/U1TO34.1-157-5/"
+    OK(sg_aie_model(NULL, packet, body+sizeof(body)-1-SG_TENSOR));
+    if (fault == 1) id[31] = id[31] == '0' ? '1' : '0';
+    printf("{\"target_build\":\"motorola/devonn_g_sys/devonn:14/U1TO34.1-157-%s/"
            "2804ae-5eee1:user/release-keys\",\"request_id\":\"%s\","
-           "\"wait\":1,\"dequeued\":1,\"buffers_matched\":true,\"released\":true,\"total\":0}\n", id);
-    CHECK(fwrite(body, 1, sizeof body, stdout) == sizeof body);
-    return 0;
+           "\"wait\":%d,\"dequeued\":%d,\"buffers_matched\":%s,\"released\":%s,\"total\":0}\n",
+           fault == 2 ? "6" : "5", id, fault != 3, fault != 4, fault == 5 ? "false" : "true",
+           fault == 6 ? "false" : "true");
+    size_t n = sizeof body-1-(fault == 7)+(fault == 8);
+    CHECK(fwrite(body, 1, n, stdout) == n && !fflush(stdout));
+    if (fault == 9) kill(getpid(), SIGKILL);
+    return fault == 10 ? 3 : 0;
 }
 
 static void model(const char *exe) {
@@ -273,9 +281,26 @@ static void model(const char *exe) {
     OK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, &m));
     CHECK(!client.frames_left && m.frames == 1 && tr[1].bits.w[0] == 3);
     CHECK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, NULL) == SG_LIMIT);
+    /* One confirmed frame leaves the rest of the budget. Any doubt about a
+     * frame, however complete the reply looks, closes it. */
+    client.frames_left = 3;
+    OK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, NULL));
+    CHECK(client.frames_left == 2);
+    for (unsigned fault = 1; fault <= 10; ++fault) {
+        char number[4];
+        snprintf(number, sizeof number, "%u", fault);
+        CHECK(!setenv("SG_PEER_FAULT", number, 1));
+        client.frames_left = 3;
+        CHECK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, NULL) == SG_DEVICE_ERROR && !client.frames_left);
+        CHECK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, NULL) == SG_LIMIT);
+    }
+    CHECK(!unsetenv("SG_PEER_FAULT"));
+    client = (sg_devonn){"/nonexistent", 3};
+    CHECK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, NULL) == SG_IO && !client.frames_left);
     sg_program_free(p);
     sg_close(rt);
     puts("AIE model: 463 frames, 616 complete steps, 256 corrected answers; bad transport rejected");
+    puts("AIE transport: one-frame exchange; 10 faulty clients and a missing one close the budget");
 }
 
 static void faults(sg_runtime *rt) {
@@ -358,11 +383,18 @@ static void storage(const char *exe) {
     snprintf(path, sizeof path, "%s/state", dir);
     snprintf(lock, sizeof lock, "%s.lock", path);
     snprintf(out, sizeof out, "%s/answers", dir);
+    sg_session s, before;
+    sg_round fixed[] = {code(11), code(8), code(8)};
+    fixed[0].samples[1] ^= 2;
+    OK(sg_update(host, path, SG_HIGH_FIRST, fixed, 2, &s, NULL));
+    fixed_file(path, "a8d9b77c6824a15fb1690d60153493950342f0cb02e41960fd7a2b2aaa165288");
+    OK(sg_update(host, path, SG_HIGH_FIRST, fixed+2, 1, &s, NULL));
+    fixed_file(path, "c04ae89fc88801eeb5f054e66bf3841c5ea65eada31460ec9573d2118da58a42");
+    CHECK(!unlink(path));
     /* Both orders of these concurrent writers leave exactly two reports. */
     pid_t a = start(exe, "observe", path, "111111000111", "/dev/null");
     pid_t b = start(exe, "observe", path, "000000000111", "/dev/null");
     finish(a); finish(b);
-    sg_session s, before;
     OK(sg_load(path, &s));
     CHECK(s.rounds == 2 && s.status == SG_HOLD && s.candidates == 9);
     before = s;

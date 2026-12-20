@@ -63,7 +63,7 @@ Matching final states alone cannot establish that a record stayed frozen. Logica
 ## Verification
 
 ```sh
-make test       # own library functions, exhaustive native tests, restarts, history log, AIE model
+make test       # own library functions, exhaustive native tests, history log, power cuts, every command
 make replay     # Moto CPU preflights, PowerVR traces and paired AIE tensors
 make check      # demo, test and replay
 make sanitize   # repeat check with address and undefined-behavior sanitizers
@@ -72,6 +72,7 @@ make bench      # paired ARM64 timing observations
 make proofs     # run the original Lean sources directly, with Lean 4.23.0
 make dist       # independent native source archive under build/
 make standalone # Linux only: build/sg-standalone, one static file without a C library
+make standalone-check # Linux only: build it, then run the history and command tests with it
 ```
 
 Use `make proofs LEAN=/path/to/lean` if Lean is outside `PATH`. These are proofs about the published models. The C implementation is checked by differential and exhaustive tests. The native targets do not run the historical proof-mutation harnesses. No Make target submits a job to a phone. `make android ANDROID_CC=/path/to/aarch64-linux-android34-clang` cross-compiles the executable and the original one-frame client.

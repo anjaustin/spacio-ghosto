@@ -4,7 +4,7 @@
 
 ## Checks
 
-`make check` runs [the demo](../src/main.c), [library replacement tests](../tests/system.c), [native tests](../tests/test.c), [history log tests](../tests/history.c) and [capture readers](../tests/replay.c). `make sanitize` repeated all of them with AddressSanitizer and UndefinedBehaviorSanitizer. The [history log](#history-log) and the [replacements for library functions](#standing-alone) were added and checked after the other results on this page. A separate ThreadSanitizer build passed `test`. Clang static analysis emitted no findings. A build with `-U__aarch64__` exercised the scalar-only branch on the same machine. `otool -tvV` showed `shl.2d`, `ext.16b`, `eor.16b` in the routing code and `cmtst.16b` in the reader. The main executable linked to `libSystem`; OpenCL is loaded on request.
+`make check` runs [the demo](../src/main.c), [library replacement tests](../tests/system.c), [native tests](../tests/test.c), [history log tests](../tests/history.c), [simulated power cuts](../tests/crash.c), [command line tests](../tests/cli.c) and [capture readers](../tests/replay.c). `make sanitize` repeated all of them with AddressSanitizer and UndefinedBehaviorSanitizer. The [history log](#history-log), the [replacements for library functions](#standing-alone) and the [power cut and command line tests](#closing-the-test-gaps) were added and checked, in that order, after the other results on this page. A separate ThreadSanitizer build passed `test`. Clang static analysis emitted no findings. A build with `-U__aarch64__` exercised the scalar-only branch on the same machine. `otool -tvV` showed `shl.2d`, `ext.16b`, `eor.16b` in the routing code and `cmtst.16b` in the reader. The main executable linked to `libSystem`; OpenCL is loaded on request.
 
 * The first native gate test failed: the late B launch used slot 5, which restored the word. Slot 4 reproduced `43, 283, 139, 187, 43` with outputs `0, 1, 1, 0`. The clean teaching demo deferred `224, 128, 0, 0` of the 256 requests after successive lessons.
 * Every raw 12-bit history was tested in each placement, with a separate truth table for triplet majorities. The native reference pushes future events and the NEON implementation pulls past occupancy. Every active, switch and pending word agreed in 6,590,464 steps across the single-bank, three-bank and continuation comparisons. A separate 616-step AIE model comparison brought the host suite total to 6,591,080.
@@ -46,7 +46,7 @@ The last row is the limit of a witness that the same person can write. `status` 
 
 `status` on the 100,000-entry log had a peak resident size of 1.4 MB. The earlier execution path showed no measurable slowdown.
 
-At that commit the log had run only on macOS. [Linux followed](#standing-alone). The Android binaries described below predate the log, and no newer ones were built. A killed process is not a power failure; none was tested.
+At that commit the log had run only on macOS. [Linux followed](#standing-alone). The Android binaries described below predate the log, and no newer ones were built. A killed process is not a power failure. [Simulated ones followed](#closing-the-test-gaps).
 
 ## Standing alone
 
@@ -64,7 +64,7 @@ The program was then taken off the C library, with commit `0a2d1a4` as the refer
 
 Two differences are intended. Output that cannot be written now gives exit code 1; a short one was lost with exit code 0. When both streams share a pipe, results now precede messages, as they always did on a terminal.
 
-**Same results.** [The tests](../tests/system.c) compare 400,000 memory operations, 2,000,000 sets of numbers, strings and formats, 160,902 dates and 2,000 digest lengths with the host's library or the portable version. The [capture decoder](../tests/xz.h) equaled `xz` on all 35 archives in this repository (82,286,713 bytes) and on 400 generated ones, and gave the same verdict on 3,000 damaged ones. `make check` and `make sanitize` passed on macOS and Linux, `make test` as x86_64 on macOS, and `make gpu` on the M4. The repository's tests caught 66 of 68 planted faults. Two in the command line were caught only by a temporary harness: a misread letter in the hash given to `verify`, and exit code 0 after lost output. That harness and those for comparison, damage and timing are not part of this repository.
+**Same results.** [The tests](../tests/system.c) compare 400,000 memory operations, 2,000,000 sets of numbers, strings and formats, 160,902 dates and 2,000 digest lengths with the host's library or the portable version. The [capture decoder](../tests/xz.h) equaled `xz` on all 35 archives in this repository (82,286,713 bytes) and on 400 generated ones, and gave the same verdict on 3,000 damaged ones. `make check` and `make sanitize` passed on macOS and Linux, `make test` as x86_64 on macOS, and `make gpu` on the M4. The repository's tests caught 66 of 68 planted faults. Two in the command line were caught only by a temporary harness: a misread letter in the hash given to `verify`, and exit code 0 after lost output. [New tests](#closing-the-test-gaps) now catch both. That harness and those for comparison, damage and timing are not part of this repository.
 
 **Interruption.** On Linux 924 of 1,200 writers were killed, on macOS 49 of 200. The log and witness were valid after each, and no acknowledged entry was lost.
 
@@ -92,6 +92,27 @@ Two differences are intended. Output that cannot be written now gives exit code 
 A generic Linux build has no SHA-256 instructions; with `-march=armv8-a+crypto` the normal build replayed the 60 entries in 5.8 ms. Its file grew because 1.3 KB more code crossed a 64 KB alignment boundary. Two things are slower. Reserving and releasing a runtime takes 8.1 us instead of 1.7 us, once per process, for pages that end at a guard. The decoder takes 20 ms where `xz` takes 12 ms on the largest GPU capture, in `make replay` only.
 
 Two measurements changed the code. The first memory functions were up to 1.8 times slower than the system's on large blocks and were rewritten. Compiling as C99 slowed an execution by 2%, because only C11 lets the compiler assume that loops end; the default flags therefore stayed at C11.
+
+## Closing the test gaps
+
+An audit of commit `6fdf40b` planted 25 faults in the command line, file formats, flushes and device transport, and ran only `make check`. It caught 3. The hosts below are those of the previous section.
+
+**New tests.** [One](../tests/cli.c) runs `sg` 185 times and compares output, messages, exit codes and files for every command and option. [The other](../tests/crash.c) compiles the state file and log code against a simulated disk. At each disk operation it cuts the power, tears a write or makes the operation fail, then reads every combination of flushed and unflushed names and contents that could remain: 1,900 disks for the state file and 8,600 for the log. Each was readable, and no acknowledged entry was missing. The bytes of all three file formats are now fixed by digests of files that earlier builds also wrote. `make check` now catches all 110 faults planted so far, those of the audit and of the previous section among them. It executes 91.1% of the lines in `src/`, before 85.4%. Of the 184 lines left, 136 belong to the OpenCL executor, which `make gpu` runs, and 30 to the batch reader.
+
+**Two defects found.** Both are older than these tests.
+
+| Defect | Effect | Now |
+|---|---|---|
+| Power lost during the first write of a new witness | Every later append and `adopt` was refused as `invalid saved state` until `LOG.head` was deleted by hand. No acknowledged entry was lost. | An unfinished first record counts as no witness. Any other content is still refused and left alone. |
+| macOS sometimes does not report `shutdown()` to the reader of a shared socket | The device client waited for the end of its input, and the caller for the client, without limit: 15 of 9,000 exchanges | The client's input has its own socket, which is closed: 0 of 9,000 |
+
+A separate program without any code from this repository showed the same: 55 of 30,000 exchanges stopped with one shared socket, none of 30,000 with two. The second defect concerns the library's device transport only. No command uses it, and no device was contacted.
+
+**Builds.** A change of compiler or flags now rebuilds; before, old objects were kept. `make BUILD=elsewhere clean` removed `build/` instead of `elsewhere`; it now removes the directory it names, if `make` created it.
+
+`make check` and `make sanitize` passed on macOS and Linux, `make test` as x86_64 on macOS, `make standalone-check` on Linux for ARM64 and x86-64, and `make gpu` on the M4.
+
+**Not covered.** The simulated disk keeps or loses what was not flushed. It does not model a file system that lengthens a file before its data arrives, which could leave zeros as the last, unacknowledged entry. With zeros put there, `verify` and the next append refused the log; removing those 136 bytes by hand restored it. No real power cut was made.
 
 ## Hardware and replay boundaries
 

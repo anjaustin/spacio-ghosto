@@ -76,20 +76,6 @@ static void lend(void) {
     store(lent, w, n);
 }
 
-/* What an attacker who knows the format can do: restore every hash. */
-static void rehash(uint8_t *log, unsigned from, unsigned entries) {
-    sg_digest prev = {{0}};
-    if (from) memcpy(&prev, log+from*E-32, 32);
-    for (unsigned i = from; i < entries; ++i) {
-        sg_sha h;
-        sg_sha_start(&h);
-        sg_sha_add(&h, &prev, 32);
-        sg_sha_add(&h, log+i*E, E-32);
-        prev = sg_sha_end(&h);
-        memcpy(log+i*E+E-32, &prev, 32);
-    }
-}
-
 /* Record a long mixed history beside plain in-memory sessions. Afterwards
  * recover every state, and every tick on three executors, from the file. */
 static void reconstruct(void) {
@@ -185,6 +171,8 @@ static void pinned(void) {
     char hex[65];
     for (unsigned i = 0; i < 32; ++i) snprintf(hex+2*i, 3, "%02x", e.hash.b[i]);
     if (strcmp(hex, "2134996157c7c3f736f1225e7366df8d06cf2aae61f4b736ce89c0899172ec66")) { fprintf(stderr, "log head changed: %s\n", hex); exit(1); }
+    fixed_file(path, "0109040fba9fda9c9418d9f5a454fc6b6583a4c3f43c5d665d613f5ad9277cd6");
+    fixed_file(held, "f630c95172eceee47aa4fea858510459ebad43e4546ff0f2709fa609877edfa7");
     CHECK(!unlink(path) && !unlink(held));
 }
 
@@ -413,6 +401,29 @@ static void witnessing(void) {
         uint8_t same_[512];
         CHECK(fetch(lent, same_, sizeof same_) == size && !memcmp(same_, w, size));
         store(other, log, n*E);
+    }
+    /* A first record that was never completed is as good as none, whether the
+     * file is short or already has its full length. One more byte, or other
+     * content after the blank slot, makes it someone else's file. */
+    memset(w, 0, sizeof w);
+    for (unsigned cut = 0; cut <= SLOT; ++cut) {
+        memcpy(w+SLOT, done+SLOT, cut);
+        store(lent, w, SLOT+cut);
+        CHECK(check(&info) == (cut < SLOT ? SG_WITNESS : SG_OK));
+        if (cut && cut < 4) continue;
+        store(lent, w, 2*SLOT);
+        CHECK(check(&info) == (cut < SLOT ? SG_WITNESS : SG_OK));
+    }
+    memset(w, 0, sizeof w);
+    store(lent, w, 2*SLOT+1);
+    CHECK(check(&info) == SG_CORRUPT);
+    for (unsigned at = 0; at < SLOT+4; at += 41) {
+        w[at] = 'x';
+        for (unsigned size = SLOT+4; size <= 2*SLOT; size += 29) {
+            store(lent, w, size);
+            CHECK(check(&info) == SG_CORRUPT);
+        }
+        w[at] = 0;
     }
     CHECK(!unlink(lent) && !symlink("log.head", lent) && check(&info) == SG_IO && !unlink(lent));
     /* A deleted log cannot be restarted under its old witness. */

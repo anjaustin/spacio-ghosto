@@ -229,14 +229,18 @@ static bool put_witness(int fd, witness *w) {
     return pwrite(fd, buf, sizeof buf, (off_t)(w->turn%2*SLOT)) == (ssize_t)sizeof buf;
 }
 
-/* No witness is SG_WITNESS. A file that is not one is SG_CORRUPT. */
+/* No witness is SG_WITNESS, and so is one whose first record, always in the
+ * second slot, was never completed. Any other file is SG_CORRUPT. */
 static sg_error get_witness(int fd, witness *w) {
+    static const uint8_t blank[SLOT];
+    uint8_t both[2*SLOT] = {0};
     struct stat info;
     if (fstat(fd, &info)) return SG_IO;
     if (!S_ISREG(info.st_mode)) return SG_CORRUPT;
+    ssize_t n = pread(fd, both, sizeof both, 0);
+    if (n < 0) return SG_IO;
     for (unsigned i = 0; i < 2; ++i) {
-        uint8_t buf[SLOT];
-        if (pread(fd, buf, sizeof buf, i*SLOT) != (ssize_t)sizeof buf) continue;
+        const uint8_t *buf = both+i*SLOT;
         sg_digest sum = seal(buf);
         uint64_t turn = get_le(buf+TURN, 8);
         if (memcmp(buf, "SGW1", 4) || memcmp(&sum, buf+SEAL, 32) || turn <= w->turn) continue;
@@ -244,7 +248,11 @@ static sg_error get_witness(int fd, witness *w) {
         memcpy(&w->head, buf+HEAD, 32);
         memcpy(&w->next, buf+NEXT, 32);
     }
-    return w->turn ? SG_OK : info.st_size ? SG_CORRUPT : SG_WITNESS;
+    if (w->turn) return SG_OK;
+    const uint8_t *first = both+SLOT;
+    size_t magic = n <= SLOT ? 0 : n < SLOT+4 ? (size_t)n-SLOT : 4;
+    return info.st_size <= 2*SLOT && !memcmp(both, blank, SLOT) &&
+           (!memcmp(first, "SGW1", magic) || !memcmp(first, blank, SLOT)) ? SG_WITNESS : SG_CORRUPT;
 }
 
 static bool agrees(const store *s) {
@@ -317,15 +325,19 @@ static int settle_parent(const char *path) {
     return rc;
 }
 
-/* Make a witness state durable, creating the file if needed. */
+/* Make a witness state durable, or with NULL the one already there. Creates
+ * the file if needed. Its name is known to be safe once an entry exists. */
 static bool declare(const sg_log *log, store *s, const witness *w) {
-    uint64_t turn = s->w.turn;
-    s->w = *w;
-    s->w.turn = turn;
-    if (s->held >= 0) return put_witness(s->held, &s->w) && !settle(s->held);
     char name[SG_PATH];
-    return witness_path(log, name) && (s->held = open_file(name, O_RDWR|O_CREAT|O_EXCL)) >= 0 &&
-           put_witness(s->held, &s->w) && !settle(s->held) && !settle_parent(name);
+    if (!witness_path(log, name)) return false;
+    if (w) {
+        uint64_t turn = s->w.turn;
+        s->w = *w;
+        s->w.turn = turn;
+        if (s->held < 0) s->held = open_file(name, O_RDWR|O_CREAT|O_EXCL);
+        if (s->held < 0 || !put_witness(s->held, &s->w)) return false;
+    }
+    return !settle(s->held) && ((w && s->entries && s->w.turn > 1) || !settle_parent(name));
 }
 
 static sg_error append(sg_runtime *rt, const sg_log *log, store *s, sg_order order, bool renew,
@@ -470,7 +482,7 @@ sg_error sg_log_adopt(const sg_log *log, sg_log_info *info) {
     if (!rc && s.agrees == SG_WITNESS && !s.w.turn) {
         witness w = {.entries = s.entries, .head = s.head, .pending = s.torn != 0};
         s.agrees = declare(log, &s, &w) ? SG_OK : SG_IO;
-    }
+    } else if (!rc && !s.agrees && !declare(log, &s, NULL)) s.agrees = SG_IO;
     if (!rc) rc = s.agrees;
     info->witnessed = !rc;
     close_store(&s);

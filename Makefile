@@ -11,8 +11,14 @@ LIB = $(BUILD)/libsg.a
 SG = $(BUILD)/sg
 # What the compiler itself calls. Empty keeps the versions of the C library.
 MEMORY = $(BUILD)/memory.o
+# Written again only if it differs. Everything compiled depends on it, so a
+# change of compiler or flags rebuilds. Some versions of make compare whole
+# seconds: wait, or what was built within this one would look newer.
+FLAGS_FILE = $(BUILD)/flags
+COMMAND := $(CC) $(FLAGS) $(LDFLAGS) $(LIBS) $(MEMORY)
 
-.PHONY: demo all test check replay proofs sanitize bench gpu clean android standalone dist
+.PHONY: demo all test check replay proofs sanitize bench gpu clean android standalone
+.PHONY: standalone-check dist force
 demo: $(SG)
 	$(SG) demo
 
@@ -24,10 +30,17 @@ android: | $(BUILD)
 	$(ANDROID_CC) $(FLAGS) $(addprefix src/,$(addsuffix .c,main $(MODULES))) -ldl -o $(BUILD)/sg-android
 	$(ANDROID_CC) -std=gnu11 -O2 -Wall -Wextra -Werror research/aie_file_input/devonn.c -ldl -o $(BUILD)/devonn
 
+# The mark lets `make clean` tell this directory from one it did not create.
 $(BUILD):
 	mkdir -p "$@"
+	@touch "$@/made-by-make"
 
-$(BUILD)/%.o: src/%.c src/internal.h include/sg.h | $(BUILD)
+$(FLAGS_FILE): force | $(BUILD)
+	@echo '$(subst ','\'',$(COMMAND))' | cmp -s - $@ || { \
+	  ! ls $(BUILD)/*.o >/dev/null 2>&1 || sleep 1; \
+	  echo '$(subst ','\'',$(COMMAND))' >$@; }
+
+$(BUILD)/%.o: src/%.c src/internal.h include/sg.h Makefile $(FLAGS_FILE) | $(BUILD)
 	$(CC) $(FLAGS) -c $< -o $@
 
 $(BUILD)/opencl.o: src/route.cl.h
@@ -40,8 +53,8 @@ $(LIB): $(OBJECTS) Makefile
 # Or the compiler would turn these loops into calls to the functions they are.
 $(BUILD)/memory.o $(BUILD)/system.o: FLAGS += -ffreestanding
 
-$(SG): $(BUILD)/main.o $(MEMORY) $(LIB)
-	$(CC) $(FLAGS) $(LDFLAGS) $^ $(LIBS) -o $@
+$(SG): $(BUILD)/main.o $(MEMORY) $(LIB) $(FLAGS_FILE)
+	$(CC) $(FLAGS) $(LDFLAGS) $(filter %.o %.a,$^) $(LIBS) -o $@
 
 # Linux only: one static file that links no library, not even the C library.
 # It has every command and executor except OpenCL, whose driver needs one.
@@ -50,13 +63,20 @@ standalone: | $(BUILD)
 	  $(LDFLAGS) $(addprefix src/,$(addsuffix .c,main $(filter-out devonn,$(MODULES)) memory linux)) \
 	  -o $(BUILD)/sg-standalone
 
-$(BUILD)/%: tests/%.c $(LIB) tests/check.h tests/xz.h src/memory.c src/sha256.c
+standalone-check: standalone $(BUILD)/history $(BUILD)/cli
+	$(BUILD)/history $(BUILD)/sg-standalone
+	$(BUILD)/cli $(BUILD)/sg-standalone
+
+# Some tests include a module, to reach or replace parts of it.
+$(BUILD)/%: tests/%.c $(LIB) tests/check.h tests/xz.h $(wildcard src/*.c) $(FLAGS_FILE)
 	$(CC) $(FLAGS) $(LDFLAGS) $< $(LIB) $(LIBS) -o $@
 
-test: $(SG) $(BUILD)/system $(BUILD)/test $(BUILD)/history
+test: $(SG) $(BUILD)/system $(BUILD)/test $(BUILD)/history $(BUILD)/crash $(BUILD)/cli
 	$(BUILD)/system
 	$(BUILD)/test $(SG)
 	$(BUILD)/history $(SG)
+	$(BUILD)/crash
+	$(BUILD)/cli $(SG)
 
 replay: $(BUILD)/replay
 	$(BUILD)/replay
@@ -94,4 +114,6 @@ dist: $(addprefix $(BUILD)/$(KIT)/,$(FILES))
 	COPYFILE_DISABLE=1 tar -czf $(BUILD)/$(KIT).tar.gz -C $(BUILD) $(addprefix $(KIT)/,$(FILES))
 
 clean:
-	rm -rf build
+	@[ ! -e "$(BUILD)" ] || [ "$(BUILD)" = build ] || [ -f "$(BUILD)/made-by-make" ] || \
+	  { echo "$(BUILD) was not created by make. Nothing was removed." >&2; exit 1; }
+	rm -rf "$(BUILD)"
