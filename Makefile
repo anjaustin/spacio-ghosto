@@ -62,7 +62,7 @@ proofs:
 # This source kit can build and verify in a directory without the research
 # checkout. Include only the binary observations consumed by the C replays.
 KIT = spacio-ghosto-native
-FILES = Makefile LICENSE RUNTIME.md lean-toolchain include/sg.h \
+FILES = Makefile LICENSE RUNTIME.md USAGE.md lean-toolchain include/sg.h \
         $(wildcard src/*.c src/*.h tests/*.c tests/*.h research/ca_*/*.lean journal/native_*.md) \
         research/aie_file_input/devonn.c \
         research/ca_work/moto/stdout.txt research/ca_work/crossover/stdout.txt \

@@ -1,5 +1,7 @@
 # From observations to answers
 
+**[Command reference and C examples](USAGE.md) · [Public header](include/sg.h) · [Measured results](journal/native_turbo.md)**
+
 The native library runs finite synchronous switching programs. Its persistent service solves the eight-pin identification experiment. The one-fault guarantee requires a stationary hidden pin, reliable circuitry and at most one arbitrary observation round across the entire session. Two agreeing bad rounds can select an incorrect pin. Start a new file when the physical source changes.
 
 Run `make` for the native demo and `make check` for verification (C11, Make and `xz`). From a fresh directory the following uses three separate processes to learn, recover and answer:
@@ -81,3 +83,7 @@ Use `sg_probe` for a 22-tick instrumented query on any executor, including NEON.
 Writers use a sibling `.lock` file, a private temporary file in the same directory, `fsync` on its contents, then `rename`. Readers see a complete old or new file. Use a trusted local directory with cooperating writers. The implementation makes no power-loss durability guarantee for the parent directory. Keep persistent sessions outside `build/` when running `make clean`.
 
 See the [verification record](journal/native_turbo.md) for coverage, measurements and reproduction commands.
+
+## Attribution
+
+Spacio Ghosto is a native C implementation derived from the cellular computing studies in [Moltar `090bebb`](https://github.com/anjaustin/moltar/tree/090bebbf3a407e14bad2e50ebe7cebebf98599da) by Tripp Josserand-Austin and the Moltar contributors. This source kit includes the [Moltar Research License](LICENSE). The original studies supply the clock designs, formal models, one-frame Devonn client and recorded observations. The common native program, executors, authorization logic, file format, CLI and C verification harness are the standalone implementation.

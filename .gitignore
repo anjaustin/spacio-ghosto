@@ -7,6 +7,9 @@ __pycache__/
 *.olean
 *.ilean
 /build/
+*.sgs
+*.sgs.lock
+*.sgs.tmp.*
 /audit-trial/
 /audit-pairs/
 /ca-local/
