@@ -1,0 +1,419 @@
+#define _DARWIN_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#include "check.h"
+#include <fcntl.h>
+#include <spawn.h>
+#include <sys/stat.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+extern char **environ;
+static sg_runtime *scalar, *host;
+static uint8_t questions[256];
+static uint64_t compared;
+
+static void compare(const sg_step *a, const sg_step *b, unsigned ticks) {
+    for (unsigned t = 0; t < ticks; ++t) {
+        if (memcmp(a+t, b+t, sizeof(*a))) {
+            fprintf(stderr, "tick %u differs\n", t);
+            exit(1);
+        }
+    }
+    compared += ticks;
+}
+
+/* Score from logical pin numbers and the four public test patterns,
+ * independently of the runtime's permutation and field extraction. */
+static unsigned report(unsigned word, unsigned order) {
+    static const unsigned patterns[][4] = {{170,204,240,105}, {240,204,170,105}};
+    unsigned mask = 255;
+    for (unsigned i = 0; i < 4; ++i)
+        mask &= patterns[order][i] ^ (((word >> i) & 1) ? 0 : 255);
+    return mask;
+}
+
+static void read_all(sg_runtime *rt, const sg_session *s, unsigned mask) {
+    sg_session saved = *s;
+    uint8_t result[256];
+    OK(sg_query(rt, s, questions, result, 256));
+    for (unsigned x = 0; x < 256; ++x)
+        CHECK(result[x] == (s->status == SG_HOLD ? SG_DEFER : oracle(mask, x)));
+    CHECK(same(&saved, s));
+}
+
+static void readers(sg_runtime *rt) {
+    uint8_t a[256], b[256];
+    for (unsigned order = 0; order < 2; ++order) {
+        for (unsigned m = 0; m < 256; ++m) {
+            uint8_t physical = sg_place(m, order);
+            OK(sg_read(scalar, physical, order, questions, a, 256));
+            OK(sg_read(rt, physical, order, questions, b, 256));
+            for (unsigned x = 0; x < 256; ++x)
+                CHECK(a[x] == oracle(m, x) && b[x] == a[x]);
+        }
+        for (unsigned n = 1; n < 130; ++n) {
+            memcpy(a, questions, 256);
+            OK(sg_read(rt, sg_place(0x91, order), order, a, a, n));
+            for (unsigned x = 0; x < 256; ++x) CHECK(a[x] == (x < n ? oracle(0x91, x) : x));
+        }
+    }
+    puts("reader: 2 placements x 256 subsets x 256 questions, in-place lengths 1..129");
+}
+
+static void raw(sg_runtime *rt) {
+    for (unsigned order = 0; order < 2; ++order) {
+        for (unsigned v = 0; v < 4096; ++v) {
+            sg_round r;
+            unsigned word = 0;
+            for (unsigned h = 0; h < 4; ++h) {
+                unsigned triplet = (v >> (3*h)) & 7;
+                r.samples[h] = triplet;
+                word |= ((0xe8u >> triplet) & 1) << h;
+            }
+            sg_session a, b;
+            sg_start(&a, order);
+            sg_start(&b, order);
+            OK(sg_observe(scalar, &a, &r, 1, NULL));
+            OK(sg_observe(rt, &b, &r, 1, NULL));
+            compare(scalar->trace, rt->trace, 136);
+            CHECK(same(&a, &b) && b.status == SG_HOLD);
+            CHECK(sg_place(b.reports[0], order) == report(word, order));
+        }
+    }
+    puts("raw triplets: 4096 histories x 2 placements");
+}
+
+static void clean(sg_runtime *rt) {
+    uint64_t removed = 0;
+    for (unsigned order = 0; order < 2; ++order) {
+        for (unsigned value = 0; value < 4096; ++value) {
+            sg_learner a, b;
+            OK(sg_clean_start(&a, order, SG_KEEP_RECORDS));
+            OK(sg_clean_start(&b, order, SG_WORKING_ONLY));
+            unsigned allowed = 255;
+            for (unsigned h = 0; h < 4; ++h) {
+                uint8_t triplet = (value >> (3*h)) & 7;
+                sg_stats x, y;
+                OK(sg_teach(scalar, &a, triplet, &x));
+                OK(sg_teach(rt, &b, triplet, &y));
+                CHECK(x.ticks == 34 && x.scheduled == 156 && y.fired == x.fired);
+                unsigned pattern = sg_lesson_word(order, h);
+                allowed &= ((0xe8 >> triplet) & 1) ? pattern : 255 ^ pattern;
+                CHECK(sg_place(255 ^ sg_rails(&b.field, 1), order) == allowed);
+                CHECK(x.visits >= y.visits);
+                removed += x.visits-y.visits;
+                for (unsigned t = 0; t < 34; ++t) {
+                    sg_step want = scalar->trace[t];
+                    for (unsigned i = 0; i < 8; ++i) {
+                        if (has(&want.active, 5*i)) clear_bit(&want.pending, 5*i+1);
+                        clear_bit(&want.active, 5*i);
+                        clear_bit(&want.bits, 5*i);
+                    }
+                    CHECK(!memcmp(&want, rt->trace+t, sizeof want));
+                }
+                if (value < 16 || value == 4095) {
+                    uint8_t result[256];
+                    OK(sg_predict(rt, &b, questions, result, 256));
+                    for (unsigned i = 0; i < 256; ++i) CHECK(result[i] == oracle(allowed,i));
+                }
+            }
+            CHECK(sg_teach(rt, &b, 7, NULL) == SG_SEALED);
+        }
+    }
+    CHECK(removed == 61440);
+    printf("clean: 8192 histories, working-only removed %" PRIu64 " visits\n", removed);
+}
+
+static void miswire(sg_runtime *rt) {
+    unsigned detected = 0, wrong = 0;
+    for (unsigned word = 0; word < 16; ++word) {
+        if (!report(word, SG_LOW_FIRST)) continue;
+        for (unsigned i = 0; i < 8; ++i) for (unsigned j = i+1; j < 8; ++j) {
+            sg_session s;
+            sg_start(&s, SG_LOW_FIRST);
+            s.rounds = 3;
+            s.raw[0] = s.raw[1] = s.raw[2] = code(word);
+            sg_program *p = &rt->program;
+            OK(sg_compile_recovery(p, &s, 0));
+            for (unsigned k = 1; k <= p->wires; ++k) {
+                sg_link *l = p->links+k;
+                if (l->dest == SG_FINAL+5*i) l->dest = SG_FINAL+5*j;
+                else if (l->dest == SG_FINAL+5*j) l->dest = SG_FINAL+5*i;
+            }
+            OK(sg_execute(rt, p, &s.field, rt->trace, SG_TICKS, NULL));
+            wrong += sg_place(255 ^ sg_rails(&rt->trace[615].bits, SG_FINAL+1),
+                              SG_LOW_FIRST) != report(word, SG_LOW_FIRST);
+            detected += sg_accept(&s, 0, rt->trace) == SG_MISMATCH;
+        }
+    }
+    CHECK(detected == 224 && wrong == 56);
+    puts("installation: 224/224 swapped destination pairs detected, including 56 wrong winners");
+}
+
+static void recovery(sg_runtime *rt) {
+    for (unsigned order = 0; order < 2; ++order) {
+        unsigned bounded = 0, early = 0, ambiguous = 0, impossible = 0, resumed = 0;
+        uint64_t protected = 0;
+        for (unsigned a = 0; a < 16; ++a) for (unsigned b = 0; b < 16; ++b) {
+            sg_round r[3] = {code(a), code(b)};
+            unsigned x = report(a, order), y = report(b, order), possible = x|y;
+            sg_session prefix;
+            sg_start(&prefix, order);
+            sg_stats m;
+            OK(sg_observe(rt, &prefix, r, 2, &m));
+            CHECK(prefix.candidates == possible);
+            if (!possible) { CHECK(prefix.status == SG_CONFLICT); ++impossible; }
+            else if (pop8(possible) == 1) {
+                CHECK(prefix.status == SG_READY && m.ticks == 379);
+                ++early;
+            } else { CHECK(prefix.status == SG_HOLD); ++ambiguous; }
+            read_all(rt, &prefix, possible);
+            for (unsigned c = 0; c < 16; ++c) {
+                r[2] = code(c);
+                unsigned z = report(c, order), winner = (x&y)|(x&z)|(y&z);
+                sg_session s, ref;
+                sg_start(&s, order);
+                sg_start(&ref, order);
+                OK(sg_observe(scalar, &ref, r, 3, NULL));
+                OK(sg_observe(rt, &s, r, 3, &m));
+                CHECK(m.ticks == 616 && m.scheduled == 1960 && rt->program.sites == 356);
+                CHECK(m.protected_site_ticks == 85376 && m.written_record_ticks > 0);
+                CHECK(m.footprint <= 356 && m.visits >= m.footprint);
+                CHECK(same(&s, &ref) && s.candidates == winner);
+                CHECK(s.status == (winner ? SG_READY : SG_CONFLICT));
+                compare(scalar->trace, rt->trace, 616);
+                for (unsigned t = 0; t < 616; ++t)
+                    for (unsigned k = 0; k < SG_WORDS; ++k)
+                        protected += __builtin_popcountll(rt->program.hold[t].w[k]);
+                if (winner) {
+                    ++bounded;
+                    if (prefix.status == SG_READY) CHECK(possible == winner);
+                    if (a == b && b == c) {
+                        for (unsigned q = 0; q < 256; ++q) {
+                            sg_step trace[SG_PROBE_TICKS];
+                            sg_answer answer;
+                            OK(sg_probe(rt, &s, q, &answer, trace, &m));
+                            CHECK(m.ticks == 22 && m.scheduled == 56 && m.visits == 33);
+                            CHECK(m.protected_site_ticks == 22*(SG_FINAL+8));
+                            CHECK(answer == oracle(winner, q));
+                        }
+                    }
+                }
+                sg_session split = prefix;
+                if (prefix.status == SG_HOLD) {
+                    OK(sg_observe(rt, &split, r+2, 1, &m));
+                    CHECK(same(&s, &split) && m.ticks == 240);
+                    compare(scalar->trace+376, rt->trace, 240);
+                    ++resumed;
+                } else {
+                    CHECK(sg_observe(rt, &split, r+2, 1, NULL) == SG_SEALED && same(&split, &prefix));
+                }
+                if (winner || !c) read_all(rt, &s, winner);
+            }
+        }
+        CHECK(bounded == 368 && early == 136 && ambiguous == 56 && impossible == 64);
+        CHECK(protected == UINT64_C(349700096));
+        printf("order %u: 4096 triples, %u in budget, %u early, %u held, %u impossible, "
+               "%u continuations, %" PRIu64 " retired site-ticks\n",
+               order, bounded, early, ambiguous, impossible, resumed, protected);
+    }
+}
+
+static sg_error bad_tensor(void *user, const uint8_t *packet, uint8_t *out) {
+    (void)user; (void)packet;
+    memset(out, 0, SG_TENSOR);
+    return SG_OK;
+}
+
+/* This executable also acts as a local, device-free peer for the real
+ * one-frame stream protocol. The model computes the reply from stdin. */
+static int peer(void) {
+    static uint8_t packet[SG_PACKET], body[1717200];
+    char id[33] = {0};
+    CHECK(fread(id, 1, 32, stdin) == 32 && strspn(id, "0123456789abcdef") == 32);
+    CHECK(fread(packet, 1, SG_PACKET, stdin) == SG_PACKET && fgetc(stdin) == EOF);
+    OK(sg_aie_model(NULL, packet, body+sizeof(body)-SG_TENSOR));
+    printf("{\"target_build\":\"motorola/devonn_g_sys/devonn:14/U1TO34.1-157-5/"
+           "2804ae-5eee1:user/release-keys\",\"request_id\":\"%s\","
+           "\"wait\":1,\"dequeued\":1,\"buffers_matched\":true,\"released\":true,\"total\":0}\n", id);
+    CHECK(fwrite(body, 1, sizeof body, stdout) == sizeof body);
+    return 0;
+}
+
+static void model(const char *exe) {
+    sg_runtime *rt;
+    OK(sg_open(&rt, SG_AIE_MODEL));
+    sg_round r[] = {code(11), code(8), code(8)};
+    sg_session a, b;
+    sg_stats m;
+    sg_start(&a, SG_LOW_FIRST);
+    sg_start(&b, SG_LOW_FIRST);
+    OK(sg_observe(scalar, &a, r, 3, NULL));
+    OK(sg_observe(rt, &b, r, 3, &m));
+    compare(scalar->trace, rt->trace, 616);
+    CHECK(same(&a, &b) && m.frames == 463);
+    read_all(rt, &b, 1);
+    sg_step probe[SG_PROBE_TICKS];
+    sg_answer result;
+    OK(sg_probe(rt, &b, 0xaa, &result, probe, &m));
+    CHECK(m.visits == 33 && result == SG_NO);
+    sg_close(rt);
+    OK(sg_open(&rt, SG_AIE_DEVICE));
+    sg_start(&b, SG_LOW_FIRST);
+    CHECK(sg_observe(rt, &b, r, 3, NULL) == SG_UNAVAILABLE);
+    OK(sg_attach_aie(rt, bad_tensor, NULL));
+    CHECK(sg_observe(rt, &b, r, 3, NULL) == SG_MISMATCH && b.rounds == 0);
+    sg_devonn client = {exe, 1};
+    OK(sg_attach_aie(rt, sg_devonn_submit, &client));
+    sg_program *p = sg_program_new(2);
+    CHECK(p);
+    OK(sg_grid(p, 1, 2));
+    OK(sg_drive(p, 0, 0));
+    sg_step tr[2];
+    OK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, &m));
+    CHECK(!client.frames_left && m.frames == 1 && tr[1].bits.w[0] == 3);
+    CHECK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, NULL) == SG_LIMIT);
+    sg_program_free(p);
+    sg_close(rt);
+    puts("AIE model: 463 frames, 616 complete steps, 256 corrected answers; bad transport rejected");
+}
+
+static void faults(sg_runtime *rt) {
+    sg_step trace[12];
+    sg_plane blank = {{0}};
+    CHECK(!sg_program_new(0) && !sg_program_new(SG_TICKS+1));
+    sg_program *p = sg_program_new(4);
+    CHECK(p && sg_grid(p, 1, SG_SITES+1) == SG_LIMIT);
+    OK(sg_grid(p, 2, 2));
+    CHECK(sg_drive(p, 0, 3) == SG_INVALID && sg_wire(p, 2, 1, 2, 0) == SG_INVALID);
+    OK(sg_drive(p, 0, 0));
+    CHECK(sg_wire(p, 0, 1, 4, 0) == SG_INVALID && sg_drive(p, 0, 0) == SG_COLLISION);
+    OK(sg_drive(p, 1, 2));
+    CHECK(sg_execute(rt, p, &blank, trace, 4, NULL) == SG_COLLISION);
+    sg_reset(p, 4);
+    OK(sg_grid(p, 1, 1));
+    OK(sg_drive(p, 0, 0));
+    OK(sg_drive(p, 1, 0));
+    OK(sg_execute(rt, p, &blank, trace, 4, NULL));
+    CHECK(trace[3].bits.w[0] == 0);
+    OK(sg_record(p, 0));
+    CHECK(sg_execute(rt, p, &blank, trace, 4, NULL) == SG_FROZEN);
+    sg_reset(p, 1);
+    OK(sg_grid(p, 1, 2));
+    OK(sg_drive(p, 0, 0));
+    CHECK(sg_execute(rt, p, &blank, trace, 1, NULL) == SG_PENDING);
+    OK(sg_freeze(p, 0, 0, 2));
+    CHECK(sg_execute(rt, p, &blank, trace, 1, NULL) == SG_FROZEN);
+    CHECK(sg_execute(rt, p, &blank, trace, 0, NULL) == SG_INVALID);
+    /* Move north across every 64- and 128-bit boundary, at all four widths. */
+    for (unsigned w = 1; w <= 6; w += w == 3 ? 3 : 1) {
+        for (unsigned k = 64; k < SG_SITES; k += 64) {
+            sg_reset(p, 2);
+            OK(sg_grid(p, 1, k-1));
+            OK(sg_grid(p, w, 2));
+            OK(sg_drive(p, 0, k-1));
+            OK(sg_execute(rt, p, &blank, trace, 2, NULL));
+            CHECK(has(&trace[1].active, k-1+w));
+        }
+    }
+    sg_program_free(p);
+    sg_session s;
+    sg_start(&s, SG_LOW_FIRST);
+    sg_round bad = {{0, 8, 7, 7}};
+    CHECK(sg_observe(rt, &s, &bad, 1, NULL) == SG_INVALID && !s.rounds);
+    sg_round r[] = {code(11), code(8), code(8)};
+    OK(sg_observe(rt, &s, r, 3, NULL));
+    for (unsigned i = 0; i < SG_SITES; ++i) {
+        sg_session corrupt = s;
+        corrupt.field.w[i/64] ^= bit(i);
+        CHECK(sg_validate(&corrupt) == SG_CORRUPT);
+    }
+    for (unsigned i = 0; i < 2; ++i)
+        for (unsigned j = 0; j < 3; ++j) s.field.w[(SG_FINAL+5*i+j)/64] ^= bit(SG_FINAL+5*i+j);
+    CHECK(sg_validate(&s) == SG_CORRUPT);
+    puts("faults: ports, bounds, collision, drain, repeated write, freeze, invalid raw, field mutations");
+}
+
+static pid_t start(const char *exe, const char *mode, const char *path, const char *arg,
+                   const char *output) {
+    char *const argv[] = {(char *)exe, (char *)mode, (char *)path, (char *)arg, NULL};
+    posix_spawn_file_actions_t actions;
+    CHECK(!posix_spawn_file_actions_init(&actions));
+    CHECK(!posix_spawn_file_actions_addopen(&actions, 1, output, O_WRONLY|O_CREAT|O_TRUNC, 0600));
+    pid_t pid;
+    CHECK(!posix_spawn(&pid, exe, &actions, NULL, argv, environ));
+    posix_spawn_file_actions_destroy(&actions);
+    return pid;
+}
+
+static void finish(pid_t pid) {
+    int status;
+    CHECK(waitpid(pid, &status, 0) == pid && WIFEXITED(status) && !WEXITSTATUS(status));
+}
+
+static void storage(const char *exe) {
+    char dir[1024], path[1040], out[1040], lock[1056];
+    CHECK(snprintf(dir, sizeof dir, "%s.restart.XXXXXX", exe) < (int)sizeof dir);
+    CHECK(mkdtemp(dir));
+    snprintf(path, sizeof path, "%s/state", dir);
+    snprintf(lock, sizeof lock, "%s.lock", path);
+    snprintf(out, sizeof out, "%s/answers", dir);
+    /* Both orders of these concurrent writers leave exactly two reports. */
+    pid_t a = start(exe, "observe", path, "111111000111", "/dev/null");
+    pid_t b = start(exe, "observe", path, "000000000111", "/dev/null");
+    finish(a); finish(b);
+    sg_session s, before;
+    OK(sg_load(path, &s));
+    CHECK(s.rounds == 2 && s.status == SG_HOLD && s.candidates == 9);
+    before = s;
+    sg_round r = code(8);
+    CHECK(sg_update(host, path, SG_HIGH_FIRST, &r, 1, &s, NULL) == SG_INVALID);
+    OK(sg_load(path, &s));
+    CHECK(same(&s, &before));
+    finish(start(exe, "observe", path, "000000000111", "/dev/null"));
+    finish(start(exe, "ask", path, "all", out));
+    FILE *file = fopen(out, "r");
+    CHECK(file);
+    for (unsigned x = 0; x < 256; ++x) {
+        unsigned index, y;
+        CHECK(fscanf(file, "%u %u", &index, &y) == 2 && index == x && y == (x & 1));
+    }
+    CHECK(fgetc(file) == '\n' && fgetc(file) == EOF && !fclose(file));
+    OK(sg_load(path, &s));
+    CHECK(s.status == SG_READY && s.rounds == 3 && s.candidates == 1);
+    CHECK(sg_update(host, path, SG_LOW_FIRST, &r, 1, &s, NULL) == SG_SEALED);
+    int fd = open(path, O_RDWR);
+    CHECK(fd >= 0 && pwrite(fd, "X", 1, 20) == 1);
+    CHECK(sg_load(path, &s) == SG_CORRUPT);
+    CHECK(sg_update(host, path, SG_LOW_FIRST, &r, 1, &s, NULL) == SG_CORRUPT);
+    CHECK(ftruncate(fd, 13) == 0 && !close(fd) && sg_load(path, &s) == SG_CORRUPT);
+    CHECK(!unlink(path) && !unlink(out) && !unlink(lock) && !rmdir(dir));
+    puts("storage: concurrent writers, restart, 256 answers in new process, seal, corruption, truncation");
+}
+
+int main(int argc, char **argv) {
+    CHECK(argc == 2);
+    if (!strcmp(argv[1], "network")) return peer();
+    bool gpu = !strcmp(argv[1], "--opencl");
+    OK(sg_open(&scalar, SG_SCALAR));
+    OK(sg_open(&host, gpu ? SG_OPENCL : HOST));
+    for (unsigned i = 0; i < 256; ++i) questions[i] = i;
+    faults(host);
+    readers(host);
+    clean(host);
+    miswire(host);
+    raw(host);
+    recovery(host);
+    if (!gpu) {
+        storage(argv[1]);
+        model(argv[0]);
+    } else {
+        uint64_t n, ns;
+        OK(sg_cl_profile(host, &n, &ns));
+        printf("%s: %" PRIu64 " dispatches, %" PRIu64 " kernel ns\n", sg_device_name(host), n, ns);
+    }
+    printf("%" PRIu64 " complete steps compared with scalar\n", compared);
+    sg_close(scalar);
+    sg_close(host);
+    return 0;
+}

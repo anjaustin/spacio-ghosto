@@ -1,0 +1,83 @@
+# From observations to answers
+
+The native library runs finite synchronous switching programs. Its persistent service solves the eight-pin identification experiment. The one-fault guarantee requires a stationary hidden pin, reliable circuitry and at most one arbitrary observation round across the entire session. Two agreeing bad rounds can select an incorrect pin. Start a new file when the physical source changes.
+
+Run `make` for the native demo and `make check` for verification (C11, Make and `xz`). From a fresh directory the following uses three separate processes to learn, recover and answer:
+
+```sh
+build/sg observe state.sgs 111111000111 000000000111
+build/sg observe state.sgs 000000000111
+build/sg ask state.sgs 0 1 2 255
+```
+
+## The execution path
+
+| Boundary | Code | What crosses it |
+|---|---|---|
+| Command → session | [main.c](src/main.c), [storage.c](src/storage.c) | Raw triplets, lesson order and the last validated state |
+| Session → program | [session.c](src/session.c), [compiler.c](src/compiler.c) | Rectangle geometry, injection times, delayed copy addresses, protection masks |
+| Program → executor | [program.c](src/program.c), [sg.h](include/sg.h) | Checked clock, initial switch field and output capacity |
+| Executor → audit | [cpu.c](src/cpu.c), [opencl.c](src/opencl.c), [aie.c](src/aie.c) | Occupancy, updated switches and pending traffic at every tick |
+| Audit → authorization | [session.c](src/session.c) | Validated dual voter rails, frozen bank reports, vote taps and installed field |
+| Commit → restart | [storage.c](src/storage.c) | Versioned evidence, placement, reports and all switch bits |
+| Query → answer | [reader.c](src/reader.c) | Eight working switches, a byte stream and one answer code per byte |
+
+Use one `sg_runtime` per concurrent caller. A runtime owns scratch storage. An `sg_session` owns the knowledge and can move between executors. `sg_observe` stages a transition in private memory. Failed computations leave the previous session intact. The file interface `sg_update` also holds a writer lock over the read, transition and publication. `sg_load` and `sg_query` are read-only. Discard outputs on errors.
+
+## How a clock runs
+
+`sg_program_new` reserves up to 640 ticks. Add rectangles with `sg_grid`, boundary injections with `sg_drive`, and strictly forward delayed copies with `sg_wire`. Add write-once sites with `sg_record` or protect every site in a range from a given tick with `sg_freeze`. A program supports 384 sites, 2,048 links and rectangle widths 1, 2, 3 and 6. A grid starts at its southwest corner; east increases the site number by one, north by the width. A pulse leaving its own grid disappears.
+
+Each tick merges the scheduled drives with arriving local traffic. Injection over an arrival is an error. Two local arrivals at a destination merge by OR. A zero switch routes north and a one routes east. Every occupied switch flips by XOR after routing. A delayed copy samples the source's occupancy before departure. The last pending plane must be empty.
+
+The audit checks each transition and forbids even temporary visits to a retired site or an already written record. Logical visits count occupied sites summed over ticks. Footprint counts distinct occupied sites over the execution. Scheduled links include zero sources; fired links count only active sources. An idle tick has no occupied site. Protection counters sum explicit hold masks and previously written records separately; the sets can overlap. These quantities are independent of the processor's instruction count and elapsed time.
+
+## Learning and authorization
+
+`--order low` presents `AA CC F0 69` and maps logical pins to positions `0 4 2 6 1 5 3 7`. `--order high` presents `F0 CC AA 69` and uses straight placement. Both yield the same physical drive sequence and group surviving siblings in the reduction tree. Query bytes use the same permutation. Three sample bits are supplied for each drive. Each polarity has a 3 × 4 cellular voter. Only its timed taps can launch the corresponding label. The compiler receives neither a hidden target nor a precomputed majority.
+
+The full 356-site program has three 92-site banks, a shared 12-site voter and a 68-site final reader. Tick intervals are half-open:
+
+| Ticks | Action |
+|---|---|
+| `[0,136)` | Four lessons in bank 0, drain and capture its complementary eligibility rails |
+| `[136,272)` | Repeat in bank 1; bank 0 is frozen |
+| `[272,376)` | Eight checkpoint votes check the intersection of the two reports |
+| `[376,512)` | Teach and retire bank 2 |
+| `[512,616)` | Vote three exclusion rails per pin and install exclusions into a fresh reader |
+
+Each report is empty or names one possible pin. After one round, every true pin is still possible. After two, the **union** of both reports is the set of possible truths under the fault premise. With one valid and one empty report the original checkpoint alone would withhold authorization. The host now checks both reports. A singleton is authorized and installed using a separate three-tick pulse program if the call ends here. Two different valid pins require a third round. An empty union is a conflict.
+
+Supplying all three rounds in one call executes the full clock. A pin must appear in at least two reports. The host checks each final tap against its actual destination, then checks the installed record, working switch and terminal sink. It also derives the expected drained banks independently from the raw triplets, including residual sink parities. The circuit computes the transitions; the independent calculation can veto publication. A wrong destination or unexpected field fails the transaction.
+
+When a session resumes, the compiler omits completed ticks. A saved positive rail and its complement replace copies sampled before retirement. No future pulse is routed through the retired bank. A ready session accepts no more observations; neither does a conflict. `hold` returns `defer` on all questions and `conflict` returns `reject`. A ready session answers `0` or `1`. This policy withholds service until the pin is authorized.
+
+### Trusted observations
+
+`sg_clean_start`, `sg_teach` and `sg_predict` are a separate in-memory interface for interleaving queries with four trusted lessons. The caller must ensure each majority is correct. The reader may already decide some questions while multiple candidates remain. `SG_KEEP_RECORDS` preserves write-once exclusions. `SG_WORKING_ONLY` delivers each exclusion to the working switch one tick later and leaves the record sites untouched. This saves visits and loses the independent record. Persistent recovery always keeps records.
+
+## Executors
+
+* **NEON** is the default on ARM64. Three pairs of 64-bit lanes cover the field. Shift masks encode the edges, carries cross word and vector boundaries, and empty ticks skip routing. The clock and occupancy trace still advance. Delayed inputs are pulled from earlier trace entries.
+* **Scalar C** pushes copies into future drives when a source fires and scatters one pulse at a time through a neighbor table. This independent execution path is the default on other hosts.
+* **OpenCL** requires an explicit GPU selection. The [embedded OpenCL C 1.2 kernel](src/route.cl.h) uses twelve 32-bit limbs per plane. A work item runs a complete clock, including the feedback loop. Recovery uses one work item per call to `sg_execute`. Query dispatches carry up to 128 independent polarities for 64 byte questions. The host validates each returned drive and local arrival, then the common audit checks protection and state changes. `sg_cl_profile` accumulates device event start-to-end time. It excludes loading, compilation, transfers and the host checks.
+* **AIE model** runs the measured Devonn coefficients in C. The two input planes and three nonzero spatial taps have 512 local contexts. The model tabulates the quantized filters and applies them to each 120 × 90 input. The placement leaves a blank gap between grids. When the next tick has no scheduled input, adjacent sites can take two steps per frame. Otherwise the host consumes only first departures and inserts the next drives. Oversized layouts use separate site positions and one tick per frame. The host transports state between frames.
+* **AIE device** is a library-only, explicitly attached `sg_submit` transport. `sg_devonn_submit` uses a caller-provided local one-frame client and a finite frame budget. It sends the request ID, input planes, mixtures and filters to `devonn network`. It requires a matching ID, build, completion, release, exact payload size and successful child exit. The runtime checks the returned loop-66 channels. The stock client depends on a specific Motorola build. It can wait indefinitely if both completion waits fail; the interface has no verified cancellation. No default command launches it. Tests use a C peer and saved hardware payloads. There has been no new physical validation of this runtime on the handset.
+
+An explicitly requested backend never silently falls back. A missing OpenCL driver or unattached AIE transport gives an error.
+
+### Reading the installed field
+
+The full reader uses two 11-tick probes per byte: the requested pins and their complement. Launching twice restores each working switch. Its first north departure is the sampled eligibility signal. Each 2 × 2 parent merges eligible children by OR. The two root taps encode `2 × exists_one + exists_zero`: `0` reject, `1` no, `2` yes, `3` defer. Only the installed working switches cross into query scratch space.
+
+For answer-only service NEON specializes this tree to two bytewise intersection tests across 16 requests at once. It returns the same root codes and does not emit intermediate fields or claim simulated reader visits. Scalar, OpenCL and the AIE routes execute the reader clock. Comparing their query times with the NEON specialization measures two different implementations of the same answer contract.
+
+Use `sg_probe` for a 22-tick instrumented query on any executor, including NEON. It runs both polarities on a private copy of the 356-site installation and returns all three planes at every tick. Every site preceding the new reader and all eight exclusion records are explicitly protected. The persistent session remains unchanged.
+
+## File boundary
+
+`SGS1` is 76 bytes: magic, four bytes for order/round count/status/logical candidates, twelve packed triplets, three physical reports, one reserved zero, six little-endian 64-bit switch words and a little-endian CRC-32. The loader rejects a length, version, checksum, evidence or field mismatch. It validates without executing previous lessons. CRC detects accidental changes; it provides no authentication or rollback protection.
+
+Writers use a sibling `.lock` file, a private temporary file in the same directory, `fsync` on its contents, then `rename`. Readers see a complete old or new file. Use a trusted local directory with cooperating writers. The implementation makes no power-loss durability guarantee for the parent directory. Keep persistent sessions outside `build/` when running `make clean`.
+
+See the [verification record](journal/native_turbo.md) for coverage, measurements and reproduction commands.

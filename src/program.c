@@ -1,0 +1,179 @@
+#include "internal.h"
+
+const char *sg_error_text(sg_error e) {
+    static const char *const messages[] = {
+        "ok", "invalid input or wiring", "circuit capacity exceeded", "occupied injection",
+        "protected site visited", "undrained circuit", "inconsistent computation",
+        "session sealed", "invalid saved state", "storage error", "backend unavailable",
+        "device execution failed", "out of memory"
+    };
+    return (unsigned)e < sizeof(messages)/sizeof(*messages) ? messages[e] : "unknown error";
+}
+
+const char *sg_backend_name(sg_backend backend) {
+    static const char *const names[] = {"scalar", "neon", "opencl", "aie-model", "aie-device"};
+    return (unsigned)backend < sizeof(names)/sizeof(*names) ? names[backend] : "unknown";
+}
+
+const char *sg_device_name(const sg_runtime *rt) { return rt ? rt->device : "none"; }
+
+sg_error sg_open(sg_runtime **out, sg_backend backend) {
+    if (!out) return SG_INVALID;
+    *out = NULL;
+    if ((unsigned)backend > SG_AIE_DEVICE) return SG_INVALID;
+#ifndef __aarch64__
+    if (backend == SG_NEON) return SG_UNAVAILABLE;
+#endif
+    sg_runtime *rt = calloc(1, sizeof(*rt));
+    if (!rt) return SG_NOMEM;
+    rt->backend = backend;
+    strcpy(rt->device, sg_backend_name(backend));
+    sg_error rc = SG_OK;
+    if (backend == SG_OPENCL) rc = sg_cl_open(rt);
+    if (backend == SG_AIE_MODEL || backend == SG_AIE_DEVICE) rc = sg_aie_open(rt);
+    if (rc) { sg_close(rt); return rc; }
+    *out = rt;
+    return SG_OK;
+}
+
+void sg_close(sg_runtime *rt) {
+    if (!rt) return;
+    sg_cl_close(rt->cl);
+    sg_aie_close(rt->aie);
+    free(rt);
+}
+
+void sg_reset(sg_program *p, unsigned ticks) {
+    /* Only clear the live part of the schedule. Builders overwrite all links. */
+    p->sites = p->grids = p->wires = 0;
+    p->ticks = ticks;
+    p->east = p->ports = p->records = (sg_plane){{0}};
+    memset(p->north, 0, sizeof p->north);
+    memset(p->drive, 0, ticks * sizeof(sg_plane));
+    memset(p->claimed, 0, ticks * sizeof(sg_plane));
+    memset(p->hold, 0, ticks * sizeof(sg_plane));
+    memset(p->incoming, 0, ticks * sizeof(uint16_t));
+}
+
+sg_program *sg_program_new(unsigned ticks) {
+    if (!ticks || ticks > SG_TICKS) return NULL;
+    sg_program *p = malloc(sizeof(*p));
+    if (p) sg_reset(p, ticks);
+    return p;
+}
+void sg_program_free(sg_program *p) { free(p); }
+
+sg_error sg_grid(sg_program *p, unsigned w, unsigned h) {
+    if (!p || !h || !(w == 1 || w == 2 || w == 3 || w == 6)) return SG_INVALID;
+    if (h > (SG_SITES - p->sites)/w) return SG_LIMIT;
+    unsigned n = w == 6 ? 3 : w - 1;
+    p->rect[p->grids++] = (sg_rect){p->sites, w, h};
+    for (unsigned y = 0; y < h; ++y) {
+        for (unsigned x = 0; x < w; ++x) {
+            unsigned i = p->sites++;
+            if (!x || !y) put(&p->ports, i);
+            if (y+1 < h) put(&p->north[n], i);
+            if (x+1 < w) put(&p->east, i);
+            p->neighbor[i][0] = y+1 < h ? i+w : SG_SITES;
+            p->neighbor[i][1] = x+1 < w ? i+1 : SG_SITES;
+        }
+    }
+    return SG_OK;
+}
+
+static sg_error reserve(sg_program *p, unsigned t, unsigned i) {
+    if (!p || t >= p->ticks || i >= p->sites || !has(&p->ports, i)) return SG_INVALID;
+    if (has(&p->claimed[t], i)) return SG_COLLISION;
+    put(&p->claimed[t], i);
+    return SG_OK;
+}
+
+sg_error sg_drive(sg_program *p, unsigned tick, unsigned site) {
+    TRY(reserve(p, tick, site));
+    put(&p->drive[tick], site);
+    return SG_OK;
+}
+
+sg_error sg_wire(sg_program *p, unsigned tick, unsigned site, unsigned later, unsigned dest) {
+    if (!p || site >= p->sites || tick >= later) return SG_INVALID;
+    if (p->wires == SG_WIRES) return SG_LIMIT;
+    TRY(reserve(p, later, dest));
+    p->links[++p->wires] = (sg_link){tick, site, later, dest, p->incoming[later]};
+    p->incoming[later] = p->wires;
+    return SG_OK;
+}
+
+sg_error sg_record(sg_program *p, unsigned site) {
+    if (!p || site >= p->sites) return SG_INVALID;
+    put(&p->records, site);
+    return SG_OK;
+}
+
+sg_error sg_freeze(sg_program *p, unsigned from, unsigned first, unsigned count) {
+    if (!p || from > p->ticks || first >= p->sites || count > p->sites-first) return SG_INVALID;
+    sg_plane mask = {{0}};
+    for (unsigned i = first; i < first+count; ++i) put(&mask, i);
+    for (unsigned t = from; t < p->ticks; ++t)
+        for (unsigned k = 0; k < SG_WORDS; ++k) p->hold[t].w[k] |= mask.w[k];
+    return SG_OK;
+}
+
+sg_error sg_check_start(const sg_program *p, const sg_plane *initial) {
+    if (!p || !initial || !p->sites || !p->ticks || p->ticks > SG_TICKS) return SG_INVALID;
+    for (unsigned i = p->sites; i < SG_SITES; ++i)
+        if (has(initial, i)) return SG_INVALID;
+    return SG_OK;
+}
+
+/* The audit checks every intermediate field, including the hardware readback. */
+sg_error sg_audit(const sg_program *p, const sg_plane *initial, const sg_step *trace,
+                  sg_stats *stats) {
+    const sg_plane *old = initial;
+    sg_plane touched = {{0}};
+    for (unsigned t = 0; t < p->ticks; ++t) {
+        const sg_step *s = trace+t;
+        uint64_t any = 0;
+        for (unsigned k = 0; k < SG_WORDS; ++k) {
+            uint64_t a = s->active.w[k];
+            if (a & (p->hold[t].w[k] | (old->w[k] & p->records.w[k]))) return SG_FROZEN;
+            if ((a ^ old->w[k]) != s->bits.w[k]) return SG_MISMATCH;
+            if (t+1 == p->ticks && s->pending.w[k]) return SG_PENDING;
+            any |= a;
+            if (stats) {
+                touched.w[k] |= a;
+                stats->visits += __builtin_popcountll(a);
+                stats->protected_site_ticks += __builtin_popcountll(p->hold[t].w[k]);
+                stats->written_record_ticks += __builtin_popcountll(old->w[k] & p->records.w[k]);
+            }
+        }
+        if (stats) stats->idle += !any;
+        old = &s->bits;
+    }
+    if (stats) {
+        stats->ticks = p->ticks;
+        stats->scheduled = p->wires;
+        for (unsigned k = 0; k < SG_WORDS; ++k)
+            stats->footprint += __builtin_popcountll(touched.w[k]);
+        for (unsigned i = 1; i <= p->wires; ++i) {
+            const sg_link *l = &p->links[i];
+            stats->fired += has(&trace[l->tick].active, l->src);
+        }
+    }
+    return SG_OK;
+}
+
+sg_error sg_execute(sg_runtime *rt, const sg_program *p, const sg_plane *initial,
+                    sg_step *trace, size_t capacity, sg_stats *stats) {
+    if (!rt || !trace || !p || capacity < p->ticks) return SG_INVALID;
+    TRY(sg_check_start(p, initial));
+    if (stats) *stats = (sg_stats){0};
+    switch (rt->backend) {
+    case SG_SCALAR:
+    case SG_NEON: TRY(sg_run_cpu(p, initial, trace, rt->backend == SG_NEON)); break;
+    case SG_OPENCL: TRY(sg_cl_run(rt, p, initial, NULL, 1, trace)); break;
+    case SG_AIE_DEVICE:
+    case SG_AIE_MODEL: TRY(sg_aie_run(rt, p, initial, trace, stats)); break;
+    default: return SG_UNAVAILABLE;
+    }
+    return sg_audit(p, initial, trace, stats);
+}

@@ -1,0 +1,101 @@
+#ifndef SG_H
+#define SG_H
+
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
+/* Sites are numbered from the southwest, then east along each row. */
+enum { SG_WORDS = 6, SG_SITES = 64 * SG_WORDS, SG_TICKS = 640, SG_WIRES = 2048 };
+typedef struct { uint64_t w[SG_WORDS]; } sg_plane;
+typedef struct { sg_plane active, bits, pending; } sg_step;
+typedef struct sg_program sg_program;
+typedef struct sg_runtime sg_runtime;
+typedef enum { SG_SCALAR, SG_NEON, SG_OPENCL, SG_AIE_MODEL, SG_AIE_DEVICE } sg_backend;
+typedef enum { SG_LOW_FIRST, SG_HIGH_FIRST } sg_order;
+typedef enum { SG_REJECT, SG_NO, SG_YES, SG_DEFER } sg_answer;
+typedef enum { SG_HOLD, SG_READY, SG_CONFLICT } sg_status;
+typedef enum {
+    SG_OK, SG_INVALID, SG_LIMIT, SG_COLLISION, SG_FROZEN, SG_PENDING, SG_MISMATCH,
+    SG_SEALED, SG_CORRUPT, SG_IO, SG_UNAVAILABLE, SG_DEVICE_ERROR, SG_NOMEM
+} sg_error;
+typedef struct {
+    uint64_t ticks, idle, visits, scheduled, fired, frames;
+    uint64_t footprint, protected_site_ticks, written_record_ticks;
+} sg_stats;
+
+/* One runtime per concurrent caller. No automatic fallback between backends. */
+sg_error sg_open(sg_runtime **out, sg_backend backend);
+void sg_close(sg_runtime *rt);
+const char *sg_backend_name(sg_backend backend);
+const char *sg_error_text(sg_error error);
+const char *sg_device_name(const sg_runtime *rt);
+/* Cumulative profiled device kernel time; excludes transfers and setup. */
+sg_error sg_cl_profile(const sg_runtime *rt, uint64_t *dispatches, uint64_t *ns);
+
+/* Third-party transport owns the device, completion, and buffer lifetime.
+ * The input is the exact binary payload following the Devonn request ID.
+ * Success must deliver the complete loop-66 tensor after release. */
+enum { SG_PIXELS = 120 * 90, SG_PACKET = 2 * SG_PIXELS + 16 + 1152,
+       SG_TENSOR = 16 * SG_PIXELS };
+typedef sg_error (*sg_submit)(void *user, const uint8_t packet[SG_PACKET],
+                              uint8_t tensor[SG_TENSOR]);
+sg_error sg_attach_aie(sg_runtime *rt, sg_submit submit, void *user);
+/* Optional local Devonn network client. Only an explicit attachment plus
+ * an execution can start a process. A failed exchange closes the budget.
+ * The caller owns this object and the path throughout the attachment. */
+typedef struct { const char *client; unsigned frames_left; } sg_devonn;
+sg_error sg_devonn_submit(void *user, const uint8_t packet[SG_PACKET],
+                          uint8_t tensor[SG_TENSOR]);
+
+/* Checked synchronous circuit API. Builders return the first error on failure. */
+sg_program *sg_program_new(unsigned ticks);
+void sg_program_free(sg_program *p);
+sg_error sg_grid(sg_program *p, unsigned width, unsigned height);
+sg_error sg_drive(sg_program *p, unsigned tick, unsigned site);
+sg_error sg_wire(sg_program *p, unsigned tick, unsigned site, unsigned later, unsigned dest);
+sg_error sg_record(sg_program *p, unsigned site);
+sg_error sg_freeze(sg_program *p, unsigned from, unsigned first, unsigned count);
+/* Supply at least `ticks` steps. Discard the entire trace on failure. */
+sg_error sg_execute(sg_runtime *rt, const sg_program *p, const sg_plane *initial,
+                    sg_step *trace, size_t capacity, sg_stats *stats);
+
+/* Use only when every triplet has a reliable majority. This separate
+ * interleaved service has no one-bad-round guarantee. */
+typedef enum { SG_KEEP_RECORDS, SG_WORKING_ONLY } sg_retention;
+typedef struct {
+    sg_plane field;
+    uint8_t lessons, order, retention;
+} sg_learner;
+sg_error sg_clean_start(sg_learner *s, sg_order order, sg_retention retention);
+sg_error sg_teach(sg_runtime *rt, sg_learner *s, uint8_t triplet, sg_stats *stats);
+sg_error sg_predict(sg_runtime *rt, const sg_learner *s, const uint8_t *x,
+                    uint8_t *out, size_t count);
+
+/* Samples are four 3-bit groups per round, in the selected lesson order. */
+typedef struct { uint8_t samples[4]; } sg_round;
+typedef struct {
+    sg_plane field;
+    sg_round raw[3];
+    uint8_t reports[3]; /* positive snapshot rails, physical pin order */
+    uint8_t order, rounds, candidates, status;
+} sg_session;
+
+void sg_start(sg_session *s, sg_order order);
+sg_error sg_validate(const sg_session *s);
+sg_error sg_observe(sg_runtime *rt, sg_session *s, const sg_round *rounds,
+                    size_t count, sg_stats *stats);
+/* Questions are bytes. Output is one sg_answer code per byte. */
+sg_error sg_query(sg_runtime *rt, const sg_session *s, const uint8_t *x,
+                  uint8_t *out, size_t count);
+/* Instrumented read of an authorized session. Includes both polarities and
+ * the entire retired field in the trace. Always executes the full clock. */
+enum { SG_PROBE_TICKS = 22 };
+sg_error sg_probe(sg_runtime *rt, const sg_session *s, uint8_t x, sg_answer *answer,
+                  sg_step trace[SG_PROBE_TICKS], sg_stats *stats);
+sg_error sg_load(const char *path, sg_session *out);
+/* Serialized, atomic read-modify-write. Creates the session on first observation. */
+sg_error sg_update(sg_runtime *rt, const char *path, sg_order order, const sg_round *rounds,
+                   size_t count, sg_session *out, sg_stats *stats);
+
+#endif
