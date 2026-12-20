@@ -4,7 +4,7 @@
 
 ## Checks
 
-`make check` runs [the demo](../src/main.c), [native tests](../tests/test.c) and [capture readers](../tests/replay.c). `make sanitize` repeated all three with AddressSanitizer and UndefinedBehaviorSanitizer. A separate ThreadSanitizer build passed `test`. Clang static analysis emitted no findings. A build with `-U__aarch64__` exercised the scalar-only branch on the same machine. `otool -tvV` showed `shl.2d`, `ext.16b`, `eor.16b` in the routing code and `cmtst.16b` in the reader. The main executable linked to `libSystem`; OpenCL is loaded on request.
+`make check` runs [the demo](../src/main.c), [native tests](../tests/test.c), [history log tests](../tests/history.c) and [capture readers](../tests/replay.c). `make sanitize` repeated all of them with AddressSanitizer and UndefinedBehaviorSanitizer. The [history log](#history-log) was added and checked after the other results on this page. A separate ThreadSanitizer build passed `test`. Clang static analysis emitted no findings. A build with `-U__aarch64__` exercised the scalar-only branch on the same machine. `otool -tvV` showed `shl.2d`, `ext.16b`, `eor.16b` in the routing code and `cmtst.16b` in the reader. The main executable linked to `libSystem`; OpenCL is loaded on request.
 
 * The first native gate test failed: the late B launch used slot 5, which restored the word. Slot 4 reproduced `43, 283, 139, 187, 43` with outputs `0, 1, 1, 0`. The clean teaching demo deferred `224, 128, 0, 0` of the 256 requests after successive lessons.
 * Every raw 12-bit history was tested in each placement, with a separate truth table for triplet majorities. The native reference pushes future events and the NEON implementation pulls past occupancy. Every active, switch and pending word agreed in 6,590,464 steps across the single-bank, three-bank and continuation comparisons. A separate 616-step AIE model comparison brought the host suite total to 6,591,080.
@@ -13,6 +13,40 @@
 * Both layouts passed all 256 candidate subsets × 256 input bytes and in-place lengths 1 through 129. For all eight installed pins in each placement, 256 instrumented reads each made 33 visits over 22 ticks. No frozen site was activated.
 * Fault controls included a second write that restores the original bit, a retired visit, colliding injection, invalid port, undrained output, a corrupted device response and a mutation of each of the 384 saved bit positions. All 224 target-weighted transpositions of final destinations failed acceptance, including 56 that changed the winner.
 * Concurrent writer processes produced a valid two-report hold. A subsequent process completed recovery. A fourth process answered all 256 bytes correctly. The tests rejected changes of order, sealed updates, corruption and truncation. In a separate interoperability run OpenCL wrote the hold, the AIE model resumed it, and the saved bytes matched uninterrupted NEON execution.
+
+## History log
+
+The same machine and compiler, at commit `a9e5c4a`. The acceptance criteria above did not cover the [log](../RUNTIME.md#history). `make check` and `make sanitize` passed in a clean clone, and `make test` passed as x86_64 under Rosetta.
+
+[The tests](../tests/history.c) rebuilt 48 entries in 32 epochs, every state and all 16,625 ticks, from 6,528 bytes. NEON, scalar C and the AIE model agreed on each. They flipped all 5,440 bits of a five-entry log and all 1,920 bits of its witness. Every damaged log was refused; every witness with one damaged slot still served the intact log. They cut an append at each of its 135 interior bytes with the witness in both states, and ran 24 concurrent writer processes with the witness beside the log and in a separate directory. A separate run replayed a NEON log on OpenCL.
+
+The following used temporary harnesses that are not part of this repository.
+
+**Detection.** Four seeds gave 400 cases of each kind. The sixteen mutations were bit flips, random bytes, removed, duplicated, swapped and spliced entries, rehashed forgeries of the decision, circuit, trace and clock or executor, re-recorded evidence, removed last entries, a cut last entry, an entry added by someone else, replacement by another valid log, and a deleted witness. The seven legitimate kinds were an untouched log, later appends, three interrupted appends, another executor and another circuit.
+
+| Configuration | Mutations refused | Legitimate logs refused | F1 |
+|---|---:|---:|---:|
+| `verify`, the default | 6,400 of 6,400 | 0 of 2,800 | 1.00 |
+| `replay` | 6,400 of 6,400 | 0 of 2,800 | 1.00 |
+| `verify` after the witness was replaced to match | 2,800 of 6,400 | 0 of 2,800 | 0.61 |
+
+The last row is the limit of a witness that the same person can write. `status` and `ask` check only what their answer depends on. Over 3,200 mutations they refused 2,814 and accepted 386, and each accepted state equaled the true one.
+
+**Interruption.** 361 of 640 writer processes were killed at random moments. The log and witness were valid after each. No acknowledged entry was lost; 92 unacknowledged entries had landed.
+
+**Planted faults.** All 37 single changes to the implementation, such as skipping the intent, the lock or a comparison, made the tests fail.
+
+| Measurement | Median |
+|---|---:|
+| Append 616 ticks with both flushes, log of 1 to 100,000 entries | 7.0 ms |
+| Load the latest state, log of 1 to 100,000 entries | 19 to 22 us |
+| Load the oldest of 100,000 entries | 104 ms |
+| `replay`, per 616-tick entry | 0.69 ms |
+| `verify`, 100,101 entries, one run | 0.11 s |
+
+`status` on the 100,000-entry log had a peak resident size of 1.4 MB. The earlier execution path showed no measurable slowdown.
+
+The log has run only on macOS. The `fsync` branch used elsewhere passed the same tests there, but no Linux or Android build of it was made. The Android binaries described below predate the log. A killed process is not a power failure; none was tested.
 
 ## Hardware and replay boundaries
 

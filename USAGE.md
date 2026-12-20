@@ -8,7 +8,7 @@ The host build uses a C11 compiler with Clang or GCC builtins, Make, `ar`, POSIX
 
 | Command | Dependencies and scope |
 |---|---|
-| `make test` | Native tests and a C peer for the AIE stream protocol. No hardware client runs. |
+| `make test` | Native tests, [history log tests](tests/history.c) and a C peer for the AIE stream protocol. No hardware client runs. |
 | `make check` | Demo, tests and archived replay. Install the `xz` command for replay. Run from the directory containing `research/`. |
 | `make gpu` | A GPU with a usable OpenCL driver and OpenCL C 1.2 compiler. Runs local dispatches. |
 | `make sanitize` | A compiler and runtimes supporting AddressSanitizer and UndefinedBehaviorSanitizer. |
@@ -37,7 +37,7 @@ replay LOG [HASH]
 adopt LOG
 ```
 
-Omitting the command runs `demo`. Paths are local files. Use a private, writable directory and a new `.sgs` filename per source. `observe` creates it on the first successful update. Later observations must use the same order. The saved order controls reads. A session holds at most three rounds, including previous calls.
+Omitting the command runs `demo`. Paths are local files. Use a private, writable directory and a new `.sgs` filename per source. `observe` creates it on the first successful update. Later observations must use the same order. The saved order controls reads. A session holds at most three rounds, including previous calls. `--at` selects a log entry for `status` and `ask`, counting from 0.
 
 ### Encode a round
 
@@ -90,7 +90,7 @@ build/sg verify build/example.sgl
 build/sg --backend scalar replay build/example.sgl
 ```
 
-Every append also saves the expected head in `LOG.head`, and every command above checks it. An edited, shortened, extended or replaced log is refused. Keep the two files together when moving or copying a log. `verify` checks the entire history without running a circuit; `replay` also runs every entry again on the chosen executor.
+Every append also saves the expected head in `LOG.head`, and every command above checks it. An edited, shortened, extended or replaced log is refused. Move, copy or rename the two files together. `verify` checks the entire history without running a circuit; `replay` also runs every entry again on the chosen executor.
 
 The default catches accidents and changes to one file. To catch someone who can write both, keep the heads where they cannot write:
 
@@ -98,7 +98,7 @@ The default catches accidents and changes to one file. To catch someone who can 
 export SG_WITNESS=/path/to/another/trust/domain
 ```
 
-All commands then use that existing directory, one `NAME.head` per log. To move an existing log's protection there, run `verify` first, copy its `.head` file, then set the variable. [What the witness does and does not establish](RUNTIME.md#the-witness).
+All commands then use that existing directory, one `NAME.head` per log. To move an existing log's protection there, run `verify` first, move its `.head` file there, then set the variable. A log written before witnesses existed needs `adopt` once. [What the witness does and does not establish](RUNTIME.md#the-witness).
 
 ## Call the C library
 
@@ -137,13 +137,27 @@ cc -std=c11 -O3 -Iinclude build/client.c build/libsg.a -ldl -o build/client
 build/client
 ```
 
-The result is `0 1`. For durable sessions, call `sg_update` with the path and new rounds, then `sg_load` in a later process. To keep every observation use `sg_log_append` and `sg_log_load`; `sg_log_replay` recovers every tick of an entry. Treat the session as read-only between API calls. Use `sg_probe` with a `sg_step[SG_PROBE_TICKS]` buffer and an `sg_stats` object to record the complete 22-tick reader. The returned `sg_answer` describes the question; the function return value describes execution success.
+The result is `0 1`. For durable sessions, call `sg_update` with the path and new rounds, then `sg_load` in a later process. Treat the session as read-only between API calls. Use `sg_probe` with a `sg_step[SG_PROBE_TICKS]` buffer and an `sg_stats` object to record the complete 22-tick reader. The returned `sg_answer` describes the question; the function return value describes execution success.
+
+To keep every observation, name a log instead. This fragment continues the example before `sg_close`:
+
+```c
+    sg_log log = {.path = "build/client.sgl"}; /* witness: build/client.sgl.head */
+    sg_log_info info;
+    sg_entry entry;
+    if (!rc) rc = sg_log_append(rt, &log, SG_LOW_FIRST, true, input, 3, NULL, NULL, &entry, NULL);
+    if (!rc) rc = sg_log_load(&log, SG_LOG_HEAD, &entry);
+    if (!rc) rc = sg_log_verify(NULL, &log, NULL, NULL, NULL, &info);
+    if (!rc && (!info.witnessed || entry.state.status != SG_READY)) rc = SG_MISMATCH;
+```
+
+Set `.witness` to a full file path to keep the head elsewhere. `entry.state` is an ordinary session for `sg_query`. The fourth argument of `sg_log_append` starts a new epoch. Pass an `sg_clock` to record the time. `sg_log_replay` recovers every tick of an entry, and `sg_log_verify` with a runtime runs all of them again. The [header](include/sg.h) states each contract.
 
 ### Failure handling
 
-* `SG_SEALED`: the session already has a terminal result. Preserve it. Use a new path for a different source.
-* `SG_CORRUPT`: the saved length, checksum, evidence or reconstructed field failed validation. Restore a known-good copy. `observe` refuses to replace a damaged file.
-* `SG_WITNESS`: the log is not the one its witness names, or the witness is missing. Nothing was changed. Check `SG_WITNESS` and restore the matching pair. Use `adopt` only for a log that never had a witness and that you trust as it stands.
+* `SG_SEALED`: the session already has a terminal result. Preserve it. Use a new path for a different source, or `renew` in a log.
+* `SG_CORRUPT`: the saved length, checksum, evidence or reconstructed field failed validation. Restore a known-good copy. `observe` refuses to replace a damaged file. For a log, `verify` prints how many entries passed before the damage.
+* `SG_WITNESS`: the log is not the one its witness names, or the witness is missing. Nothing was changed. Check that the environment variable of the same name points to the right directory, then restore the matching pair. Use `adopt` only for a log that never had a witness and that you trust as it stands.
 * `SG_FOREIGN`: this build compiles a different circuit from the one recorded. `verify` still applies. Reproducing the ticks needs the original build.
 * `SG_IO`: check the directory, file access and space. A session path must refer to a regular file. Updates require permission to create a sibling temporary file and lock.
 * `SG_UNAVAILABLE` or `SG_DEVICE_ERROR`: the requested executor could not run. There is no automatic fallback. A validated saved session can be opened using an explicit alternative backend.
