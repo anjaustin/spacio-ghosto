@@ -182,7 +182,7 @@ static void fresh_log(unsigned n, bool renew) {
     unlink(path);
     unlink(head);
     for (unsigned i = 0; i < n; ++i)
-        OK(sg_log_append(rt, &here, SG_LOW_FIRST, renew && i, r+(renew ? 0 : i), 1, NULL, NULL,
+        OK(sg_log_append(rt, &here, SG_LOG_HEAD, SG_LOW_FIRST, renew && i, r+(renew ? 0 : i), 1, NULL, NULL,
                          &(sg_entry){0}, NULL));
 }
 
@@ -203,7 +203,7 @@ static unsigned forgeries(void) {
     sg_entry e;
     OK(sg_log_load(&here, SG_LOG_HEAD, &e));
     CHECK(e.epoch == UINT32_MAX);
-    CHECK(sg_log_append(rt, &here, SG_LOW_FIRST, true, r, 1, NULL, NULL, &e, NULL) == SG_LIMIT);
+    CHECK(sg_log_append(rt, &here, SG_LOG_HEAD, SG_LOW_FIRST, true, r, 1, NULL, NULL, &e, NULL) == SG_LIMIT);
     CHECK(slurp(path, again, sizeof again) == n && !memcmp(log, again, n));
     /* A pending witness that names another history, one entry behind or level. */
     for (unsigned k = 0; k < 2; ++k) {
@@ -214,14 +214,14 @@ static unsigned forgeries(void) {
         testify(2, head, true, next);
         n = slurp(path, log, sizeof log);
         CHECK(sg_log_verify(NULL, &here, NULL, NULL, NULL, &info) == SG_WITNESS && !info.witnessed);
-        CHECK(sg_log_append(rt, &here, SG_LOW_FIRST, false, r+2, 1, NULL, NULL, &e, NULL) == SG_WITNESS);
+        CHECK(sg_log_append(rt, &here, SG_LOG_HEAD, SG_LOW_FIRST, false, r+2, 1, NULL, NULL, &e, NULL) == SG_WITNESS);
         CHECK(slurp(path, again, sizeof again) == n && !memcmp(log, again, n));
     }
     /* A state file whose checksum was made to fit a decision it does not hold. */
     char state[1200];
     snprintf(state, sizeof state, "%s/state", dir);
     sg_session s;
-    OK(sg_update(rt, state, SG_LOW_FIRST, r, 3, &s, NULL));
+    OK(sg_update(rt, state, SG_LOG_HEAD, SG_LOW_FIRST, r, 3, &s, NULL));
     n = slurp(state, log, sizeof log);
     CHECK(n == 76 && log[7] == s.candidates);
     log[7] ^= 1;

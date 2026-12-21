@@ -6,7 +6,7 @@ const char *sg_error_text(sg_error e) {
         "protected site visited", "undrained circuit", "inconsistent computation",
         "session sealed", "invalid saved state", "storage error", "backend unavailable",
         "device execution failed", "out of memory", "recorded by a different circuit",
-        "history does not match its witness"
+        "history does not match its witness", "not at the expected position"
     };
     return (unsigned)e < sizeof(messages)/sizeof(*messages) ? messages[e] : "unknown error";
 }

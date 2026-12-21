@@ -112,7 +112,7 @@ static void reconstruct(void) {
             memcpy(traces[i]+ticks[i]-3, scalar->trace, 3*sizeof(sg_step));
             ++early;
         } else memcpy(traces[i], scalar->trace, ticks[i]*sizeof(sg_step));
-        OK(sg_log_append(i & 1 ? scalar : host, &here, order, renew, r, count, tick, &(uint64_t){1000+i},
+        OK(sg_log_append(i & 1 ? scalar : host, &here, SG_LOG_HEAD, order, renew, r, count, tick, &(uint64_t){1000+i},
                          &e, &n));
         CHECK(e.seq == i && e.epoch+1 == epochs && e.count == count && e.time_ns == 1000+i);
         CHECK(same(&e.state, &s) && !memcmp(&m, &n, sizeof m));
@@ -165,9 +165,9 @@ static void reconstruct(void) {
 static void pinned(void) {
     sg_round r[] = {code(11), code(8), code(8)};
     sg_entry e;
-    OK(sg_log_append(scalar, &here, SG_LOW_FIRST, false, r, 1, NULL, NULL, &e, NULL));
-    OK(sg_log_append(scalar, &here, SG_LOW_FIRST, false, r+1, 2, NULL, NULL, &e, NULL));
-    OK(sg_log_append(scalar, &here, SG_HIGH_FIRST, true, r+1, 2, NULL, NULL, &e, NULL));
+    OK(sg_log_append(scalar, &here, SG_LOG_HEAD, SG_LOW_FIRST, false, r, 1, NULL, NULL, &e, NULL));
+    OK(sg_log_append(scalar, &here, SG_LOG_HEAD, SG_LOW_FIRST, false, r+1, 2, NULL, NULL, &e, NULL));
+    OK(sg_log_append(scalar, &here, SG_LOG_HEAD, SG_HIGH_FIRST, true, r+1, 2, NULL, NULL, &e, NULL));
     char hex[65];
     for (unsigned i = 0; i < 32; ++i) snprintf(hex+2*i, 3, "%02x", e.hash.b[i]);
     if (strcmp(hex, "2134996157c7c3f736f1225e7366df8d06cf2aae61f4b736ce89c0899172ec66")) { fprintf(stderr, "log head changed: %s\n", hex); exit(1); }
@@ -181,7 +181,7 @@ static unsigned sample(uint8_t log[MOST*E]) {
     sg_round r[] = {code(11), code(8), code(8), code(8), code(8)};
     sg_entry e;
     for (unsigned i = 0; i < 5; ++i)
-        OK(sg_log_append(host, &here, SG_LOW_FIRST, i == 3, r+i, 1, tick, &(uint64_t){100-i}, &e, NULL));
+        OK(sg_log_append(host, &here, SG_LOG_HEAD, SG_LOW_FIRST, i == 3, r+i, 1, tick, &(uint64_t){100-i}, &e, NULL));
     CHECK(e.state.status == SG_READY && e.state.rounds == 2 && e.epoch == 1);
     CHECK(fetch(path, log, MOST*E) == 5*E);
     return 5;
@@ -239,14 +239,14 @@ static void tamper(void) {
     store(other, log, (n-1)*E);
     CHECK(sg_log_verify(NULL, &there, NULL, NULL, NULL, &info) == SG_WITNESS);
     CHECK(sg_log_load(&there, SG_LOG_HEAD, &e) == SG_WITNESS && sg_log_load(&there, 0, &e) == SG_WITNESS);
-    CHECK(sg_log_append(host, &there, SG_LOW_FIRST, false, &r, 1, NULL, NULL, &e, NULL) == SG_WITNESS);
+    CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, false, &r, 1, NULL, NULL, &e, NULL) == SG_WITNESS);
     CHECK(sg_log_adopt(&there, &info) == SG_WITNESS && !unlink(lent));
     CHECK(sg_log_verify(NULL, &there, NULL, NULL, NULL, &info) == SG_WITNESS);
     OK(sg_log_adopt(&there, &info));
     CHECK(info.witnessed && info.entries == n-1);
     OK(sg_log_verify(host, &there, NULL, NULL, NULL, &info));
     CHECK(sg_log_verify(host, &there, &head, NULL, NULL, &info) == SG_CORRUPT && info.anchor == SG_LOG_HEAD);
-    OK(sg_log_append(host, &there, SG_LOW_FIRST, false, &r, 1, tick, &(uint64_t){96}, &e, NULL));
+    OK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, false, &r, 1, tick, &(uint64_t){96}, &e, NULL));
     OK(sg_log_verify(host, &there, NULL, NULL, NULL, &info));
     CHECK(sg_log_verify(host, &there, &head, NULL, NULL, &info) == SG_CORRUPT);
     OK(sg_log_verify(host, &here, &head, NULL, NULL, &info));
@@ -382,37 +382,37 @@ static void refusals(void) {
     sg_round r = code(8), bad = {{0,8,0,0}};
     OK(sg_log_load(&here, SG_LOG_HEAD, &kept));
     e = kept;
-    CHECK(sg_log_append(host, &here, SG_LOW_FIRST, false, &r, 1, NULL, NULL, &e, NULL) == SG_SEALED);
-    CHECK(sg_log_append(host, &here, SG_HIGH_FIRST, false, &r, 1, NULL, NULL, &e, NULL) == SG_INVALID);
-    CHECK(sg_log_append(host, &here, SG_LOW_FIRST, true, &bad, 1, NULL, NULL, &e, NULL) == SG_INVALID);
-    CHECK(sg_log_append(host, &here, SG_LOW_FIRST, true, &r, 4, NULL, NULL, &e, NULL) == SG_INVALID);
+    CHECK(sg_log_append(host, &here, SG_LOG_HEAD, SG_LOW_FIRST, false, &r, 1, NULL, NULL, &e, NULL) == SG_SEALED);
+    CHECK(sg_log_append(host, &here, SG_LOG_HEAD, SG_HIGH_FIRST, false, &r, 1, NULL, NULL, &e, NULL) == SG_INVALID);
+    CHECK(sg_log_append(host, &here, SG_LOG_HEAD, SG_LOW_FIRST, true, &bad, 1, NULL, NULL, &e, NULL) == SG_INVALID);
+    CHECK(sg_log_append(host, &here, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 4, NULL, NULL, &e, NULL) == SG_INVALID);
     sg_runtime *none;
     OK(sg_open(&none, SG_AIE_DEVICE));
-    CHECK(sg_log_append(none, &here, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_UNAVAILABLE);
+    CHECK(sg_log_append(none, &here, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_UNAVAILABLE);
     CHECK(!none->tape);
     sg_close(none);
     CHECK(!memcmp(&e, &kept, sizeof e));
     CHECK(fetch(path, now, sizeof now) == n*E && !memcmp(now, log, n*E));
     /* A bad argument must not even create a file. */
-    CHECK(sg_log_append(host, &there, SG_LOW_FIRST, false, &bad, 1, NULL, NULL, &e, NULL) == SG_INVALID);
+    CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, false, &bad, 1, NULL, NULL, &e, NULL) == SG_INVALID);
     CHECK(access(other, F_OK) && sg_log_load(&there, 0, &e) == SG_IO);
 
     /* Never touch a file that is not a log, whatever its length. */
     sg_session s;
     CHECK(access(other, F_OK));
-    OK(sg_update(host, other, SG_LOW_FIRST, &r, 1, &s, NULL));
+    OK(sg_update(host, other, SG_LOG_HEAD, SG_LOW_FIRST, &r, 1, &s, NULL));
     for (unsigned size = 76; size <= 3*E; size += size == 76 ? E-76 : 34) {
         memset(now, 'x', sizeof now);
         if (size != 76) store(other, now, size);
         size_t had = fetch(other, log, sizeof log);
         CHECK(had == size && sg_log_load(&there, SG_LOG_HEAD, &e) == SG_CORRUPT);
-        CHECK(sg_log_append(host, &there, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_CORRUPT);
+        CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_CORRUPT);
         CHECK(fetch(other, now, sizeof now) == had && !memcmp(now, log, had));
     }
-    CHECK(sg_update(host, path, SG_LOW_FIRST, &r, 1, &s, NULL) == SG_CORRUPT);
+    CHECK(sg_update(host, path, SG_LOG_HEAD, SG_LOW_FIRST, &r, 1, &s, NULL) == SG_CORRUPT);
     CHECK(!unlink(other) && !symlink("log", other));
     CHECK(sg_log_load(&there, 0, &e) == SG_IO);
-    CHECK(sg_log_append(host, &there, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_IO);
+    CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_IO);
     char name[1060];
     snprintf(name, sizeof name, "%s.lock", path);
     CHECK(!unlink(name) && !unlink(path) && !unlink(held));
@@ -472,14 +472,14 @@ static void witnessing(void) {
         CHECK(check(&info) == SG_WITNESS && info.entries == n+1);
         store(other, rival, n*E);
         CHECK(check(&info) == SG_WITNESS && info.entries == n);
-        CHECK(sg_log_append(host, &there, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_WITNESS);
+        CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_WITNESS);
         CHECK(fetch(other, w, 0) == 0 && fetch(lent, w, sizeof w) == sizeof done);
         CHECK(!memcmp(w, interrupted ? open_ : done, sizeof done));
     }
     for (unsigned cut = 0; cut <= E; cut += 17) { /* ends with the entry landed */
         store(lent, open_, sizeof open_);
         store(other, log, (n-1)*E+cut);
-        OK(sg_log_append(host, &there, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL));
+        OK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL));
         OK(check(&info));
         CHECK(!info.torn && info.entries == n+(cut == E));
         CHECK(fetch(lent, w, sizeof w) == sizeof done && !(w[8] > w[SLOT+8] ? w[4] : w[SLOT+4]));
@@ -495,7 +495,7 @@ static void witnessing(void) {
         CHECK(check(&info) == SG_CORRUPT);
         store(lent, open_, sizeof open_);
         CHECK(check(&info) == SG_OK && info.torn == E && info.entries == n-1 && info.witnessed);
-        OK(sg_log_append(host, &there, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL));
+        OK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL));
         OK(check(&info));
         CHECK(!info.torn && info.entries == n);
     }
@@ -515,7 +515,7 @@ static void witnessing(void) {
         store(lent, w, size);
         CHECK(check(&info) == SG_CORRUPT && sg_log_adopt(&there, &info) == SG_CORRUPT);
         CHECK(!unlink(other));
-        CHECK(sg_log_append(host, &there, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_CORRUPT);
+        CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_CORRUPT);
         uint8_t same_[512];
         CHECK(fetch(lent, same_, sizeof same_) == size && !memcmp(same_, w, size));
         store(other, log, n*E);
@@ -547,11 +547,11 @@ static void witnessing(void) {
     /* A deleted log cannot be restarted under its old witness. */
     store(lent, done, sizeof done);
     CHECK(!unlink(other));
-    CHECK(sg_log_append(host, &there, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_WITNESS);
+    CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_WITNESS);
     /* A witness in another place is the only one consulted. */
     sg_log moved = {path, lent};
     OK(sg_log_load(&moved, SG_LOG_HEAD, &e));
-    OK(sg_log_append(host, &moved, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL));
+    OK(sg_log_append(host, &moved, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL));
     OK(sg_log_load(&moved, SG_LOG_HEAD, &e));
     CHECK(sg_log_load(&here, SG_LOG_HEAD, &e) == SG_WITNESS);
     CHECK(!unlink(other) && !unlink(lent) && !unlink(path) && !unlink(held));

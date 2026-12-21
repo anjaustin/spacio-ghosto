@@ -350,6 +350,7 @@ static const sg_round r[] = {{{7,7,0,7}}, {{0,0,0,7}}, {{0,0,0,7}}};
 static sg_session one, two, ready;
 static sg_log here = {lg, NULL};
 static sg_entry entries[3];
+static unsigned landings; /* failed appends whose entry stayed */
 static uint8_t x[200], y[200], answers[200];
 static sg_program *small;
 static sg_step trace[SG_TICKS], expected[SG_TICKS], two_ticks[2];
@@ -466,7 +467,7 @@ static void one_round(void) {
 }
 static sg_error add_round(void) {
     sg_session s;
-    sg_error rc = sg_update(rt, state, SG_LOW_FIRST, r+before, 1, &s, NULL);
+    sg_error rc = sg_update(rt, state, SG_LOG_HEAD, SG_LOW_FIRST, r+before, 1, &s, NULL);
     CHECK(rc || s.rounds == before+1);
     return rc;
 }
@@ -511,14 +512,38 @@ static void unfinished_append(void) {
     snprintf(w, sizeof w, "%s.head", lg);
     restore(w, &intent);
 }
-static sg_error append(void) {
+static sg_error append_at(uint64_t at) {
     sg_entry e;
-    sg_error rc = sg_log_append(rt, &here, SG_LOW_FIRST, false, r+before, 1, NULL, NULL, &e, NULL);
+    sg_error rc = sg_log_append(rt, &here, at, SG_LOW_FIRST, false, r+before, 1, NULL, NULL, &e, NULL);
     CHECK(rc || e.seq == before);
     if (!rc) entries[before] = e;
     return rc;
 }
-/* Withdrawn after a failure, and the log takes the next entry. */
+static sg_error append(void) { return append_at(SG_LOG_HEAD); }
+/* Whether the newest whole record of the witness is final and names `n` entries. */
+static bool final_names(uint64_t n) {
+    char w[1200];
+    snprintf(w, sizeof w, "%s", here.witness ? here.witness : lg);
+    if (!here.witness) strcat(w, ".head");
+    contents c;
+    keep(w, &c);
+    uint64_t newest = 0, named = 0;
+    bool pending = true;
+    for (unsigned i = 0; i < 2 && (i+1)*SLOT <= c.size; ++i) {
+        const uint8_t *b = c.data+i*SLOT;
+        sg_sha h;
+        sg_sha_start(&h);
+        sg_sha_add(&h, b, SLOT-32);
+        sg_digest seal = sg_sha_end(&h);
+        uint64_t turn = 0, entries = 0;
+        for (unsigned k = 0; k < 8; ++k) turn |= (uint64_t)b[8+k] << 8*k, entries |= (uint64_t)b[16+k] << 8*k;
+        if (memcmp(b, "SGW1", 4) || memcmp(&seal, b+SLOT-32, 32) || turn <= newest) continue;
+        newest = turn, named = entries, pending = b[4];
+    }
+    return newest && !pending && named == n;
+}
+/* After a failure the log is as it was, unless the final record naming the
+ * entry was already written. A repeat at the same position finds out which. */
 static void appended(sg_error rc) {
     CHECK(!rc || rc == SG_IO);
     sg_log_info info;
@@ -526,7 +551,12 @@ static void appended(sg_error rc) {
     uint64_t n = !now ? info.entries : 0;
     if (!rc) CHECK(!now && info.witnessed && n >= 1 && !memcmp(&info.head, &entries[n-1].hash, 32));
     else CHECK(now ? now == SG_CORRUPT || now == SG_IO : info.witnessed);
-    if (rc) OK(append());
+    if (rc) {
+        bool landed = !now && n == before+1;
+        CHECK(landed ? final_names(n) : !now ? n == before : true);
+        CHECK(append_at(before) == (landed ? SG_STALE : SG_OK));
+        landings += landed;
+    }
     info = verified(SG_OK);
     CHECK(info.witnessed && !info.torn);
 }
@@ -754,8 +784,8 @@ static unsigned strangers(void) {
     char lock[1200];
     snprintf(lock, sizeof lock, "%s.lock", state);
     CHECK(!mkdir(state, 0700) && sg_load(state, &s) == SG_IO);
-    CHECK(sg_update(rt, state, SG_LOW_FIRST, r, 1, &s, NULL) == SG_IO && !rmdir(state) && !unlink(lock));
-    CHECK(!mkfifo(lock, 0600) && sg_update(rt, state, SG_LOW_FIRST, r, 1, &s, NULL) == SG_IO);
+    CHECK(sg_update(rt, state, SG_LOG_HEAD, SG_LOW_FIRST, r, 1, &s, NULL) == SG_IO && !rmdir(state) && !unlink(lock));
+    CHECK(!mkfifo(lock, 0600) && sg_update(rt, state, SG_LOG_HEAD, SG_LOW_FIRST, r, 1, &s, NULL) == SG_IO);
     CHECK(access(state, F_OK) && !unlink(lock));
     CHECK(!mkdir(lg, 0700) && sg_log_verify(NULL, &here, NULL, NULL, NULL, &info) == SG_IO && !rmdir(lg));
     return 4;
@@ -802,7 +832,7 @@ static unsigned commands(void) {
     snprintf(w, sizeof w, "%s/state.head", apart);
     CHECK(!access(w, F_OK));
     clear();
-    OK(sg_update(rt, state, SG_LOW_FIRST, r, 3, &(sg_session){0}, NULL));
+    OK(sg_update(rt, state, SG_LOG_HEAD, SG_LOW_FIRST, r, 3, &(sg_session){0}, NULL));
     CHECK(!command(plain, "sg", "--backend", "opencl", "status", state, (char *)NULL));
     cases += 3;
     /* Each call from the command line into the library fails in turn. */
@@ -851,10 +881,10 @@ int main(int argc, char **argv) {
     for (unsigned i = 0; i < sizeof x; ++i) x[i] = (uint8_t)(i*37);
     OK(sg_query(rt, &ready, x, answers, sizeof x));
     sg_session s;
-    OK(sg_update(rt, state, SG_LOW_FIRST, r, 1, &s, NULL));
+    OK(sg_update(rt, state, SG_LOG_HEAD, SG_LOW_FIRST, r, 1, &s, NULL));
     keep(state, &saved_state);
     for (unsigned i = 0; i < 2; ++i)
-        OK(sg_log_append(rt, &here, SG_LOW_FIRST, false, r+i, 1, NULL, NULL, entries+i, NULL));
+        OK(sg_log_append(rt, &here, SG_LOG_HEAD, SG_LOW_FIRST, false, r+i, 1, NULL, NULL, entries+i, NULL));
     keep(lg, &saved_log);
     char w[1200];
     snprintf(w, sizeof w, "%s.head", lg);
@@ -867,7 +897,7 @@ int main(int argc, char **argv) {
     install();
     OK(sg_open(&gpu, SG_OPENCL));
     for (unsigned i = 0; i < LONG; ++i) /* flushes are not passed on here */
-        OK(sg_log_append(rt, &far, SG_LOW_FIRST, true, r, 1, NULL, NULL, &(sg_entry){0}, NULL));
+        OK(sg_log_append(rt, &far, SG_LOG_HEAD, SG_LOW_FIRST, true, r, 1, NULL, NULL, &(sg_entry){0}, NULL));
 
     static const operation operations[] = {
         {"runtime", NULL, open_model, memory_only},
@@ -901,6 +931,9 @@ int main(int argc, char **argv) {
     here.witness = NULL;
     printf("system: %u runs of %zu operations, each of up to %u calls failing, interrupted or short "
            "in turn\n", runs, sizeof operations/sizeof *operations, most);
+    /* A flush that fails after the final record leaves the entry; a repeat at its position is refused. */
+    CHECK(landings > 0);
+    printf("appends: %u failed after naming their entry, which stayed, and refused a repeat\n", landings);
     unsigned d = devices(), g = drivers(), f = strangers(), c = commands();
     printf("refusals: %u device clients, %u GPU drivers, %u strange files, %u command lines\n", d, g, f, c);
 

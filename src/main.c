@@ -1,13 +1,16 @@
+#define _DEFAULT_SOURCE /* signal, by that name */
 #define _POSIX_C_SOURCE 200809L
 #include "internal.h"
 #include "system.h"
 #include <inttypes.h>
+#include <signal.h>
 
 /* The functions here are not static. Tests compile this file into
  * themselves, and coverage tools count a static function once per copy. */
 static char page[16384];
 static sg_text out;
 static const char *witnesses; /* the SG_WITNESS directory */
+static bool saved; /* a change reached storage */
 
 void status(const sg_session *s) {
     static const char *const states[] = {"hold", "ready", "conflict"};
@@ -85,12 +88,13 @@ sg_error parse(int argc, char **argv, sg_round rounds[3]) {
     return SG_OK;
 }
 
-sg_error observe(sg_runtime *rt, sg_order order, int argc, char **argv) {
+sg_error observe(sg_runtime *rt, uint64_t at, sg_order order, int argc, char **argv) {
     sg_round rounds[3] = {0};
     TRY(parse(argc-1, argv+1, rounds));
     sg_session s;
     sg_stats m;
-    TRY(sg_update(rt, argv[0], order, rounds, argc-1, &s, &m));
+    TRY(sg_update(rt, argv[0], at, order, rounds, argc-1, &s, &m));
+    saved = true;
     status(&s);
     activity(&m);
     return SG_OK;
@@ -128,12 +132,14 @@ uint64_t wall_clock(void *user) {
            (uint64_t)now.tv_sec*1000000000+(uint64_t)now.tv_nsec : 0;
 }
 
-sg_error record(sg_runtime *rt, sg_order order, bool renew, int argc, char **argv) {
+sg_error record(sg_runtime *rt, uint64_t at, sg_order order, bool renew, int argc, char **argv) {
     sg_round rounds[3] = {0};
     TRY(parse(argc-1, argv+1, rounds));
     sg_entry e;
     sg_stats m;
-    TRY(sg_log_append(rt, log_at(argv[0]), order, renew, rounds, argc-1, wall_clock, NULL, &e, &m));
+    TRY(sg_log_append(rt, log_at(argv[0]), at, order, renew, rounds, argc-1, wall_clock, NULL, &e,
+                      &m));
+    saved = true;
     describe(&e);
     activity(&m);
     return SG_OK;
@@ -158,6 +164,7 @@ void report(const sg_log_info *info) {
 sg_error adopt(const char *path) {
     sg_log_info info;
     sg_error rc = sg_log_adopt(log_at(path), &info);
+    saved = !rc;
     report(&info);
     return rc;
 }
@@ -213,11 +220,12 @@ sg_error ask(sg_runtime *rt, uint64_t at, int argc, char **argv) {
 }
 
 int usage(void) {
-    sg_warn("sg [--backend neon|scalar|opencl|aie-model] [--order low|high] [--at ENTRY]\n"
+    sg_warn("sg [--backend neon|scalar|opencl|aie-model] [--order low|high] [--at N]\n"
                     "   demo | observe FILE 12BITS [12BITS ...] | status FILE | ask FILE BYTE...|all\n"
                     "   record|renew LOG 12BITS [12BITS ...] | history LOG | adopt LOG\n"
                     "   verify LOG [HASH] | replay LOG [HASH]\n"
-                    "   status and ask also read a LOG, at its head or at --at ENTRY\n");
+                    "   status and ask also read a LOG, at its head or at entry N\n"
+                    "   observe, record and renew change only a file that holds N rounds or entries\n");
     return 2;
 }
 
@@ -230,6 +238,11 @@ int sg_main(int argc, char **argv, char **envp) {
     sg_order order = SG_LOW_FIRST;
     uint64_t at = SG_LOG_HEAD;
     out = (sg_text){.buf = page, .size = sizeof page, .fd = 1};
+    saved = false;
+    /* A closed pipe then fails a write, which is reported, instead of ending
+     * the program after a change was saved. Put back for the tests, which
+     * run this in their own process. */
+    void (*broken)(int) = signal(SIGPIPE, SIG_IGN);
     for (; *envp && !witnesses; ++envp)
         if (sg_starts(*envp, "SG_WITNESS=")) witnesses = *envp+11;
     if (argc > 0) { ++argv; --argc; }
@@ -254,10 +267,10 @@ int sg_main(int argc, char **argv, char **envp) {
     sg_error rc = sg_open(&rt, backend);
     if (!rc) {
         if (!argc || (argc == 1 && sg_equal(*argv, "demo"))) rc = demo(rt, order);
-        else if (sg_equal(*argv, "observe")) rc = observe(rt, order, argc-1, argv+1);
+        else if (sg_equal(*argv, "observe")) rc = observe(rt, at, order, argc-1, argv+1);
         else if (sg_equal(*argv, "ask")) rc = ask(rt, at, argc-1, argv+1);
-        else if (sg_equal(*argv, "record")) rc = record(rt, order, false, argc-1, argv+1);
-        else if (sg_equal(*argv, "renew")) rc = record(rt, order, true, argc-1, argv+1);
+        else if (sg_equal(*argv, "record")) rc = record(rt, at, order, false, argc-1, argv+1);
+        else if (sg_equal(*argv, "renew")) rc = record(rt, at, order, true, argc-1, argv+1);
         else if (argc == 2 && sg_equal(*argv, "history")) rc = history(argv[1]);
         else if (argc == 2 && sg_equal(*argv, "adopt")) rc = adopt(argv[1]);
         else if (sg_equal(*argv, "verify")) rc = verify(NULL, argc-1, argv+1);
@@ -275,11 +288,19 @@ int sg_main(int argc, char **argv, char **envp) {
         }
     }
     sg_close(rt);
+    (void)signal(SIGPIPE, broken);
+    if (!rc && !written && saved) {
+        sg_warn("sg: the change was saved, but its report could not be written\n");
+        return 3;
+    }
     if (!rc) return written ? 0 : 1;
     sg_warn("sg: %s: %s\n", sg_backend_name(backend), sg_error_text(rc));
     if (rc == SG_WITNESS)
         sg_warn("The witness is LOG.head, or in the SG_WITNESS directory. If it was never "
                         "there,\nand you trust the log as it stands, run: sg adopt LOG\n");
+    if (rc == SG_STALE)
+        sg_warn("The file does not hold the number of rounds or entries given with --at. An\n"
+                "earlier attempt may have landed: status shows where the file is.\n");
     return rc == SG_INVALID ? usage() : 1;
 }
 

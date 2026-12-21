@@ -83,8 +83,8 @@ static bool replace(const char *path, char *tmp, char *end, const sg_session *s)
 }
 
 /* Success means the new state reached storage, under its name. A failure
- * puts back what was there before, if it can, so that the caller may submit
- * the rounds again. Without `before` there was no file. */
+ * puts back what was there before, if it can. If it cannot, the new state
+ * stays, unacknowledged. Without `before` there was no file. */
 static sg_error publish(const char *path, char *tmp, char *end, const sg_session *s,
                         const sg_session *before) {
     if (!replace(path, tmp, end, s)) return SG_IO;
@@ -93,8 +93,8 @@ static sg_error publish(const char *path, char *tmp, char *end, const sg_session
     return SG_IO;
 }
 
-sg_error sg_update(sg_runtime *rt, const char *path, sg_order order, const sg_round *rounds,
-                   size_t count, sg_session *out, sg_stats *stats) {
+sg_error sg_update(sg_runtime *rt, const char *path, uint64_t at, sg_order order,
+                   const sg_round *rounds, size_t count, sg_session *out, sg_stats *stats) {
     if (!rt || !path || !*path || !out || (unsigned)order > SG_HIGH_FIRST || !rounds ||
         !count || count > 3) return SG_INVALID;
     char name[SG_PATH];
@@ -112,6 +112,7 @@ sg_error sg_update(sg_runtime *rt, const char *path, sg_order order, const sg_ro
         rc = load(path, &s, &absent);
         before = s;
         if (!rc && s.order != order) rc = SG_INVALID;
+        if (!rc && at != SG_LOG_HEAD && at != s.rounds) rc = SG_STALE;
         if (!rc) rc = sg_observe(rt, &s, rounds, count, &measured);
         memcpy(name+n, ".tmp.", 5);
         if (!rc) rc = publish(path, name, name+n+5, &s, absent ? NULL : &before);

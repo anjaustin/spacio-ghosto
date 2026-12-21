@@ -87,6 +87,14 @@ int mprotect(void *p, size_t n, int prot) { return (int)CALL(SYS_mprotect, p, n,
 int clock_gettime(clockid_t id, struct timespec *t) {
     return (int)CALL(SYS_clock_gettime, id, t, 0, 0, 0, 0);
 }
+/* The kernel's own layout, the same on both processors. Only for a
+ * disposition that runs no handler, so no return path is needed. */
+typedef void (*handler)(int);
+handler signal(int number, handler how) {
+    struct { handler how; unsigned long flags; void (*restorer)(void); uint64_t mask; }
+        set = {how, 0, 0, 0}, was;
+    return CALL(SYS_rt_sigaction, number, &set, &was, 8, 0, 0) ? (handler)-1 : was.how;
+}
 
 __attribute__((noreturn)) static void leave(int code) {
     for (;;) call(SYS_exit_group, code, 0, 0, 0, 0, 0);

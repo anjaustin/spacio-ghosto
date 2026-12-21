@@ -12,16 +12,19 @@
 /* Cut the power, or fail, at every operation that changes the disk while a
  * state file or a log is written. The library makes those calls through the
  * ones below, which also note what would survive: file contents as of the
- * last flush, names as of the last directory sync. Everything newer may be
- * lost or may remain, in any combination. A file may also keep a length it
- * gained without the data that came with it, which then reads as zeros. On
- * Darwin only F_FULLFSYNC flushes file contents. */
+ * last flush, names as of the last directory sync. Every write and truncation
+ * since may be lost or may remain, each on its own, in any combination. That
+ * includes what an earlier operation left unflushed: the files an operation
+ * starts from are as their writer left them, not as if just flushed. A file
+ * may also keep a length it gained without the data that came with it, which
+ * then reads as zeros. On Darwin only F_FULLFSYNC flushes file contents. */
 
-enum { NAMES = 2, FILES = 4, ROOM = 2048, DESCRIPTORS = 64 };
+enum { NAMES = 2, FILES = 4, ROOM = 2048, DESCRIPTORS = 64, CHANGES = 6 };
 enum { CLOSED, OTHER, DIRECTORY, FIRST }; /* what a descriptor refers to */
 typedef struct { uint8_t data[ROOM]; size_t size; } bytes;
+typedef struct { size_t at, n; bool cut; uint8_t data[SG_LOG_ENTRY]; } change; /* cut: truncated to `at` */
 static struct {
-    struct { bytes now, kept; } file[FILES];
+    struct { bytes now, kept; change since[CHANGES]; unsigned changes; } file[FILES];
     struct { char path[1100]; int now, kept; ino_t dir; } name[NAMES]; /* a file, or -1 */
     unsigned files;
 } disk, after;
@@ -43,6 +46,15 @@ static bool step(void) {
 static int named(const char *path) {
     for (int i = 0; i < NAMES; ++i) if (!strcmp(disk.name[i].path, path)) return i;
     return -1;
+}
+/* A write or truncation of a watched file, not yet flushed. */
+static void note(int fd, off_t at, const void *p, size_t n, bool cut) {
+    if (refers[fd] < FIRST) return;
+    unsigned k = refers[fd]-FIRST;
+    CHECK(disk.file[k].changes < CHANGES && n <= SG_LOG_ENTRY);
+    change *c = &disk.file[k].since[disk.file[k].changes++];
+    *c = (change){.at = (size_t)at, .n = n, .cut = cut};
+    if (n) memcpy(c->data, p, n);
 }
 static void look(int fd) {
     if (refers[fd] < FIRST) return;
@@ -99,11 +111,15 @@ static int disk_close(int fd) {
 static ssize_t disk_pwrite(int fd, const void *p, size_t n, off_t at) {
     guarded();
     if (how == TORN && steps+1 == stop) {
-        CHECK(pwrite(fd, p, n*part/4+!part, at) > 0);
+        size_t some = n*part/4+!part;
+        CHECK(pwrite(fd, p, some, at) == (ssize_t)some);
+        note(fd, at, p, some, false);
         look(fd);
     }
     if (step()) return -1;
     ssize_t done = pwrite(fd, p, n, at);
+    CHECK(done == (ssize_t)n);
+    note(fd, at, p, n, false);
     look(fd);
     return done;
 }
@@ -112,13 +128,18 @@ static int disk_ftruncate(int fd, off_t n) {
     guarded();
     if (step()) return -1;
     int rc = ftruncate(fd, n);
+    CHECK(!rc);
+    note(fd, n, NULL, 0, true);
     look(fd);
     return rc;
 }
 static int flushed(int fd) {
     if (refers[fd] == DIRECTORY) for (unsigned i = 0; i < NAMES; ++i)
         if (disk.name[i].dir == directory[fd]) disk.name[i].kept = disk.name[i].now;
-    if (refers[fd] >= FIRST) disk.file[refers[fd]-FIRST].kept = disk.file[refers[fd]-FIRST].now;
+    if (refers[fd] >= FIRST) {
+        disk.file[refers[fd]-FIRST].kept = disk.file[refers[fd]-FIRST].now;
+        disk.file[refers[fd]-FIRST].changes = 0;
+    }
     return 0;
 }
 static int disk_fsync(int fd) {
@@ -211,28 +232,45 @@ static void settled(void) {
     }
 }
 
-/* Bit i loses name i, bit NAMES+k the contents of file k, since the last
- * flush. Bit NAMES+files+k then keeps the length file k gained, with zeros.
- * `after` is the disk at the moment the power went. False for a combination
- * that is the same as another. */
+/* Bit i loses name i. Then each file has a bit for each change since its
+ * last flush, which that bit loses, and one that keeps the length the file
+ * had reached, with zeros where data is missing. `after` is the disk at the
+ * moment the power went. False for a combination that is the same as another. */
+static unsigned choices(void) {
+    unsigned n = NAMES;
+    for (unsigned k = 0; k < after.files; ++k) n += after.file[k].changes+1;
+    CHECK(n < 24);
+    return n;
+}
 static bool restart(unsigned lost) {
-    unsigned files = after.files;
-    for (unsigned k = 0; k < files; ++k)
-        if (lost >> (NAMES+files+k) & 1 &&
-            (!(lost >> (NAMES+k) & 1) || after.file[k].now.size <= after.file[k].kept.size))
-            return false;
+    static bytes made[FILES];
+    unsigned bit = NAMES;
+    for (unsigned k = 0; k < after.files; ++k) {
+        bytes *b = &made[k];
+        *b = after.file[k].kept;
+        for (unsigned j = 0; j < after.file[k].changes; ++j) {
+            const change *c = &after.file[k].since[j];
+            if (lost >> bit++ & 1) continue;
+            if (c->at > b->size) memset(b->data+b->size, 0, c->at-b->size);
+            if (c->cut || c->at+c->n > b->size) b->size = c->at+c->n;
+            memcpy(b->data+c->at, c->data, c->n);
+        }
+        const bytes *now = &after.file[k].now;
+        if (lost >> bit++ & 1) {
+            if (b->size >= now->size) return false;
+            memset(b->data+b->size, 0, now->size-b->size);
+            b->size = now->size;
+            ++zeroed;
+        }
+        /* With nothing lost, the file is as it is now: no change went unnoted. */
+        if (!lost) CHECK(b->size == now->size && !memcmp(b->data, now->data, now->size));
+    }
     for (unsigned i = 0; i < NAMES; ++i) if (*after.name[i].path) unlink(after.name[i].path);
     for (unsigned i = 0; i < NAMES; ++i) {
         int k = lost >> i & 1 ? after.name[i].kept : after.name[i].now;
         if (k < 0) continue;
-        bytes b = lost >> (NAMES+k) & 1 ? after.file[k].kept : after.file[k].now;
-        if (lost >> (NAMES+files+k) & 1) {
-            memset(b.data+b.size, 0, after.file[k].now.size-b.size);
-            b.size = after.file[k].now.size;
-            ++zeroed;
-        }
         int fd = open(after.name[i].path, O_WRONLY|O_CREAT|O_EXCL, 0600);
-        CHECK(fd >= 0 && write(fd, b.data, b.size) == (ssize_t)b.size && !close(fd));
+        CHECK(fd >= 0 && write(fd, made[k].data, made[k].size) == (ssize_t)made[k].size && !close(fd));
     }
     memcpy(&disk, &after, sizeof disk);
     settled();
@@ -255,7 +293,7 @@ static bool attempt(sg_error (*act)(void), sg_error *rc) {
 static unsigned landed; /* entries that a failed attempt may have left */
 static void aftermath(void (*check)(bool), bool reported) {
     memcpy(&after, &disk, sizeof after);
-    for (unsigned lost = 0; lost < 1u << (NAMES+2*after.files); ++lost) {
+    for (unsigned lost = 0, n = choices(); lost < 1u << n; ++lost) {
         if (!restart(lost)) continue;
         check(reported);
         ++cases;
@@ -272,8 +310,8 @@ static unsigned sweep(void (*prepare)(void), sg_error (*act)(void), void (*check
           bool reached = false;
           /* The second time, if the power stayed on, try again before it goes. */
           for (unsigned second = 0; second < (kind < FAIL ? 1 : 2); ++second) {
-            prepare();
-            settled();
+            prepare(); /* what it leaves unflushed stays so */
+            steps = stop = 0;
             how = kind;
             part = p;
             stop = at;
@@ -285,7 +323,7 @@ static unsigned sweep(void (*prepare)(void), sg_error (*act)(void), void (*check
             CHECK(!on || !rc || rc == SG_IO);
             for (int fd = 0; fd < DESCRIPTORS; ++fd) CHECK(refers[fd] == CLOSED);
             if (steps > most && !reached) most = steps;
-            /* After one failure the change is withdrawn, so it may be repeated. */
+            /* After one failure the change is withdrawn, as far as it can be. */
             if (on && rc && kind == FAIL) CHECK(unchanged());
             if (second && rc) {
                 stop = 0;
@@ -307,27 +345,33 @@ static void remove_all(void) {
 
 static unsigned had; /* rounds or entries before the fault */
 static sg_session old, new;
-static sg_error update(void) {
+static sg_error update_at(uint64_t at) {
     sg_session s;
-    return sg_update(rt, path, SG_LOW_FIRST, evidence+had, 1, &s, NULL);
+    return sg_update(rt, path, at, SG_LOW_FIRST, evidence+had, 1, &s, NULL);
 }
+static sg_error update(void) { return update_at(SG_LOG_HEAD); }
 static void prepare_state(void) {
     remove_all();
     settled();
     sg_start(&old, SG_LOW_FIRST);
     if (had) {
-        OK(sg_update(rt, path, SG_LOW_FIRST, evidence, had, &old, NULL));
+        OK(sg_update(rt, path, SG_LOG_HEAD, SG_LOW_FIRST, evidence, had, &old, NULL));
     }
     new = old;
     OK(sg_observe(rt, &new, evidence+had, 1, NULL));
     *disk.name[1].path = 0;
 }
-/* Withdrawn unless the disk also failed the withdrawal: look first. A state
- * the caller only saw was never acknowledged. */
+/* Withdrawn unless the disk also failed the withdrawal: repeat at the same
+ * position. A refusal means it is there, seen but never acknowledged. */
 static bool update_again(void) {
+    sg_error rc = update_at(had);
     sg_session s;
-    if (!sg_load(path, &s) && same(&s, &new)) return false;
-    OK(update());
+    if (rc == SG_STALE) {
+        OK(sg_load(path, &s));
+        CHECK(same(&s, &new));
+        return false;
+    }
+    OK(rc);
     return true;
 }
 static bool state_unchanged(void) {
@@ -353,24 +397,54 @@ static void check_state(bool reported) {
 
 static sg_log here = {.path = path};
 static sg_digest heads[4];
-static sg_error add(void) {
+static sg_error add_at(uint64_t at) {
     sg_entry e;
-    return sg_log_append(rt, &here, SG_LOW_FIRST, true, evidence, 1+had%3, NULL, NULL, &e, NULL);
+    return sg_log_append(rt, &here, at, SG_LOW_FIRST, true, evidence, 1+had%3, NULL, NULL, &e, NULL);
 }
+static sg_error add(void) { return add_at(SG_LOG_HEAD); }
 static void prepare_log(void) {
     remove_all();
     settled();
     for (unsigned i = 0; i < had; ++i) {
         sg_entry e;
-        OK(sg_log_append(rt, &here, SG_LOW_FIRST, true, evidence, 1, NULL, NULL, &e, NULL));
+        OK(sg_log_append(rt, &here, SG_LOG_HEAD, SG_LOW_FIRST, true, evidence, 1, NULL, NULL, &e, NULL));
         heads[i] = e.hash;
     }
 }
+/* Whether the newest sealed record of the witness is final and names n entries. */
+static bool final_names(uint64_t n) {
+    enum { SLOT = 120 };
+    uint8_t w[2*SLOT];
+    int fd = open(disk.name[1].path, O_RDONLY);
+    CHECK(fd >= 0);
+    ssize_t size = read(fd, w, sizeof w);
+    CHECK(!close(fd));
+    uint64_t newest = 0, named = 0;
+    bool pending = true;
+    for (unsigned i = 0; i < 2 && (ssize_t)((i+1)*SLOT) <= size; ++i) {
+        const uint8_t *b = w+i*SLOT;
+        sg_sha h;
+        sg_sha_start(&h);
+        sg_sha_add(&h, b, SLOT-32);
+        sg_digest seal = sg_sha_end(&h);
+        uint64_t turn = 0, entries = 0;
+        for (unsigned k = 0; k < 8; ++k) turn |= (uint64_t)b[8+k] << 8*k, entries |= (uint64_t)b[16+k] << 8*k;
+        if (memcmp(b, "SGW1", 4) || memcmp(&seal, b+SLOT-32, 32) || turn <= newest) continue;
+        newest = turn, named = entries, pending = b[4];
+    }
+    return newest && !pending && named == n;
+}
+/* As it was, unless the final record naming the entry was already written:
+ * then the entry stays. Only a failed flush of that record leaves it so, and
+ * only where no other flush follows it, as on Linux. */
 static bool log_unchanged(void) {
     struct stat info;
-    return stat(path, &info) ? !had : info.st_size == (off_t)had*SG_LOG_ENTRY;
+    if (stat(path, &info)) return !had;
+    return info.st_size == (off_t)had*SG_LOG_ENTRY ||
+           (info.st_size == (off_t)(had+1)*SG_LOG_ENTRY && final_names(had+1));
 }
-/* Nothing acknowledged is ever missing, and the next append just works. */
+/* Nothing acknowledged is ever missing, nor can it be cut off the log alone,
+ * and the next append just works. */
 static void check_log(bool reported) {
     sg_log_info info = {0};
     sg_error rc = sg_log_verify(NULL, &here, had ? heads+had-1 : NULL, NULL, NULL, &info);
@@ -380,6 +454,16 @@ static void check_log(bool reported) {
         CHECK(!had || info.anchor == had-1);
     } else CHECK(rc == SG_IO || rc == SG_CORRUPT);
     uint64_t n = info.entries;
+    if (reported) {
+        static uint8_t whole[ROOM];
+        int fd = open(path, O_RDWR);
+        ssize_t size = read(fd, whole, sizeof whole);
+        CHECK(size == (ssize_t)(n*SG_LOG_ENTRY) && !ftruncate(fd, size-SG_LOG_ENTRY));
+        sg_log_info cut;
+        sg_error shorter = sg_log_verify(NULL, &here, NULL, NULL, NULL, &cut);
+        CHECK(shorter == SG_WITNESS || (shorter == SG_CORRUPT && n == 1));
+        CHECK(pwrite(fd, whole, (size_t)size, 0) == size && !close(fd));
+    }
     OK(add());
     OK(sg_log_verify(rt, &here, NULL, NULL, NULL, &info));
     CHECK(info.entries == n+1 && info.witnessed && !info.torn);
@@ -389,13 +473,16 @@ static void check_log(bool reported) {
 static void prepare_adopt(void) {
     prepare_log();
     CHECK(!unlink(disk.name[1].path));
+    disk.name[1].now = disk.name[1].kept = -1;
 }
 static sg_error adopt(void) {
     sg_log_info info;
     return sg_log_adopt(&here, &info);
 }
 static bool add_again(void) {
-    OK(add());
+    sg_error rc = add_at(had);
+    if (rc == SG_STALE) return false; /* it landed, unacknowledged */
+    OK(rc);
     return true;
 }
 static bool adopt_again(void) {

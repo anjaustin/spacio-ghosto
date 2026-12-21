@@ -139,7 +139,7 @@ An audit after commit `5917fee` traced the remaining gaps to five causes. The st
 
 **Coverage.** llvm-cov over `make check` alone, every file in `src/`:
 
-| `make check` | `5917fee` | Now |
+| `make check` | `5917fee` | `44031fc` |
 |---|---:|---:|
 | Lines | 95.4%: 95 of 2,074 not run | 100%: 2,134 |
 | Decisions | 79.8%: 430 of 2,125 outcomes not taken | 100%: 2,189 |
@@ -162,7 +162,7 @@ GCC found four mistakes in the new tests and the static analyzer two, such as a 
 
 **Speed.** Medians, old and new alternating three times, nothing else running. Ranges give the three medians:
 
-| macOS | `5917fee` | Now |
+| macOS | `5917fee` | `44031fc` |
 |---|---:|---:|
 | `sg_update`, one round | 132 to 156 us | 7.1 to 7.6 ms |
 | `sg_log_append`, one round | 6.98 to 6.99 ms | 6.98 ms |
@@ -179,6 +179,38 @@ A state update now costs what an append costs, because both ask the drive to wri
 `make check`, `make sanitize` and `make header-check` passed on macOS and Linux, `make test` as x86_64 on macOS, `make standalone-check` on Linux for ARM64 and x86-64, and `make gpu` on the M4. The static analyzer and strict C99 found nothing in the 26 files that build on macOS. The kit from `make dist` passed `make check`. [A workflow](../.github/workflows/check.yml) repeats `check`, `sanitize`, `standalone-check` and `header-check` on macOS and on Ubuntu for x86-64 and ARM64 after every push.
 
 **Not covered.** The GPU code runs in `make check` against a simulated driver; only `make gpu` runs it on a GPU. No device was contacted and no real power cut was made.
+
+## Red team
+
+After commit `06d6c01` the program and the library were attacked end to end, by programs written for the purpose and kept outside the repository. The hosts are those of [Standing alone](#standing-alone).
+
+**What held.** A fuzzer changed 1,000,000 logs and 1,000,000 state files at random under AddressSanitizer and UndefinedBehaviorSanitizer and checked every answer against the true one: no wrong answer was accepted and the sanitizers reported nothing. What it accepted was by design: 53,680 logs rolled back together with their witness, 62,499 logs rechained with a witness to match, and 3,493 state files with a recomputed checksum that decide the same. SHA-256 gave the digests of macOS's CommonCrypto for 12,604 inputs, and the memory functions the results of the system's for 619,956 calls. 24 writers and 24 readers on one log, and three `observe` commands on one file at once, stayed in order. Odd paths and files of the wrong kind were refused.
+
+**Two defects fixed.**
+
+| Defect | Effect | Now |
+|---|---|---|
+| A failure reported after the change had landed | `sg observe FILE ROUND` with its output closed exited 1 without a message, and with a pipe that nobody reads it died of `SIGPIPE`, both with the round saved. `sg_update` returned `SG_IO` with the new state in place when the disk failed both the directory flush and putting the old file back, and `sg_log_append` with the entry in a log that passed `verify` when the final witness write and the withdrawal failed. The documented response, submitting the same rounds again, counted them twice. When the first round from a pin 0 source was the bad one, that installed pin 3 and sealed the session. | A change can name its position: the rounds or entries the file must hold (`--at` in `sg`). A repeat of one that landed is refused with `SG_STALE`. `sg` ignores `SIGPIPE` and exits 3, with a message, when it saved a change but could not report it. |
+| The final witness record of an append was not flushed | After a power cut that lost it, cutting the acknowledged entry off the log alone passed `verify`. A later power cut that tore the next append's first record left the log refused in 111 of 119 places it could tear; with two or more entries `adopt` refused it too | The record is flushed before success. Once it is written the entry stays, since the witness may already name it; a failed flush returns `SG_IO` |
+
+Neither was caught before. [The simulated disk](../tests/crash.c) treated what an operation started from as flushed, and lost a file's unflushed writes all together or not at all. It now carries unflushed writes from one operation into the next, loses each one on its own, and cuts the acknowledged entry off the log after every interruption: with the final record unflushed it fails at that check, and without the check because a later power cut left the log refused. Its counts fell, from 2,460 to 912 disks for the state file and from 9,576 to 4,000 for the log, because the old one counted two choices for every file, also where both gave the same disk. [The test of failing calls](../tests/fail.c) now repeats every failed append at its position: 4 had already named their entry, which stayed, and the repeat was refused. [The command test](../tests/cli.c) repeats each change at its position and loses the output of a saved one both ways. Fourteen new planted faults undo the fix a piece at a time, such as skipping the final flush, ignoring a position or letting a closed pipe end `sg`. The first run caught 11 of them: `adopt` with lost output was not tested, and two faults did not compile. With the test added and the faults restated, `make check` caught all 124, each by a failing test and none by a timeout, and still ran every line, decision, region and function in `src/`: 2,151 lines, 2,209 outcomes, 3,728 regions and 174 functions.
+
+**Claims corrected.** The documents said that every read refuses an edited log. A read of the current state, and an append, check only the current epoch and the witnessed head: with one byte of entry 0 of 7 changed, `status`, `ask` and `renew` succeeded and only `verify` and `history` refused. The fuzzer saw 6,719 appends accepted onto logs with older entries changed, and `verify` refused each of them afterwards. This keeps a read at four entries for any history; the documents now say so. The recovery guarantee assumes one fixed pin. An output that inverts a pin is learned as another one: NOT x3 gives the four test bytes the answers of x4, in either order, and pin 4 then answers 128 of the 256 bytes as NOT x3 would. 8 of the 16 possible four-answer patterns are accepted as a pin; constant outputs end in conflict. The README says this now.
+
+**Left as they are.** `verify LOG HASH` succeeds when entries follow the hash, which the documents already call not vouched for. The hint after `SG_WITNESS` suggests `adopt`, which writes the default witness if the directory in `SG_WITNESS` was only forgotten. Any process that can open a log can hold a shared lock on it and make writers wait without limit; the files are private to their owner. A log rolled back together with its witness, and logs sharing a witness name, are described under [the witness](../RUNTIME.md#the-witness).
+
+**Limit.** Two faults in a row can still leave a log refused: a failed flush of the final record, then a power cut that tears the first record of the next append. A separate test of that tore the record after each of 1 to 119 of its 120 bytes. 111 of them left the log refused, also by `adopt` once it had two entries; removing the unacknowledged last entry, 136 bytes, restored each of those. With that entry alone, `adopt` accepted the log. The simulated disk does not combine a failure with a power cut.
+
+**Speed.** Medians of 183 calls each, old and new alternating three times with nothing else running:
+
+| macOS | `06d6c01` | Now |
+|---|---:|---:|
+| `sg_update`, one round | 7.05 to 7.94 ms | 7.06 to 7.98 ms |
+| `sg_log_append`, one round | 6.98 to 6.99 ms | 9.97 to 9.98 ms |
+
+The added flush costs an append 3 ms. Checking the position costs nothing measurable.
+
+`make check` and `make sanitize` passed on macOS and on Linux for ARM64 with GCC 14, `make test` as x86_64 on macOS, `make header-check` on both, and `make standalone-check` on Linux for ARM64 and, emulated, x86-64. Emulated x86-64 `make check` stops where a device client that does not exist must fail to start, at `06d6c01` as now; [the workflow](../.github/workflows/check.yml) runs it on x86-64 itself. On macOS the library follows a failed `F_FULLFSYNC` with `fsync`; on Linux a flush has no fallback, so there the simulated disk also fails the final flush itself: 4,184 disks for the log, 960 for the state file.
 
 ## Hardware and replay boundaries
 

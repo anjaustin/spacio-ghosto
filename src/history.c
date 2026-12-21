@@ -182,7 +182,8 @@ static sg_error read_entry(int fd, uint64_t seq, sg_entry *out) {
 /* The witness holds the only head the log may have. Before an append it
  * names the next head too, so an interrupted append leaves one of two known
  * logs and a truncated or extended log is never mistaken for one. Writes
- * alternate between two slots: a torn write leaves the other intact. */
+ * alternate between two slots, and an append flushes each of its own before
+ * it succeeds: a torn write leaves the other intact. */
 enum { PENDING = 4, TURN = 8, ENTRIES = 16, HEAD = 24, NEXT = 56, SEAL = 88, SLOT = SEAL+32 };
 typedef struct {
     uint64_t turn, entries;
@@ -343,12 +344,13 @@ static bool declare(store *s, const witness *w) {
     return !sg_settle(s->held) && ((w && s->entries && s->w.turn > 1) || !sg_settle_name(s->name));
 }
 
-static sg_error append(sg_runtime *rt, const sg_log *log, store *s, sg_order order, bool renew,
-                       const sg_round *rounds, size_t count, sg_clock clock, void *user,
-                       sg_entry *e, sg_stats *stats) {
+static sg_error append(sg_runtime *rt, const sg_log *log, store *s, uint64_t at, sg_order order,
+                       bool renew, const sg_round *rounds, size_t count, sg_clock clock,
+                       void *user, sg_entry *e, sg_stats *stats) {
     uint64_t n = s->entries;
     if (n) TRY(read_entry(s->fd, n-1, e));
     TRY(s->agrees);
+    if (at != SG_LOG_HEAD && at != n) return SG_STALE;
     sg_digest prev = e->hash;
     if (!n || renew) {
         if (e->epoch == UINT32_MAX) return SG_LIMIT;
@@ -367,20 +369,21 @@ static sg_error append(sg_runtime *rt, const sg_log *log, store *s, sg_order ord
     witness intent = {.entries = n, .head = prev, .next = e->hash, .pending = true};
     if (!declare(s, &intent)) return SG_IO;
     /* Also covers any shorter fragment left by an interrupted append. The
-     * last write needs no flush: losing it leaves the intent, which names
-     * this entry. */
+     * final record is flushed too: the intent it replaces would also accept
+     * the log without this entry. Once that record is written the entry
+     * stays, since the witness may already name it. */
     if (sg_os.pwrite(s->fd, buf, sizeof buf, end) == (ssize_t)sizeof buf && !sg_settle(s->fd)) {
         s->w = (witness){.turn = s->w.turn, .entries = n+1, .head = e->hash};
-        if (put_witness(s->held, &s->w)) return SG_OK;
+        if (put_witness(s->held, &s->w)) return sg_settle(s->held) ? SG_IO : SG_OK;
     }
-    /* Withdraw it: a caller told of failure may submit the evidence again. */
+    /* Withdraw it, so that the log is as it was. */
     (void)!sg_os.ftruncate(s->fd, end);
     return SG_IO;
 }
 
-sg_error sg_log_append(sg_runtime *rt, const sg_log *log, sg_order order, bool renew,
-                       const sg_round *rounds, size_t count, sg_clock clock, void *user,
-                       sg_entry *out, sg_stats *stats) {
+sg_error sg_log_append(sg_runtime *rt, const sg_log *log, uint64_t at, sg_order order,
+                       bool renew, const sg_round *rounds, size_t count, sg_clock clock,
+                       void *user, sg_entry *out, sg_stats *stats) {
     if (!rt || (unsigned)order > SG_HIGH_FIRST || !rounds || !count || count > 3 || !out)
         return SG_INVALID;
     for (size_t j = 0; j < count; ++j)
@@ -389,7 +392,7 @@ sg_error sg_log_append(sg_runtime *rt, const sg_log *log, sg_order order, bool r
     TRY(open_store(log, CREATE, &s));
     sg_entry e = {0};
     sg_stats measured;
-    sg_error rc = append(rt, log, &s, order, renew, rounds, count, clock, user, &e, &measured);
+    sg_error rc = append(rt, log, &s, at, order, renew, rounds, count, clock, user, &e, &measured);
     close_store(&s);
     if (rc) return rc;
     *out = e;

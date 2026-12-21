@@ -21,7 +21,7 @@ static char dir[1024], state[1100], path[1100], head[1200], put_out[1100], put_e
 static char out[TEXT], err[TEXT], want[TEXT];
 static int code_, streams; /* the exit code; how run() connects the output */
 static unsigned runs;
-enum { APART, TOGETHER, LOST };
+enum { APART, TOGETHER, LOST, BROKEN }; /* BROKEN: a pipe nobody reads */
 
 static void slurp(const char *name, char *to) {
     FILE *f = fopen(name, "r");
@@ -41,18 +41,27 @@ static void run(const char *first, ...) {
     const int make = O_WRONLY|O_CREAT|O_TRUNC|O_APPEND;
     posix_spawn_file_actions_t to;
     CHECK(!posix_spawn_file_actions_init(&to));
-    /* Writing to a descriptor opened for reading fails. */
-    CHECK(!posix_spawn_file_actions_addopen(&to, 1, streams == LOST ? "/dev/null" : put_out,
-                                            streams == LOST ? O_RDONLY : make, 0600));
+    int pipe_[2] = {-1, -1};
+    if (streams == BROKEN) {
+        /* Its reading end is closed before the program starts. */
+        CHECK(!pipe(pipe_) && !close(pipe_[0]));
+        CHECK(!posix_spawn_file_actions_adddup2(&to, pipe_[1], 1));
+    } else {
+        /* Writing to a descriptor opened for reading fails. */
+        CHECK(!posix_spawn_file_actions_addopen(&to, 1, streams == LOST ? "/dev/null" : put_out,
+                                                streams == LOST ? O_RDONLY : make, 0600));
+    }
     if (streams == TOGETHER) CHECK(!posix_spawn_file_actions_adddup2(&to, 1, 2));
     else CHECK(!posix_spawn_file_actions_addopen(&to, 2, put_err, make, 0600));
     pid_t pid;
     CHECK(!posix_spawn(&pid, exe, &to, NULL, argv, environ));
     posix_spawn_file_actions_destroy(&to);
+    if (pipe_[1] >= 0) CHECK(!close(pipe_[1]));
+    /* A program ended by a signal fails here, a closed pipe included. */
     CHECK(waitpid(pid, &status, 0) == pid && WIFEXITED(status));
     code_ = WEXITSTATUS(status);
     *out = *err = 0;
-    if (streams != LOST) slurp(put_out, out);
+    if (streams != LOST && streams != BROKEN) slurp(put_out, out);
     if (streams != TOGETHER) slurp(put_err, err);
     ++runs;
 }
@@ -333,6 +342,79 @@ static void damage(void) {
     puts("damage: verify, replay, history and adopt report it and exit 1");
 }
 
+/* A change made only at the position given with --at, and its repeat refused. */
+static void positions(void) {
+    static const char stale[] = "not at the expected position",
+                      hint[] = "earlier attempt may have landed: status shows where the file is";
+    char a[13], b[13], other[1200], other_head[1300];
+    source(0, 2, 0, a);
+    source(0, 2, 7, b);
+    SG("--at", "1", "observe", state, a);
+    FAILS("", stale);
+    CHECK(strstr(err, hint) && access(state, F_OK));
+    SG("--at", "0", "observe", state, a);
+    CHECK(!code_ && strstr(out, "rounds=1 "));
+    SG("--at", "0", "observe", state, a);
+    FAILS("", stale);
+    SG("status", state);
+    CHECK(!code_ && strstr(out, "rounds=1 "));
+    SG("--at", "1", "observe", state, b);
+    CHECK(!code_ && strstr(out, "rounds=2 order=low status=ready candidates=0x04 pin=2"));
+    forget();
+    snprintf(other, sizeof other, "%s/other", dir);
+    snprintf(other_head, sizeof other_head, "%s.head", other);
+    SG("--at", "1", "record", other, a);
+    FAILS("", stale);
+    SG("--at", "0", "record", other, a);
+    CHECK(!code_ && !strncmp(out, "entry=0 ", 8));
+    SG("--at", "0", "record", other, a);
+    FAILS("", stale);
+    SG("--at", "1", "renew", other, b);
+    CHECK(!code_ && !strncmp(out, "entry=1 epoch=1 ", 16));
+    SG("--at", "1", "renew", other, b);
+    FAILS("", stale);
+    SG("verify", other);
+    CHECK(!code_ && !strncmp(out, "verified=2 ", 11));
+    CHECK(!unlink(other) && !unlink(other_head));
+    puts("positions: observe, record and renew at a given position; each repeat refused");
+}
+
+/* A change was saved but its report could not be written: exit 3. */
+static void lost_reports(void) {
+    static const char said[] = "sg: the change was saved, but its report could not be written\n";
+    char a[13], b[13], lost[1200], lost_head[1300];
+    source(1, 6, 1, a);
+    source(1, 6, 4, b);
+    for (int way = LOST; way <= BROKEN; ++way) {
+        streams = way;
+        SG("--order", "high", "observe", state, way == LOST ? a : b);
+        CHECK(code_ == 3 && !strcmp(err, said));
+        SG("status", state);
+        CHECK(code_ == 1 && !*err);
+        streams = APART;
+        SG("status", state);
+        CHECK(!code_ && strstr(out, way == LOST ? "rounds=1 " : "rounds=2 order=high status=ready"));
+    }
+    forget();
+    snprintf(lost, sizeof lost, "%s/lost", dir);
+    snprintf(lost_head, sizeof lost_head, "%s.head", lost);
+    streams = BROKEN;
+    SG("record", lost, a);
+    CHECK(code_ == 3 && !strcmp(err, said));
+    streams = APART;
+    SG("verify", lost);
+    CHECK(!code_ && !strncmp(out, "verified=1 ", 11));
+    CHECK(!unlink(lost_head));
+    streams = LOST;
+    SG("adopt", lost);
+    CHECK(code_ == 3 && !strcmp(err, said));
+    streams = APART;
+    SG("verify", lost);
+    CHECK(!code_ && strstr(out, " witnessed=yes "));
+    CHECK(!unlink(lost) && !unlink(lost_head));
+    puts("lost reports: a saved change exits 3 and says so, whether output is closed or a pipe nobody reads");
+}
+
 static void refusals(void) {
     char a[13], upper[65], short_[64];
     source(0, 3, 99, a);
@@ -425,6 +507,8 @@ int main(int argc, char **argv) {
     files();
     logs();
     damage();
+    positions();
+    lost_reports();
     refusals();
     CHECK(!unlink(path) && !unlink(head) && !unlink(put_out) && !unlink(put_err) && !rmdir(dir));
     printf("command line: %u processes\n", runs);

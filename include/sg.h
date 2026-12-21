@@ -30,7 +30,7 @@ typedef enum { SG_HOLD, SG_READY, SG_CONFLICT } sg_status;
 typedef enum {
     SG_OK, SG_INVALID, SG_LIMIT, SG_COLLISION, SG_FROZEN, SG_PENDING, SG_MISMATCH,
     SG_SEALED, SG_CORRUPT, SG_IO, SG_UNAVAILABLE, SG_DEVICE_ERROR, SG_NOMEM, SG_FOREIGN,
-    SG_WITNESS
+    SG_WITNESS, SG_STALE
 } sg_error;
 typedef struct {
     uint64_t ticks, idle, visits, scheduled, fired, frames;
@@ -107,18 +107,22 @@ enum { SG_PROBE_TICKS = 22 };
 sg_error sg_probe(sg_runtime *rt, const sg_session *s, uint8_t x, sg_answer *answer,
                   sg_step trace[SG_PROBE_TICKS], sg_stats *stats);
 sg_error sg_load(const char *path, sg_session *out);
+/* A position: the rounds a session holds, or the entries of a log. Where a
+ * change takes one, SG_LOG_HEAD accepts whatever is there. */
+#define SG_LOG_HEAD UINT64_MAX
 /* Serialized, atomic read-modify-write. Creates the session on first observation.
- * Success means the new state reached storage under its name. On SG_IO the
- * previous file is put back if possible: the same rounds may be submitted again. */
-sg_error sg_update(sg_runtime *rt, const char *path, sg_order order, const sg_round *rounds,
-                   size_t count, sg_session *out, sg_stats *stats);
+ * Unless `at` is SG_LOG_HEAD the session must hold exactly `at` rounds, else
+ * SG_STALE and nothing changes. Success means the new state reached storage
+ * under its name. SG_IO acknowledges nothing, yet the new state may have
+ * landed: repeat with `at`, and a repeat of one that landed is refused. */
+sg_error sg_update(sg_runtime *rt, const char *path, uint64_t at, sg_order order,
+                   const sg_round *rounds, size_t count, sg_session *out, sg_stats *stats);
 
 /* Append-only history. An entry stores the raw rounds of one observation;
  * the field and every tick that followed are recomputed from them. Hashes
  * chain the entries. An epoch is one session with its own fault budget.
  * Renewing starts a blank field and keeps everything before it. */
 enum { SG_LOG_ENTRY = 136 };
-#define SG_LOG_HEAD UINT64_MAX
 typedef struct { uint8_t b[32]; } sg_digest;
 typedef struct {
     uint64_t seq, time_ns; /* 0 if unknown. The clock's claim, not evidence */
@@ -128,8 +132,9 @@ typedef struct {
     sg_digest circuit, trace, hash;
 } sg_entry;
 /* The witness is a small file holding the head the log must have. Every append
- * updates it and every read requires it, so a log that was edited, shortened,
- * extended or replaced by itself is refused. Its place decides what it
+ * updates it and every read requires it, so a log that was shortened, extended
+ * or replaced by itself is refused. An edited entry is refused by every read
+ * that covers it; sg_log_verify covers them all. Its place decides what it
  * proves: keep it where whoever might alter the log cannot write. NULL means
  * `path` plus ".head", which exposes accidents and single-file tampering. */
 typedef struct { const char *path, *witness; } sg_log;
@@ -144,11 +149,16 @@ typedef struct {
 /* Read while the writer lock is held, so competing writers stay in order.
  * Returns nanoseconds since the Unix epoch. NULL records no time. */
 typedef uint64_t (*sg_clock)(void *user);
-/* Success means the entry reached storage. SG_WITNESS, here and below: the
- * witness is missing or names another head. Nothing was changed. */
-sg_error sg_log_append(sg_runtime *rt, const sg_log *log, sg_order order, bool renew,
-                       const sg_round *rounds, size_t count, sg_clock clock, void *user,
-                       sg_entry *out, sg_stats *stats);
+/* Unless `at` is SG_LOG_HEAD the log must hold exactly `at` entries, so that
+ * the new one is entry `at`, else SG_STALE. Success means the entry and the
+ * witness naming it reached storage. SG_IO acknowledges nothing, yet the entry
+ * may have landed: repeat with `at`, and a repeat of one that landed is
+ * refused. Like the current state, an append reads only the current epoch.
+ * SG_WITNESS, here and below: the witness is missing or names another head.
+ * Nothing was changed. */
+sg_error sg_log_append(sg_runtime *rt, const sg_log *log, uint64_t at, sg_order order,
+                       bool renew, const sg_round *rounds, size_t count, sg_clock clock,
+                       void *user, sg_entry *out, sg_stats *stats);
 /* State after any entry, or after the last with SG_LOG_HEAD. Runs no circuit.
  * Older entries are checked through the chain up to the witnessed head. */
 sg_error sg_log_load(const sg_log *log, uint64_t seq, sg_entry *out);

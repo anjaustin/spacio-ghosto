@@ -405,9 +405,9 @@ static void storage(const char *exe) {
     sg_session s, before;
     sg_round fixed[] = {code(11), code(8), code(8)};
     fixed[0].samples[1] ^= 2;
-    OK(sg_update(host, path, SG_HIGH_FIRST, fixed, 2, &s, NULL));
+    OK(sg_update(host, path, SG_LOG_HEAD, SG_HIGH_FIRST, fixed, 2, &s, NULL));
     fixed_file(path, "a8d9b77c6824a15fb1690d60153493950342f0cb02e41960fd7a2b2aaa165288");
-    OK(sg_update(host, path, SG_HIGH_FIRST, fixed+2, 1, &s, NULL));
+    OK(sg_update(host, path, SG_LOG_HEAD, SG_HIGH_FIRST, fixed+2, 1, &s, NULL));
     fixed_file(path, "c04ae89fc88801eeb5f054e66bf3841c5ea65eada31460ec9573d2118da58a42");
     CHECK(!unlink(path));
     /* Both orders of these concurrent writers leave exactly two reports. */
@@ -418,7 +418,7 @@ static void storage(const char *exe) {
     CHECK(s.rounds == 2 && s.status == SG_HOLD && s.candidates == 9);
     before = s;
     sg_round r = code(8);
-    CHECK(sg_update(host, path, SG_HIGH_FIRST, &r, 1, &s, NULL) == SG_INVALID);
+    CHECK(sg_update(host, path, SG_LOG_HEAD, SG_HIGH_FIRST, &r, 1, &s, NULL) == SG_INVALID);
     OK(sg_load(path, &s));
     CHECK(same(&s, &before));
     finish(start(exe, "observe", path, "000000000111", "/dev/null"));
@@ -432,11 +432,11 @@ static void storage(const char *exe) {
     CHECK(fgetc(file) == '\n' && fgetc(file) == EOF && !fclose(file));
     OK(sg_load(path, &s));
     CHECK(s.status == SG_READY && s.rounds == 3 && s.candidates == 1);
-    CHECK(sg_update(host, path, SG_LOW_FIRST, &r, 1, &s, NULL) == SG_SEALED);
+    CHECK(sg_update(host, path, SG_LOG_HEAD, SG_LOW_FIRST, &r, 1, &s, NULL) == SG_SEALED);
     int fd = open(path, O_RDWR);
     CHECK(fd >= 0 && pwrite(fd, "X", 1, 20) == 1);
     CHECK(sg_load(path, &s) == SG_CORRUPT);
-    CHECK(sg_update(host, path, SG_LOW_FIRST, &r, 1, &s, NULL) == SG_CORRUPT);
+    CHECK(sg_update(host, path, SG_LOG_HEAD, SG_LOW_FIRST, &r, 1, &s, NULL) == SG_CORRUPT);
     CHECK(ftruncate(fd, 13) == 0 && !close(fd) && sg_load(path, &s) == SG_CORRUPT);
     CHECK(!unlink(path) && !unlink(out) && !unlink(lock) && !rmdir(dir));
     puts("storage: concurrent writers, restart, 256 answers in new process, seal, corruption, truncation");

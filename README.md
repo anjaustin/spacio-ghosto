@@ -31,11 +31,11 @@ build/sg status build/example.sgs          # ready, pin 0
 build/sg ask build/example.sgs 0 1 2 255    # answers 0, 1, 0, 1
 ```
 
-Each command is a new process. `observe` commits one to three rounds atomically. `ask` reads the installed field without modifying it. A ready or contradictory session is sealed. `--order high` selects `F0 CC AA 69` for every observation in a session. `--backend scalar`, `--backend neon`, `--backend opencl` and `--backend aie-model` select an executor explicitly. Put options before the command.
+Each command is a new process. `observe` commits one to three rounds atomically. A command can fail after its change landed, and repeating it would then count the same rounds twice: give the position with `--at`, the rounds the file already holds, and a repeat of one that landed is refused. `ask` reads the installed field without modifying it. A ready or contradictory session is sealed. `--order high` selects `F0 CC AA 69` for every observation in a session. `--backend scalar`, `--backend neon`, `--backend opencl` and `--backend aie-model` select an executor explicitly. Put options before the command.
 
-`record` and `renew` keep a hash-chained log of every observation instead. Each append also saves the expected head, and every read refuses a log that does not match it. `history` lists the entries, `verify` checks them and `replay` runs them again. Any past state or tick can be [reconstructed from the log](RUNTIME.md#history), and a new epoch continues after a session is sealed. See [the commands](USAGE.md#keep-the-whole-history) and [what was tested](journal/native_turbo.md#history-log).
+`record` and `renew` keep a hash-chained log of every observation instead. Each append also saves the expected head, and every read refuses a log whose head does not match it. Reads of the current state look at the current epoch only; `verify` checks every entry. `history` lists the entries, `verify` checks them and `replay` runs them again. Any past state or tick can be [reconstructed from the log](RUNTIME.md#history), and a new epoch continues after a session is sealed. See [the commands](USAGE.md#keep-the-whole-history) and [what was tested](journal/native_turbo.md#history-log).
 
-The recovery guarantee assumes one fixed hidden pin, reliable wiring and at most one bad observation round. The example uses disposable storage under `build/`. Keep real sessions elsewhere: `make clean` removes that directory.
+The recovery guarantee assumes one fixed hidden pin, reliable wiring and at most one bad observation round. An output that inverts a pin is outside it and is learned as another pin: the four test bytes give NOT x3 the answers of x4, and pin 4 then answers 128 of the 256 bytes as NOT x3 would. A constant output ends in conflict. The example uses disposable storage under `build/`. Keep real sessions elsewhere: `make clean` removes that directory.
 
 ## Execution and evidence
 

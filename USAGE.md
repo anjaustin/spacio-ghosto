@@ -24,7 +24,7 @@ The native kit omits the historical scripts. It contains the exact captures cons
 ## Command reference
 
 ```text
-build/sg [--backend neon|scalar|opencl|aie-model] [--order low|high] [--at ENTRY] COMMAND
+build/sg [--backend neon|scalar|opencl|aie-model] [--order low|high] [--at N] COMMAND
 
 demo
 observe FILE ROUND [ROUND [ROUND]]
@@ -39,7 +39,7 @@ replay LOG [HASH]
 adopt LOG
 ```
 
-Omitting the command runs `demo`. Paths are local files. Use a private, writable directory and a new `.sgs` filename per source. `observe` creates it on the first successful update. Later observations must use the same order. The saved order controls reads. A session holds at most three rounds, including previous calls. `--at` selects a log entry for `status` and `ask`, counting from 0.
+Omitting the command runs `demo`. Paths are local files. Use a private, writable directory and a new `.sgs` filename per source. `observe` creates it on the first successful update. Later observations must use the same order. The saved order controls reads. A session holds at most three rounds, including previous calls. `--at N` selects log entry N for `status` and `ask`, counting from 0. For `observe`, `record` and `renew` it is a condition: the file must hold exactly N rounds or entries, else nothing changes and the error is `SG_STALE`. Use it to repeat a command whose outcome is unknown. A repeat of one that landed is refused, so its rounds are never counted twice; a doubled bad round can install the wrong pin.
 
 ### Encode a round
 
@@ -66,7 +66,7 @@ For pin 0 that gives `000000000111`. In the C API, store each triplet in the low
 
 Two valid, matching reports authorize immediately. One valid report and one impossible report also authorize under the same premise. Two different valid reports need a third. Supplying three rounds together always runs the full recovery clock. A decision cannot retract an answer issued by a separate trusted learner.
 
-`ask` accepts 1–256 decimal bytes or bytes with a lowercase `0x` prefix, each from 0 through 255. `all` enumerates the 256 byte values. Each output line is `decimal_input result`. A completed `hold` or `conflict` query exits successfully. Exit code 2 indicates an invalid command or input. Other execution failures return 1, including results that could not be written. Inspect the status or answer text before acting on a successful command.
+`ask` accepts 1–256 decimal bytes or bytes with a lowercase `0x` prefix, each from 0 through 255. `all` enumerates the 256 byte values. Each output line is `decimal_input result`. A completed `hold` or `conflict` query exits successfully. Exit code 2 indicates an invalid command or input. Other execution failures return 1, including results that could not be written. Exit code 3 means that `observe`, `record`, `renew` or `adopt` saved its change but could not write its report: `status` or `verify` shows the result. Repeat a change only with `--at`. Inspect the status or answer text before acting on a successful command.
 
 ```sh
 build/sg observe build/first.sgs 111111000111 000000000111
@@ -92,7 +92,7 @@ build/sg verify build/example.sgl
 build/sg --backend scalar replay build/example.sgl
 ```
 
-Every append also saves the expected head in `LOG.head`, and every command above checks it. An edited, shortened, extended or replaced log is refused. Move, copy or rename the two files together. `verify` checks the entire history without running a circuit; `replay` also runs every entry again on the chosen executor.
+Every append also saves the expected head in `LOG.head`, and every command above checks it. A shortened, extended or replaced log is refused. `status`, `ask`, `record` and `renew` read only the current epoch; `history`, `verify` and `replay` check every entry, so `verify` is what finds an older edit. Move, copy or rename the two files together. `verify` checks the entire history without running a circuit; `replay` also runs every entry again on the chosen executor.
 
 The default catches accidents and changes to one file. To catch someone who can write both, keep the heads where they cannot write:
 
@@ -139,7 +139,7 @@ cc -std=c11 -O3 -Iinclude build/client.c build/libsg.a -ldl -o build/client
 build/client
 ```
 
-The result is `0 1`. For durable sessions, call `sg_update` with the path and new rounds, then `sg_load` in a later process. Treat the session as read-only between API calls. Use `sg_probe` with a `sg_step[SG_PROBE_TICKS]` buffer and an `sg_stats` object to record the complete 22-tick reader. The returned `sg_answer` describes the question; the function return value describes execution success.
+The result is `0 1`. For durable sessions, call `sg_update` with the path, a position and the new rounds, then `sg_load` in a later process. Treat the session as read-only between API calls. Use `sg_probe` with a `sg_step[SG_PROBE_TICKS]` buffer and an `sg_stats` object to record the complete 22-tick reader. The returned `sg_answer` describes the question; the function return value describes execution success.
 
 To keep every observation, name a log instead. This fragment continues the example before `sg_close`:
 
@@ -147,13 +147,13 @@ To keep every observation, name a log instead. This fragment continues the examp
     sg_log log = {.path = "build/client.sgl"}; /* witness: build/client.sgl.head */
     sg_log_info info;
     sg_entry entry;
-    if (!rc) rc = sg_log_append(rt, &log, SG_LOW_FIRST, true, input, 3, NULL, NULL, &entry, NULL);
+    if (!rc) rc = sg_log_append(rt, &log, SG_LOG_HEAD, SG_LOW_FIRST, true, input, 3, NULL, NULL, &entry, NULL);
     if (!rc) rc = sg_log_load(&log, SG_LOG_HEAD, &entry);
     if (!rc) rc = sg_log_verify(NULL, &log, NULL, NULL, NULL, &info);
     if (!rc && (!info.witnessed || entry.state.status != SG_READY)) rc = SG_MISMATCH;
 ```
 
-Set `.witness` to a full file path to keep the head elsewhere. `entry.state` is an ordinary session for `sg_query`. The fourth argument of `sg_log_append` starts a new epoch. Pass an `sg_clock` to record the time. `sg_log_replay` recovers every tick of an entry, and `sg_log_verify` with a runtime runs all of them again. The [header](include/sg.h) states each contract.
+Set `.witness` to a full file path to keep the head elsewhere. `entry.state` is an ordinary session for `sg_query`. The third argument of `sg_log_append` is the position, `SG_LOG_HEAD` for any; the fifth starts a new epoch. Pass an `sg_clock` to record the time. `sg_log_replay` recovers every tick of an entry, and `sg_log_verify` with a runtime runs all of them again. The [header](include/sg.h) states each contract.
 
 `libsg.a` expects `memcpy`, `memmove`, `memset` and `memcmp` from the program that contains it, as every C compiler does, and [kernel calls](RUNTIME.md#what-it-stands-on) from the system. It exports the functions of the header and no other name, so it cannot collide with the program's own. The header compiles as C++ with C linkage, and `SG_VERSION_MAJOR`, `SG_VERSION_MINOR` and `SG_VERSION_PATCH` give its version, 0.1.0.
 
@@ -163,7 +163,8 @@ Set `.witness` to a full file path to keep the head elsewhere. `entry.state` is 
 * `SG_CORRUPT`: the saved length, checksum, evidence or reconstructed field failed validation. Restore a known-good copy. `observe` refuses to replace a damaged file. For a log, `verify` prints how many entries passed before the damage.
 * `SG_WITNESS`: the log is not the one its witness names, or the witness is missing. Nothing was changed. Check that the environment variable of the same name points to the right directory, then restore the matching pair. Use `adopt` only for a log that never had a witness and that you trust as it stands.
 * `SG_FOREIGN`: this build compiles a different circuit from the one recorded. `verify` still applies. Reproducing the ticks needs the original build.
-* `SG_IO`: check the directory, file access and space. A session path must refer to a regular file. Updates require permission to create a sibling temporary file and lock.
+* `SG_STALE`: the file does not hold the rounds or entries given as the position. Nothing was changed. After an unclear failure this means that the earlier attempt landed, unless another writer moved the file on; `status` shows where it is.
+* `SG_IO`: check the directory, file access and space. A session path must refer to a regular file. Updates require permission to create a sibling temporary file and lock. An update or append that reports `SG_IO` may still have landed: repeat it with a position.
 * `SG_UNAVAILABLE` or `SG_DEVICE_ERROR`: the requested executor could not run. There is no automatic fallback. A validated saved session can be opened using an explicit alternative backend.
 * `SG_COLLISION`, `SG_FROZEN`, `SG_PENDING` or `SG_MISMATCH`: discard the outputs. For custom clocks check the injection times, delayed destinations, protections and final drain. `SG_LIMIT` can also indicate an exhausted frame budget.
 
