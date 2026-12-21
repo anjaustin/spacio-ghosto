@@ -112,9 +112,10 @@ sg_error sg_load(const char *path, sg_session *out);
 #define SG_LOG_HEAD UINT64_MAX
 /* Serialized, atomic read-modify-write. Creates the session on first observation.
  * Unless `at` is SG_LOG_HEAD the session must hold exactly `at` rounds, else
- * SG_STALE and nothing changes. Success means the new state reached storage
- * under its name. SG_IO acknowledges nothing, yet the new state may have
- * landed: repeat with `at`, and a repeat of one that landed is refused. */
+ * SG_STALE and nothing changes. The file is replaced and keeps its permissions.
+ * Success means the new state reached storage under its name. SG_IO
+ * acknowledges nothing, yet the new state may have landed: repeat with `at`,
+ * and a repeat of one that landed is refused. */
 sg_error sg_update(sg_runtime *rt, const char *path, uint64_t at, sg_order order,
                    const sg_round *rounds, size_t count, sg_session *out, sg_stats *stats);
 
@@ -136,7 +137,8 @@ typedef struct {
  * or replaced by itself is refused. An edited entry is refused by every read
  * that covers it; sg_log_verify covers them all. Its place decides what it
  * proves: keep it where whoever might alter the log cannot write. NULL means
- * `path` plus ".head", which exposes accidents and single-file tampering. */
+ * `path` plus ".head", which exposes accidents and single-file tampering. The
+ * log cannot be its own witness: SG_INVALID. */
 typedef struct { const char *path, *witness; } sg_log;
 typedef struct {
     uint64_t entries, epochs, clock_reversals;
@@ -155,7 +157,7 @@ typedef uint64_t (*sg_clock)(void *user);
  * may have landed: repeat with `at`, and a repeat of one that landed is
  * refused. Like the current state, an append reads only the current epoch.
  * SG_WITNESS, here and below: the witness is missing or names another head.
- * Nothing was changed. */
+ * Nothing was changed. Refused as the first, it leaves no log behind. */
 sg_error sg_log_append(sg_runtime *rt, const sg_log *log, uint64_t at, sg_order order,
                        bool renew, const sg_round *rounds, size_t count, sg_clock clock,
                        void *user, sg_entry *out, sg_stats *stats);

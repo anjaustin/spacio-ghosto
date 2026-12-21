@@ -194,6 +194,7 @@ typedef struct {
 enum access { READ, WRITE, CREATE };
 typedef struct {
     int fd, held; /* the log and its witness, -1 if absent */
+    bool created; /* there was no log before this call */
     uint64_t entries;
     unsigned torn;
     sg_digest head;
@@ -231,13 +232,19 @@ static bool put_witness(int fd, witness *w) {
     return sg_os.pwrite(fd, buf, sizeof buf, (off_t)(w->turn%2*SLOT)) == (ssize_t)sizeof buf;
 }
 
+static bool same_file(const struct stat *a, const struct stat *b) {
+    return a->st_dev == b->st_dev && a->st_ino == b->st_ino;
+}
+
 /* No witness is SG_WITNESS, and so is one whose first record, always in the
- * second slot, was never completed. Any other file is SG_CORRUPT. */
-static sg_error get_witness(int fd, witness *w) {
+ * second slot, was never completed. The log itself is SG_INVALID: each would
+ * overwrite the other. Any other file is SG_CORRUPT. */
+static sg_error get_witness(int fd, witness *w, const struct stat *log) {
     static const uint8_t blank[SLOT];
     uint8_t both[2*SLOT] = {0};
     struct stat info;
     if (sg_os.fstat(fd, &info)) return SG_IO;
+    if (same_file(&info, log)) return SG_INVALID;
     if (!S_ISREG(info.st_mode)) return SG_CORRUPT;
     ssize_t n = sg_os.pread(fd, both, sizeof both, 0);
     /* Read under the log's lock, so anything short of its size is an error. */
@@ -264,9 +271,47 @@ static bool agrees(const store *s) {
     return w->pending && !s->torn && s->entries == w->entries+1 && !memcmp(&s->head, &w->next, 32);
 }
 
-static void close_store(store *s) {
+/* Whether an open file is still the one of that name. Its link count does not
+ * tell: on exFAT and FAT a removed file keeps it. */
+static bool named(const char *path, const struct stat *info) {
+    struct stat now;
+    int fd = open_file(path, O_RDONLY);
+    bool same = fd >= 0 && !sg_os.fstat(fd, &now) && same_file(&now, info);
+    if (fd >= 0) sg_os.close(fd);
+    return same;
+}
+
+/* An append that did not succeed leaves no log where there was none. The log
+ * is still locked, so no other writer is using it. If it has lost its name,
+ * that may be another file's by now. */
+static void close_store(const sg_log *log, store *s) {
+    struct stat info;
+    if (s->created && !sg_os.fstat(s->fd, &info) && !info.st_size && named(log->path, &info))
+        sg_os.unlink(log->path);
     if (s->held >= 0) sg_os.close(s->held);
     if (s->fd >= 0) sg_os.close(s->fd);
+}
+
+/* Opens the log and waits for its lock. CREATE makes one that is absent. An
+ * empty log may have been removed meanwhile, as above. Then start over, since
+ * what was opened is no longer the one of that name. The limit is for a file
+ * system that never gives a file the same number twice. */
+static bool open_log(const char *path, enum access how, store *s, struct stat *info) {
+    int flags = how == READ ? O_RDONLY : O_RDWR;
+    for (unsigned tries = 0; tries < 1000; ++tries) {
+        s->fd = open_file(path, flags);
+        bool absent = s->fd < 0 && errno == ENOENT && how == CREATE;
+        if (absent) s->fd = open_file(path, flags|O_CREAT);
+        if (s->fd < 0 || sg_os.fstat(s->fd, info) || !S_ISREG(info->st_mode) ||
+            sg_lock(s->fd, how == READ ? LOCK_SH : LOCK_EX) || sg_os.fstat(s->fd, info)) return false;
+        if (info->st_size || named(path, info)) {
+            s->created = absent;
+            return true;
+        }
+        sg_os.close(s->fd);
+    }
+    s->fd = -1;
+    return false;
 }
 
 /* Whether the end of the log is an append the pending witness names, which
@@ -304,9 +349,7 @@ static sg_error open_store(const sg_log *log, enum access how, store *s) {
     if (!witness_path(log, s->name)) return SG_IO;
     struct stat info;
     sg_error rc = SG_IO;
-    s->fd = open_file(log->path, how == READ ? O_RDONLY : how == WRITE ? O_RDWR : O_RDWR|O_CREAT);
-    if (s->fd >= 0 && !sg_os.fstat(s->fd, &info) && S_ISREG(info.st_mode) &&
-        !sg_lock(s->fd, how == READ ? LOCK_SH : LOCK_EX) && !sg_os.fstat(s->fd, &info)) {
+    if (open_log(log->path, how, s, &info)) {
         s->entries = (uint64_t)info.st_size/SG_LOG_ENTRY;
         s->torn = (unsigned)(info.st_size%SG_LOG_ENTRY);
         off_t end = info.st_size-s->torn;
@@ -316,7 +359,8 @@ static sg_error open_store(const sg_log *log, enum access how, store *s) {
             (!s->entries || sg_os.pread(s->fd, &s->head, 32, end-32) == 32))
             rc = SG_OK;
         s->held = open_file(s->name, how == READ ? O_RDONLY : O_RDWR);
-        s->agrees = s->held >= 0 ? get_witness(s->held, &s->w) : errno == ENOENT ? SG_WITNESS : SG_IO;
+        s->agrees = s->held >= 0 ? get_witness(s->held, &s->w, &info) :
+                    errno == ENOENT ? SG_WITNESS : SG_IO;
         if (s->agrees == SG_IO) rc = SG_IO; /* there, but unreadable: no judgement either way */
         bool ours = false;
         if (!rc && !s->agrees) rc = unfinished(s, &ours);
@@ -327,7 +371,7 @@ static sg_error open_store(const sg_log *log, enum access how, store *s) {
         if (s->agrees == SG_WITNESS && !s->w.turn && !s->entries && !s->torn) s->agrees = SG_OK;
         if (how == READ) sg_lock(s->fd, LOCK_UN);
     }
-    if (rc) close_store(s);
+    if (rc) close_store(log, s);
     return rc;
 }
 
@@ -393,7 +437,7 @@ sg_error sg_log_append(sg_runtime *rt, const sg_log *log, uint64_t at, sg_order 
     sg_entry e = {0};
     sg_stats measured;
     sg_error rc = append(rt, log, &s, at, order, renew, rounds, count, clock, user, &e, &measured);
-    close_store(&s);
+    close_store(log, &s);
     if (rc) return rc;
     *out = e;
     if (stats) *stats = measured;
@@ -446,7 +490,7 @@ sg_error sg_log_load(const sg_log *log, uint64_t seq, sg_entry *out) {
     store s;
     TRY(open_store(log, READ, &s));
     sg_error rc = load(&s, seq, out);
-    close_store(&s);
+    close_store(log, &s);
     return rc;
 }
 
@@ -501,7 +545,7 @@ sg_error sg_log_verify(sg_runtime *rt, const sg_log *log, const sg_digest *ancho
     /* A copy may travel without its witness. A hash then speaks for it. */
     if (!rc && s.agrees && (!anchor || s.held >= 0)) rc = s.agrees;
     if (!rc && info->foreign && !info->witnessed) rc = SG_FOREIGN;
-    close_store(&s);
+    close_store(log, &s);
     return rc;
 }
 
@@ -517,6 +561,6 @@ sg_error sg_log_adopt(const sg_log *log, sg_log_info *info) {
     } else if (!rc && !s.agrees && !declare(&s, NULL)) s.agrees = SG_IO;
     if (!rc) rc = s.agrees;
     info->witnessed = !rc;
-    close_store(&s);
+    close_store(log, &s);
     return rc;
 }

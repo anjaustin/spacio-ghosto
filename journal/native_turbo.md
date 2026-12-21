@@ -212,6 +212,54 @@ The added flush costs an append 3 ms. Checking the position costs nothing measur
 
 `make check` and `make sanitize` passed on macOS and on Linux for ARM64 with GCC 14, `make test` as x86_64 on macOS, `make header-check` on both, and `make standalone-check` on Linux for ARM64 and, emulated, x86-64. Emulated x86-64 `make check` stops where a device client that does not exist must fail to start, at `06d6c01` as now; [the workflow](../.github/workflows/check.yml) runs it on x86-64 itself. On macOS the library follows a failed `F_FULLFSYNC` with `fsync`; on Linux a flush has no fallback, so there the simulated disk also fails the final flush itself: 4,184 disks for the log, 960 for the state file.
 
+## Audit
+
+After commit `478b11b` the repository was audited from a clean export and the defects below were fixed. Mutants come from a program that changes one operator, constant or statement of `src/` at a time and runs `make test`; planted faults are hand-written edits run under `make check`. Both programs, like those of [Red team](#red-team), are kept outside the repository. Hosts: macOS 26.7.3 on an Apple M4 with Apple Clang 21.0.0, and Ubuntu 24.04 for ARM64 in a container with GCC 13.3.0, Clang 18.1.3 and glibc 2.39.
+
+**Seven defects fixed.**
+
+| Defect | Effect at `478b11b` | Now |
+|---|---|---|
+| A log could be its own witness | `sg_log_append` with `{path, path}` succeeded on a new log and left a 240-byte witness record in its place: `verify` then answered `SG_CORRUPT`, and so did every later append | `SG_INVALID`, by the name, another spelling or a second link, and nothing is written |
+| A refused first append left an empty log | `sg --at 1 record n.log ROUND` exited 1 and left `n.log` with 0 bytes, which `verify` refused | The log is removed while still locked, if it is empty and still under its name |
+| `sg` asked the system for calls RUNTIME.md did not list | Seven: `socketpair`, `send`, `waitpid`, `posix_spawn` and three `posix_spawn_file_actions` calls, which only the AIE client in the library makes | Those go through their own table, `sg_client`, in the client's file. `make imports` compares what `sg` asks for with the table and runs under `make test` |
+| A killed `observe` left its temporary file | 70 of 300 commands killed at random moments left 32 files, and another update of each left all 32 | One name, `FILE.tmp.sg`, made with `O_EXCL`. The next update removes one that is left and makes its own: 0 left on APFS, at most 5 on four test volumes and 0 after one more update |
+| An update reset the file's permissions | A state file set to 640 was 600 after the next `observe` | The permission bits are kept when the new file has the same owner and group, else it is private |
+| `--at` was ignored where it means nothing | `verify`, `replay`, `history` and `adopt` with `--at 0` exited 0 | Exit 2, and the usage says so |
+| Three smaller ones | The kit linked to a workflow it did not contain; with `-j`, `make check` ran the demo beside the tests it stands on; an empty `SG_WITNESS` was undocumented | The workflow is in the kit, `check` runs `test` first, and the documents say that an empty value counts as not set |
+
+**The first fix of the empty log lost entries.** It decided from the link count whether another writer had removed the log in the meantime. exFAT and FAT report one link for a removed file. Twelve commands at once on a missing log, six appending and six refused for a position it never holds, 40 rounds on each volume: 15 acknowledged entries missing on exFAT and 43 on FAT, none on HFS+ or APFS, none with `478b11b`. The fix now asks whether the file of that name is still the one opened, by device and file number. On each of the four, and on the container's overlay and `tmpfs`, a file opened again had the same numbers 2,000 times in 2,000, and a new file under the name of a removed one still open never had its numbers. With the final code, 100 rounds on each volume lost nothing: 600 entries acknowledged and 600 refused, and the same on the overlay and `tmpfs` with `sg` and `sg-standalone`. A file system that never gave a file the same number twice would make a waiting writer start over without end; it stops after 1,000 tries with `SG_IO`. [The test of failing calls](../tests/fail.c) now reports one link for every file, as those volumes do, gives each opened file descriptor 0 with a stale `errno`, and has another process take or remove the log at the moment of creating or locking it.
+
+**Two more found on Linux.** `make imports` failed there: the C library's startup file asks for `abort` on ARM64, and Clang calls `bcmp`. The check now links `sg`'s own objects alone, and [the memory functions](../src/memory.c) supply `bcmp` outside Apple systems. Built for x86_64 on macOS, the same check found `fstat$INODE64`; that suffix is now dropped, as a version suffix is on Linux.
+
+**Gaps closed.** A sample of 700 mutants of `478b11b` gave 576 killed, 98 survived, 7 timeouts and 19 that did not build; another 700 of the fixed tree, 605, 79, 5 and 11. All 17 unmutated controls passed in each. Each survivor was read. Where it changed a result, a test now fails on it:
+
+* [the simulated GPU driver](../tests/fail.c) runs `route.cl.h` itself as C, on 512 histories with every batch size, 2,048 links and the largest request, and finds its library under each name; with questions that differ in every batch; [the AIE model](../tests/test.c) lays out boards of every width and of 1 to 3 rows side by side and above one another, after a program that leaves pixels behind, and the weights sent to the device are pinned by their SHA-256;
+* [the memory functions and the digest](../tests/system.c) work on 2,400 ranges against an inaccessible page, and a comparison sees one differing bit at every position;
+* the log: every byte of the head before a torn entry and both ends of that entry's own hash, the second and third report, turn 2^56 written and read, a tail that only the named log may excuse, a device as log, a refused first append whichever open got descriptor 0;
+* the clients: the AIE client resumes an interrupted transfer and not a failed one, the GPU library is opened under each of its names and a failed platform's device is not used;
+* the rest: the switches a reader puts back, the installation's visits and footprint, the last answer of each lesson, the ceiling of the filters, the most questions `ask` takes, a bad sample refused before the log is opened.
+
+Faults planted to undo each fix and each new check: `make check` caught all 60, each by a failing test and none by a timeout, and passed without one. Seven that read or write one element past an array were caught by `make sanitize` alone; three more that stay inside the same structure, by neither.
+
+The survivors of both samples and of earlier runs over the changed functions, 151 mutants, rerun on the final tree: 19 killed, 127 survived, 5 timeouts. Of the 127: 54 give the same result by construction, such as a majority that does not change or a date formula checked on all 146,097 days of its cycle; 25 change only speed or a limit; 25 change only the size of an array, buffer or parameter; 8 touch bytes of the same structure that are then overwritten or unused; 6 are not compiled on this host; 5 read past an array and are caught by `make sanitize`; and 4 are allowed by the contract, need a path no kernel accepts or set a field nothing reads. The 5 timeouts are loops that no longer end.
+
+`make check` alone still runs every line, decision, region and function in `src/`: 2,179 lines, 2,251 outcomes, 3,773 regions and 176 functions.
+
+**Speed.** Medians of 183 calls each, old and new alternating three times on mains power:
+
+| macOS | `478b11b` | Now |
+|---|---:|---:|
+| `sg_update`, one round | 6.09 to 6.97 ms | 5.93 to 6.89 ms |
+| `sg_log_append`, one round | 10.89 to 10.97 ms | 10.05 to 10.93 ms |
+| `sg_log_load` | 16 to 18 µs | 16 µs |
+
+On macOS `sg` is 121,440 bytes, 400 fewer.
+
+`make check`, `make -j8 check`, `make sanitize`, `make header-check` and `make gpu` (63,360 dispatches, 6,590,464 steps compared) passed on macOS, and `make test` as x86_64, with `-std=c99 -pedantic`, without NEON and the SHA-256 instructions, and under ThreadSanitizer; `make check` also inside the unpacked kit. The static analyzer reported nothing, as for `478b11b`. On Linux for ARM64, `make check`, `make standalone-check` and `make header-check` passed with GCC and `make sanitize` with it, `make check` and `make standalone-check` with Clang. Emulated x86-64 passed `make standalone-check` and `make header-check`, and every test program but one, which stops where the device client cannot start, as at `478b11b`. Every command block in the documents ran and exited 0.
+
+**Not covered.** No phone and no GitHub workflow ran this tree. The limit of [Red team](#red-team), a failed flush followed by a power cut, stands. A name ending in `.tmp.sg` beside a state file is taken for one that a killed update left.
+
 ## Hardware and replay boundaries
 
 `make gpu` on the **Apple M4 GPU** completed 63,088 dispatches. The sum of OpenCL event end minus start was 903,160,908 ns in this run. The tests compared 6,590,464 complete steps with the scalar reference, plus the clean bypass, reader, installation and fault checks. These event intervals omit host preparation and transfer. The run shared the machine with other checks.

@@ -37,7 +37,7 @@ static void spoil(unsigned run, unsigned tick, unsigned which, unsigned site) {
 #include "../src/opencl.c"
 
 /* The demo judges whole answers, so its wrong ones are made here. */
-enum { NOTHING, GATE, STATE, LESSON, ANSWER, PROBE };
+enum { NOTHING, GATE, STATE, LESSON, LATTER, FIRST, LAST, PROBE };
 static unsigned wrong, calls, when;
 static bool now(unsigned kind) { return wrong == kind && ++calls == when; }
 static uint8_t other(uint8_t y) { return y == SG_YES ? SG_NO : SG_YES; }
@@ -53,11 +53,14 @@ static sg_error bad_predict(sg_runtime *rt, const sg_learner *s, const uint8_t *
     size_t i = 0;
     while (i+1 < n && y[i] == SG_DEFER) ++i;
     if (now(LESSON)) y[i] = other(y[i]);
+    while (n > 1 && y[n-1] == SG_DEFER) --n;
+    if (now(LATTER)) y[n-1] = other(y[n-1]);
     return rc;
 }
 static sg_error bad_query(sg_runtime *rt, const sg_session *s, const uint8_t *x, uint8_t *y, size_t n) {
     sg_error rc = sg_query(rt, s, x, y, n);
-    if (now(ANSWER)) y[n-1] = other(y[n-1]);
+    if (now(FIRST)) y[0] = other(y[0]);
+    if (now(LAST)) y[n-1] = other(y[n-1]);
     return rc;
 }
 static sg_error bad_probe(sg_runtime *rt, const sg_session *s, uint8_t x, sg_answer *y,
@@ -133,6 +136,12 @@ static void recoveries(void) {
             sg_error rc = sg_accept(&s, 0, rt->trace);
             flip(rt->trace+t, k, i);
             CHECK(!rc || rc == SG_MISMATCH);
+            /* The voter must be at rest when a vote ends, not at another tick. */
+            for (unsigned j = 1; j < 3; ++j)
+                if (k == BITS && i-SG_VOTER < 12 && t-sg_begin[j]-136 < 8*13 && (t-sg_begin[j]-136)%13 == 12) CHECK(rc);
+            /* The switches that a bank leaves are read after its fourth vote. */
+            for (unsigned j = 0; j < 3; ++j)
+                if (k == BITS && t == sg_begin[j]+132 && i-j*SG_BANK < 40 && (i-j*SG_BANK)%5 < 2) CHECK(rc);
             if (rc) ++refused;
             else if (!same(&s, &want)) { CHECK(sg_validate(&s) == SG_CORRUPT); ++vetoed; }
         }
@@ -342,7 +351,7 @@ static void replies(void) {
 }
 
 static void demos(void) {
-    static const unsigned times[] = {1, 4, 4, 4, 3, 1};
+    static const unsigned times[] = {1, 4, 4, 4, 4, 3, 3, 1};
     for (wrong = NOTHING; wrong <= PROBE; ++wrong) for (when = 1; when <= times[wrong]; ++when) {
         out = (sg_text){.buf = page, .size = sizeof page, .fd = -1};
         calls = 0;
@@ -373,16 +382,19 @@ static void sessions(const char *path) {
         BAD(hold, raw[1+h%2].samples[h] = 1); /* a round that did not happen */
     }
 #undef BAD
+    enum { FIELD = 24 }; /* where the switches begin */
     uint8_t buf[SIZE], good[SIZE];
     sg_session s;
     encode_state(&ready, good);
-    for (unsigned i = 0; i < n+5; ++i) {
+    for (unsigned i = 0; i < n+5+SG_SITES; ++i) {
         if (i < n) {
             CHECK(sg_validate(bad+i) == SG_CORRUPT);
             encode_state(bad+i, buf);
         } else {
             memcpy(buf, good, SIZE);
-            buf[i < n+4 ? i-n : 23] ^= 1; /* the four letters, then the spare byte */
+            /* The four letters, the spare byte, then every switch. */
+            if (i < n+5) buf[i < n+4 ? i-n : 23] ^= 1;
+            else buf[FIELD+(i-n-5)/8] ^= (uint8_t)(1u << (i-n-5)%8);
             uint32_t sum = crc(buf);
             for (unsigned j = 0; j < 4; ++j) buf[DATA+j] = sum >> (8*j);
         }
@@ -395,7 +407,7 @@ static void sessions(const char *path) {
     CHECK(fd >= 0 && write(fd, good, SIZE) == SIZE && !close(fd));
     OK(sg_load(path, &s));
     CHECK(same(&s, &ready) && !unlink(path));
-    printf("state files: %u forgeries with valid checksums refused\n", n+5);
+    printf("state files: %u forgeries with valid checksums refused\n", n+5+SG_SITES);
 }
 
 int main(int argc, char **argv) {

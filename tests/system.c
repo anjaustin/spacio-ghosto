@@ -6,6 +6,7 @@
 #include <fcntl.h>
 #include <limits.h>
 #include <signal.h>
+#include <sys/mman.h>
 #include <sys/resource.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
@@ -103,7 +104,22 @@ static void memory(void) {
         if (n && k%2) b[d+draw()%n] ^= (uint8_t)(1u << draw()%8);
         if (n && k%5 == 1) b[d+draw()%n] ^= (uint8_t)(1u << draw()%8);
         CHECK(sign(own_memcmp(a+d, b+d, n)) == sign(memcmp(a+d, b+d, n)));
+#ifndef __APPLE__
+        CHECK(!own_bcmp(a+d, b+d, n) == !memcmp(a+d, b+d, n));
+#endif
         ++cases;
+    }
+    /* One bit differs in otherwise constant data, so that a byte compared with
+     * any but its counterpart goes unnoticed or the difference does. */
+    for (unsigned n = 1; n < 200; ++n) for (unsigned i = 0; i < n; ++i) for (unsigned k = 0; k < 4; ++k, ++cases) {
+        unsigned d = 64+(k & 1)*(i%31), s = 64+(k >> 1)*(n%29);
+        memset(a, 0, 400);
+        memset(b, 0, 400);
+        a[d+i] = (uint8_t)(1u << (i+n)%8);
+        CHECK(own_memcmp(a+d, b+s, n) > 0 && own_memcmp(b+s, a+d, n) < 0);
+        a[d+i] = 0;
+        a[d-1] = a[d+n] = 1;
+        CHECK(!own_memcmp(a+d, b+s, n));
     }
     printf("memory: %" PRIu64 " moves, copies, fills and comparisons up to %u bytes\n", cases, MOST);
 #ifdef __aarch64__
@@ -156,8 +172,8 @@ static void text(void) {
         long long sq = k%1013 ? sign*(long long)(q >> 1) : LLONG_MIN;
         size_t size = k%4 ? sizeof x : 1+draw()%60;
 #define FORMAT "%s|%u|%x|%02x|%06x|%08x|%lu|%lx|%llu|%llx|%016llx|%04llu|%02u|%d|%ld|%lld|%05d|" \
-               "%08lld|%1d|%%", a, u, u, u & 255, u, u, l, l, q, q, q, q, u, i, sl, sq, i % 1000, \
-               sq % 100000, i % 10
+               "%08lld|%1d|%09u|%%", a, u, u, u & 255, u, u, l, l, q, q, q, q, u, i, sl, sq, i % 1000, \
+               sq % 100000, i % 10, u
         int want = snprintf(x, size, FORMAT);
         CHECK(sg_format(y, size, FORMAT) == (size_t)want && !strcmp(x, y));
     }
@@ -175,6 +191,7 @@ static void text(void) {
     printf("text: 2000000 numbers, strings and formats, %u dates from 1970 to 2554\n", dates);
 }
 
+static ssize_t single(int fd, const void *p, size_t n) { return write(fd, p, n > 1 ? 1 : n); }
 static ssize_t nothing(int fd, const void *p, size_t n) {
     (void)fd; (void)p; (void)n;
     return 0;
@@ -194,10 +211,18 @@ static void output(void) {
     size_t m = 0;
     for (ssize_t r; (r = read(fd[0], got+m, sizeof got-m)) > 0; ) m += (size_t)r;
     CHECK(m == n && !memcmp(all, got, n) && !close(fd[0]));
+    /* One byte at a time. */
+    sg_system real = sg_os;
+    CHECK(!pipe(fd));
+    sg_os.write = single;
+    t = (sg_text){.buf = buf, .size = sizeof buf, .fd = fd[1]};
+    sg_print(&t, "%s", "abcdefghij");
+    CHECK(sg_flush(&t) && !close(fd[1]) && read(fd[0], got, sizeof got) == 10 && !memcmp(got, "abcdefghij", 10));
+    CHECK(!close(fd[0]));
+    sg_os = real;
     sg_print(&t, "lost");
     CHECK(!sg_flush(&t) && t.failed && !sg_flush(&t));
     /* A write that takes nothing and reports no error. */
-    sg_system real = sg_os;
     sg_os.write = nothing;
     t = (sg_text){.buf = buf, .size = sizeof buf, .fd = 1};
     sg_print(&t, "x");
@@ -237,9 +262,9 @@ static int touch(uint8_t *p) {
 }
 
 static void pages(void) {
-    static const size_t sizes[] = {64, 4096, 65536, 65600, sizeof(sg_runtime), 2000000};
-    for (unsigned i = 0; i < sizeof sizes/sizeof *sizes; ++i) {
-        size_t n = sizes[i];
+    static const size_t sizes[] = {4096, 65535, 65536, 65537, 65600, sizeof(sg_runtime), 2000000};
+    for (unsigned i = 0; i < 129+sizeof sizes/sizeof *sizes; ++i) {
+        size_t n = i < 129 ? i+1 : sizes[i-129];
         uint8_t *p = sg_map(n);
         CHECK(p && !((uintptr_t)p%64));
         for (size_t j = 0; j < n; ++j) CHECK(!p[j]);
@@ -250,6 +275,51 @@ static void pages(void) {
     }
     sg_unmap(NULL, 1);
     puts("pages: zeroed, writable to the last byte; overrun and use after release stop the process");
+}
+
+/* The same functions, and the digest, on bytes that lie against an
+ * inaccessible page before them or after them. A read or a write of one more
+ * byte changes no result elsewhere, but ends the test here. */
+static void outside(int which) {
+    static const char say[] = "memory: a byte outside its range was touched\n";
+    (void)which;
+    (void)!write(2, say, sizeof say-1);
+    _exit(1);
+}
+static void edges(void) {
+    const size_t page = (size_t)sysconf(_SC_PAGESIZE);
+    uint8_t *m[2];
+    for (unsigned k = 0; k < 2; ++k) {
+        m[k] = mmap(NULL, 3*page, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANON, -1, 0);
+        CHECK(m[k] != MAP_FAILED && !mprotect(m[k], page, PROT_NONE) && !mprotect(m[k]+2*page, page, PROT_NONE));
+    }
+#ifdef __aarch64__
+    __asm__("mrs %0, dczid_el0" : "=r"(dczid));
+#endif
+    fflush(stdout);
+    signal(SIGSEGV, outside);
+    signal(SIGBUS, outside);
+    unsigned cases = 0;
+    for (size_t n = 1; n <= 600; ++n) for (unsigned k = 0; k < 4; ++k, ++cases) {
+        uint8_t *a = m[0]+(k & 1 ? 2*page-n : page), *b = m[1]+(k & 2 ? 2*page-n : page);
+        for (size_t i = 0; i < n; ++i) b[i] = (uint8_t)draw();
+        CHECK(own_memcpy(a, b, n) == a && !own_memcmp(a, b, n));
+        CHECK(own_memset(a, 0, n) == a && own_memmove(a, b, n) == a && !own_memcmp(b, a, n));
+        sg_sha h, p;
+        sg_sha_start(&h);
+        own_sha_start(&p);
+        sg_sha_add(&h, a, n);
+        own_sha_add(&p, b, n);
+        sg_digest x = sg_sha_end(&h), y = own_sha_end(&p);
+        CHECK(!memcmp(&x, &y, sizeof x));
+        CHECK(own_memmove(a, a+1, n-1) == a && !memcmp(a, b+1, n-1) && a[n-1] == b[n-1]);
+        CHECK(own_memmove(a+1, a, n-1) == a+1 && !memcmp(a+1, b+1, n-1));
+        CHECK(own_memset(a, 1, n) == a && a[0] == 1 && a[n-1] == 1);
+    }
+    signal(SIGSEGV, SIG_DFL);
+    signal(SIGBUS, SIG_DFL);
+    for (unsigned k = 0; k < 2; ++k) CHECK(!munmap(m[k], 3*page));
+    printf("memory: %u ranges against inaccessible pages, nothing outside them touched\n", cases);
 }
 
 static void digests(void) {
@@ -280,7 +350,7 @@ static int seen(const char *path, int flags, ...) {
     errno = ENOENT;
     return -1;
 }
-static void directories(void) {
+static void files(void) {
     static const char *const cases[][2] = {
         {"state", "."}, {"/state", "/"}, {"a/b/state", "a/b"}, {"/a/state", "/a"}, {"a//state", "a/"},
     };
@@ -297,28 +367,7 @@ static void directories(void) {
     *opened = 0;
     CHECK(sg_settle_name(longer) == -1 && !*opened);
     sg_os = real;
-}
-
-static void files(void) {
-    char dir[] = "/tmp/sg-fresh.XXXXXX", name[64], other[64];
-    CHECK(mkdtemp(dir));
-    char *end = name+snprintf(name, sizeof name, "%s/f.", dir);
-    snprintf(other, sizeof other, "%s/f.fffffe", dir);
-    int fd = open(other, O_WRONLY|O_CREAT, 0600);
-    CHECK(fd >= 0 && !close(fd));
-    snprintf(other, sizeof other, "%s/f.ffffff", dir);
-    CHECK(!symlink("target", other)); /* dangling: opening it would create a file */
-    struct stat info;
-    fd = sg_fresh(name, end, 0xfffffe);
-    CHECK(fd >= 0 && !strcmp(end, "000000") && !fstat(fd, &info) && (info.st_mode & 0777) == 0600);
-    CHECK(fcntl(fd, F_GETFD) == FD_CLOEXEC && !close(fd) && !unlink(name) && !unlink(other));
-    snprintf(other, sizeof other, "%s/target", dir);
-    CHECK(access(other, F_OK));
-    snprintf(other, sizeof other, "%s/f.fffffe", dir);
-    CHECK(!unlink(other) && !rmdir(dir) && sg_fresh(name, end, 0) < 0);
-    directories();
-    puts("files: a fresh name skips what exists, follows no link and is private; "
-         "a changed name flushes its own directory");
+    puts("files: a changed name flushes its own directory");
 }
 
 int main(void) {
@@ -326,6 +375,7 @@ int main(void) {
     text();
     output();
     pages();
+    edges();
     digests();
     files();
     return 0;

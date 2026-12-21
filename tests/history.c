@@ -218,7 +218,7 @@ static void tamper(void) {
      * and trace are run again. Chain checking alone cannot see the latter. */
     static const struct { unsigned at; sg_error chain, replay; } forged[] = {
         {5, SG_CORRUPT, SG_CORRUPT}, {7, SG_CORRUPT, SG_CORRUPT}, {8, SG_CORRUPT, SG_CORRUPT},
-        {9, SG_CORRUPT, SG_CORRUPT}, {13, SG_CORRUPT, SG_CORRUPT}, {20, SG_CORRUPT, SG_CORRUPT},
+        {9, SG_CORRUPT, SG_CORRUPT}, {10, SG_CORRUPT, SG_CORRUPT}, {11, SG_CORRUPT, SG_CORRUPT}, {13, SG_CORRUPT, SG_CORRUPT}, {20, SG_CORRUPT, SG_CORRUPT},
         {24, SG_CORRUPT, SG_CORRUPT}, {32, SG_WITNESS, SG_WITNESS}, {12, SG_WITNESS, SG_WITNESS},
         {40, SG_WITNESS, SG_WITNESS}, {72, SG_WITNESS, SG_MISMATCH}
     };
@@ -393,9 +393,13 @@ static void refusals(void) {
     sg_close(none);
     CHECK(!memcmp(&e, &kept, sizeof e));
     CHECK(fetch(path, now, sizeof now) == n*E && !memcmp(now, log, n*E));
-    /* A bad argument must not even create a file. */
-    CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, false, &bad, 1, NULL, NULL, &e, NULL) == SG_INVALID);
-    CHECK(access(other, F_OK) && sg_log_load(&there, 0, &e) == SG_IO);
+    /* A bad argument must not even create a file, and is found before a stale position. */
+    for (unsigned h = 0; h < 4; ++h) {
+        bad = r;
+        bad.samples[h] = 8;
+        CHECK(sg_log_append(host, &there, h, SG_LOW_FIRST, false, &bad, 1, NULL, NULL, &e, NULL) == SG_INVALID);
+        CHECK(access(other, F_OK) && sg_log_load(&there, 0, &e) == SG_IO);
+    }
 
     /* Never touch a file that is not a log, whatever its length. */
     sg_session s;
@@ -408,6 +412,16 @@ static void refusals(void) {
         CHECK(had == size && sg_log_load(&there, SG_LOG_HEAD, &e) == SG_CORRUPT);
         CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_CORRUPT);
         CHECK(fetch(other, now, sizeof now) == had && !memcmp(now, log, had));
+    }
+    /* A device could take every entry and keep none. */
+    CHECK(sg_log_append(host, &(sg_log){"/dev/null", lent}, SG_LOG_HEAD, SG_LOW_FIRST, false, &r, 1, NULL, NULL,
+                        &e, NULL) == SG_IO && access(lent, F_OK));
+    for (unsigned at = 0; at < 4; ++at) { /* all four letters count */
+        memcpy(now, "SGL1", 4);
+        now[at] ^= 3;
+        store(other, now, 40);
+        CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_CORRUPT);
+        CHECK(fetch(other, log, sizeof log) == 40 && !memcmp(now, log, 40));
     }
     CHECK(sg_update(host, path, SG_LOG_HEAD, SG_LOW_FIRST, &r, 1, &s, NULL) == SG_CORRUPT);
     CHECK(!unlink(other) && !symlink("log", other));
@@ -427,6 +441,14 @@ static sg_error check(sg_log_info *info) {
     sg_error c = sg_log_verify(NULL, &there, NULL, NULL, NULL, info);
     CHECK(a == b && b == c);
     return c;
+}
+
+static void reseal(uint8_t *slot) {
+    sg_sha h;
+    sg_sha_start(&h);
+    sg_sha_add(&h, slot, 88);
+    sg_digest sum = sg_sha_end(&h);
+    memcpy(slot+88, &sum, 32);
 }
 
 /* Every state an interrupted append can leave is accepted and the next
@@ -476,6 +498,17 @@ static void witnessing(void) {
         CHECK(fetch(other, w, 0) == 0 && fetch(lent, w, sizeof w) == sizeof done);
         CHECK(!memcmp(w, interrupted ? open_ : done, sizeof done));
     }
+    /* Bytes that begin no entry are excused only after the log the witness
+     * names, not after another of the same length. */
+    store(lent, open_, sizeof open_);
+    memcpy(rival, log, (n-1)*E);
+    memset(rival+(n-1)*E, 'x', 9);
+    store(other, rival, (n-1)*E+9);
+    CHECK(check(&info) == SG_OK && info.torn == 9 && info.entries == n-1);
+    rival[(n-2)*E+32] ^= 1;
+    rehash(rival, n-2, n-1);
+    store(other, rival, (n-1)*E+9);
+    CHECK(check(&info) == SG_CORRUPT);
     for (unsigned cut = 0; cut <= E; cut += 17) { /* ends with the entry landed */
         store(lent, open_, sizeof open_);
         store(other, log, (n-1)*E+cut);
@@ -499,6 +532,23 @@ static void witnessing(void) {
         OK(check(&info));
         CHECK(!info.torn && info.entries == n);
     }
+    for (unsigned at = 0; at < 32; at += 31) { /* an entry whose own hash fails at one end is torn too */
+        memcpy(zeroed, log, n*E);
+        zeroed[n*E-32+at] ^= 1;
+        store(lent, open_, sizeof open_);
+        store(other, zeroed, n*E);
+        CHECK(check(&info) == SG_OK && info.torn == E && info.entries == n-1);
+    }
+    memcpy(zeroed, log, n*E);
+    memset(zeroed+(n-1)*E, 0, E);
+    for (unsigned at = 0; at < 32; ++at) { /* but only after the head the witness names */
+        memcpy(w, open_, sizeof open_);
+        w[SLOT+24+at] ^= 1;
+        reseal(w+SLOT);
+        store(lent, w, sizeof open_);
+        store(other, zeroed, n*E);
+        CHECK(check(&info) == SG_CORRUPT);
+    }
     /* Damage to one slot never locks out an intact log. A witness that is
      * empty, foreign, or a link is refused and left as it was. */
     store(other, log, n*E);
@@ -517,7 +567,7 @@ static void witnessing(void) {
         CHECK(!unlink(other));
         CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_CORRUPT);
         uint8_t same_[512];
-        CHECK(fetch(lent, same_, sizeof same_) == size && !memcmp(same_, w, size));
+        CHECK(access(other, F_OK) && fetch(lent, same_, sizeof same_) == size && !memcmp(same_, w, size));
         store(other, log, n*E);
     }
     /* A first record that was never completed is as good as none, whether the
@@ -543,22 +593,102 @@ static void witnessing(void) {
         }
         w[at] = 0;
     }
+    for (unsigned at = 0; at < 4; ++at) { /* begun like a record, but for one letter */
+        memcpy(w+SLOT, "SGW1", 4);
+        w[SLOT+at] ^= 3;
+        store(lent, w, 2*SLOT);
+        CHECK(check(&info) == SG_CORRUPT);
+    }
+    /* Numbers count in full: a record may be numbered 2^56, but one numbered 0
+     * is none, whatever its hash. */
+    for (unsigned at = 0; at < 3; ++at) {
+        memcpy(w, done, sizeof done);
+        memset(w+SLOT, 0, SLOT);
+        if (at != 1) memset(w+8, 0, 8);
+        if (at < 2) w[at ? 23 : 15] = 1; /* the highest byte of its turn, or of the entries */
+        reseal(w);
+        store(lent, w, 2*SLOT);
+        CHECK(check(&info) == (at == 0 ? SG_OK : at == 1 ? SG_WITNESS : SG_CORRUPT));
+        if (at) continue;
+        OK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL));
+        OK(check(&info));
+        CHECK(info.entries == n+1);
+        CHECK(fetch(lent, w, sizeof w) == sizeof done && w[15] == 1 && w[SLOT+15] == 1); /* and goes on from there */
+        store(other, log, n*E);
+    }
     CHECK(!unlink(lent) && !symlink("log.head", lent) && check(&info) == SG_IO && !unlink(lent));
     /* A deleted log cannot be restarted under its old witness. */
     store(lent, done, sizeof done);
     CHECK(!unlink(other));
     CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_WITNESS);
+    CHECK(access(other, F_OK));
     /* A witness in another place is the only one consulted. */
     sg_log moved = {path, lent};
     OK(sg_log_load(&moved, SG_LOG_HEAD, &e));
     OK(sg_log_append(host, &moved, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL));
     OK(sg_log_load(&moved, SG_LOG_HEAD, &e));
     CHECK(sg_log_load(&here, SG_LOG_HEAD, &e) == SG_WITNESS);
-    CHECK(!unlink(other) && !unlink(lent) && !unlink(path) && !unlink(held));
+    CHECK(!unlink(lent) && !unlink(path) && !unlink(held));
     puts("witness: every interrupted append accepted, its look-alikes refused, damage and relocation");
 }
 
-/* Twice: the witness beside the log, then in the SG_WITNESS directory. */
+/* A first append that is refused leaves no log, nor a witness, and one that
+ * could not go on leaves no log. A file that was there stays. */
+static void beginnings(void) {
+    static uint8_t log[MOST*E], now[MOST*E];
+    sg_round r = code(8);
+    sg_entry e;
+    sg_log_info info;
+    CHECK(sg_log_append(host, &here, 5, SG_LOW_FIRST, false, &r, 1, NULL, NULL, &e, NULL) == SG_STALE);
+    CHECK(access(path, F_OK) && access(held, F_OK));
+    sg_runtime *none;
+    OK(sg_open(&none, SG_AIE_DEVICE));
+    CHECK(sg_log_append(none, &here, 0, SG_LOW_FIRST, false, &r, 1, NULL, NULL, &e, NULL) == SG_UNAVAILABLE);
+    CHECK(access(path, F_OK) && access(held, F_OK));
+    sg_close(none);
+    char nowhere[1100], spelled[1100];
+    snprintf(nowhere, sizeof nowhere, "%s/none/log.head", dir);
+    snprintf(spelled, sizeof spelled, "%s/./log", dir);
+    CHECK(sg_log_append(host, &(sg_log){path, nowhere}, 0, SG_LOW_FIRST, false, &r, 1, NULL, NULL, &e, NULL) == SG_IO);
+    CHECK(access(path, F_OK));
+    /* The log as its own witness, by its name, another spelling and a second link. */
+    const char *const same_file[] = {path, spelled, other};
+    for (unsigned i = 0; i < 2; ++i) {
+        CHECK(sg_log_append(host, &(sg_log){path, same_file[i]}, SG_LOG_HEAD, SG_LOW_FIRST, false, &r, 1, NULL,
+                            NULL, &e, NULL) == SG_INVALID);
+        CHECK(access(path, F_OK));
+    }
+    OK(sg_log_append(host, &here, 0, SG_LOW_FIRST, false, &r, 1, NULL, NULL, &e, NULL));
+    size_t n = fetch(path, log, sizeof log);
+    CHECK(!link(path, other));
+    for (unsigned i = 0; i < 3; ++i) {
+        const sg_log one = {path, same_file[i]};
+        CHECK(sg_log_append(host, &one, SG_LOG_HEAD, SG_LOW_FIRST, false, &r, 1, NULL, NULL, &e, NULL) == SG_INVALID);
+        CHECK(sg_log_load(&one, SG_LOG_HEAD, &e) == SG_INVALID && sg_log_adopt(&one, &info) == SG_INVALID);
+        CHECK(sg_log_verify(NULL, &one, NULL, NULL, NULL, &info) == SG_INVALID);
+        CHECK(fetch(path, now, sizeof now) == n && !memcmp(log, now, n));
+    }
+    CHECK(!unlink(other) && !unlink(path) && !unlink(held));
+    /* An interruption can leave an empty log. Only an append takes it for one. */
+    store(path, log, 0);
+    CHECK(sg_log_load(&here, SG_LOG_HEAD, &e) == SG_CORRUPT);
+    CHECK(sg_log_append(host, &here, 1, SG_LOW_FIRST, false, &r, 1, NULL, NULL, &e, NULL) == SG_STALE);
+    CHECK(fetch(path, now, sizeof now) == 0 && access(held, F_OK));
+    OK(sg_log_append(host, &here, 0, SG_LOW_FIRST, false, &r, 1, NULL, NULL, &e, NULL));
+    OK(sg_log_verify(NULL, &here, NULL, NULL, NULL, &info));
+    CHECK(info.witnessed && info.entries == 1 && !unlink(path) && !unlink(held));
+    /* Only a time before the last known one is a reversal. */
+    const uint64_t times[] = {5, 5, 0, 4, 4, 5};
+    for (unsigned i = 0; i < 6; ++i)
+        OK(sg_log_append(host, &here, i, SG_LOW_FIRST, true, &r, 1, tick, &(uint64_t){times[i]}, &e, NULL));
+    OK(sg_log_verify(NULL, &here, NULL, NULL, NULL, &info));
+    CHECK(info.entries == 6 && info.clock_reversals == 1 && !unlink(path) && !unlink(held));
+    puts("beginnings: a refused first append leaves nothing; a log is never its own witness");
+}
+
+/* Twice: the witness beside the log, then in the SG_WITNESS directory. Half of
+ * the writers name a position the log never reaches. Those that find no log
+ * yet make one and take it away again, under the others. */
 static void processes(const char *exe) {
     char apart[1060], file[1080];
     snprintf(apart, sizeof apart, "%s/apart", dir);
@@ -566,17 +696,19 @@ static void processes(const char *exe) {
     CHECK(!mkdir(apart, 0700) && !unsetenv("SG_WITNESS"));
     for (unsigned place = 0; place < 2; ++place) {
         if (place) CHECK(!setenv("SG_WITNESS", apart, 1));
-        pid_t pid[24];
+        pid_t pid[48];
         posix_spawn_file_actions_t quiet;
         CHECK(!posix_spawn_file_actions_init(&quiet));
         CHECK(!posix_spawn_file_actions_addopen(&quiet, 1, "/dev/null", O_WRONLY, 0));
+        CHECK(!posix_spawn_file_actions_addopen(&quiet, 2, "/dev/null", O_WRONLY, 0));
         char *const args[] = {(char *)exe, "renew", path, "000000000111", NULL};
-        for (unsigned i = 0; i < 24; ++i)
-            CHECK(!posix_spawn(pid+i, exe, &quiet, NULL, args, environ));
+        char *const refused[] = {(char *)exe, "--at", "99", "renew", path, "000000000111", NULL};
+        for (unsigned i = 0; i < 48; ++i)
+            CHECK(!posix_spawn(pid+i, exe, &quiet, NULL, i & 1 ? args : refused, environ));
         posix_spawn_file_actions_destroy(&quiet);
-        for (unsigned i = 0; i < 24; ++i) {
+        for (unsigned i = 0; i < 48; ++i) {
             int status;
-            CHECK(waitpid(pid[i], &status, 0) == pid[i] && WIFEXITED(status) && !WEXITSTATUS(status));
+            CHECK(waitpid(pid[i], &status, 0) == pid[i] && WIFEXITED(status) && WEXITSTATUS(status) == !(i & 1));
         }
         sg_log log = {path, place ? file : NULL};
         sg_log_info info;
@@ -585,7 +717,7 @@ static void processes(const char *exe) {
         CHECK(!access(held, F_OK) == !place && !unlink(place ? file : held) && !unlink(path));
     }
     CHECK(!rmdir(apart));
-    puts("processes: 24 concurrent writers, one unbroken chain, witness beside the log and apart");
+    puts("processes: 24 concurrent writers among 24 refused, one unbroken chain, witness beside the log and apart");
 }
 
 int main(int argc, char **argv) {
@@ -604,6 +736,7 @@ int main(int argc, char **argv) {
     forgeries();
     refusals();
     witnessing();
+    beginnings();
     processes(argv[1]);
     sg_close(scalar);
     sg_close(host);

@@ -62,7 +62,6 @@ static inline unsigned permute(unsigned i, sg_order order) {
 #define SG_FORMAT(f, args) __attribute__((format(printf, f, args)))
 void *sg_map(size_t size);
 void sg_unmap(void *p, size_t size);
-int sg_fresh(const char *name, char *end, unsigned start);
 size_t sg_len(const char *s);
 bool sg_equal(const char *a, const char *b);
 bool sg_starts(const char *s, const char *with);

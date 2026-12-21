@@ -14,11 +14,10 @@
 /* Pages, text and numbers. Everything else here comes from the kernel. */
 
 sg_system sg_os = {
-    open, close, read, write, pread, pwrite, fstat, fsync, fcntl, flock, ftruncate, rename,
-    unlink, mmap, munmap, mprotect, clock_gettime,
+    open, close, read, write, pread, pwrite, fstat, fsync, fcntl, fchmod, flock, ftruncate,
+    rename, unlink, mmap, munmap, mprotect, clock_gettime,
 #ifndef SG_STANDALONE
-    socketpair, send, posix_spawn_file_actions_init, posix_spawn_file_actions_adddup2,
-    posix_spawn_file_actions_destroy, posix_spawn, waitpid, dlopen, dlsym, dlclose
+    dlopen, dlsym, dlclose
 #endif
 };
 
@@ -67,17 +66,6 @@ void *sg_map(size_t size) {
 }
 void sg_unmap(void *p, size_t size) {
     if (p) sg_os.munmap((uint8_t *)p-lead(size), whole(size)+UNIT);
-}
-
-/* A new private file. Six digits from `start` up go to `end`, the last part
- * of `name`. Nothing that exists is opened, not even through a link. */
-int sg_fresh(const char *name, char *end, unsigned start) {
-    for (unsigned i = 0; i < 1u << 24; ++i) {
-        sg_format(end, 7, "%06x", (start+i) & 0xffffff);
-        int fd = sg_os.open(name, O_RDWR|O_CREAT|O_EXCL|O_CLOEXEC, 0600);
-        if (fd >= 0 || errno != EEXIST) return fd;
-    }
-    return -1;
 }
 
 size_t sg_len(const char *s) {

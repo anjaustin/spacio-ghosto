@@ -53,6 +53,8 @@ static void run(const char *first, ...) {
     }
     if (streams == TOGETHER) CHECK(!posix_spawn_file_actions_adddup2(&to, 1, 2));
     else CHECK(!posix_spawn_file_actions_addopen(&to, 2, put_err, make, 0600));
+    /* Every other run finds no standard input, so files may open as 0. */
+    if (runs%2) CHECK(!posix_spawn_file_actions_addclose(&to, 0));
     pid_t pid;
     CHECK(!posix_spawn(&pid, exe, &to, NULL, argv, environ));
     posix_spawn_file_actions_destroy(&to);
@@ -365,6 +367,15 @@ static void positions(void) {
     snprintf(other_head, sizeof other_head, "%s.head", other);
     SG("--at", "1", "record", other, a);
     FAILS("", stale);
+    CHECK(access(other, F_OK) && access(other_head, F_OK)); /* nothing changed, so nothing is there */
+    SG("status", other);
+    FAILS("", "storage error");
+    char none[1200];
+    snprintf(none, sizeof none, "%s/none", dir);
+    CHECK(!setenv("SG_WITNESS", none, 1)); /* a directory that is not there */
+    SG("record", other, a);
+    FAILS("", "storage error");
+    CHECK(access(other, F_OK) && !unsetenv("SG_WITNESS"));
     SG("--at", "0", "record", other, a);
     CHECK(!code_ && !strncmp(out, "entry=0 ", 8));
     SG("--at", "0", "record", other, a);
@@ -431,7 +442,11 @@ static void refusals(void) {
         {"record", state, "2"}, {"renew", state, a, "x"}, {"--order", "other", "demo"}, {"--order"},
         {"--backend", "other", "demo"}, {"--backend", "aie-device", "demo"}, {"--other", "x", "demo"},
         {"--at", "x", "status", path}, {"--at", "-1", "status", path}, {"--at", "4", "status", path},
-        {"--at", "18446744073709551615", "status", path}, {"--order", "low", "record", path, "x"}
+        {"--at", "18446744073709551615", "status", path}, {"--order", "low", "record", path, "x"},
+        /* A position where none is taken, which would seem to limit what is checked. */
+        {"--at", "1", "verify", path}, {"--at", "1", "replay", path}, {"--at", "1", "history", path},
+        {"--at", "1", "adopt", path}, {"--at", "0", "demo"}, {"--at", "0"},
+        {"demo", path}
     };
     unsigned n = sizeof bad/sizeof *bad;
     for (unsigned i = 0; i < n; ++i) {
@@ -489,6 +504,8 @@ static void demo(void) {
     PRINTS(want);
     add(0, "backend=scalar device=scalar\n%s", text);
     SG("--backend", "scalar", "demo");
+    PRINTS(want);
+    SG("--backend", "scalar");
     PRINTS(want);
     puts("demo: complete text, with and without its name");
 }

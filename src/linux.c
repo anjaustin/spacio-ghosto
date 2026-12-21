@@ -73,6 +73,7 @@ int fcntl(int fd, int command, ...) {
     va_end(args);
     return (int)CALL(SYS_fcntl, fd, command, arg, 0, 0, 0);
 }
+int fchmod(int fd, mode_t mode) { return (int)CALL(SYS_fchmod, fd, mode, 0, 0, 0, 0); }
 int flock(int fd, int how) { return (int)CALL(SYS_flock, fd, how, 0, 0, 0, 0); }
 int ftruncate(int fd, off_t n) { return (int)CALL(SYS_ftruncate, fd, n, 0, 0, 0, 0); }
 int rename(const char *from, const char *to) {

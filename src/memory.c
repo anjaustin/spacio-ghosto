@@ -138,5 +138,7 @@ void *OWN(__memset_chk)(void *to, int value, size_t n, size_t room) {
     if (n > room) __builtin_trap();
     return OWN(memset)(to, value, n);
 }
+#else /* and elsewhere for a comparison that only asks whether bytes differ */
+int OWN(bcmp)(const void *left, const void *right, size_t n) { return OWN(memcmp)(left, right, n); }
 #endif
 #pragma GCC visibility pop

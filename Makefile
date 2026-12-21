@@ -20,7 +20,7 @@ FLAGS_FILE = $(BUILD)/flags
 COMMAND := $(CC) $(FLAGS) $(LDFLAGS) $(LIBS) $(MEMORY)
 
 .PHONY: demo all test check replay proofs sanitize bench gpu clean android standalone
-.PHONY: standalone-check dist force exports header-check
+.PHONY: standalone-check dist force exports imports header-check
 demo: $(SG)
 	$(SG) demo
 
@@ -95,12 +95,29 @@ exports: $(LIB)
 	@cmp $(BUILD)/exported $(BUILD)/declared
 	@echo "libsg.a: exports the $$(wc -l <$(BUILD)/declared | tr -d ' ') functions of sg.h, nothing else"
 
+# RUNTIME.md lists what sg asks the system for. The C library's startup file,
+# left out here, asks for more. So does an instrumented build, or one with the
+# C library's memory code.
+INSTRUMENTED = $(filter -fsanitize% -fprofile% --coverage,$(CFLAGS) $(CPPFLAGS) $(LDFLAGS))
+imports: $(SG)
+ifeq ($(MEMORY)$(INSTRUMENTED),$(BUILD)/memory.o)
+	@$(CC) -r -nostdlib $(BUILD)/main.o $(MEMORY) $(PARTS) -o $(BUILD)/sg.o
+	@nm -u $(BUILD)/sg.o | awk '{n = $$NF; sub(/[@$$].*/, "", n)} n !~ /^_/ || n ~ /^_[a-z]/ {sub(/^_/, "", n); print n}' | \
+	  sort -u >$(BUILD)/imported
+	@awk -F'|' '/^[|] Needed for/ {t = 1} !/^[|]/ {t = 0} t {print $$3}' RUNTIME.md | grep -o '`[a-z_]*`' | \
+	  tr -d '`' | sort -u >$(BUILD)/listed
+	@diff $(BUILD)/listed $(BUILD)/imported
+	@echo "sg: asks the system for the $$(wc -l <$(BUILD)/listed | tr -d ' ') calls listed in RUNTIME.md, nothing else"
+else
+	@echo "sg: calls not compared with RUNTIME.md in this build"
+endif
+
 # Needs a C++ compiler: the header is C++ too, with C linkage.
 header-check: $(LIB)
 	$(CXX) -std=c++11 -Wall -Wextra -Werror -Iinclude $(LDFLAGS) tests/header.cpp $(LIB) $(LIBS) -o $(BUILD)/header
 	$(BUILD)/header
 
-test: $(SG) exports $(BUILD)/api $(BUILD)/system $(BUILD)/test $(BUILD)/refuse $(BUILD)/fail \
+test: $(SG) exports imports $(BUILD)/api $(BUILD)/system $(BUILD)/test $(BUILD)/refuse $(BUILD)/fail \
       $(BUILD)/inside $(BUILD)/history $(BUILD)/crash $(BUILD)/cli
 	$(BUILD)/api
 	$(BUILD)/system
@@ -121,8 +138,9 @@ gpu: $(BUILD)/test
 bench: $(BUILD)/bench
 	$(BUILD)/bench
 
-# The tests come first: the demo stands on what they check.
-check: test demo replay
+# The tests come first, also with -j: the demo stands on what they check.
+check: test
+	@$(MAKE) --no-print-directory demo replay
 
 sanitize:
 	$(MAKE) BUILD=$(BUILD)/sanitize CFLAGS="-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all" MEMORY= check
@@ -135,7 +153,7 @@ proofs:
 KIT = spacio-ghosto-native
 FILES = Makefile LICENSE RUNTIME.md USAGE.md lean-toolchain include/sg.h \
         $(wildcard src/*.c src/*.h tests/*.c tests/*.h tests/*.cpp research/ca_*/*.lean journal/native_*.md) \
-        research/aie_file_input/devonn.c \
+        .github/workflows/check.yml research/aie_file_input/devonn.c \
         research/ca_work/moto/stdout.txt research/ca_work/crossover/stdout.txt \
         research/ca_routing/physical/gpu.xz research/ca_routing/physical/gpu-confirm.xz \
         research/ca_routing/physical/parity/gpu.xz \

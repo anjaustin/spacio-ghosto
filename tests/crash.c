@@ -97,7 +97,6 @@ static int disk_open(const char *path, int flags, ...) {
         if (step()) return -1;
         int fd = open(path, flags, 0600);
         CHECK(fd >= 0);
-        if (*disk.name[1].path) unlink(disk.name[1].path); /* left by a failed attempt */
         NAME(disk.name[1].path, "%s", path);
         return attach(fd, 1, true);
     }
@@ -344,6 +343,7 @@ static void remove_all(void) {
 }
 
 static unsigned had; /* rounds or entries before the fault */
+static unsigned strays;
 static sg_session old, new;
 static sg_error update_at(uint64_t at) {
     sg_session s;
@@ -381,7 +381,7 @@ static bool state_unchanged(void) {
 /* A complete old or new file, and never the old one once the new one was
  * acknowledged. */
 static void check_state(bool reported) {
-    char stray[1100]; /* a temporary file may remain and is in nobody's way */
+    char stray[1100]; /* a temporary file may remain, until the next update */
     memcpy(stray, after.name[1].path, sizeof stray);
     sg_session s;
     sg_error rc = sg_load(path, &s);
@@ -389,8 +389,11 @@ static void check_state(bool reported) {
     if (!had && !reported && absent) s = old;
     else OK(rc);
     CHECK(same(&s, &new) || (same(&s, &old) && !reported));
-    if (same(&s, &old)) OK(update());
-    if (*stray && !access(stray, F_OK)) CHECK(!unlink(stray));
+    if (same(&s, &old)) {
+        strays += *stray && !access(stray, F_OK);
+        OK(update());
+        CHECK(!*stray || access(stray, F_OK));
+    } else if (*stray && !access(stray, F_OK)) CHECK(!unlink(stray));
     OK(sg_load(path, &s));
     CHECK(same(&s, &new));
 }
@@ -434,13 +437,13 @@ static bool final_names(uint64_t n) {
     }
     return newest && !pending && named == n;
 }
-/* As it was, unless the final record naming the entry was already written:
- * then the entry stays. Only a failed flush of that record leaves it so, and
+/* As it was, absent if it was, unless the final record naming the entry was
+ * already written: then the entry stays. Only a failed flush of that record leaves it so, and
  * only where no other flush follows it, as on Linux. */
 static bool log_unchanged(void) {
     struct stat info;
     if (stat(path, &info)) return !had;
-    return info.st_size == (off_t)had*SG_LOG_ENTRY ||
+    return (had && info.st_size == (off_t)had*SG_LOG_ENTRY) ||
            (info.st_size == (off_t)(had+1)*SG_LOG_ENTRY && final_names(had+1));
 }
 /* Nothing acknowledged is ever missing, nor can it be cut off the log alone,
@@ -577,8 +580,10 @@ int main(int argc, char **argv) {
     CHECK(failed == 1 && lies == 8*76);
     remove_all();
     CHECK(!unlink(guard));
+    CHECK(strays > 0);
     printf("state file: %u disks left by faults at each of up to %u operations, %u with zeros, "
-           "all readable, none lost an acknowledged update\n", cases, steps_taken, zeroed);
+           "all readable, none lost an acknowledged update; %u temporary files replaced\n",
+           cases, steps_taken, zeroed, strays);
     cases = steps_taken = zeroed = 0;
     NAME(path, "%s/log", dir);
     NAME(guard, "%s", path);

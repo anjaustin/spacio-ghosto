@@ -225,7 +225,8 @@ int usage(void) {
                     "   record|renew LOG 12BITS [12BITS ...] | history LOG | adopt LOG\n"
                     "   verify LOG [HASH] | replay LOG [HASH]\n"
                     "   status and ask also read a LOG, at its head or at entry N\n"
-                    "   observe, record and renew change only a file that holds N rounds or entries\n");
+                    "   observe, record and renew change only a file that holds N rounds or entries\n"
+                    "   the other commands take no --at\n");
     return 2;
 }
 
@@ -266,20 +267,22 @@ int sg_main(int argc, char **argv, char **envp) {
     bool written = true;
     sg_error rc = sg_open(&rt, backend);
     if (!rc) {
-        if (!argc || (argc == 1 && sg_equal(*argv, "demo"))) rc = demo(rt, order);
-        else if (sg_equal(*argv, "observe")) rc = observe(rt, at, order, argc-1, argv+1);
-        else if (sg_equal(*argv, "ask")) rc = ask(rt, at, argc-1, argv+1);
-        else if (sg_equal(*argv, "record")) rc = record(rt, at, order, false, argc-1, argv+1);
-        else if (sg_equal(*argv, "renew")) rc = record(rt, at, order, true, argc-1, argv+1);
-        else if (argc == 2 && sg_equal(*argv, "history")) rc = history(argv[1]);
-        else if (argc == 2 && sg_equal(*argv, "adopt")) rc = adopt(argv[1]);
-        else if (sg_equal(*argv, "verify")) rc = verify(NULL, argc-1, argv+1);
-        else if (sg_equal(*argv, "replay")) rc = verify(rt, argc-1, argv+1);
-        else if (argc == 2 && sg_equal(*argv, "status")) {
+        const char *command = argc ? *argv : "demo";
+        if (sg_equal(command, "observe")) rc = observe(rt, at, order, argc-1, argv+1);
+        else if (sg_equal(command, "ask")) rc = ask(rt, at, argc-1, argv+1);
+        else if (sg_equal(command, "record")) rc = record(rt, at, order, false, argc-1, argv+1);
+        else if (sg_equal(command, "renew")) rc = record(rt, at, order, true, argc-1, argv+1);
+        else if (argc == 2 && sg_equal(command, "status")) {
             sg_session s;
             rc = load(argv[1], at, &s);
             if (!rc) status(&s);
-        } else rc = SG_INVALID;
+        } else if (at != SG_LOG_HEAD) rc = SG_INVALID; /* the others take no position */
+        else if (argc < 2 && sg_equal(command, "demo")) rc = demo(rt, order);
+        else if (argc == 2 && sg_equal(command, "history")) rc = history(argv[1]);
+        else if (argc == 2 && sg_equal(command, "adopt")) rc = adopt(argv[1]);
+        else if (sg_equal(command, "verify")) rc = verify(NULL, argc-1, argv+1);
+        else if (sg_equal(command, "replay")) rc = verify(rt, argc-1, argv+1);
+        else rc = SG_INVALID;
         written = sg_flush(&out);
         if (backend == SG_OPENCL) {
             uint64_t n = 0, ns = 0;

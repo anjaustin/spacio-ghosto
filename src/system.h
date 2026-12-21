@@ -2,9 +2,10 @@
 #define SG_SYSTEM_H
 
 /* Every call the library makes into the kernel or the dynamic loader goes
- * through sg_os. The library never changes it. A test can replace any entry,
- * to make that call fail or to watch what it does. Include this after the
- * module's feature macros. */
+ * through sg_os, or through sg_client if only the AIE network client makes
+ * it. The library never changes them. A test can replace any entry, to make
+ * that call fail or to watch what it does. Include this after the module's
+ * feature macros. */
 #include <fcntl.h>
 #include <stdio.h> /* rename */
 #include <sys/file.h>
@@ -28,6 +29,7 @@ typedef struct {
     int (*fstat)(int, struct stat *);
     int (*fsync)(int);
     int (*fcntl)(int, int, ...);
+    int (*fchmod)(int, mode_t);
     int (*flock)(int, int);
     int (*ftruncate)(int, off_t);
     int (*rename)(const char *, const char *);
@@ -36,7 +38,18 @@ typedef struct {
     int (*munmap)(void *, size_t);
     int (*mprotect)(void *, size_t, int);
     int (*clock_gettime)(clockid_t, struct timespec *);
-#ifndef SG_STANDALONE /* the AIE network client and the GPU driver */
+#ifndef SG_STANDALONE /* the GPU driver */
+    void *(*dlopen)(const char *, int);
+    void *(*dlsym)(void *, const char *);
+    int (*dlclose)(void *);
+#endif
+} sg_system;
+extern sg_system sg_os;
+
+#ifndef SG_STANDALONE
+/* Kept in devonn.c, so that a program without the client, such as sg, does
+ * not ask the system for these. */
+typedef struct {
     int (*socketpair)(int, int, int, int *);
     ssize_t (*send)(int, const void *, size_t, int);
     int (*spawn_init)(posix_spawn_file_actions_t *);
@@ -45,12 +58,9 @@ typedef struct {
     int (*spawn)(pid_t *, const char *, const posix_spawn_file_actions_t *,
                  const posix_spawnattr_t *, char *const *, char *const *);
     pid_t (*waitpid)(pid_t, int *, int);
-    void *(*dlopen)(const char *, int);
-    void *(*dlsym)(void *, const char *);
-    int (*dlclose)(void *);
+} sg_process;
+extern sg_process sg_client;
 #endif
-} sg_system;
-extern sg_system sg_os;
 
 /* Contents, then the name, of a file made durable. Zero on success. */
 int sg_settle(int fd);

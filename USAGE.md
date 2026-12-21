@@ -8,8 +8,8 @@ The host build uses Clang or GCC, Make, `ar` and the system headers. The source 
 
 | Command | Dependencies and scope |
 |---|---|
-| `make test` | A check that `libsg.a` exports the functions of the header and nothing else, [every argument the interface refuses](tests/api.c) through the header alone, [the functions that replace the C library](tests/system.c), compared with the one on this host, then native tests, [wrong results, each of which must be refused](tests/refuse.c), [each call to the system failing, interrupted or cut short in turn](tests/fail.c), [each call between the library's modules failing in turn](tests/inside.c), [history log tests](tests/history.c), [a power cut or failure at every disk operation](tests/crash.c), [every command, option and exit code](tests/cli.c) and C peers, intact and faulty, for the AIE stream protocol. No hardware client runs. |
-| `make check` | Demo, tests and archived replay. The captures are read by [a decoder in this repository](tests/xz.h). Run from the directory containing `research/`. |
+| `make test` | A check that `libsg.a` exports the functions of the header and nothing else, and that `sg` asks the system for [the calls listed](RUNTIME.md#what-it-stands-on) and nothing else, [every argument the interface refuses](tests/api.c) through the header alone, [the functions that replace the C library](tests/system.c), compared with the one on this host, then native tests, [wrong results, each of which must be refused](tests/refuse.c), [each call to the system failing, interrupted or cut short in turn](tests/fail.c), [each call between the library's modules failing in turn](tests/inside.c), [history log tests](tests/history.c), [a power cut or failure at every disk operation](tests/crash.c), [every command, option and exit code](tests/cli.c) and C peers, intact and faulty, for the AIE stream protocol. No hardware client runs. |
+| `make check` | Tests, then the demo and the archived replay. The captures are read by [a decoder in this repository](tests/xz.h). Run from the directory containing `research/`. |
 | `make gpu` | A GPU with a usable OpenCL driver and OpenCL C 1.2 compiler. Runs local dispatches. |
 | `make sanitize` | A compiler and runtimes supporting AddressSanitizer and UndefinedBehaviorSanitizer. |
 | `make header-check` | A C++ compiler. Builds and runs [a C++ program](tests/header.cpp) against the header and `libsg.a`. |
@@ -39,7 +39,7 @@ replay LOG [HASH]
 adopt LOG
 ```
 
-Omitting the command runs `demo`. Paths are local files. Use a private, writable directory and a new `.sgs` filename per source. `observe` creates it on the first successful update. Later observations must use the same order. The saved order controls reads. A session holds at most three rounds, including previous calls. `--at N` selects log entry N for `status` and `ask`, counting from 0. For `observe`, `record` and `renew` it is a condition: the file must hold exactly N rounds or entries, else nothing changes and the error is `SG_STALE`. Use it to repeat a command whose outcome is unknown. A repeat of one that landed is refused, so its rounds are never counted twice; a doubled bad round can install the wrong pin.
+Omitting the command runs `demo`. Paths are local files. Use a private, writable directory and a new `.sgs` filename per source. `observe` creates it on the first successful update. Later observations must use the same order. The saved order controls reads. A session holds at most three rounds, including previous calls. `--at N` selects log entry N for `status` and `ask`, counting from 0. For `observe`, `record` and `renew` it is a condition: the file must hold exactly N rounds or entries, else nothing changes and the error is `SG_STALE`. Use it to repeat a command whose outcome is unknown. A repeat of one that landed is refused, so its rounds are never counted twice; a doubled bad round can install the wrong pin. The other commands take no position and refuse `--at`.
 
 ### Encode a round
 
@@ -75,7 +75,7 @@ build/sg observe build/first.sgs 000000000111
 build/sg ask build/first.sgs 0xAA 0x69
 ```
 
-The first query prints `170 defer`. After recovery the last two lines are `170 0` and `105 1`. Run the example once per fresh path. The sibling `.lock` file coordinates writers; leave it in place. Keep valuable state outside `build/` because `make clean` deletes that directory.
+The first query prints `170 defer`. After recovery the last two lines are `170 0` and `105 1`. Run the example once per fresh path. The sibling `.lock` file coordinates writers; leave it in place. The suffix `.tmp.sg` is reserved for the file an update is writing. An update keeps the file's permissions. Keep valuable state outside `build/` because `make clean` deletes that directory.
 
 ### Keep the whole history
 
@@ -100,7 +100,7 @@ The default catches accidents and changes to one file. To catch someone who can 
 export SG_WITNESS=/path/to/another/trust/domain
 ```
 
-All commands then use that existing directory, one `NAME.head` per log. To move an existing log's protection there, run `verify` first, move its `.head` file there, then set the variable. A log written before witnesses existed needs `adopt` once. [What the witness does and does not establish](RUNTIME.md#the-witness).
+All commands then use that existing directory, one `NAME.head` per log. An empty value counts as not set. To move an existing log's protection there, run `verify` first, move its `.head` file there, then set the variable. A log written before witnesses existed needs `adopt` once. [What the witness does and does not establish](RUNTIME.md#the-witness).
 
 ## Call the C library
 
@@ -153,14 +153,14 @@ To keep every observation, name a log instead. This fragment continues the examp
     if (!rc && (!info.witnessed || entry.state.status != SG_READY)) rc = SG_MISMATCH;
 ```
 
-Set `.witness` to a full file path to keep the head elsewhere. `entry.state` is an ordinary session for `sg_query`. The third argument of `sg_log_append` is the position, `SG_LOG_HEAD` for any; the fifth starts a new epoch. Pass an `sg_clock` to record the time. `sg_log_replay` recovers every tick of an entry, and `sg_log_verify` with a runtime runs all of them again. The [header](include/sg.h) states each contract.
+Set `.witness` to a full file path to keep the head elsewhere. It must not name the log itself. `entry.state` is an ordinary session for `sg_query`. The third argument of `sg_log_append` is the position, `SG_LOG_HEAD` for any; the fifth starts a new epoch. Pass an `sg_clock` to record the time. `sg_log_replay` recovers every tick of an entry, and `sg_log_verify` with a runtime runs all of them again. The [header](include/sg.h) states each contract.
 
 `libsg.a` expects `memcpy`, `memmove`, `memset` and `memcmp` from the program that contains it, as every C compiler does, and [kernel calls](RUNTIME.md#what-it-stands-on) from the system. It exports the functions of the header and no other name, so it cannot collide with the program's own. The header compiles as C++ with C linkage, and `SG_VERSION_MAJOR`, `SG_VERSION_MINOR` and `SG_VERSION_PATCH` give its version, 0.1.0.
 
 ### Failure handling
 
 * `SG_SEALED`: the session already has a terminal result. Preserve it. Use a new path for a different source, or `renew` in a log.
-* `SG_CORRUPT`: the saved length, checksum, evidence or reconstructed field failed validation. Restore a known-good copy. `observe` refuses to replace a damaged file. For a log, `verify` prints how many entries passed before the damage.
+* `SG_CORRUPT`: the saved length, checksum, evidence or reconstructed field failed validation. Restore a known-good copy. `observe` refuses to replace a damaged file. For a log, `verify` prints how many entries passed before the damage. An empty log, which an interrupted first append can leave, also counts as damaged; the next append uses it.
 * `SG_WITNESS`: the log is not the one its witness names, or the witness is missing. Nothing was changed. Check that the environment variable of the same name points to the right directory, then restore the matching pair. Use `adopt` only for a log that never had a witness and that you trust as it stands.
 * `SG_FOREIGN`: this build compiles a different circuit from the one recorded. `verify` still applies. Reproducing the ticks needs the original build.
 * `SG_STALE`: the file does not hold the rounds or entries given as the position. Nothing was changed. After an unclear failure this means that the earlier attempt landed, unless another writer moved the file on; `status` shows where it is.

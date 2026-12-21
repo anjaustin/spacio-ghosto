@@ -48,6 +48,9 @@ static void readers(sg_runtime *rt) {
         for (unsigned m = 0; m < 256; ++m) {
             uint8_t physical = sg_place(m, order);
             OK(sg_read(scalar, physical, order, questions, a, 256));
+            /* Question 0 ends with a launch into all eight, and a second puts them back. */
+            OK(sg_read(scalar, physical, order, questions, b, 1));
+            CHECK(sg_rails(&scalar->trace[SG_QUERY_TICKS-1].bits, 1) == (uint8_t)~physical);
             OK(sg_read(rt, physical, order, questions, b, 256));
             for (unsigned x = 0; x < 256; ++x)
                 CHECK(a[x] == oracle(m, x) && b[x] == a[x]);
@@ -98,6 +101,7 @@ static void clean(sg_runtime *rt) {
                 OK(sg_teach(scalar, &a, triplet, &x));
                 OK(sg_teach(rt, &b, triplet, &y));
                 CHECK(x.ticks == 34 && x.scheduled == 156 && y.fired == x.fired);
+                CHECK(!x.protected_site_ticks && y.protected_site_ticks == 8*34 && !y.written_record_ticks);
                 unsigned pattern = sg_lesson_word(order, h);
                 allowed &= ((0xe8 >> triplet) & 1) ? pattern : 255 ^ pattern;
                 CHECK(sg_place(255 ^ sg_rails(&b.field, 1), order) == allowed);
@@ -123,6 +127,29 @@ static void clean(sg_runtime *rt) {
     }
     CHECK(removed == 61440);
     printf("clean: 8192 histories, working-only removed %" PRIu64 " visits\n", removed);
+}
+
+/* Exactly the sites asked for are frozen, from the tick asked for. A reader
+ * and a lesson without records freeze the eight record switches throughout. */
+static void frozen(const sg_program *p, unsigned from, unsigned first, unsigned count, unsigned step) {
+    for (unsigned t = 0; t < p->ticks; ++t) for (unsigned i = 0; i < SG_SITES; ++i)
+        CHECK(has(&p->hold[t], i) == (t >= from && i >= first && i < first+count*step && !((i-first)%step)));
+}
+static void freezes(sg_runtime *rt) {
+    sg_program *p = &rt->program;
+    for (unsigned first = 0; first < SG_SITES; first += first < 130 ? 1 : 23)
+        for (unsigned count = 0; count <= SG_SITES-first; count += count < 3 ? 1 : 61) {
+            sg_reset(p, 3);
+            OK(sg_grid(p, 6, 64));
+            OK(sg_freeze(p, count%4, first, count));
+            frozen(p, count%4, first, count, 1);
+        }
+    OK(sg_compile_reader(p));
+    frozen(p, 0, 0, 8, 5);
+    sg_learner s;
+    OK(sg_clean_start(&s, SG_LOW_FIRST, SG_WORKING_ONLY));
+    OK(sg_compile_clean(p, &s, 7));
+    frozen(p, 0, 0, 8, 5);
 }
 
 static void miswire(sg_runtime *rt) {
@@ -165,7 +192,20 @@ static void recovery(sg_runtime *rt) {
             CHECK(prefix.candidates == possible);
             if (!possible) { CHECK(prefix.status == SG_CONFLICT); ++impossible; }
             else if (pop8(possible) == 1) {
-                CHECK(prefix.status == SG_READY && m.ticks == 379);
+                /* Two circuits: the recovery, then an installation of 3 ticks that
+                 * writes 7 records in the first. */
+                sg_session first;
+                sg_stats part;
+                sg_start(&first, order);
+                first.rounds = 2;
+                memcpy(first.raw, r, 2*sizeof *r);
+                OK(sg_compile_recovery(&rt->program, &first, 0));
+                OK(sg_execute(rt, &rt->program, &first.field, rt->trace, SG_TICKS, &part));
+                CHECK(prefix.status == SG_READY && part.ticks == 376 && m.ticks == 376+3);
+                CHECK(m.written_record_ticks == part.written_record_ticks+2*7);
+                /* Its seven pulses cross three sites each, none of them the recovery's. */
+                CHECK(m.visits == part.visits+7*3 && m.footprint == part.footprint+7*3);
+                CHECK(m.idle == part.idle && m.frames == part.frames);
                 ++early;
             } else { CHECK(prefix.status == SG_HOLD); ++ambiguous; }
             read_all(rt, &prefix, possible);
@@ -247,6 +287,7 @@ static int peer(void) {
     deadline();
     const char *set = getenv("SG_PEER_FAULT");
     unsigned fault = set ? (unsigned)atoi(set) : 0;
+    int head;
     char id[33] = {0};
     CHECK(fread(id, 1, 32, stdin) == 32 && strspn(id, "0123456789abcdef") == 32);
     CHECK(fread(packet, 1, SG_PACKET, stdin) == SG_PACKET && fgetc(stdin) == EOF);
@@ -254,16 +295,41 @@ static int peer(void) {
     if (fault == 1) id[31] = id[31] == '0' ? '1' : '0';
     printf("{\"target_build\":\"motorola/devonn_g_sys/devonn:14/U1TO34.1-157-%s/"
            "2804ae-5eee1:user/release-keys\",\"request_id\":\"%s\","
-           "\"wait\":%d,\"dequeued\":%d,\"buffers_matched\":%s,\"released\":%s,\"total\":0}\n",
+           "\"wait\":%d,\"dequeued\":%d,\"buffers_matched\":%s,\"released\":%s,\"total\":0}%n",
            fault == 2 ? "6" : "5", id, fault != 3, fault != 4, fault == 5 ? "false" : "true",
-           fault == 6 ? "false" : "true");
+           fault == 6 ? "false" : "true", &head);
+    /* The longest header that is read, then one byte more. */
+    while (fault >= 11 && head < 256*1024-12+(int)fault) CHECK(putchar(' ') == ' ' && ++head);
+    CHECK(putchar('\n') == '\n');
     size_t n = sizeof body-1-(fault == 7)+(fault == 8);
     CHECK(fwrite(body, 1, n, stdout) == n && !fflush(stdout));
     if (fault == 9) kill(getpid(), SIGKILL);
     return fault == 10 ? 3 : 0;
 }
 
+/* What the device is told to compute, byte for byte. Its model alone would
+ * accept other weights that give the same answers after rounding. */
+static void weights(void) {
+    static const char *const known[] = {
+        "cc864e09504f3a807f24a83eaee379b61ff29409f0ec7835b3baf761ad011201",
+        "1cb9fabdc22d247aeabc5187bcc36a528111755708bcb3f89c6f207cc90285a9"
+    };
+    static uint8_t packet[SG_PACKET];
+    for (unsigned cut = 0; cut < 2; ++cut) {
+        memset(packet, 0, sizeof packet);
+        sg_aie_weights(packet, cut);
+        sg_sha h;
+        sg_sha_start(&h);
+        sg_sha_add(&h, packet+2*SG_PIXELS, SG_PACKET-2*SG_PIXELS);
+        sg_digest d = sg_sha_end(&h);
+        char hex[65];
+        for (unsigned i = 0; i < 32; ++i) snprintf(hex+2*i, 3, "%02x", d.b[i]);
+        CHECK(!strcmp(hex, known[cut]));
+    }
+}
+
 static void model(const char *exe) {
+    weights();
     sg_runtime *rt;
     OK(sg_open(&rt, SG_AIE_MODEL));
     sg_round r[] = {code(11), code(8), code(8)};
@@ -281,6 +347,43 @@ static void model(const char *exe) {
     OK(sg_probe(rt, &b, 0xaa, &result, probe, &m));
     CHECK(m.visits == 33 && result == SG_NO);
     faults(rt);
+    /* A board of 90 rows just fits, and two ticks take one frame. The largest
+     * has 128. */
+    for (unsigned h = 89; h <= 128; h += h < 91 ? 1 : 37) {
+        sg_program *p = &rt->program;
+        sg_reset(p, 2);
+        OK(sg_grid(p, 3, h));
+        OK(sg_drive(p, 0, 3*(h-1))); /* and leaves at once */
+        OK(sg_execute(rt, p, &(sg_plane){{0}}, rt->trace, 2, &m));
+        CHECK(m.frames == (h > 90 ? 2 : 1) && m.visits == 1);
+    }
+    /* As many boards as there are sites for stand in several rows. What leaves
+     * one never enters another, whichever way its switches turn it. */
+    static const unsigned widths[] = {1, 2, 3, 6};
+    static sg_step want[10]; /* the longest way, six by three, from tick 1 */
+    uint64_t draw = 1;
+    for (unsigned k = 0; k < 4; ++k) for (unsigned h = 1; h < 4; ++h) for (unsigned y = 0; y < h; ++y)
+        for (unsigned x = 0; x < (y ? 1 : widths[k]); ++x) for (unsigned again = 0; again < 8; ++again) {
+            sg_program *p = &rt->program;
+            const unsigned size = widths[k]*h;
+            /* First a pulse on every second pixel, which none of it may survive. */
+            sg_reset(p, 1);
+            while (p->sites < SG_SITES) OK(sg_grid(p, 1, 1));
+            for (unsigned i = 0; i < SG_SITES; ++i) OK(sg_drive(p, 0, i));
+            OK(sg_execute(rt, p, &(sg_plane){{0}}, rt->trace, 1, NULL));
+            sg_reset(p, 10);
+            while (p->sites+size <= SG_SITES) OK(sg_grid(p, widths[k], h));
+            for (unsigned j = 0; j < p->grids; ++j) OK(sg_drive(p, j%2, size*j+widths[k]*y+x));
+            sg_plane start = {{0}};
+            for (unsigned i = 0; again && i < p->sites; ++i) {
+                draw = draw*UINT64_C(6364136223846793005)+1;
+                if (draw >> 63) put(&start, i);
+            }
+            OK(sg_execute(scalar, p, &start, want, 10, NULL));
+            OK(sg_execute(rt, p, &start, rt->trace, 10, &m));
+            CHECK(m.frames < 10); /* side by side, not site by site */
+            compare(want, rt->trace, 10);
+        }
     sg_close(rt);
     OK(sg_open(&rt, SG_AIE_DEVICE));
     sg_start(&b, SG_LOW_FIRST);
@@ -296,14 +399,18 @@ static void model(const char *exe) {
     OK(sg_drive(p, 0, 0));
     sg_step tr[2];
     OK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, &m));
-    CHECK(!client.frames_left && m.frames == 1 && tr[1].bits.w[0] == 3);
+    CHECK(!client.frames_left && m.frames == 1 && tr[1].bits.w[0] == 3 && !m.scheduled && !m.fired);
     CHECK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, NULL) == SG_LIMIT);
     /* One confirmed frame leaves the rest of the budget. Any doubt about a
      * frame, however complete the reply looks, closes it. */
     client.frames_left = 3;
     OK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, NULL));
     CHECK(client.frames_left == 2);
-    for (unsigned fault = 1; fault <= 10; ++fault) {
+    CHECK(!setenv("SG_PEER_FAULT", "11", 1)); /* none: a header of the greatest length */
+    client.frames_left = 3;
+    OK(sg_execute(rt, p, &(sg_plane){{0}}, tr, 2, NULL));
+    CHECK(client.frames_left == 2);
+    for (unsigned fault = 1; fault <= 12; fault += fault == 10 ? 2 : 1) {
         char number[4];
         snprintf(number, sizeof number, "%u", fault);
         CHECK(!setenv("SG_PEER_FAULT", number, 1));
@@ -318,7 +425,7 @@ static void model(const char *exe) {
     sg_program_free(p);
     sg_close(rt);
     puts("AIE model: 463 frames, 616 complete steps, 256 corrected answers; bad transport rejected");
-    puts("AIE transport: one-frame exchange; 10 faulty clients and a missing one close the budget");
+    puts("AIE transport: one-frame exchange; 11 faulty clients and a missing one close the budget");
 }
 
 static void faults(sg_runtime *rt) {
@@ -453,6 +560,7 @@ int main(int argc, char **argv) {
     faults(host);
     readers(host);
     clean(host);
+    freezes(host);
     miswire(host);
     raw(host);
     recovery(host);

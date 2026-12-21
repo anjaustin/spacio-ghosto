@@ -272,12 +272,25 @@ static unsigned inward(void) {
     packet[FILTERS+4] = 1;
     OK(sg_aie_model(NULL, packet, out));
     for (unsigned i = 0; i < SG_TENSOR; ++i) CHECK(out[i] == (i%16 ? 0 : 8));
+    /* The same through the last of the eight filters, which the library leaves unused. */
+    packet[MIX+1] = packet[FILTERS+4] = 0;
+    packet[MIX+15] = 127;
+    packet[FILTERS+9*7+4] = 1;
+    OK(sg_aie_model(NULL, packet, out));
+    for (unsigned i = 0; i < SG_TENSOR; ++i) CHECK(out[i] == (i%16 ? 0 : 8));
+    /* Held at 127 and no other value: nine times 128 would give 72. */
+    packet[FILTERS+9*7+4] = 9;
+    OK(sg_aie_model(NULL, packet, out));
+    for (unsigned i = 0; i < SG_TENSOR; ++i) CHECK(out[i] == (i%16 ? 0 : 71));
+    packet[FILTERS+9*7+4] = 127;
+    OK(sg_aie_model(NULL, packet, out));
+    for (unsigned i = 0; i < SG_TENSOR; ++i) CHECK(out[i] == (i%16 ? 0 : 127));
     packet[7] = 1;
     CHECK(sg_aie_model(NULL, packet, out) == SG_INVALID);
     packet[7] = 4;
     packet[SG_PIXELS+7] = 31;
     CHECK(sg_aie_model(NULL, packet, out) == SG_INVALID);
-    return 14;
+    return 15;
 }
 
 int main(int argc, char **argv) {

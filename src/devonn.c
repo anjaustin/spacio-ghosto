@@ -9,6 +9,11 @@
 
 extern char **environ;
 
+sg_process sg_client = {
+    socketpair, send, posix_spawn_file_actions_init, posix_spawn_file_actions_adddup2,
+    posix_spawn_file_actions_destroy, posix_spawn, waitpid
+};
+
 enum { BODY = 1717200, HEADER = 256*1024 };
 
 static void close_pair(const int fd[2]) {
@@ -18,7 +23,7 @@ static void close_pair(const int fd[2]) {
 
 /* Clear of the standard streams, and not inherited. */
 static bool private_pair(int fd[2]) {
-    if (sg_os.socketpair(AF_UNIX, SOCK_STREAM, 0, fd)) return false;
+    if (sg_client.socketpair(AF_UNIX, SOCK_STREAM, 0, fd)) return false;
     if (fd[0] > 2 && fd[1] > 2 &&
         !sg_os.fcntl(fd[0], F_SETFD, FD_CLOEXEC) && !sg_os.fcntl(fd[1], F_SETFD, FD_CLOEXEC)) return true;
     close_pair(fd);
@@ -27,7 +32,7 @@ static bool private_pair(int fd[2]) {
 
 static bool send_all(int fd, const uint8_t *data, size_t n) {
     while (n) {
-        ssize_t sent = sg_os.send(fd, data, n, MSG_NOSIGNAL);
+        ssize_t sent = sg_client.send(fd, data, n, MSG_NOSIGNAL);
         if (sent < 0 && errno == EINTR) continue;
         if (sent <= 0) return false;
         data += sent;
@@ -94,13 +99,13 @@ sg_error sg_devonn_submit(void *user, const uint8_t packet[SG_PACKET],
         return SG_IO;
     }
     posix_spawn_file_actions_t actions;
-    if (sg_os.spawn_init(&actions)) goto fail;
+    if (sg_client.spawn_init(&actions)) goto fail;
     pid_t pid;
     char *const args[] = {(char *)d->client, "network", NULL};
-    int failed = sg_os.spawn_dup2(&actions, in[1], STDIN_FILENO) ||
-                 sg_os.spawn_dup2(&actions, out[1], STDOUT_FILENO) ||
-                 sg_os.spawn(&pid, d->client, &actions, NULL, args, environ);
-    sg_os.spawn_destroy(&actions);
+    int failed = sg_client.spawn_dup2(&actions, in[1], STDIN_FILENO) ||
+                 sg_client.spawn_dup2(&actions, out[1], STDOUT_FILENO) ||
+                 sg_client.spawn(&pid, d->client, &actions, NULL, args, environ);
+    sg_client.spawn_destroy(&actions);
     if (failed) goto fail;
     sg_os.close(in[1]);
     sg_os.close(out[1]);
@@ -110,7 +115,7 @@ sg_error sg_devonn_submit(void *user, const uint8_t packet[SG_PACKET],
     sg_os.close(out[0]);
     int status;
     pid_t waited;
-    do { waited = sg_os.waitpid(pid, &status, 0); } while (waited < 0 && errno == EINTR);
+    do { waited = sg_client.waitpid(pid, &status, 0); } while (waited < 0 && errno == EINTR);
     if (!ok || waited != pid || !WIFEXITED(status) || WEXITSTATUS(status)) return SG_DEVICE_ERROR;
     d->frames_left = remaining;
     return SG_OK;

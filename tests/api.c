@@ -96,6 +96,7 @@ int main(int argc, char **argv) {
     NO(SG_INVALID, sg_record(p, 10));
     NO(SG_INVALID, sg_freeze(NULL, 0, 0, 1));
     NO(SG_INVALID, sg_freeze(p, 5, 0, 1));
+    NO(SG_INVALID, sg_freeze(p, 0, 10, 0));
     NO(SG_INVALID, sg_freeze(p, 0, 10, 1));
     NO(SG_INVALID, sg_freeze(p, 0, 9, 2));
     NO(SG_INVALID, sg_execute(NULL, p, &none, trace, 4, NULL));
@@ -183,6 +184,8 @@ int main(int argc, char **argv) {
     t = s, t.candidates = 0;
     NO(SG_CORRUPT, sg_query(rt, &t, x, y, 1));
 
+    char lock[1200];
+    snprintf(lock, sizeof lock, "%s.lock", path);
     NO(SG_INVALID, sg_load(NULL, &t));
     NO(SG_INVALID, sg_load("", &t));
     NO(SG_INVALID, sg_load(path, NULL));
@@ -195,6 +198,7 @@ int main(int argc, char **argv) {
     NO(SG_INVALID, sg_update(rt, path, SG_LOG_HEAD, SG_LOW_FIRST, r, 0, &t, NULL));
     NO(SG_INVALID, sg_update(rt, path, SG_LOG_HEAD, SG_LOW_FIRST, r, 4, &t, NULL));
     NO(SG_INVALID, sg_update(rt, path, SG_LOG_HEAD, SG_LOW_FIRST, r, 1, NULL, NULL));
+    CHECK(access(lock, F_OK)); /* nor was a file made */
     NO(SG_IO, sg_update(rt, longest, SG_LOG_HEAD, SG_LOW_FIRST, r, 1, &t, NULL));
     NO(SG_STALE, sg_update(rt, path, 1, SG_LOW_FIRST, r, 1, &t, NULL)); /* none there yet */
     IS(SG_OK, sg_update(rt, path, 0, SG_LOW_FIRST, r, 1, &t, NULL));
@@ -214,11 +218,18 @@ int main(int argc, char **argv) {
     NO(SG_INVALID, sg_log_append(rt, &lg, SG_LOG_HEAD, SG_LOW_FIRST, false, r, 4, NULL, NULL, &e, NULL));
     NO(SG_INVALID, sg_log_append(rt, &lg, SG_LOG_HEAD, SG_LOW_FIRST, false, r, 1, NULL, NULL, NULL, NULL));
     NO(SG_INVALID, sg_log_append(rt, &lg, SG_LOG_HEAD, SG_LOW_FIRST, false, &wrong, 1, NULL, NULL, &e, NULL));
+    for (unsigned h = 0; h < 4; ++h) { /* before the path is even looked at */
+        sg_round eight = r[0];
+        eight.samples[h] = 8;
+        NO(SG_INVALID, sg_log_append(rt, &(sg_log){longest, NULL}, 0, SG_LOW_FIRST, false, &eight, 1, NULL, NULL, &e, NULL));
+    }
     NO(SG_INVALID, sg_log_append(rt, NULL, SG_LOG_HEAD, SG_LOW_FIRST, false, r, 1, NULL, NULL, &e, NULL));
     NO(SG_INVALID, sg_log_append(rt, &(sg_log){NULL, NULL}, SG_LOG_HEAD, SG_LOW_FIRST, false, r, 1, NULL, NULL, &e, NULL));
     NO(SG_INVALID, sg_log_append(rt, &(sg_log){"", NULL}, SG_LOG_HEAD, SG_LOW_FIRST, false, r, 1, NULL, NULL, &e, NULL));
     NO(SG_INVALID, sg_log_append(rt, &(sg_log){log, ""}, SG_LOG_HEAD, SG_LOW_FIRST, false, r, 1, NULL, NULL, &e, NULL));
     NO(SG_IO, sg_log_append(rt, &(sg_log){longest, NULL}, SG_LOG_HEAD, SG_LOW_FIRST, false, r, 1, NULL, NULL, &e, NULL));
+    IS(SG_IO, sg_log_load(&(sg_log){longest, NULL}, SG_LOG_HEAD, &e));
+    IS(SG_IO, sg_log_adopt(&(sg_log){log, longest}, &info));
     NO(SG_INVALID, sg_log_load(&lg, SG_LOG_HEAD, NULL));
     NO(SG_INVALID, sg_log_replay(NULL, &lg, 0, trace, 4, &ticks));
     NO(SG_INVALID, sg_log_replay(rt, &lg, 0, NULL, 4, &ticks));
@@ -237,8 +248,7 @@ int main(int argc, char **argv) {
 
     sg_close(device);
     sg_close(rt);
-    char lock[1200], head[1200];
-    snprintf(lock, sizeof lock, "%s.lock", path);
+    char head[1200];
     snprintf(head, sizeof head, "%s.head", log);
     CHECK(!unlink(path) && !unlink(lock) && !unlink(log) && !unlink(head) && !rmdir(dir));
     printf("interface: %u refused arguments, then one use of each part, from sg.h and libsg.a alone\n",
