@@ -15,7 +15,11 @@
  *   open conceal FILE SHARD SHARDS        what an observer of some grids only can tell
  *   open wrong FILE - < escapes           the wrong states the escapes of FILE leave
  *   open scrub OP... < wrong states       the fewest probes, and the shortest sequence, that catch them all
- *   open concert FILE K SHARD SHARDS      for K copies: distances between valid exhausts, and sessions an observer accepts */
+ *   open concert FILE K SHARD SHARDS [held]  for K copies: distances between valid exhausts, and sessions an observer
+ *                                         accepts who knows every input, and with held the start too
+ *   open probes FILE -                    of every site on every tick, which the exhaust fixes
+ *   open random FILE N                    the same for N cells with the links of FILE drawn at random
+ *   open bare WIDTH HEIGHT                the same for a grid with no links, every start and every driven set */
 #define main cell_main
 #include "../cellfile/cell.c"
 #undef main
@@ -868,7 +872,7 @@ static unsigned bits_apart(const uint8_t *a, const uint8_t *b) {
     return d;
 }
 
-static int concert(sg_runtime *rt, const cell *c, const char *name, unsigned shard, unsigned shards) {
+static int concert(sg_runtime *rt, const cell *c, const char *name, unsigned shard, unsigned shards, int held) {
     enum { LENGTHS = 4, FAR = 256 };
     static cell x;
     static unsigned order[MAXS << MAXBITS];
@@ -956,7 +960,9 @@ static int concert(sg_runtime *rt, const cell *c, const char *name, unsigned sha
         for (unsigned length = 1; length <= LENGTHS; length++)
             for (unsigned t = 0; t < S; t++) {
                 unsigned long long out[3];
-                sessions(t, t, every, 0, length, out);
+                uint64_t only[4] = {0, 0, 0, 0};
+                only[t / 64] = 1ull << t % 64;
+                sessions(t, t, held ? only : every, 0, length, out); /* held: the observer knows the start too */
                 for (int k = 0; k < 3; k++) mine[length][k] += out[k];
             }
         for (unsigned length = 1; length <= LENGTHS; length++) {
@@ -975,10 +981,144 @@ static int concert(sg_runtime *rt, const cell *c, const char *name, unsigned sha
     return 0;
 }
 
+/* The rest is for journal/exhaust_atoms.md: a probe is one site on one tick, a flip one site's switch ending changed. */
+enum { MAXCASE = MAXS << MAXBITS, KEYW = 2 * SG_TICKS * MAXEDGE / 64, PROBEW = 16 };
+typedef struct { unsigned groups, vary, fixed, flips, flips_fixed; } verdict;
+static uint64_t (*AK)[KEYW], (*AP)[PROBEW], *AF, loose[PROBEW]; /* per case: exhaust, probes, flips; probes the exhaust leaves open */
+static uint16_t *AIN;
+static unsigned akw;
+static int by_case_exhaust(const void *a, const void *b) { return memcmp(AK[*(const unsigned *)a], AK[*(const unsigned *)b], akw * 8); }
+static int by_input_exhaust(const void *a, const void *b) {
+    unsigned x = AIN[*(const unsigned *)a], y = AIN[*(const unsigned *)b];
+    return x != y ? (x < y ? -1 : 1) : by_case_exhaust(a, b);
+}
+static uint64_t step(uint64_t *rng) { *rng ^= *rng << 13, *rng ^= *rng >> 7, *rng ^= *rng << 17; return *rng; }
+static int watch_room(void) {
+    if (!AK) AK = malloc(MAXCASE * sizeof *AK), AP = malloc(MAXCASE * sizeof *AP), AF = malloc(MAXCASE * 8), AIN = malloc(MAXCASE * 2);
+    return !AK || !AP || !AF || !AIN;
+}
+/* n runs of p into cases first and up: 1 if the call is refused or a run fails. */
+static int watch(sg_runtime *rt, const cell *c, const plan *pl, const sg_program *p, const sg_plane *initial, unsigned n, unsigned first) {
+    static sg_point taps[PROBEW * 64];
+    sg_plane final[SG_LANES];
+    sg_error status[SG_LANES];
+    const unsigned sites = c->sites, nt = c->ticks * sites;
+    if (nt > PROBEW * 64 || sites > 64 || 2 * c->ticks * pl->nedge > KEYW * 64) return 1;
+    for (unsigned t = 0; t < c->ticks; t++) for (unsigned s = 0; s < sites; s++) taps[t * sites + s] = (sg_point){(uint16_t)t, (uint16_t)s, {{0, 0}}};
+    if (sg_execute_lanes(rt, p, initial, n, pl->in, c->conds, taps, nt, final, status)) return 1;
+    for (unsigned lane = 0; lane < n; lane++) {
+        if (status[lane]) return 1;
+        memset(AK[first + lane], 0, sizeof *AK), memset(AP[first + lane], 0, sizeof *AP);
+        AF[first + lane] = initial[lane].w[0] ^ final[lane].w[0];
+    }
+    for (unsigned k = 0; k < nt; k++)
+        for (unsigned q = 0; q < 2; q++)
+            for (uint64_t bits = taps[k].lanes.w[q]; bits; bits &= bits - 1) AP[first + 64 * q + (unsigned)__builtin_ctzll(bits)][k / 64] |= 1ull << k % 64;
+    for (unsigned e = 0; e < pl->nedge; e++) {
+        sg_lanes way = {{0, 0}};
+        for (unsigned lane = 0; lane < n; lane++) if (has(&initial[lane], pl->edge[e])) way.w[lane / 64] |= bit(lane);
+        for (unsigned t = 0; t < c->ticks; t++)
+            for (unsigned q = 0; q < 2; q++) {
+                uint64_t active = taps[t * sites + pl->edge[e]].lanes.w[q];
+                uint64_t out[2] = {pl->north[e] ? active & ~way.w[q] : 0, pl->east[e] ? active & way.w[q] : 0};
+                for (unsigned d = 0; d < 2; d++)
+                    for (uint64_t bits = out[d]; bits; bits &= bits - 1) {
+                        unsigned k = 2 * (t * pl->nedge + e) + d;
+                        AK[first + 64 * q + (unsigned)__builtin_ctzll(bits)][k / 64] |= 1ull << k % 64;
+                    }
+                way.w[q] ^= active;
+            }
+    }
+    return 0;
+}
+/* Over n cases grouped by cmp: the probes and flips that vary, and those on which every group agrees. */
+static void settle(unsigned n, int (*cmp)(const void *, const void *), verdict *v) {
+    static unsigned ord[MAXCASE];
+    uint64_t any[PROBEW] = {0}, all[PROBEW], gor[PROBEW], gand[PROBEW], fany = 0, fall = ~0ull, floose = 0, fo = 0, fa = 0;
+    memset(all, 255, sizeof all), memset(loose, 0, sizeof loose);
+    for (unsigned i = 0; i < n; i++) ord[i] = i;
+    qsort(ord, n, sizeof *ord, cmp);
+    *v = (verdict){0, 0, 0, 0, 0};
+    for (unsigned i = 0; i < n; i++) {
+        const unsigned q = ord[i];
+        if (!i || cmp(&ord[i - 1], &ord[i])) {
+            v->groups++, fo = 0, fa = ~0ull;
+            memset(gor, 0, sizeof gor), memset(gand, 255, sizeof gand);
+        }
+        fo |= AF[q], fa &= AF[q], fany |= AF[q], fall &= AF[q], floose |= fo & ~fa;
+        for (unsigned w = 0; w < PROBEW; w++)
+            gor[w] |= AP[q][w], gand[w] &= AP[q][w], any[w] |= AP[q][w], all[w] &= AP[q][w], loose[w] |= gor[w] & ~gand[w];
+    }
+    for (unsigned w = 0; w < PROBEW; w++)
+        v->vary += (unsigned)__builtin_popcountll(any[w] & ~all[w]), v->fixed += (unsigned)__builtin_popcountll(any[w] & ~all[w] & ~loose[w]);
+    v->flips = (unsigned)__builtin_popcountll(fany & ~fall), v->flips_fixed = (unsigned)__builtin_popcountll(fany & ~fall & ~floose);
+}
+/* Every declared case of c: v[0] by exhaust alone, v[1] knowing the input. 1 if the cell does not build or run. */
+static int survey(sg_runtime *rt, const cell *c, verdict v[2], unsigned *taps_fixed) {
+    static plan pl;
+    const unsigned cases = c->starts << c->bits;
+    sg_program *p;
+    if (watch_room() || plan_of(c, &pl) || !(p = build(c))) return 1;
+    int bad = 0;
+    for (unsigned first = 0; !bad && first < cases; first += SG_LANES) {
+        unsigned n = cases - first < SG_LANES ? cases - first : SG_LANES;
+        sg_plane initial[SG_LANES];
+        for (unsigned lane = 0; lane < n; lane++) initial[lane] = c->start[(first + lane) >> c->bits], AIN[first + lane] = (uint16_t)((first + lane) & ((1u << c->bits) - 1));
+        bad = watch(rt, c, &pl, p, initial, n, first);
+    }
+    sg_program_free(p);
+    if (bad) return 1;
+    akw = (2 * c->ticks * pl.nedge + 63) / 64;
+    settle(cases, by_input_exhaust, &v[1]);
+    settle(cases, by_case_exhaust, &v[0]);
+    if (taps_fixed)
+        for (unsigned i = *taps_fixed = 0; i < c->taps; i++) {
+            unsigned k = c->tap[i][0] * c->sites + c->tap[i][1];
+            *taps_fixed += !(loose[k / 64] >> k % 64 & 1);
+        }
+    return 0;
+}
+/* A grid with no links: every set of sites driven on tick 0, every start. */
+static int bare(sg_runtime *rt, unsigned width, unsigned height) {
+    static cell x;
+    static plan pl;
+    const unsigned sites = width * height;
+    if (!sites || sites > 9 || watch_room()) return 1;
+    x.ticks = width + height + 1, x.grids = 1, x.grid[0][0] = (uint8_t)width, x.grid[0][1] = (uint8_t)height, x.sites = sites;
+    if (plan_of(&x, &pl)) return 1;
+    akw = (2 * x.ticks * pl.nedge + 63) / 64;
+    /* [0] one site driven, [1] more: sets, sets with every varying probe fixed, probes, fixed, flips, fixed, most exhausts */
+    unsigned long long tally[2][7] = {{0}}, refused = 0;
+    for (unsigned set = 1; set < 1u << sites; set++) {
+        x.fixed = 0;
+        for (unsigned s = 0; s < sites; s++) if (set >> s & 1) x.pulse[x.fixed][0] = 0, x.pulse[x.fixed++][1] = (uint16_t)s;
+        sg_program *p = build(&x);
+        if (!p) { refused++; continue; }
+        int bad = 0;
+        for (unsigned first = 0; !bad && first < 1u << sites; first += SG_LANES) {
+            unsigned n = (1u << sites) - first < SG_LANES ? (1u << sites) - first : SG_LANES;
+            sg_plane initial[SG_LANES];
+            for (unsigned lane = 0; lane < n; lane++) initial[lane] = (sg_plane){{first + lane}}, AIN[first + lane] = 0;
+            bad = watch(rt, &x, &pl, p, initial, n, first);
+        }
+        sg_program_free(p);
+        if (bad) { refused++; continue; }
+        verdict v;
+        settle(1u << sites, by_case_exhaust, &v);
+        unsigned long long *k = tally[x.fixed > 1];
+        k[0]++, k[1] += v.vary == v.fixed, k[2] += v.vary, k[3] += v.fixed, k[4] += v.flips, k[5] += v.flips_fixed;
+        if (v.groups > k[6]) k[6] = v.groups;
+    }
+    for (int m = 0; m < 2; m++)
+        printf("bare %ux%u %s sets %llu all-fixed %llu probes %llu fixed %llu flips %llu fixed %llu most-exhausts %llu refused %llu\n", width, height,
+               m ? "several" : "one", tally[m][0], tally[m][1], tally[m][2], tally[m][3], tally[m][4], tally[m][5], tally[m][6], refused);
+    return 0;
+}
+
 int main(int argc, char **argv) {
     static uint8_t buf[MAXFILE];
     static cell c, tiled;
-    if (argc < 3 || (argc < 4 && strcmp(argv[1], "scrub"))) { fprintf(stderr, "usage: open one FILE SHARD SHARDS [beyond] | tile FILE K SHARD SHARDS | two FILE SHARD SHARDS | sample FILE N |\n            closed FILE - | after FILE OP... | composite PATH LABEL SHARD SHARDS | confuse FILE SHARD SHARDS |\n            conceal FILE SHARD SHARDS | wrong FILE - | scrub OP... | concert FILE K SHARD SHARDS\n"); return 2; }
+    if (argc < 3 || (argc < 4 && strcmp(argv[1], "scrub"))) { fprintf(stderr, "usage: open one FILE SHARD SHARDS [beyond] | tile FILE K SHARD SHARDS | two FILE SHARD SHARDS | sample FILE N |\n            closed FILE - | after FILE OP... | composite PATH LABEL SHARD SHARDS | confuse FILE SHARD SHARDS |\n            conceal FILE SHARD SHARDS | wrong FILE - | scrub OP... | concert FILE K SHARD SHARDS [held] |\n            probes FILE - | random FILE N | bare WIDTH HEIGHT\n"); return 2; }
     sg_runtime *rt = open_backend(getenv("OPEN_BACKEND") ? getenv("OPEN_BACKEND") : HOST); /* scalar, as a second witness */
     if (!strcmp(argv[1], "composite") && argc == 6) {
         if (composite(argv[2], &tiled) || ready(rt, &tiled)) { fprintf(stderr, "%s: does not run\n", argv[2]); return 1; }
@@ -987,6 +1127,7 @@ int main(int argc, char **argv) {
         sweep(rt, &tiled, argv[3], (unsigned)atoi(argv[4]), (unsigned)atoi(argv[5]), 0);
         return 0;
     }
+    if (!strcmp(argv[1], "bare") && argc == 4) return bare(rt, (unsigned)atoi(argv[2]), (unsigned)atoi(argv[3]));
     size_t n = load(argv[2], buf), sect[SECTIONS + 1];
     if (verify(rt, buf, n) || !parse(buf, n - TAIL, &c, sect)) return 1;
     const char *name = strrchr(argv[2], '/');
@@ -1025,12 +1166,40 @@ int main(int argc, char **argv) {
         printf("total %s sampled-pairs %zu", name, listed);
         for (int q = 0; q < 7; q++) printf(" %llu", pair_tally[q]);
         printf("\n");
-    } else if (!strcmp(argv[1], "concert") && argc == 6) {
+    } else if (!strcmp(argv[1], "concert") && (argc == 6 || (argc == 7 && !strcmp(argv[6], "held")))) {
         unsigned k = (unsigned)atoi(argv[3]);
         char label[64];
-        snprintf(label, sizeof label, "%s*%u", name, k);
+        snprintf(label, sizeof label, "%s*%u%s", name, k, argc == 7 ? "+start" : "");
         if (k > 1 && tile(&c, k, &tiled)) return 1;
-        if (concert(rt, k > 1 ? &tiled : &c, label, (unsigned)atoi(argv[4]), (unsigned)atoi(argv[5]))) return 1;
+        if (concert(rt, k > 1 ? &tiled : &c, label, (unsigned)atoi(argv[4]), (unsigned)atoi(argv[5]), argc == 7)) return 1;
+    } else if (!strcmp(argv[1], "probes") && argc == 4) {
+        verdict v[2];
+        unsigned taps_fixed;
+        if (survey(rt, &c, v, &taps_fixed)) { fprintf(stderr, "%s: does not run\n", name); return 1; }
+        printf("probes %s cases %u exhausts %u probes %u fixed %u knowing %u flips %u fixed %u knowing %u taps %u fixed %u\n", name,
+               c.starts << c.bits, v[0].groups, v[0].vary, v[0].fixed, v[1].fixed, v[0].flips, v[0].flips_fixed, v[1].flips_fixed, c.taps, taps_fixed);
+    } else if (!strcmp(argv[1], "random") && argc == 4) {
+        const unsigned want = (unsigned)atoi(argv[3]);
+        unsigned got = 0, refused = 0;
+        unsigned long long redrawn = 0;
+        uint64_t rng = 20261222u + c.sites;
+        while (got < want && refused < 1000 * want) {
+            tiled = c;
+            /* a link the runtime refuses is drawn again: it delivers only to an open port, once a tick */
+            for (unsigned i = 0; i < c.links; i++)
+                for (sg_program *p = NULL; !p; redrawn += !p) {
+                    unsigned tick = (unsigned)(step(&rng) % (c.ticks - 1));
+                    tiled.link[i][0] = (uint16_t)tick, tiled.link[i][1] = (uint16_t)(step(&rng) % c.sites);
+                    tiled.link[i][2] = (uint16_t)(tick + 1 + step(&rng) % (c.ticks - 1 - tick)), tiled.link[i][3] = (uint16_t)(step(&rng) % c.sites);
+                    tiled.links = i + 1;
+                    if ((p = build(&tiled))) sg_program_free(p);
+                }
+            verdict v[2];
+            if (survey(rt, &tiled, v, NULL)) { refused++; continue; }
+            printf("random %s %u exhausts %u inputs-exhausts %u probes %u fixed %u knowing %u flips %u fixed %u knowing %u\n", name, got++,
+                   v[0].groups, v[1].groups, v[0].vary, v[0].fixed, v[1].fixed, v[0].flips, v[0].flips_fixed, v[1].flips_fixed);
+        }
+        printf("total %s accepted %u refused %u links-redrawn %llu\n", name, got, refused, redrawn);
     } else if (!strcmp(argv[1], "confuse") && argc == 5) {
         if (confuse(rt, &c, name, (unsigned)atoi(argv[3]), (unsigned)atoi(argv[4]))) return 1;
     } else if (!strcmp(argv[1], "conceal") && argc == 5) {
