@@ -1,0 +1,2 @@
+accepted header flips: 178 in the tick count, 0 elsewhere
+tick counts accepted: {4: 10, 8: 16, 13: 16, 14: 16, 25: 3, 26: 3, 28: 19, 44: 16, 56: 3, 76: 16, 88: 3, 140: 16, 152: 3, 268: 16, 280: 3, 524: 16, 536: 3}

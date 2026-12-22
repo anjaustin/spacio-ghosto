@@ -1,0 +1,6 @@
+lesson4.cell exhaust_ns 79300 (least 76600, most 86950) cases 64
+verify_ns 7605
+query4.cell exhaust_ns 75800 (least 75500, most 83650) cases 64
+verify_ns 7670
+query8.cell exhaust_ns 3129450 (least 2954700, most 3318400) cases 2048
+verify_ns 49715

@@ -1,0 +1,3 @@
+total lesson4.cell sampled-pairs 30212 1000000 113003 112934 4 0 63 2
+total query4.cell sampled-pairs 26760 1000000 168313 168090 1 0 201 21
+total query8.cell sampled-pairs 101040 1000000 166707 166655 0 0 45 7

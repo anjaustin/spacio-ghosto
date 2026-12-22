@@ -1,0 +1,145 @@
+gate-a0.cell 128 129 not comparable
+gate-a0.cell 129 -1 not comparable
+gate-a0.cell 136 137 not comparable
+gate-a0.cell 136 138 not comparable
+gate-a0.cell 136 139 not comparable
+gate-a0.cell 137 -1 not comparable
+gate-a0.cell 137 138 not comparable
+gate-a0.cell 138 -1 not comparable
+gate-a5.cell 144 176 tested 8 both_run 8 status_differs 0 differs 0
+gate-b0.cell 128 129 not comparable
+gate-b0.cell 129 -1 not comparable
+gate-b0.cell 136 137 not comparable
+gate-b0.cell 136 138 not comparable
+gate-b0.cell 136 139 not comparable
+gate-b0.cell 137 -1 not comparable
+gate-b0.cell 137 138 not comparable
+gate-b0.cell 138 -1 not comparable
+gate-b2.cell 145 209 tested 16 both_run 12 status_differs 0 differs 0
+gate-b2.cell 160 192 tested 16 both_run 12 status_differs 0 differs 0
+gate-b4.cell 145 209 tested 16 both_run 12 status_differs 0 differs 0
+gate-b4.cell 160 192 tested 16 both_run 12 status_differs 0 differs 0
+gate-b9.cell 144 176 tested 8 both_run 8 status_differs 0 differs 0
+lesson4.cell 161 193 tested 1048576 both_run 720896 status_differs 0 differs 162816
+lesson4.cell 194 226 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 321 353 tested 1048576 both_run 720896 status_differs 0 differs 178176
+lesson4.cell 354 386 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 722 786 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 723 1875 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 803 -1 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 803 819 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 803 867 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 803 1891 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 803 1955 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 803 2019 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 848 912 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 867 -1 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 867 883 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 867 1891 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 867 1955 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 867 2019 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 929 946 tested 1048576 both_run 704512 status_differs 32768 differs 163840
+lesson4.cell 993 1010 tested 1048576 both_run 720896 status_differs 0 differs 180224
+lesson4.cell 1057 1074 tested 1048576 both_run 720896 status_differs 0 differs 180224
+lesson4.cell 1105 1169 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 1121 1138 tested 1048576 both_run 720896 status_differs 16384 differs 180224
+lesson4.cell 1313 1330 tested 1048576 both_run 720896 status_differs 65536 differs 98304
+lesson4.cell 1377 1394 tested 1048576 both_run 720896 status_differs 0 differs 98304
+lesson4.cell 1569 1586 tested 1048576 both_run 720896 status_differs 0 differs 180224
+lesson4.cell 1618 1682 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 1633 1650 tested 1048576 both_run 720896 status_differs 0 differs 180224
+lesson4.cell 1697 1714 tested 1048576 both_run 720896 status_differs 0 differs 180224
+lesson4.cell 1761 1778 tested 1048576 both_run 720896 status_differs 49152 differs 180224
+lesson4.cell 1891 -1 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 1891 1907 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 1891 1955 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 1891 2019 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 1955 -1 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 1955 1971 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 1955 2019 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 2001 2065 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 2019 -1 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 2019 2035 tested 1048576 both_run 720896 status_differs 0 differs 0
+lesson4.cell 2209 2226 tested 1048576 both_run 720896 status_differs 65536 differs 98304
+lesson4.cell 2273 2290 tested 1048576 both_run 720896 status_differs 0 differs 98304
+query4.cell 161 193 tested 1048576 both_run 1048576 status_differs 0 differs 303104
+query4.cell 194 226 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 321 353 tested 1048576 both_run 1048576 status_differs 0 differs 303104
+query4.cell 354 386 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 705 769 tested 1048576 both_run 1048576 status_differs 0 differs 151552
+query4.cell 736 739 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 800 803 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 801 803 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 864 867 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 865 867 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 928 931 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 929 931 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 993 1010 tested 1048576 both_run 1048576 status_differs 0 differs 262144
+query4.cell 1024 1152 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 1057 1074 tested 1048576 both_run 1048576 status_differs 0 differs 262144
+query4.cell 1089 1281 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 1121 1138 tested 1048576 both_run 1048576 status_differs 0 differs 262144
+query4.cell 1185 1202 tested 1048576 both_run 1048576 status_differs 0 differs 262144
+query4.cell 1216 1280 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 1235 1555 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 1249 1266 tested 1048576 both_run 1048576 status_differs 0 differs 262144
+query4.cell 1313 1330 tested 1048576 both_run 1048576 status_differs 0 differs 262144
+query4.cell 1441 1458 tested 1048576 both_run 1048576 status_differs 0 differs 262144
+query4.cell 1473 1537 tested 1048576 both_run 1048576 status_differs 0 differs 151552
+query4.cell 1505 1522 tested 1048576 both_run 1048576 status_differs 0 differs 262144
+query4.cell 1569 1586 tested 1048576 both_run 1048576 status_differs 0 differs 262144
+query4.cell 1633 1650 tested 1048576 both_run 1048576 status_differs 0 differs 262144
+query4.cell 1697 1714 tested 1048576 both_run 1048576 status_differs 0 differs 262144
+query4.cell 1792 1920 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 1857 2049 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 1952 1955 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 1984 2048 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 2016 2019 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 2017 2019 tested 1048576 both_run 1048576 status_differs 0 differs 0
+query4.cell 2081 2098 tested 1048576 both_run 1048576 status_differs 0 differs 262144
+query8.cell 193 225 tested 524288 both_run 524288 status_differs 0 differs 153612
+query8.cell 226 258 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 353 385 tested 524288 both_run 524288 status_differs 0 differs 151752
+query8.cell 386 418 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 513 545 tested 524288 both_run 524288 status_differs 0 differs 150884
+query8.cell 546 578 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 963 976 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 1027 1040 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 1091 1104 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 1155 1168 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 1217 1234 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 1265 1329 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 1281 1298 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 1330 1394 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 1332 2804 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 1345 1362 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 1409 1426 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 1537 1554 tested 524288 both_run 524288 status_differs 0 differs 131196
+query8.cell 1601 1618 tested 524288 both_run 524288 status_differs 0 differs 131228
+query8.cell 1729 1746 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 1793 1810 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 1857 1874 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 1921 1938 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 2033 2097 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 2098 2162 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 2100 3572 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 2179 2192 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 2305 2322 tested 524288 both_run 524288 status_differs 0 differs 131196
+query8.cell 2369 2386 tested 524288 both_run 524288 status_differs 0 differs 131228
+query8.cell 2499 2512 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 2563 2576 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 2627 2640 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 2691 2704 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 2753 2770 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 2817 2834 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 2881 2898 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 2945 2962 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 3009 3026 tested 524288 both_run 524288 status_differs 0 differs 131196
+query8.cell 3137 3154 tested 524288 both_run 524288 status_differs 0 differs 131228
+query8.cell 3265 3282 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 3329 3346 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 3393 3410 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 3457 3474 tested 524288 both_run 524288 status_differs 0 differs 131144
+query8.cell 3715 3728 tested 524288 both_run 524288 status_differs 0 differs 0
+query8.cell 3777 3794 tested 524288 both_run 524288 status_differs 0 differs 131196
+query8.cell 3905 3922 tested 524288 both_run 524288 status_differs 0 differs 131228

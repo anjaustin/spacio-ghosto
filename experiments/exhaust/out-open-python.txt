@@ -1,0 +1,7 @@
+escape gate-b8.cell move-pulse c 4 3 1 0 0 move-pulse c 5 4 1 0 0 final | recount: final
+escape lesson4.cell move-delivery l 11 16 0 0 0 move-source l 20 13 15 0 0 final | recount: final
+escape lesson4.cell move-delivery l 25 16 9 0 0 move-source l 14 2 14 0 0 final | recount: final
+escape lesson4.cell move-delivery l 25 16 9 0 0 move-source l 20 13 1 0 0 final | recount: final
+escape lesson4.cell move-source l 20 12 10 0 0 move-delivery l 11 18 6 0 0 final | recount: final
+escape query4.cell move-delivery l 2 19 1 0 0 move-source l 21 14 0 0 0 final | recount: final
+6 of 6 pair escapes recounted the same

@@ -1,0 +1,36 @@
+gate-b1.cell move-pulse c 5 4 1 0 0 | ticks spanned by differing visits: {1: 2} | cases that break the rule: 0
+gate-b2.cell move-pulse c 2 4 1 0 0 | ticks spanned by differing visits: {1: 2} | cases that break the rule: 0
+gate-b3.cell move-pulse c 5 4 1 0 0 | ticks spanned by differing visits: {1: 2} | cases that break the rule: 0
+gate-b4.cell move-pulse c 2 4 1 0 0 | ticks spanned by differing visits: {1: 2} | cases that break the rule: 0
+gate-b5.cell move-pulse c 5 4 1 0 0 | ticks spanned by differing visits: {1: 2} | cases that break the rule: 0
+gate-b8.cell move-pulse c 4 4 1 0 0 | ticks spanned by differing visits: {1: 2} | cases that break the rule: 0
+lesson4.cell add-link l 28 15 15 17 15 | ticks spanned by differing visits: {1: 8} | cases that break the rule: 0
+lesson4.cell add-link l 28 15 6 17 6 | ticks spanned by differing visits: {1: 8} | cases that break the rule: 0
+lesson4.cell add-link l 28 16 12 17 15 | ticks spanned by differing visits: {1: 8} | cases that break the rule: 0
+lesson4.cell add-link l 28 16 3 17 6 | ticks spanned by differing visits: {1: 8} | cases that break the rule: 0
+lesson4.cell add-link l 28 5 2 17 6 | ticks spanned by differing visits: {1: 16} | cases that break the rule: 0
+lesson4.cell add-link l 28 6 5 17 6 | ticks spanned by differing visits: {1: 16} | cases that break the rule: 0
+lesson4.cell add-link l 28 7 8 17 6 | ticks spanned by differing visits: {1: 16} | cases that break the rule: 0
+lesson4.cell move-delivery l 11 16 0 0 0 | ticks spanned by differing visits: {1: 32} | cases that break the rule: 0
+lesson4.cell move-delivery l 11 18 6 0 0 | ticks spanned by differing visits: {1: 16, 2: 16} | cases that break the rule: 0
+lesson4.cell move-delivery l 12 17 6 0 0 | ticks spanned by differing visits: {2: 8} | cases that break the rule: 0
+lesson4.cell move-delivery l 23 16 10 0 0 | ticks spanned by differing visits: {1: 32} | cases that break the rule: 0
+lesson4.cell move-delivery l 25 16 9 0 0 | ticks spanned by differing visits: {1: 32} | cases that break the rule: 0
+lesson4.cell move-delivery l 25 18 15 0 0 | ticks spanned by differing visits: {1: 16, 2: 16} | cases that break the rule: 0
+lesson4.cell move-delivery l 26 17 15 0 0 | ticks spanned by differing visits: {2: 8} | cases that break the rule: 0
+lesson4.cell move-delivery l 9 16 1 0 0 | ticks spanned by differing visits: {1: 32} | cases that break the rule: 0
+query4.cell add-link l 24 15 11 16 15 | ticks spanned by differing visits: {1: 16} | cases that break the rule: 0
+query4.cell add-link l 24 15 2 16 6 | ticks spanned by differing visits: {1: 16} | cases that break the rule: 0
+query4.cell move-delivery l 14 19 10 0 0 | ticks spanned by differing visits: {1: 32} | cases that break the rule: 0
+query4.cell move-delivery l 2 19 1 0 0 | ticks spanned by differing visits: {1: 32} | cases that break the rule: 0
+query8.cell move-delivery l 1 19 1 0 0 | ticks spanned by differing visits: {1: 1024} | cases that break the rule: 0
+query8.cell move-delivery l 13 19 10 0 0 | ticks spanned by differing visits: {1: 1024} | cases that break the rule: 0
+query8.cell move-delivery l 25 19 19 0 0 | ticks spanned by differing visits: {1: 1024} | cases that break the rule: 0
+query8.cell move-delivery l 37 19 28 0 0 | ticks spanned by differing visits: {1: 1024} | cases that break the rule: 0
+gate-b8.cell move-pulse c 4 3 1 0 0 move-pulse c 5 4 1 0 0 | ticks spanned by differing visits: {1: 2} | cases that break the rule: 0
+lesson4.cell move-delivery l 11 16 0 0 0 move-source l 20 13 15 0 0 | ticks spanned by differing visits: {1: 32} | cases that break the rule: 0
+lesson4.cell move-delivery l 25 16 9 0 0 move-source l 14 2 14 0 0 | ticks spanned by differing visits: {1: 32} | cases that break the rule: 0
+lesson4.cell move-delivery l 25 16 9 0 0 move-source l 20 13 1 0 0 | ticks spanned by differing visits: {1: 32} | cases that break the rule: 0
+lesson4.cell move-source l 20 12 10 0 0 move-delivery l 11 18 6 0 0 | ticks spanned by differing visits: {1: 16, 2: 16} | cases that break the rule: 0
+query4.cell move-delivery l 2 19 1 0 0 move-source l 21 14 0 0 0 | ticks spanned by differing visits: {1: 32} | cases that break the rule: 0
+escapes 35 | cases with a differing visit 4654 | ticks spanned: {1: 4590, 2: 64} | cases that break the rule 0

@@ -1,0 +1,30 @@
+{
+ "machine_code_bytes": {
+  "g_zero": 8,
+  "g_a_and_not_b": 12,
+  "g_not_b": 12,
+  "g_b_and_not_a": 12,
+  "g_not_a": 12,
+  "g_and": 8,
+  "g_a": 4,
+  "g_b": 8,
+  "g_or": 8,
+  "g_one": 8,
+  "lesson4": 28,
+  "query4": 16,
+  "query8": 16
+ },
+ "self_check": [
+  "0|0",
+  "a AND NOT b|2",
+  "NOT b|3",
+  "b AND NOT a|4",
+  "NOT a|5",
+  "AND|8",
+  "a|10",
+  "b|12",
+  "OR|14",
+  "1|15",
+  "memory|2048 of 2048"
+ ]
+}

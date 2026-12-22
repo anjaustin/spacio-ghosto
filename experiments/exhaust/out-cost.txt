@@ -1,0 +1,6 @@
+lesson4.cell exhaust_ns 61850 (least 59900, most 72000) cases 64
+{"file": "experiments/cellfile/cells/lesson4.cell", "backend": "neon", "cases": 64, "ns_median_of_9": {"verify": 6885, "file_digest": 170, "build": 4920, "run_and_outcome_digest": 1640}, "ns_per_case": 107.6}
+query4.cell exhaust_ns 122900 (least 62000, most 131550) cases 64
+{"file": "experiments/cellfile/cells/query4.cell", "backend": "neon", "cases": 64, "ns_median_of_9": {"verify": 7820, "file_digest": 160, "build": 4425, "run_and_outcome_digest": 1680}, "ns_per_case": 122.2}
+query8.cell exhaust_ns 2675150 (least 2406250, most 2923900) cases 2048
+{"file": "experiments/cellfile/cells/query8.cell", "backend": "neon", "cases": 2048, "ns_median_of_9": {"verify": 53510, "file_digest": 1100, "build": 4330, "run_and_outcome_digest": 42990}, "ns_per_case": 26.1}

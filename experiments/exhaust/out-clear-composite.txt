@@ -1,0 +1,12 @@
+routed-lesson add-link 90000 19172 2519 4 0 0 16649
+routed-lesson add-pulse 300 70 70 0 0 0 0
+routed-lesson delete 22 18 18 0 0 0 0
+routed-lesson move-delivery 2691 257 246 3 0 8 0
+routed-lesson move-pulse 3887 929 887 2 0 40 0
+routed-lesson move-source 2691 1176 1167 0 0 0 9
+router-lesson add-link 230400 60751 7610 5 0 0 53136
+router-lesson add-pulse 480 219 219 0 0 0 0
+router-lesson delete 17 17 17 0 0 0 0
+router-lesson move-delivery 2874 945 941 4 0 0 0
+router-lesson move-pulse 5269 2472 2426 0 0 46 0
+router-lesson move-source 2874 1714 1708 0 0 0 6

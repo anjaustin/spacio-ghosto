@@ -1,0 +1,21 @@
+size query4.cell*1 sites 18 links 24 pulses 14 cases 64
+query4.cell*1 add-link 186624 34678 8012 2 0 0 26664
+query4.cell*1 add-pulse 432 112 112 0 0 0 0
+query4.cell*1 delete 38 38 38 0 0 0 0
+query4.cell*1 move-delivery 10344 2727 2562 2 0 163 0
+query4.cell*1 move-pulse 6034 1732 1666 0 0 66 0
+query4.cell*1 move-source 10344 6456 6334 0 0 0 122
+size query4.cell*2 sites 36 links 48 pulses 28 cases 1024
+query4.cell*2 add-link 746496 138300 31640 4 0 0 106656
+query4.cell*2 add-pulse 864 224 224 0 0 0 0
+query4.cell*2 delete 76 76 76 0 0 0 0
+query4.cell*2 move-delivery 41424 10738 10408 4 0 326 0
+query4.cell*2 move-pulse 24164 6694 6562 0 0 132 0
+query4.cell*2 move-source 41424 25872 25336 0 0 0 536
+size query4.cell*4 sites 72 links 96 pulses 56 cases 1024
+query4.cell*4 add-link 2985984 552376 125744 8 0 0 426624
+query4.cell*4 add-pulse 1728 448 448 0 0 0 0
+query4.cell*4 delete 152 152 152 0 0 0 0
+query4.cell*4 move-delivery 165792 42612 41952 8 0 652 0
+query4.cell*4 move-pulse 96712 26308 26044 0 0 264 0
+query4.cell*4 move-source 165792 103584 101344 0 0 0 2240

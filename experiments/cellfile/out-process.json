@@ -1,0 +1,122 @@
+{
+ "floor: /usr/bin/true": {
+  "runs": 301,
+  "min_us": 1265.583,
+  "median_us": 1566.833,
+  "max_us": 7439.958
+ },
+ "experiments/cellfile/cells/gate-a0.cell": {
+  "runs": 301,
+  "min_us": 1586.375,
+  "median_us": 1947.083,
+  "max_us": 3361.5
+ },
+ "experiments/cellfile/cells/gate-a1.cell": {
+  "runs": 301,
+  "min_us": 1571.583,
+  "median_us": 2010.083,
+  "max_us": 10736.334
+ },
+ "experiments/cellfile/cells/gate-a2.cell": {
+  "runs": 301,
+  "min_us": 1651.25,
+  "median_us": 2059.209,
+  "max_us": 22559.334
+ },
+ "experiments/cellfile/cells/gate-a3.cell": {
+  "runs": 301,
+  "min_us": 1605.125,
+  "median_us": 1980.208,
+  "max_us": 4272.834
+ },
+ "experiments/cellfile/cells/gate-a4.cell": {
+  "runs": 301,
+  "min_us": 1571.916,
+  "median_us": 1901.166,
+  "max_us": 4439.792
+ },
+ "experiments/cellfile/cells/gate-a5.cell": {
+  "runs": 301,
+  "min_us": 1625.584,
+  "median_us": 1913.75,
+  "max_us": 2904.917
+ },
+ "experiments/cellfile/cells/gate-b0.cell": {
+  "runs": 301,
+  "min_us": 1579.75,
+  "median_us": 1903.958,
+  "max_us": 3088.0
+ },
+ "experiments/cellfile/cells/gate-b1.cell": {
+  "runs": 301,
+  "min_us": 1599.333,
+  "median_us": 1944.125,
+  "max_us": 2851.416
+ },
+ "experiments/cellfile/cells/gate-b2.cell": {
+  "runs": 301,
+  "min_us": 1624.375,
+  "median_us": 2019.583,
+  "max_us": 3210.875
+ },
+ "experiments/cellfile/cells/gate-b3.cell": {
+  "runs": 301,
+  "min_us": 1591.417,
+  "median_us": 1919.208,
+  "max_us": 4898.625
+ },
+ "experiments/cellfile/cells/gate-b4.cell": {
+  "runs": 301,
+  "min_us": 1568.458,
+  "median_us": 1908.209,
+  "max_us": 2970.333
+ },
+ "experiments/cellfile/cells/gate-b5.cell": {
+  "runs": 301,
+  "min_us": 1588.833,
+  "median_us": 1990.334,
+  "max_us": 3429.333
+ },
+ "experiments/cellfile/cells/gate-b6.cell": {
+  "runs": 301,
+  "min_us": 1584.542,
+  "median_us": 1955.792,
+  "max_us": 3956.042
+ },
+ "experiments/cellfile/cells/gate-b7.cell": {
+  "runs": 301,
+  "min_us": 1612.833,
+  "median_us": 1922.959,
+  "max_us": 3145.5
+ },
+ "experiments/cellfile/cells/gate-b8.cell": {
+  "runs": 301,
+  "min_us": 1585.166,
+  "median_us": 1911.333,
+  "max_us": 2894.291
+ },
+ "experiments/cellfile/cells/gate-b9.cell": {
+  "runs": 301,
+  "min_us": 1627.833,
+  "median_us": 1929.958,
+  "max_us": 4653.125
+ },
+ "experiments/cellfile/cells/lesson4.cell": {
+  "runs": 301,
+  "min_us": 1600.875,
+  "median_us": 1984.791,
+  "max_us": 3528.625
+ },
+ "experiments/cellfile/cells/query4.cell": {
+  "runs": 301,
+  "min_us": 1606.708,
+  "median_us": 1915.0,
+  "max_us": 4203.792
+ },
+ "experiments/cellfile/cells/query8.cell": {
+  "runs": 301,
+  "min_us": 1666.0,
+  "median_us": 1967.625,
+  "max_us": 3017.583
+ }
+}
