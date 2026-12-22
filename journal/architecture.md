@@ -92,6 +92,8 @@ None of these is tested. Each names what would confirm it and what would kill it
 
 **Update, 22 December 2026: hypothesis 1 was tested and killed for lessons.** In [nesting](nesting.md), a query selects one of four cells by two address bits (48 links, 2,048 of 2,048 cases), but no lesson does, for any of the 15,058 lesson pairs, and nothing nests to three bits. Broadcast and cancel stops at one address bit for writes. Hypothesis 6, routing a lesson to one cell instead of sending it to all, no longer depends on hypothesis 1: it is now the only way left to more keys in this layout.
 
+**Update, 22 December 2026: the fabric has an AND.** [The logic basis](logic_basis.md) measured which functions of two signals a cell of up to 4 sites computes and still returns. Within its frozen bounds, none that depends on both signals. One pulse past them, AND, OR and AND-with-one-negated exist in two sites with 6 pulses and no link, and NOT with 3 pulses and one link. So strength 2 above, selection without an AND gate, was a workaround and not a necessity, and a decoder built from gates is a second way to more keys, beside routing. It is not built yet.
+
 ## Extrapolation
 
 This section is opinion. Nothing in it is measured, and some of it will be wrong.
