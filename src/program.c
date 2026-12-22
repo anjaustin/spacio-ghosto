@@ -1,4 +1,7 @@
 #include "internal.h"
+#ifdef __aarch64__
+#include <arm_neon.h>
+#endif
 
 const char *sg_error_text(sg_error e) {
     static const char *const messages[] = {
@@ -128,11 +131,63 @@ sg_error sg_check_start(const sg_program *p, const sg_plane *initial) {
     return outside ? SG_INVALID : SG_OK;
 }
 
-/* The audit checks every intermediate field, including the hardware readback. */
+/* The audit's counts: visits, protected site-ticks, written record-ticks,
+ * idle ticks and every site visited. On ARM, NEON counts bits a byte at a
+ * time: three vectors add at most 24 to a byte in one tick. */
+#ifdef __aarch64__
+typedef struct { uint64x2_t visits, held, written, touched[SG_WORDS/2]; uint64_t idle; } sg_tally;
+static inline uint8x16_t bits8(uint64x2_t x) { return vcntq_u8(vreinterpretq_u8_u64(x)); }
+static inline uint64x2_t widen(uint8x16_t x) { return vpaddlq_u32(vpaddlq_u16(vpaddlq_u8(x))); }
+static inline void tally(sg_tally *c, const sg_plane *a, const sg_plane *hold, const sg_plane *old,
+                         const sg_plane *records) {
+    uint8x16_t v = vdupq_n_u8(0), h = v, w = v;
+    for (unsigned k = 0; k < SG_WORDS; k += 2) {
+        uint64x2_t x = vld1q_u64(a->w+k);
+        c->touched[k/2] = vorrq_u64(c->touched[k/2], x);
+        v = vaddq_u8(v, bits8(x));
+        h = vaddq_u8(h, bits8(vld1q_u64(hold->w+k)));
+        w = vaddq_u8(w, bits8(vandq_u64(vld1q_u64(old->w+k), vld1q_u64(records->w+k))));
+    }
+    c->visits = vaddq_u64(c->visits, widen(v));
+    c->held = vaddq_u64(c->held, widen(h));
+    c->written = vaddq_u64(c->written, widen(w));
+}
+static inline void settle(const sg_tally *c, sg_stats *stats) {
+    uint8x16_t f = vdupq_n_u8(0);
+    for (unsigned k = 0; k < SG_WORDS/2; ++k) f = vaddq_u8(f, bits8(c->touched[k]));
+    stats->visits += vaddvq_u64(c->visits);
+    stats->protected_site_ticks += vaddvq_u64(c->held);
+    stats->written_record_ticks += vaddvq_u64(c->written);
+    stats->footprint += vaddvq_u64(widen(f));
+    stats->idle += c->idle;
+}
+#else
+typedef struct { uint64_t visits, held, written; sg_plane touched; uint64_t idle; } sg_tally;
+static inline void tally(sg_tally *c, const sg_plane *a, const sg_plane *hold, const sg_plane *old,
+                         const sg_plane *records) {
+    for (unsigned k = 0; k < SG_WORDS; ++k) {
+        c->touched.w[k] |= a->w[k];
+        c->visits += __builtin_popcountll(a->w[k]);
+        c->held += __builtin_popcountll(hold->w[k]);
+        c->written += __builtin_popcountll(old->w[k] & records->w[k]);
+    }
+}
+static inline void settle(const sg_tally *c, sg_stats *stats) {
+    stats->visits += c->visits;
+    stats->protected_site_ticks += c->held;
+    stats->written_record_ticks += c->written;
+    for (unsigned k = 0; k < SG_WORDS; ++k) stats->footprint += __builtin_popcountll(c->touched.w[k]);
+    stats->idle += c->idle;
+}
+#endif
+
+/* The audit checks every intermediate field, including the hardware readback.
+ * A failed audit adds nothing to stats. */
 sg_error sg_audit(const sg_program *p, const sg_plane *initial, const sg_step *trace,
                   sg_stats *stats) {
     const sg_plane *old = initial;
-    sg_plane touched = {{0}};
+    sg_tally c;
+    memset(&c, 0, sizeof c);
     for (unsigned t = 0; t < p->ticks; ++t) {
         const sg_step *s = trace+t;
         uint64_t any = 0;
@@ -142,21 +197,17 @@ sg_error sg_audit(const sg_program *p, const sg_plane *initial, const sg_step *t
             if ((a ^ old->w[k]) != s->bits.w[k]) return SG_MISMATCH;
             if (t+1 == p->ticks && s->pending.w[k]) return SG_PENDING;
             any |= a;
-            if (stats) {
-                touched.w[k] |= a;
-                stats->visits += __builtin_popcountll(a);
-                stats->protected_site_ticks += __builtin_popcountll(p->hold[t].w[k]);
-                stats->written_record_ticks += __builtin_popcountll(old->w[k] & p->records.w[k]);
-            }
         }
-        if (stats) stats->idle += !any;
+        if (stats) {
+            tally(&c, &s->active, &p->hold[t], old, &p->records);
+            c.idle += !any;
+        }
         old = &s->bits;
     }
     if (stats) {
+        settle(&c, stats);
         stats->ticks = p->ticks;
         stats->scheduled = p->wires;
-        for (unsigned k = 0; k < SG_WORDS; ++k)
-            stats->footprint += __builtin_popcountll(touched.w[k]);
         for (unsigned i = 1; i <= p->wires; ++i) {
             const sg_link *l = &p->links[i];
             stats->fired += has(&trace[l->tick].active, l->src);

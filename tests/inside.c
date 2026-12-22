@@ -235,6 +235,76 @@ static unsigned forgeries(void) {
     return 4;
 }
 
+/* The audit's counts against a count of every site of every tick, on traces
+ * that pass it: random ones, and ones with every site visited, protected or
+ * written in a tick. Returns the number of traces. */
+static uint64_t rng = 0x9e3779b97f4a7c15u;
+static uint64_t next64(void) { rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17; return rng; }
+static sg_plane random_plane(unsigned density) { /* each site set with chance 1 in 2^density */
+    sg_plane x;
+    for (unsigned k = 0; k < SG_WORDS; ++k) {
+        x.w[k] = next64();
+        for (unsigned d = 1; d < density; ++d) x.w[k] &= next64();
+    }
+    return x;
+}
+static unsigned recount(void) {
+    sg_program *p = sg_program_new(SG_TICKS);
+    static sg_step trace[SG_TICKS];
+    sg_plane full;
+    memset(&full, 255, sizeof full);
+    CHECK(p);
+    unsigned traces = 0;
+    for (unsigned round = 0; round < 96; ++round, ++traces) {
+        unsigned ticks = 1 + (round * 97) % SG_TICKS, kind = round % 3;
+        sg_reset(p, ticks);
+        sg_plane initial = round % 6 == 1 ? full : random_plane(1 + round % 4), old = initial;
+        p->records = kind == 0 ? (sg_plane){{0}} : kind == 1 ? full : random_plane(2);
+        sg_stats want = {0};
+        sg_plane touched = {{0}};
+        for (unsigned t = 0; t < ticks; ++t) {
+            unsigned pick = (unsigned)(next64() % 4);
+            sg_plane a = pick == 0 ? full : random_plane(1 + pick);
+            p->hold[t] = pick == 0 ? (sg_plane){{0}} : pick == 1 && kind == 0 ? full : random_plane(3);
+            for (unsigned k = 0; k < SG_WORDS; ++k) a.w[k] &= ~(p->hold[t].w[k] | (old.w[k] & p->records.w[k]));
+            uint64_t any = 0;
+            for (unsigned i = 0; i < SG_SITES; ++i) {
+                want.visits += has(&a, i);
+                want.protected_site_ticks += has(&p->hold[t], i);
+                want.written_record_ticks += has(&old, i) & has(&p->records, i);
+                if (has(&a, i)) put(&touched, i);
+                any |= has(&a, i);
+            }
+            want.idle += !any;
+            trace[t].active = a;
+            for (unsigned k = 0; k < SG_WORDS; ++k) old.w[k] ^= a.w[k];
+            trace[t].bits = old;
+            trace[t].pending = (sg_plane){{0}};
+        }
+        p->wires = (unsigned)(next64() % SG_WIRES);
+        for (unsigned k = 1; k <= p->wires; ++k) {
+            unsigned tick = (unsigned)(next64() % ticks), src = (unsigned)(next64() % SG_SITES);
+            p->links[k] = (sg_link){(uint16_t)tick, (uint16_t)src, (uint16_t)(tick+1), 0, 0};
+            want.fired += has(&trace[tick].active, src);
+        }
+        for (unsigned i = 0; i < SG_SITES; ++i) want.footprint += has(&touched, i);
+        want.ticks = ticks;
+        want.scheduled = p->wires;
+        sg_stats got = {0};
+        OK(sg_audit(p, &initial, trace, &got));
+        CHECK(!memcmp(&got, &want, sizeof got));
+        /* A failed audit adds nothing. */
+        if (ticks > 1) {
+            trace[ticks-1].bits.w[0] ^= 1;
+            sg_stats none = {0};
+            CHECK(sg_audit(p, &initial, trace, &none) == SG_MISMATCH);
+            CHECK(!memcmp(&none, &(sg_stats){0}, sizeof none));
+        }
+    }
+    sg_program_free(p);
+    return traces;
+}
+
 /* Requests that only the library's own code could make. */
 static unsigned inward(void) {
     sg_program *p = sg_program_new(2);
@@ -343,6 +413,7 @@ int main(int argc, char **argv) {
            "and nothing changed\n", failures, operations);
     unsigned f = forgeries(), w = inward();
     printf("inside: %u consistent forgeries refused, %u requests only the library could make\n", f, w);
+    printf("inside: the audit's counts equal a count of every site in %u traces\n", recount());
 
     sg_close(rt);
     char head[1200];
