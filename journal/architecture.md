@@ -90,6 +90,8 @@ None of these is tested. Each names what would confirm it and what would kill it
 
 **Order.** Hypothesis 1 first: 6 and 8 depend on it. Hypotheses 2 and 5 are small and independent and can run beside it.
 
+**Update, 22 December 2026: hypothesis 1 was tested and killed for lessons.** In [nesting](nesting.md), a query selects one of four cells by two address bits (48 links, 2,048 of 2,048 cases), but no lesson does, for any of the 15,058 lesson pairs, and nothing nests to three bits. Broadcast and cancel stops at one address bit for writes. Hypothesis 6, routing a lesson to one cell instead of sending it to all, no longer depends on hypothesis 1: it is now the only way left to more keys in this layout.
+
 ## Extrapolation
 
 This section is opinion. Nothing in it is measured, and some of it will be wrong.

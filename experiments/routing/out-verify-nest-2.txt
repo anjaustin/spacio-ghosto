@@ -1,0 +1,1 @@
+query, 2 address bits: 24 ticks, 48 links: 2048/2048 cases return every cell; answer right in 2048/2048; input signals clean in 2048/2048

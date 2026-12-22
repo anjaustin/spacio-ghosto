@@ -1,0 +1,3 @@
+{"backend": "scalar", "address_bits": 2, "cases": 2048, "errors": 0, "return_every_cell": 2048, "answer_right": 2048, "input_signals_clean": 2048, "links_scheduled": 48, "links_fired_mean": 24.00, "us_per_query": 0.50}
+{"backend": "neon", "address_bits": 2, "cases": 2048, "errors": 0, "return_every_cell": 2048, "answer_right": 2048, "input_signals_clean": 2048, "links_scheduled": 48, "links_fired_mean": 24.00, "us_per_query": 0.35}
+{"backend": "opencl", "address_bits": 2, "cases": 2048, "errors": 0, "return_every_cell": 2048, "answer_right": 2048, "input_signals_clean": 2048, "links_scheduled": 48, "links_fired_mean": 24.00, "us_per_query": 544.23}
