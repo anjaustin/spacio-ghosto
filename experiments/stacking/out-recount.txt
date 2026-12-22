@@ -1,0 +1,11 @@
+flush drain, query0, by pulses 0 to 3: [0, 0, 0, 1252]; with nothing entering cell 1: 0
+flush drain, query1, by pulses 0 to 3: [0, 0, 0, 1578]; with nothing entering cell 1: 0
+flush drain, lesson0, by pulses 0 to 3: [0, 0, 0, 1570]; with nothing entering cell 1: 0
+flush drain, lesson1, by pulses 0 to 3: [0, 0, 0, 0]; with nothing entering cell 1: 0
+one-row lane, all four frames with 4 pulses: 8600; with nothing entering cell 1: 0
+signal, lane of 0: 1 settings drain, 0 carry yes, 0 carry no
+signal, lane of 1: 8 settings drain, 0 carry yes, 0 carry no
+signal, lane of 2: 64 settings drain, 0 carry yes, 0 carry no
+real 237.28
+user 236.31
+sys 0.42

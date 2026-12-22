@@ -76,13 +76,17 @@ for tiling in ("east", "north", "control"):
                     continue
                 end = tr[-1].bits
                 entered = sum(s.active >> site(tiling, 1, x) & 1 for s in tr for x in EDGE[tiling])
+                up = (2, 5, 8) if tiling == "east" else (6, 7, 8)
+                crossed = 0 if tiling == "control" else sum(
+                    (s.active >> site(tiling, 0, x) & 1) and ((s.bits ^ s.active) >> site(tiling, 0, x) & 1) == (tiling == "east")
+                    for s in tr for x in up)
                 last = max((t for t, s in enumerate(tr) if s.active), default=-1)
                 cell0 = int(all((end >> site(tiling, 0, x) & 1) == (field(tiling, (want0, 0)) >> site(tiling, 0, x) & 1)
                                 for x in range(9)))
                 cell1 = int(all((end >> site(tiling, 1, x) & 1) == (field(tiling, (0, m1)) >> site(tiling, 1, x) & 1)
                                 for x in range(9)))
                 answer = "-" if kind == "lesson" else int((tr[6].active >> site(tiling, 0, 8) & 1) == (m0 >> a & 1))
-                print(f"A {tiling} {kind} {a} {m0} {m1} {end:05x} {entered} {last} {cell0} {answer} {cell1}")
+                print(f"A {tiling} {kind} {a} {m0} {m1} {end:05x} {entered} {crossed} {last} {cell0} {answer} {cell1}")
 
 for tiling in ("east", "north"):
     ports = {i for i in BOARDS[tiling][0].ports}

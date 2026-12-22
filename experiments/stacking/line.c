@@ -96,10 +96,16 @@ int main(int argc, char **argv) {
                     sg_error e = sg_execute(rt, p, &cur, tr, TICKS, NULL);
                     if (e) { printf("A %s %s %u %u %u error %s\n", tilings[tiling], kinds[kind], a, m0, m1, sg_error_text(e)); continue; }
                     uint64_t end = tr[TICKS - 1].bits.w[0];
-                    unsigned entered = 0, want0 = kind ? ((m0 & ~(1u << a)) | a << a) : m0, cell0 = 1, cell1 = 1;
+                    unsigned entered = 0, crossed = 0, want0 = kind ? ((m0 & ~(1u << a)) | a << a) : m0, cell0 = 1, cell1 = 1;
                     int last = -1;
                     for (unsigned t = 0; t < TICKS; t++) {
                         if (tr[t].active.w[0]) last = (int)t;
+                        /* A crossing: a pulse on cell 0's last row or column that leaves toward cell 1. */
+                        for (unsigned x = 0; x < edges[tiling]; x++) {
+                            unsigned s = site(tiling, 0, tiling == 0 ? 3 * x + 2 : 6 + x);
+                            uint64_t a = tr[t].active.w[0], before = tr[t].bits.w[0] ^ a;
+                            crossed += (a >> s & 1) && (before >> s & 1) == (tiling == 0);
+                        }
                         for (unsigned x = 0; x < edges[tiling]; x++) entered += tr[t].active.w[0] >> site(tiling, 1, edge[tiling][x]) & 1;
                     }
                     uint64_t w0 = field(tiling, want0, 0), w1 = field(tiling, 0, m1);
@@ -109,8 +115,8 @@ int main(int argc, char **argv) {
                     }
                     char answer[2] = "-";
                     if (!kind) answer[0] = (tr[6].active.w[0] >> site(tiling, 0, 8) & 1) == (m0 >> a & 1) ? '1' : '0';
-                    printf("A %s %s %u %u %u %05llx %u %d %u %s %u\n", tilings[tiling], kinds[kind], a, m0, m1,
-                           (unsigned long long)end, entered, last, cell0, answer, cell1);
+                    printf("A %s %s %u %u %u %05llx %u %u %d %u %s %u\n", tilings[tiling], kinds[kind], a, m0, m1,
+                           (unsigned long long)end, entered, crossed, last, cell0, answer, cell1);
                 }
             sg_program_free(p);
         }

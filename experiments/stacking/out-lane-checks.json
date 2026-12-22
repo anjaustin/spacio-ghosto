@@ -10,5 +10,6 @@
     {"tick": 7, "site": 2, "cases": "0101 0000"},
     {"tick": 10, "site": 1, "cases": "0011 0011"}
   ],
-  "answers": "0101 0011"
+  "answers": "0101 0011",
+  "lane_alone_against_whole_grid": {"cases": 125041120, "differ": 0}
 }

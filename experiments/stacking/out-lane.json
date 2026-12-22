@@ -37,10 +37,10 @@
   ],
   "signal": [
     {"lane_rows": 0, "signals": [],
-     "settings_with_yes": 0, "settings_with_no": 0, "with_yes_and_lane_returns": 0, "with_no_and_lane_returns": 0},
+     "settings_that_drain": 1, "settings_with_yes": 0, "settings_with_no": 0, "with_yes_and_lane_returns": 0, "with_no_and_lane_returns": 0},
     {"lane_rows": 1, "signals": [],
-     "settings_with_yes": 0, "settings_with_no": 0, "with_yes_and_lane_returns": 0, "with_no_and_lane_returns": 0},
+     "settings_that_drain": 8, "settings_with_yes": 0, "settings_with_no": 0, "with_yes_and_lane_returns": 0, "with_no_and_lane_returns": 0},
     {"lane_rows": 2, "signals": [],
-     "settings_with_yes": 0, "settings_with_no": 0, "with_yes_and_lane_returns": 0, "with_no_and_lane_returns": 0}
+     "settings_that_drain": 64, "settings_with_yes": 0, "settings_with_no": 0, "with_yes_and_lane_returns": 0, "with_no_and_lane_returns": 0}
   ]
 }

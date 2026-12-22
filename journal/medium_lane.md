@@ -89,6 +89,15 @@ Zeros prove little unless the search can find something. These were added after 
 * **Why: a row of switches is a counter.** A row of three sites driven from its west end holds (start + pulses) mod 8, in 128 of 128 cases measured (8 starting values, 1 to 16 pulses). It returns only every eighth pulse, and the search allowed 6. [Script](../experiments/stacking/counter.py) · [output](../experiments/stacking/out-counter.txt)
 * **The flush crossings do carry the stored words, but not as an answer.** In the eight query cases, five sites and ticks have a pulse in some cases and not others. One (cell 1's site 1 on tick 10) has a pulse exactly when cell 0's word 1 is set, for both inputs. One (site 2 on tick 7) equals the answer for input 0 and is empty for input 1. None equals the answer for both inputs.
 
+### Red-team checks, added after the commit
+
+* **The search simulator against the witnesses.** 3,000 random programs (lanes of 0 to 2 rows, random lane bits, 1 to 8 pulses, up to 4 links between any sites), each from 16 states: the search's simulator, `learn.simulate` and `libsg` on scalar and NEON give the same 48,000 lines, 4,775 of them refusals. The seven chosen candidates also replay identically in the search's simulator.
+* **Planted faults.** Six faults planted in the search's simulator (north on 1, east wrapping past the last column, no collision check, a site that does not flip, a link that always fires, an undrained run accepted) each change that comparison: 6 of 6 caught.
+* **The lane-only simulator of question 2** agrees with the whole-grid simulator on entries and lane bits in 125,041,120 of 125,041,120 candidates.
+* **An independent recount** in Python, with its own simulator and its own reading of the conditions, gives the same numbers for everything it covers: the flush drain for each frame up to 3 pulses (1,252, 1,578, 1,570 and none), the 8,600 one-row candidates that pass all four frames, none with cell 1 untouched, and no signal in any of the 1, 8 and 64 settings, all of which drain. [Script](../experiments/stacking/recount.py) · [output](../experiments/stacking/out-recount.txt)
+* **One error found, in the earlier note.** The "3 to 5 pulses" quoted in "Where this starts" above counted visits, not crossings. Exactly 3 pulses cross in every case; see the correction in [the shared line](stacking_line.md).
+* **Not rechecked independently:** the per-frame counts for lanes of 1 and 2 rows, and the entrance counts beyond the two simulators agreeing.
+
 ### What this means
 
 * **Yes, a medium was missing, and one row of switches is enough to drain.** The lane does not keep the exhaust out of the neighbour: prediction 1 held, and no returning lane can. It reshapes the exhaust so that four fixed pulses cancel it in cell 1. This is the complement of [scaling](scaling.md) again, with the lane as part of it.
@@ -108,4 +117,8 @@ python3 -B -S experiments/stacking/lane_run.py build/stacking/lane-programs.txt 
 cc -std=c11 -O2 -Iinclude -o build/stacking/lane_run experiments/stacking/lane_run.c build/libsg.a -ldl -lpthread
 for b in scalar neon opencl; do build/stacking/lane_run build/stacking/lane-programs.txt $b | cmp - build/stacking/run-py.txt; done
 python3 -B -S experiments/stacking/counter.py
+python3 -B -S experiments/stacking/random_programs.py 3000 20261222 > build/stacking/random.txt
+python3 -B -S experiments/stacking/lane_run.py build/stacking/random.txt > build/stacking/rnd-py.txt
+build/stacking/lane replay build/stacking/random.txt | cmp - build/stacking/rnd-py.txt
+python3 -B -S experiments/stacking/recount.py experiments/routing/out-scale.txt    # about 4 minutes
 ```

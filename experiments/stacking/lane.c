@@ -3,7 +3,8 @@
  *
  *   lane SCALE           prints the counts as JSON and writes lane-programs.txt,
  *                        the chosen candidates for the witnesses
- *   lane SCALE checks    the checks added after the run */
+ *   lane SCALE checks    the checks added after the run
+ *   lane replay PROGRAMS the search simulator on a program file, in the lines of lane_run */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -269,7 +270,7 @@ static void question2(unsigned lane) {
 /* Question 3. */
 static void question3(unsigned lane) {
     shape(lane);
-    unsigned yes_settings = 0, no_settings = 0, yes_return = 0, no_return = 0;
+    unsigned yes_settings = 0, no_settings = 0, yes_return = 0, no_return = 0, settings = 0;
     int emitted = 0;
     printf("    {\"lane_rows\": %u, \"signals\": [", L);
     int first = 1;
@@ -288,6 +289,7 @@ static void question3(unsigned lane) {
                 for (unsigned x = 0; x < 3; x++) yes[x] &= ans ? o.ent[x] : ~o.ent[x], no[x] &= ans ? ~o.ent[x] : o.ent[x];
             }
         if (!valid) continue;
+        settings++;
         unsigned ny = 0, nn = 0;
         for (unsigned x = 0; x < 3; x++) ny += (unsigned)__builtin_popcount(yes[x]), nn += (unsigned)__builtin_popcount(no[x]);
         yes_settings += ny > 0, no_settings += nn > 0, yes_return += ny && returns, no_return += nn && returns;
@@ -311,12 +313,12 @@ static void question3(unsigned lane) {
             emitted = returns ? 2 : 1;
         }
     }
-    printf("],\n     \"settings_with_yes\": %u, \"settings_with_no\": %u, \"with_yes_and_lane_returns\": %u, \"with_no_and_lane_returns\": %u}",
-           yes_settings, no_settings, yes_return, no_return);
+    printf("],\n     \"settings_that_drain\": %u, \"settings_with_yes\": %u, \"settings_with_no\": %u, \"with_yes_and_lane_returns\": %u, \"with_no_and_lane_returns\": %u}",
+           settings, yes_settings, no_settings, yes_return, no_return);
 }
 
 /* Checks added after the run (journal/medium_lane.md): what the zero counts rest on. */
-static unsigned long long ck_return[MAXK + 1], ck_deliver[2][MAXK + 1];
+static unsigned long long ck_return[MAXK + 1], ck_deliver[2][MAXK + 1], ck_cases, ck_differ;
 static void check_eval(unsigned depth) {
     unsigned n = 3 * L;
     uint32_t full = (1u << n) - 1, col2 = 0, bits = cur_lb, pend = 0, arr[3] = {0, 0, 0};
@@ -327,6 +329,18 @@ static void check_eval(unsigned depth) {
         for (unsigned x = 0; x < 3; x++) if (up >> (n - 3 + x) & 1) arr[x] |= 1u << (t + 1);
         pend = ((up << 3) & full) | (a & bits & ~col2) << 1;
         bits ^= a;
+    }
+    /* The lane alone against the whole grid: same entries into cell 1 and same lane bits. */
+    {
+        uint32_t whole[TICKS] = {0};
+        outcome o;
+        for (unsigned t = 0; t < TICKS; t++)
+            for (unsigned r = 0; r < L; r++) whole[t] |= (q2inj[t] >> (3 * r) & 1) << (9 + 3 * r);
+        /* Cell 1 all 1s sends every entry east and out, so the whole grid drains whenever the lane does. */
+        int ran = sim(cur_lb << 9 | 0x1FFu << c1, whole, NULL, 0, &o);
+        ck_cases++;
+        ck_differ += ran != !pend || (ran && (o.ent[0] != arr[0] || o.ent[1] != arr[1] || o.ent[2] != arr[2] ||
+                                              (o.end >> 9 & full) != bits));
     }
     if (pend) return;
     ck_return[depth] += bits == cur_lb;
@@ -380,10 +394,42 @@ static void checks(void) {
             if (m && m != 255) printf("%s\n    {\"tick\": %u, \"site\": %u, \"cases\": \"%u%u%u%u %u%u%u%u\"}", first ? "" : ",", t, x,
                                       m & 1, m >> 1 & 1, m >> 2 & 1, m >> 3 & 1, m >> 4 & 1, m >> 5 & 1, m >> 6 & 1, m >> 7 & 1), first = 0;
         }
-    printf("\n  ],\n  \"answers\": \"0101 0011\"\n}\n");
+    printf("\n  ],\n  \"answers\": \"0101 0011\",\n  \"lane_alone_against_whole_grid\": {\"cases\": %llu, \"differ\": %llu}\n}\n", ck_cases, ck_differ);
+}
+
+/* Red-team checks (journal/medium_lane.md): the search simulator on any program file, in the
+ * lines of lane_run, so that it can be compared with learn.simulate and libsg. */
+static int replay(const char *path) {
+    FILE *f = fopen(path, "r");
+    if (!f) { perror(path); return 2; }
+    char name[64];
+    unsigned lanes, lb, n, nl;
+    while (fscanf(f, "%63s %u %u %u", name, &lanes, &lb, &n) == 4) {
+        uint32_t inj[TICKS] = {0};
+        link_t l[8];
+        shape(lanes);
+        for (unsigned k = 0; k < n; k++) {
+            unsigned t, s;
+            if (fscanf(f, "%u %u", &t, &s) != 2) return 2;
+            inj[t] |= 1u << s;
+        }
+        if (fscanf(f, "%u", &nl) != 1 || nl > 8) return 2;
+        for (unsigned k = 0; k < nl; k++) if (fscanf(f, "%u %u %u %u", &l[k].t, &l[k].i, &l[k].u, &l[k].j) != 4) return 2;
+        for (unsigned m0 = 0; m0 < 4; m0++)
+            for (unsigned m1 = 0; m1 < 4; m1++) {
+                outcome o;
+                if (!sim(field(m0, lb, m1), inj, l, nl, &o)) { printf("%s %u %u error\n", name, m0, m1); continue; }
+                printf("%s %u %u %06x", name, m0, m1, o.end);
+                for (unsigned t = 0; t < TICKS; t++) printf(" %x", o.act[t]);
+                printf("\n");
+            }
+    }
+    fclose(f);
+    return 0;
 }
 
 int main(int argc, char **argv) {
+    if (argc == 3 && !strcmp(argv[1], "replay")) { base = 240, word[0] = 3, word[1] = 1; return replay(argv[2]); }
     if (argc != 2 && !(argc == 3 && !strcmp(argv[2], "checks"))) { fprintf(stderr, "usage: lane SCALE [checks]\n"); return 2; }
     FILE *f = fopen(argv[1], "r");
     if (!f) { perror(argv[1]); return 2; }
