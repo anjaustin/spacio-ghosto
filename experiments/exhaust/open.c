@@ -10,7 +10,12 @@
  *   open sample FILE N                    N random pairs of one-element changes
  *   open closed FILE -                    how many declared cases end in a declared start
  *   open after FILE OP... < escapes       what the operations OP make of an escape's wrong states
- *   open composite PATH LABEL SHARD SHARDS   the sweep on a composite of journal/closed_loop.md */
+ *   open composite PATH LABEL SHARD SHARDS   the sweep on a composite of journal/closed_loop.md
+ *   open confuse FILE SHARD SHARDS        whether a changed cell's exhaust is valid for another case
+ *   open conceal FILE SHARD SHARDS        what an observer of some grids only can tell
+ *   open wrong FILE - < escapes           the wrong states the escapes of FILE leave
+ *   open scrub OP... < wrong states       the fewest probes, and the shortest sequence, that catch them all
+ *   open concert FILE K SHARD SHARDS      for K copies: distances between valid exhausts, and sessions an observer accepts */
 #define main cell_main
 #include "../cellfile/cell.c"
 #undef main
@@ -501,10 +506,479 @@ static int composite(const char *path, cell *c) {
     return 0;
 }
 
+/* The rest is for journal/exhaust_verify.md. */
+
+/* The exhaust of each declared case as a string of bits, one for each tick, edge site and direction. */
+static unsigned key_bytes;
+static void case_keys(const uint64_t *recs, uint8_t *keys) {
+    const unsigned slots = (P0.rec - P0.exits) / 2;
+    memset(keys, 0, (size_t)batches * SG_LANES * key_bytes);
+    for (unsigned b = 0; b < batches; b++) {
+        const uint64_t *x = recs + (size_t)b * P0.rec + P0.exits;
+        for (unsigned k = 0; k < slots; k++)
+            for (unsigned q = 0; q < 2; q++)
+                for (uint64_t w = x[2 * k + q]; w; w &= w - 1)
+                    keys[((size_t)b * SG_LANES + 64 * q + (unsigned)__builtin_ctzll(w)) * key_bytes + k / 8] |= (uint8_t)(1u << k % 8);
+    }
+}
+static unsigned answer_of(const uint64_t *recs, unsigned q) {
+    const uint64_t *a = recs + (size_t)(q / SG_LANES) * P0.rec + ANSWER;
+    unsigned lane = q % SG_LANES, out = 0;
+    for (unsigned i = 0; i < MAXT; i++) out |= (unsigned)(a[2 * i + lane / 64] >> lane % 64 & 1) << i;
+    return out;
+}
+static uint8_t *K0, *K1;
+static int by_key(const void *a, const void *b) { return memcmp(K0 + (size_t)*(const unsigned *)a * key_bytes, K0 + (size_t)*(const unsigned *)b * key_bytes, key_bytes); }
+
+/* Part 1. One line: changes that run, their cases, cases with a changed
+ * exhaust, of those in the valid set; accepted by the blind observer, and
+ * with a wrong answer; accepted by the one who knows the input, and with a
+ * wrong answer; changes with a wrong-answer impersonation for each observer. */
+static int confuse(sg_runtime *rt, const cell *c, const char *name, unsigned shard, unsigned shards) {
+    static cell x;
+    static unsigned order[MAXS << MAXBITS], group_of[MAXS << MAXBITS], group_answer[MAXS << MAXBITS];
+    static uint64_t group_values[MAXS << MAXBITS][2];
+    if (ready(rt, c)) return 1;
+    const unsigned cases = c->starts << c->bits, values = 1u << c->bits;
+    key_bytes = ((P0.rec - P0.exits) / 2 + 7) / 8;
+    K0 = malloc((size_t)batches * SG_LANES * key_bytes), K1 = malloc((size_t)batches * SG_LANES * key_bytes);
+    if (!K0 || !K1) return 1;
+    case_keys(R0, K0);
+    for (unsigned q = 0; q < cases; q++) order[q] = q;
+    qsort(order, cases, sizeof *order, by_key);
+    unsigned groups = 0;
+    for (unsigned i = 0; i < cases; i++) {
+        unsigned q = order[i];
+        if (!i || by_key(&order[i - 1], &order[i])) group_of[groups] = q, group_answer[groups] = answer_of(R0, q), groups++;
+        else if (group_answer[groups - 1] != answer_of(R0, q)) { fprintf(stderr, "%s: an exhaust with two answers\n", name); return 1; }
+        group_values[groups - 1][(q & (values - 1)) / 64] |= 1ull << (q & (values - 1)) % 64;
+    }
+    unsigned long long t[10] = {0};
+    all_changes(c, 1);
+    for (size_t i = shard; i < listed; i += shards) {
+        x = *c;
+        apply(&x, &list[i]);
+        if (judge(rt, &x) < 0) continue;
+        case_keys(R1, K1);
+        t[0]++, t[1] += cases;
+        unsigned any0 = 0, any1 = 0;
+        for (unsigned q = 0; q < cases; q++) {
+            const uint8_t *k = K1 + (size_t)q * key_bytes;
+            if (!memcmp(k, K0 + (size_t)q * key_bytes, key_bytes)) continue;
+            t[2]++;
+            unsigned lo = 0, hi = groups;
+            while (lo < hi) { /* the first group whose exhaust is not below this one */
+                unsigned mid = (lo + hi) / 2;
+                if (memcmp(K0 + (size_t)group_of[mid] * key_bytes, k, key_bytes) < 0) lo = mid + 1; else hi = mid;
+            }
+            if (lo == groups || memcmp(K0 + (size_t)group_of[lo] * key_bytes, k, key_bytes)) continue;
+            t[3]++;
+            unsigned answer = answer_of(R1, q), v = q & (values - 1);
+            if (answer != group_answer[lo]) continue;
+            unsigned wrong = answer != answer_of(R0, q), with_input = (unsigned)(group_values[lo][v / 64] >> v % 64 & 1);
+            t[4]++, t[5] += wrong, t[6] += with_input, t[7] += with_input & wrong;
+            any0 |= wrong, any1 |= with_input & wrong;
+        }
+        t[8] += any0, t[9] += any1;
+    }
+    printf("total %s %u", name, groups);
+    for (int k = 0; k < 10; k++) printf(" %llu", t[k]);
+    printf("\n");
+    return 0;
+}
+
+/* Part 2. For each set of grids the observer may see: the distinct
+ * restricted exhausts and those with two answers (shard 0 only); then, for
+ * every change that runs, a count by the grids and directions in which its
+ * exhaust differs and by whether an answer or a final switch does. */
+static int conceal(sg_runtime *rt, const cell *c, const char *name, unsigned shard, unsigned shards) {
+    static cell x;
+    static unsigned order[MAXS << MAXBITS];
+    static unsigned long long bucket[1 << 12];
+    if (ready(rt, c) || c->grids > 8) return 1;
+    const unsigned cases = c->starts << c->bits, slots = (P0.rec - P0.exits) / 2, te = c->ticks * P0.nedge;
+    uint8_t grid_of[MAXEDGE];
+    for (unsigned e = 0; e < P0.nedge; e++) {
+        unsigned g = 0, at = 0;
+        while (P0.edge[e] >= at + (unsigned)c->grid[g][0] * c->grid[g][1]) at += (unsigned)c->grid[g][0] * c->grid[g][1], g++;
+        grid_of[e] = (uint8_t)g;
+    }
+    if (!shard) {
+        key_bytes = (slots + 7) / 8;
+        uint8_t *full = malloc((size_t)batches * SG_LANES * key_bytes);
+        K0 = malloc((size_t)batches * SG_LANES * key_bytes);
+        if (!full || !K0) return 1;
+        case_keys(R0, full);
+        /* sets of grids as bits 0-7; then north alone (256) and east alone (512) */
+        for (unsigned set = 1; set < (1u << c->grids) + 2; set++) {
+            unsigned grids = set < 1u << c->grids ? set : (1u << c->grids) - 1, dirs = set < 1u << c->grids ? 3 : set == 1u << c->grids ? 1 : 2;
+            memset(K0, 0, (size_t)batches * SG_LANES * key_bytes);
+            for (unsigned k = 0; k < slots; k++)
+                if (grids >> grid_of[(k / 2) % P0.nedge] & 1 && dirs >> (k & 1) & 1)
+                    for (unsigned q = 0; q < cases; q++) K0[(size_t)q * key_bytes + k / 8] |= full[(size_t)q * key_bytes + k / 8] & (uint8_t)(1u << k % 8);
+            for (unsigned q = 0; q < cases; q++) order[q] = q;
+            qsort(order, cases, sizeof *order, by_key);
+            unsigned distinct = 0, mixed = 0, open = 0;
+            for (unsigned i = 0; i < cases; i++) {
+                if (!i || by_key(&order[i - 1], &order[i])) distinct++, open = 0;
+                else if (!open && answer_of(R0, order[i]) != answer_of(R0, order[i - 1])) mixed++, open = 1;
+            }
+            printf("seen %s %u %u %u %u\n", name, grids, dirs, distinct, mixed);
+        }
+    }
+    all_changes(c, 1);
+    for (size_t i = shard; i < listed; i += shards) {
+        x = *c;
+        apply(&x, &list[i]);
+        int r = judge(rt, &x);
+        if (r < 0) continue;
+        unsigned grids = 0, dirs = 0;
+        for (unsigned b = 0; b < batches; b++) {
+            const uint64_t *a = R0 + (size_t)b * P0.rec + P0.exits, *z = R1 + (size_t)b * P0.rec + P0.exits;
+            for (unsigned k = 0; k < te; k++) {
+                unsigned n = (a[4 * k] ^ z[4 * k]) | (a[4 * k + 1] ^ z[4 * k + 1]) ? 1 : 0, e = (a[4 * k + 2] ^ z[4 * k + 2]) | (a[4 * k + 3] ^ z[4 * k + 3]) ? 2 : 0;
+                if (n | e) grids |= 1u << grid_of[k % P0.nedge], dirs |= n | e;
+            }
+        }
+        bucket[grids | dirs << 8 | (unsigned)(r & 3) << 10]++;
+    }
+    for (unsigned k = 0; k < 1 << 12; k++)
+        if (bucket[k]) printf("bucket %s %u %u %u %u %llu\n", name, k & 255, k >> 8 & 3, k >> 10 & 1, k >> 11 & 1, bucket[k]);
+    return 0;
+}
+
+/* Part 3. One probe (operation j, input value v) on a wrong state w beside the right one f. */
+typedef struct { sg_plane w, f; } pair;
+static void probe(sg_runtime *rt, unsigned j, const pair *p, uint8_t *caught, pair *then) {
+    static uint64_t rec[2][FINAL + SG_LANES * SG_WORDS + 4 * SG_TICKS * MAXEDGE];
+    const cell *c = &op_cell[j];
+    const plan *pl = &op_plan[j];
+    const unsigned values = 1u << c->bits;
+    sg_plane start[2][SG_LANES];
+    for (unsigned v = 0; v < values; v++) start[0][v] = p->w, start[1][v] = p->f;
+    if (observe(rt, c, pl, op_program[j], start[0], values, rec[0]) || observe(rt, c, pl, op_program[j], start[1], values, rec[1])) exit(3);
+    uint64_t differ[2] = {0, 0};
+    for (unsigned k = ANSWER; k < FINAL; k++) differ[k & 1] |= rec[0][k] ^ rec[1][k];
+    for (unsigned k = pl->exits; k < pl->rec; k++) differ[k & 1] |= rec[0][k] ^ rec[1][k];
+    for (unsigned v = 0; v < values; v++) {
+        caught[v] = ((const uint8_t *)rec[0])[v] != ((const uint8_t *)rec[1])[v] || (differ[v / 64] >> v % 64 & 1);
+        then[v] = (pair){{{0}}, {{0}}};
+        memcpy(then[v].w.w, rec[0] + FINAL + v * pl->finw, pl->finw * 8), memcpy(then[v].f.w, rec[1] + FINAL + v * pl->finw, pl->finw * 8);
+    }
+}
+static unsigned long long scrubs;
+static unsigned scrub_example[8], scrub_now[8], scrub_have;
+/* How many sequences of the given length, continuing this one, catch every pair left. */
+static void sequences(sg_runtime *rt, const pair *left, unsigned n, unsigned at, unsigned length, unsigned probes) {
+    if (!n) {
+        unsigned long long rest = 1;
+        for (unsigned k = at; k < length; k++) rest *= probes;
+        if (!scrub_have) { memcpy(scrub_example, scrub_now, sizeof scrub_now); for (unsigned k = at; k < length; k++) scrub_example[k] = 0; scrub_have = 1; }
+        scrubs += rest;
+        return;
+    }
+    if (at == length) return;
+    for (unsigned j = 0, first = 0; j < ops; first += 1u << op_cell[j].bits, j++) {
+        const unsigned values = 1u << op_cell[j].bits;
+        pair *next = malloc((size_t)values * n * sizeof *next);
+        unsigned *kept = calloc(values, sizeof *kept);
+        uint8_t *dead = calloc(values, 1), caught[SG_LANES];
+        pair then[SG_LANES];
+        if (!next || !kept || !dead) exit(2);
+        for (unsigned i = 0; i < n; i++) {
+            probe(rt, j, &left[i], caught, then);
+            for (unsigned v = 0; v < values; v++) {
+                if (caught[v]) continue;
+                if (!memcmp(&then[v].w, &then[v].f, sizeof then[v].w)) dead[v] = 1; /* repaired without being caught */
+                else next[(size_t)v * n + kept[v]++] = then[v];
+            }
+        }
+        for (unsigned v = 0; v < values; v++)
+            if (!dead[v]) scrub_now[at] = first + v, sequences(rt, next + (size_t)v * n, kept[v], at + 1, length, probes);
+        free(next), free(kept), free(dead);
+    }
+}
+static int scrub(sg_runtime *rt) {
+    static pair all[MAXS << MAXBITS];
+    static uint32_t catches[MAXS << MAXBITS];
+    unsigned n = 0, probes = 0;
+    unsigned long long w, f;
+    while (scanf("pair %llx %llx\n", &w, &f) == 2) {
+        pair p = {{{w}}, {{f}}};
+        unsigned seen = 0;
+        for (unsigned k = 0; !seen && k < n; k++) seen = !memcmp(&all[k], &p, sizeof p);
+        if (!seen) all[n++] = p;
+    }
+    for (unsigned j = 0; j < ops; j++) probes += 1u << op_cell[j].bits;
+    if (probes > 16) return 1;
+    unsigned per_probe[16] = {0};
+    for (unsigned i = 0; i < n; i++)
+        for (unsigned j = 0, first = 0; j < ops; first += 1u << op_cell[j].bits, j++) {
+            uint8_t caught[SG_LANES];
+            pair then[SG_LANES];
+            probe(rt, j, &all[i], caught, then);
+            for (unsigned v = 0; v < 1u << op_cell[j].bits; v++) if (caught[v]) catches[i] |= 1u << (first + v), per_probe[first + v]++;
+        }
+    unsigned best = probes + 1, covers = 0, example = 0;
+    for (unsigned set = 1; set < 1u << probes; set++) {
+        unsigned size = (unsigned)__builtin_popcount(set), ok = 1;
+        if (size > best) continue;
+        for (unsigned i = 0; ok && i < n; i++) ok = (catches[i] & set) != 0;
+        if (!ok) continue;
+        if (size < best) best = size, covers = 0, example = set;
+        covers++;
+    }
+    printf("wrong states %u | probes %u | each probe catches:", n, probes);
+    for (unsigned k = 0; k < probes; k++) printf(" %u", per_probe[k]);
+    printf(" | smallest cover %u probes, %u such covers, one is probes", best, covers);
+    for (unsigned k = 0; k < probes; k++) if (example >> k & 1) printf(" %u", k);
+    printf("\n");
+    for (unsigned length = 1; length <= 4; length++) {
+        scrubs = 0, scrub_have = 0;
+        sequences(rt, all, n, 0, length, probes);
+        unsigned long long total = 1;
+        for (unsigned k = 0; k < length; k++) total *= probes;
+        printf("sequences of %u probes that catch every wrong state: %llu of %llu", length, scrubs, total);
+        if (scrub_have) { printf(" | one is"); for (unsigned k = 0; k < length; k++) printf(" %u", scrub_example[k]); }
+        printf("\n");
+    }
+    return 0;
+}
+
+/* The distinct wrong states of the escapes of this cell on standard input, each beside the right one. */
+static int wrong(sg_runtime *rt, const cell *c, const char *name) {
+    static cell x;
+    char line[256], who[64];
+    change g;
+    if (ready(rt, c) || P0.finw != 1) return 1;
+    while (fgets(line, sizeof line, stdin)) {
+        if (!parse_change(line, who, &g) || strcmp(who, name)) continue;
+        x = *c;
+        apply(&x, &g);
+        if (judge(rt, &x) < 0) return 1;
+        for (unsigned q = 0; q < c->starts << c->bits; q++) {
+            size_t at = (size_t)(q / SG_LANES) * P0.rec + FINAL + q % SG_LANES;
+            if (R1[at] != R0[at]) printf("pair %llx %llx\n", (unsigned long long)R1[at], (unsigned long long)R0[at]);
+        }
+    }
+    return 0;
+}
+
+/* The rest is for journal/exhaust_ratio.md: an observer who knows every input
+ * and keeps the set of starts the correct cell could have begun in. */
+enum { MAXX = 8192, MEMO = 1 << 21 };
+typedef struct { uint32_t gen; uint16_t t, x; uint8_t w, r; uint64_t c[4]; unsigned long long val[3]; } memo;
+static struct {
+    sg_runtime *rt;
+    const cell *right;      /* the correct cell */
+    cell *faulty;
+    sg_program *program;    /* of the faulty cell, built when a state outside the declared ones is met */
+    unsigned starts, values, groups, extra;
+    unsigned *group_of;     /* a case with each valid exhaust, in order of exhaust */
+    unsigned *group_answer;
+    uint64_t *with;         /* [value][group]: the starts that show that exhaust with that input */
+    uint16_t *next_right;   /* [start][value]: where the correct cell goes */
+    uint8_t *answer_right;
+    int32_t *shows;         /* [state][value] of the faulty cell: the valid exhaust it shows, or -1 */
+    uint8_t *answers;
+    uint16_t *goes;
+    uint8_t *known;
+    sg_plane *outside;      /* states of the faulty cell that are not declared */
+    memo *table;
+    uint32_t gen;
+    unsigned long long filled;
+} W;
+
+static int group_with(const uint8_t *key) {
+    unsigned lo = 0, hi = W.groups;
+    while (lo < hi) {
+        unsigned mid = (lo + hi) / 2;
+        if (memcmp(K0 + (size_t)W.group_of[mid] * key_bytes, key, key_bytes) < 0) lo = mid + 1; else hi = mid;
+    }
+    return lo < W.groups && !memcmp(K0 + (size_t)W.group_of[lo] * key_bytes, key, key_bytes) ? (int)lo : -1;
+}
+static unsigned state_id(const sg_plane *s) {
+    for (unsigned i = 0; i < W.starts; i++) if (!memcmp(s, &W.right->start[i], sizeof *s)) return i;
+    for (unsigned i = 0; i < W.extra; i++) if (!memcmp(s, &W.outside[i], sizeof *s)) return W.starts + i;
+    if (W.extra == MAXX) { fprintf(stderr, "too many states\n"); exit(4); }
+    W.outside[W.extra] = *s;
+    return W.starts + W.extra++;
+}
+/* What the faulty cell does from a state outside the declared ones. */
+static void meet(unsigned x) {
+    static uint64_t rec[FINAL + SG_LANES * SG_WORDS + 4 * SG_TICKS * MAXEDGE];
+    static uint8_t key[(2 * SG_TICKS * MAXEDGE + 7) / 8];
+    if (W.known[x]) return;
+    W.known[x] = 1;
+    if (!W.program && !(W.program = build(W.faulty))) exit(4);
+    sg_plane start[SG_LANES];
+    for (unsigned v = 0; v < W.values; v++) start[v] = W.outside[x - W.starts];
+    if (observe(W.rt, W.faulty, &P1, W.program, start, W.values, rec)) exit(4);
+    const unsigned slots = (P1.rec - P1.exits) / 2;
+    for (unsigned v = 0; v < W.values; v++) {
+        size_t at = (size_t)x * W.values + v;
+        W.shows[at] = -1;
+        if (((const uint8_t *)rec)[v]) continue;
+        memset(key, 0, key_bytes);
+        for (unsigned k = 0; k < slots; k++) if (rec[P1.exits + 2 * k + v / 64] >> v % 64 & 1) key[k / 8] |= (uint8_t)(1u << k % 8);
+        unsigned answer = 0;
+        for (unsigned i = 0; i < MAXT; i++) answer |= (unsigned)(rec[ANSWER + 2 * i + v / 64] >> v % 64 & 1) << i;
+        int g = group_with(key);
+        sg_plane then = {{0}};
+        memcpy(then.w, rec + FINAL + v * P1.finw, P1.finw * 8);
+        W.answers[at] = (uint8_t)answer, W.goes[at] = (uint16_t)state_id(&then);
+        if (g >= 0 && W.group_answer[g] == answer) W.shows[at] = g;
+    }
+}
+/* Sessions of r more operations that the observer accepts: [0] wrong in an answer, [1] wrong only in the state, [2] right. */
+static void sessions(unsigned t, unsigned x, const uint64_t *c, unsigned w, unsigned r, unsigned long long *out) {
+    if (!r) { out[0] = w, out[1] = !w && x != t, out[2] = !w && x == t; return; }
+    uint64_t h = (uint64_t)t * 0x9E3779B97F4A7C15ull ^ (uint64_t)x * 0xC2B2AE3D27D4EB4Full ^ (uint64_t)(w << 4 | r) * 0x165667B19E3779F9ull;
+    for (unsigned i = 0; i < 4; i++) h = (h ^ c[i]) * 0xFF51AFD7ED558CCDull, h ^= h >> 29;
+    memo *e = &W.table[h & (MEMO - 1)];
+    for (; e->gen == W.gen; e = e == W.table + MEMO - 1 ? W.table : e + 1)
+        if (e->t == t && e->x == x && e->w == w && e->r == r && !memcmp(e->c, c, sizeof e->c)) { memcpy(out, e->val, sizeof e->val); return; }
+    unsigned long long sum[3] = {0, 0, 0};
+    if (x >= W.starts) meet(x);
+    for (unsigned v = 0; v < W.values; v++) {
+        size_t at = (size_t)x * W.values + v;
+        int g = W.shows[at];
+        if (g < 0) continue;
+        uint64_t left[4] = {0, 0, 0, 0}, any = 0;
+        const uint64_t *m = W.with + ((size_t)v * W.groups + (unsigned)g) * 4;
+        for (unsigned i = 0; i < 4; i++)
+            for (uint64_t bits = c[i] & m[i]; bits; bits &= bits - 1) {
+                unsigned to = W.next_right[(64 * i + (unsigned)__builtin_ctzll(bits)) * W.values + v];
+                left[to / 64] |= 1ull << to % 64, any = 1;
+            }
+        if (!any) continue;
+        unsigned long long sub[3];
+        sessions(W.next_right[t * W.values + v], W.goes[at], left, w | (W.answers[at] != W.answer_right[t * W.values + v]), r - 1, sub);
+        sum[0] += sub[0], sum[1] += sub[1], sum[2] += sub[2];
+    }
+    if (++W.filled > MEMO / 2) { fprintf(stderr, "memo full\n"); exit(4); }
+    /* the walk above may have filled this slot's neighbourhood: find the free slot again */
+    for (e = &W.table[h & (MEMO - 1)]; e->gen == W.gen; e = e == W.table + MEMO - 1 ? W.table : e + 1) {}
+    e->gen = W.gen, e->t = (uint16_t)t, e->x = (uint16_t)x, e->w = (uint8_t)w, e->r = (uint8_t)r;
+    memcpy(e->c, c, sizeof e->c), memcpy(e->val, sum, sizeof sum), memcpy(out, sum, sizeof sum);
+}
+static unsigned bits_apart(const uint8_t *a, const uint8_t *b) {
+    unsigned d = 0;
+    for (unsigned i = 0; i < key_bytes; i++) d += (unsigned)__builtin_popcount((unsigned)(a[i] ^ b[i]));
+    return d;
+}
+
+static int concert(sg_runtime *rt, const cell *c, const char *name, unsigned shard, unsigned shards) {
+    enum { LENGTHS = 4, FAR = 256 };
+    static cell x;
+    static unsigned order[MAXS << MAXBITS];
+    if (ready(rt, c) || c->starts > 256) return 1;
+    const unsigned cases = c->starts << c->bits, values = 1u << c->bits, S = c->starts;
+    key_bytes = ((P0.rec - P0.exits) / 2 + 7) / 8;
+    K0 = malloc((size_t)batches * SG_LANES * key_bytes), K1 = malloc((size_t)batches * SG_LANES * key_bytes);
+    W.rt = rt, W.right = c, W.faulty = &x, W.starts = S, W.values = values;
+    W.group_of = malloc(cases * sizeof(unsigned)), W.group_answer = malloc(cases * sizeof(unsigned));
+    W.next_right = malloc(cases * sizeof(uint16_t)), W.answer_right = malloc(cases);
+    W.shows = malloc((size_t)(S + MAXX) * values * sizeof(int32_t)), W.answers = malloc((size_t)(S + MAXX) * values);
+    W.goes = malloc((size_t)(S + MAXX) * values * sizeof(uint16_t)), W.known = malloc(S + MAXX);
+    W.outside = malloc(MAXX * sizeof(sg_plane)), W.table = calloc(MEMO, sizeof(memo));
+    uint64_t (*inputs)[2] = calloc(cases, sizeof *inputs);
+    unsigned *group_at = malloc(cases * sizeof(unsigned));
+    if (!K0 || !K1 || !W.table || !W.shows || !inputs || !group_at) return 1;
+    case_keys(R0, K0);
+    for (unsigned q = 0; q < cases; q++) order[q] = q;
+    qsort(order, cases, sizeof *order, by_key);
+    for (unsigned i = 0; i < cases; i++) {
+        unsigned q = order[i];
+        if (!i || by_key(&order[i - 1], &order[i])) W.group_of[W.groups] = q, W.group_answer[W.groups++] = answer_of(R0, q);
+        group_at[q] = W.groups - 1;
+        inputs[W.groups - 1][(q & (values - 1)) / 64] |= 1ull << (q & (values - 1)) % 64;
+    }
+    W.with = calloc((size_t)values * W.groups * 4, sizeof(uint64_t));
+    if (!W.with) return 1;
+    for (unsigned q = 0; q < cases; q++) {
+        unsigned s = q >> c->bits, v = q & (values - 1);
+        W.with[((size_t)v * W.groups + group_at[q]) * 4 + s / 64] |= 1ull << s % 64;
+        sg_plane then = {{0}};
+        memcpy(then.w, R0 + (size_t)(q / SG_LANES) * P0.rec + FINAL + (q % SG_LANES) * P0.finw, P0.finw * 8);
+        unsigned to = state_id(&then);
+        if (to >= S) { fprintf(stderr, "%s: not closed\n", name); return 1; }
+        W.next_right[q] = (uint16_t)to, W.answer_right[q] = (uint8_t)answer_of(R0, q);
+    }
+    if (!shard) { /* Part 1: least bits between two valid exhausts: any; with different answers; with an input in common; both */
+        unsigned least[4] = {~0u, ~0u, ~0u, ~0u};
+        for (unsigned a = 0; a < W.groups; a++) for (unsigned b = a + 1; b < W.groups; b++) {
+            unsigned d = bits_apart(K0 + (size_t)W.group_of[a] * key_bytes, K0 + (size_t)W.group_of[b] * key_bytes);
+            unsigned other = W.group_answer[a] != W.group_answer[b], common = (inputs[a][0] & inputs[b][0]) | (inputs[a][1] & inputs[b][1]) ? 1 : 0;
+            if (d < least[0]) least[0] = d;
+            if (other && d < least[1]) least[1] = d;
+            if (common && d < least[2]) least[2] = d;
+            if (other && common && d < least[3]) least[3] = d;
+        }
+        printf("distance %s %u %d %d %d %d\n", name, W.groups, (int)least[0], (int)least[1], (int)least[2], (int)least[3]);
+    }
+    unsigned long long ran = 0, counted = 0, impersonators = 0, total[LENGTHS + 1][3] = {{0}}, with_answer[LENGTHS + 1] = {0},
+                       with_state[LENGTHS + 1] = {0}, theirs[LENGTHS + 1] = {0}, moved[2][FAR + 1] = {{0}};
+    uint64_t every[4] = {0, 0, 0, 0};
+    for (unsigned s = 0; s < S; s++) every[s / 64] |= 1ull << s % 64;
+    all_changes(c, 1);
+    for (size_t i = shard; i < listed; i += shards) {
+        x = *c;
+        apply(&x, &list[i]);
+        int r = judge(rt, &x);
+        if (r < 0) continue;
+        ran++;
+        case_keys(R1, K1);
+        for (unsigned q = 0; q < cases; q++) { /* what the faulty cell shows from each declared state */
+            const uint8_t *k = K1 + (size_t)q * key_bytes, *k0 = K0 + (size_t)q * key_bytes;
+            unsigned answer = answer_of(R1, q), same = !memcmp(k, k0, key_bytes);
+            int g = same ? (int)group_at[q] : group_with(k);
+            W.shows[q] = g >= 0 && W.group_answer[g] == answer ? g : -1;
+            if (!same) {
+                unsigned d = bits_apart(k, k0);
+                moved[0][d < FAR ? d : FAR]++;
+                if (W.shows[q] >= 0 && answer != W.answer_right[q]) moved[1][d < FAR ? d : FAR]++;
+            }
+        }
+        if (!(r & 3)) continue;
+        counted++;
+        W.extra = 0, W.filled = 0, W.gen++, W.program = NULL;
+        memset(W.known, 0, S + MAXX);
+        for (unsigned q = 0; q < cases; q++) {
+            const uint64_t *f = R1 + (size_t)(q / SG_LANES) * P0.rec + FINAL + (q % SG_LANES) * P0.finw;
+            W.answers[q] = (uint8_t)answer_of(R1, q);
+            if (!memcmp(f, c->start[W.next_right[q]].w, P0.finw * 8)) { W.goes[q] = W.next_right[q]; continue; }
+            sg_plane then = {{0}};
+            memcpy(then.w, f, P0.finw * 8);
+            W.goes[q] = (uint16_t)state_id(&then);
+        }
+        unsigned long long mine[LENGTHS + 1][3] = {{0}};
+        for (unsigned length = 1; length <= LENGTHS; length++)
+            for (unsigned t = 0; t < S; t++) {
+                unsigned long long out[3];
+                sessions(t, t, every, 0, length, out);
+                for (int k = 0; k < 3; k++) mine[length][k] += out[k];
+            }
+        for (unsigned length = 1; length <= LENGTHS; length++) {
+            for (int k = 0; k < 3; k++) total[length][k] += mine[length][k];
+            with_answer[length] += mine[length][0] > 0, with_state[length] += mine[length][1] > 0;
+            if (mine[1][0]) theirs[length] += mine[length][0] + mine[length][1] + mine[length][2];
+        }
+        impersonators += mine[1][0] > 0;
+        if (W.program) sg_program_free(W.program);
+    }
+    for (int k = 0; k < 2; k++) for (unsigned d = 0; d <= FAR; d++) if (moved[k][d]) printf("moved %s %s %u %llu\n", name, k ? "accepted-wrong" : "all", d, moved[k][d]);
+    printf("total %s %llu %llu %llu", name, ran, counted, impersonators);
+    for (unsigned length = 1; length <= LENGTHS; length++)
+        printf(" | %llu %llu %llu %llu %llu %llu", total[length][0], total[length][1], total[length][2], with_answer[length], with_state[length], theirs[length]);
+    printf("\n");
+    return 0;
+}
+
 int main(int argc, char **argv) {
     static uint8_t buf[MAXFILE];
     static cell c, tiled;
-    if (argc < 4) { fprintf(stderr, "usage: open one FILE SHARD SHARDS [beyond] | tile FILE K SHARD SHARDS | two FILE SHARD SHARDS | sample FILE N |\n            closed FILE - | after FILE OP... | composite PATH LABEL SHARD SHARDS\n"); return 2; }
+    if (argc < 3 || (argc < 4 && strcmp(argv[1], "scrub"))) { fprintf(stderr, "usage: open one FILE SHARD SHARDS [beyond] | tile FILE K SHARD SHARDS | two FILE SHARD SHARDS | sample FILE N |\n            closed FILE - | after FILE OP... | composite PATH LABEL SHARD SHARDS | confuse FILE SHARD SHARDS |\n            conceal FILE SHARD SHARDS | wrong FILE - | scrub OP... | concert FILE K SHARD SHARDS\n"); return 2; }
     sg_runtime *rt = open_backend(getenv("OPEN_BACKEND") ? getenv("OPEN_BACKEND") : HOST); /* scalar, as a second witness */
     if (!strcmp(argv[1], "composite") && argc == 6) {
         if (composite(argv[2], &tiled) || ready(rt, &tiled)) { fprintf(stderr, "%s: does not run\n", argv[2]); return 1; }
@@ -551,6 +1025,26 @@ int main(int argc, char **argv) {
         printf("total %s sampled-pairs %zu", name, listed);
         for (int q = 0; q < 7; q++) printf(" %llu", pair_tally[q]);
         printf("\n");
+    } else if (!strcmp(argv[1], "concert") && argc == 6) {
+        unsigned k = (unsigned)atoi(argv[3]);
+        char label[64];
+        snprintf(label, sizeof label, "%s*%u", name, k);
+        if (k > 1 && tile(&c, k, &tiled)) return 1;
+        if (concert(rt, k > 1 ? &tiled : &c, label, (unsigned)atoi(argv[4]), (unsigned)atoi(argv[5]))) return 1;
+    } else if (!strcmp(argv[1], "confuse") && argc == 5) {
+        if (confuse(rt, &c, name, (unsigned)atoi(argv[3]), (unsigned)atoi(argv[4]))) return 1;
+    } else if (!strcmp(argv[1], "conceal") && argc == 5) {
+        if (conceal(rt, &c, name, (unsigned)atoi(argv[3]), (unsigned)atoi(argv[4]))) return 1;
+    } else if (!strcmp(argv[1], "wrong") && argc == 4) {
+        if (wrong(rt, &c, name)) return 1;
+    } else if (!strcmp(argv[1], "scrub")) {
+        for (int k = 2; k < argc && ops < MAXOPS; k++, ops++) {
+            size_t m = load(argv[k], buf);
+            if (verify(rt, buf, m) || !parse(buf, m - TAIL, &op_cell[ops], sect) || plan_of(&op_cell[ops], &op_plan[ops]) ||
+                !(op_program[ops] = build(&op_cell[ops])))
+                return 1;
+        }
+        if (scrub(rt)) return 1;
     } else if (!strcmp(argv[1], "closed") && argc == 4) {
         if (closed(rt, &c, name)) return 1;
     } else if (!strcmp(argv[1], "after")) {

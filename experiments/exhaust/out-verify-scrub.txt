@@ -1,0 +1,12 @@
+four-key memory: probes 0-3 the lesson with input 0-3, probes 4-7 the query with input 0-3
+wrong states 100 | probes 8 | each probe catches: 92 96 92 96 84 78 84 72 | smallest cover 2 probes, 5 such covers, one is probes 0 1
+sequences of 1 probes that catch every wrong state: 0 of 8
+sequences of 2 probes that catch every wrong state: 10 of 64 | one is 0 1
+sequences of 3 probes that catch every wrong state: 174 of 512 | one is 0 0 1
+sequences of 4 probes that catch every wrong state: 2062 of 4096 | one is 0 0 0 1
+eight-key memory: probes 0-7 the query with input 0-7
+wrong states 1024 | probes 8 | each probe catches: 768 768 768 768 768 768 768 768 | smallest cover 2 probes, 16 such covers, one is probes 0 2
+sequences of 1 probes that catch every wrong state: 0 of 8
+sequences of 2 probes that catch every wrong state: 32 of 64 | one is 0 2
+sequences of 3 probes that catch every wrong state: 384 of 512 | one is 0 0 2
+sequences of 4 probes that catch every wrong state: 3584 of 4096 | one is 0 0 0 2
