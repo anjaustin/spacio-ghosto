@@ -1,0 +1,8 @@
+{
+  "layout": [240, 3, 1],
+  "input_signals_clean": "8/8",
+  "query_complements_by_pulses": [0, 0, 0, 0, 0, 7094],
+  "query_complement_pulses": 5,
+  "closed_loop_pair_lesson_complements_by_pulses": [0, 0, 0, 0, 0],
+  "pairs_searched": 67, "chosen_pair_index": 67, "lesson_complement_pulses": 4
+}

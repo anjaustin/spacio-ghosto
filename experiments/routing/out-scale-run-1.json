@@ -1,0 +1,20 @@
+[
+  {"backend": "scalar", "device": "scalar", "opened": true,
+   "lesson_cases": "64/64", "query_cases": "64/64",
+   "episodes": {"ops": 100000, "lessons": 50248, "lessons_new": 19052, "queries": 49752, "mismatches": 0,
+     "errors": 0, "links_fired_lessons": 622028, "links_fired_queries": 597024},
+   "timed_lessons": 10000, "program_us_each": 0.48, "host_picked_us_each": 0.27,
+   "timed_disagreements": 0, "timed_errors": 0},
+  {"backend": "neon", "device": "neon", "opened": true,
+   "lesson_cases": "64/64", "query_cases": "64/64",
+   "episodes": {"ops": 100000, "lessons": 50248, "lessons_new": 19052, "queries": 49752, "mismatches": 0,
+     "errors": 0, "links_fired_lessons": 622028, "links_fired_queries": 597024},
+   "timed_lessons": 10000, "program_us_each": 0.45, "host_picked_us_each": 0.27,
+   "timed_disagreements": 0, "timed_errors": 0},
+  {"backend": "opencl", "device": "Apple M4", "opened": true,
+   "lesson_cases": "64/64", "query_cases": "64/64",
+   "episodes": {"ops": 10000, "lessons": 5033, "lessons_new": 1912, "queries": 4967, "mismatches": 0,
+     "errors": 0, "links_fired_lessons": 62308, "links_fired_queries": 59604},
+   "timed_lessons": 2000, "program_us_each": 569.28, "host_picked_us_each": 484.86,
+   "timed_disagreements": 0, "timed_errors": 0}
+]

@@ -1,0 +1,2 @@
+lesson: 24 ticks, 28 links: 64/64 cases end in the contract's state; input signals clean in 64/64
+query: 24 ticks, 24 links: 64/64 cases end in the contract's state; input signals clean in 64/64; answer right in 64/64
