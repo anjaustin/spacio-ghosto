@@ -121,9 +121,11 @@ sg_error sg_freeze(sg_program *p, unsigned from, unsigned first, unsigned count)
 
 sg_error sg_check_start(const sg_program *p, const sg_plane *initial) {
     if (!p || !initial || !p->sites || !p->ticks || p->ticks > SG_TICKS) return SG_INVALID;
-    for (unsigned i = p->sites; i < SG_SITES; ++i)
-        if (has(initial, i)) return SG_INVALID;
-    return SG_OK;
+    /* No site from p->sites on may be set: the top of its word, then every word above. */
+    unsigned k = p->sites / 64;
+    uint64_t outside = k < SG_WORDS ? initial->w[k] >> p->sites % 64 : 0;
+    while (++k < SG_WORDS) outside |= initial->w[k];
+    return outside ? SG_INVALID : SG_OK;
 }
 
 /* The audit checks every intermediate field, including the hardware readback. */

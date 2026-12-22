@@ -251,6 +251,19 @@ static unsigned inward(void) {
     p->ticks = 2;
     OK(sg_check_start(p, &zero));
     OK(sg_execute(rt, p, &zero, trace, SG_TICKS, NULL));
+    /* Every number of sites, and every single site set: refused exactly when it lies outside. */
+    for (unsigned n = 1; n <= SG_SITES; ++n) {
+        sg_reset(p, 2);
+        OK(sg_grid(p, 1, n));
+        sg_plane all = {{0}};
+        for (unsigned i = 0; i < SG_SITES; ++i) {
+            sg_plane one = {{0}};
+            put(&one, i);
+            CHECK(sg_check_start(p, &one) == (i < n ? SG_OK : SG_INVALID));
+            if (i < n) put(&all, i);
+        }
+        OK(sg_check_start(p, &all));
+    }
     sg_program_free(p);
     sg_session s = sessions[1];
     CHECK(sg_compile_recovery(&rt->program, &s, 1) == SG_INVALID);
