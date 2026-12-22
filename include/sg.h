@@ -6,7 +6,7 @@
 #include <stdint.h>
 
 #define SG_VERSION_MAJOR 0
-#define SG_VERSION_MINOR 1
+#define SG_VERSION_MINOR 2
 #define SG_VERSION_PATCH 0
 
 /* libsg.a exports what this header declares, and nothing else. */
@@ -72,6 +72,21 @@ sg_error sg_freeze(sg_program *p, unsigned from, unsigned first, unsigned count)
 /* Supply at least `ticks` steps. Discard the entire trace on failure. */
 sg_error sg_execute(sg_runtime *rt, const sg_program *p, const sg_plane *initial,
                     sg_step *trace, size_t capacity, sg_stats *stats);
+
+/* Up to SG_LANES independent runs of one program in one pass. Lane L starts
+ * from initial[L] and ends with status[L], the result sg_execute gives the
+ * same run. An input is one more driven pulse, in the lanes of its mask
+ * only: an open port, in strictly rising order of tick, then site. A tap
+ * returns the lanes with a pulse at its site and tick, in rising order of
+ * tick. A failed lane has no bit in a tap and zeros in final, which may be
+ * NULL. The return value covers the call, not the lanes. NEON runs all lanes
+ * at once and the scalar backend one sg_execute each; others are unavailable. */
+enum { SG_LANES = 128 };
+typedef struct { uint64_t w[SG_LANES / 64]; } sg_lanes;
+typedef struct { uint16_t tick, site; sg_lanes lanes; } sg_point;
+sg_error sg_execute_lanes(sg_runtime *rt, const sg_program *p, const sg_plane *initial,
+                          unsigned lanes, const sg_point *inputs, size_t ninputs,
+                          sg_point *taps, size_t ntaps, sg_plane *final, sg_error *status);
 
 /* Use only when every triplet has a reliable majority. This separate
  * interleaved service has no one-bad-round guarantee. */

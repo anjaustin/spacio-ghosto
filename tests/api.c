@@ -109,6 +109,25 @@ int main(int argc, char **argv) {
     NO(SG_UNAVAILABLE, sg_execute(device, p, &none, trace, 4, NULL));
     IS(SG_OK, sg_execute(rt, p, &none, trace, 4, NULL));
     CHECK(trace[0].active.w[0] == 1 && trace[0].bits.w[0] == 1);
+    /* Three runs at once: the one above, a start outside the program, and
+     * one whose first pulse turns east into an input. */
+    sg_plane starts[3] = {none, outside, {{1}}}, ends[3];
+    sg_point input = {1, 1, {{4, 0}}}, tap = {0, 0, {{0}}};
+    sg_error status[3];
+    NO(SG_INVALID, sg_execute_lanes(NULL, p, starts, 3, &input, 1, &tap, 1, ends, status));
+    NO(SG_INVALID, sg_execute_lanes(rt, NULL, starts, 3, &input, 1, &tap, 1, ends, status));
+    NO(SG_INVALID, sg_execute_lanes(rt, p, NULL, 3, &input, 1, &tap, 1, ends, status));
+    NO(SG_INVALID, sg_execute_lanes(rt, p, starts, 0, &input, 1, &tap, 1, ends, status));
+    NO(SG_INVALID, sg_execute_lanes(rt, p, starts, SG_LANES+1, &input, 1, &tap, 1, ends, status));
+    NO(SG_INVALID, sg_execute_lanes(rt, p, starts, 3, NULL, 1, &tap, 1, ends, status));
+    NO(SG_INVALID, sg_execute_lanes(rt, p, starts, 3, &input, 1, NULL, 1, ends, status));
+    NO(SG_INVALID, sg_execute_lanes(rt, p, starts, 3, &input, 1, &tap, 1, ends, NULL));
+    NO(SG_COLLISION, sg_execute_lanes(rt, p, starts, 3, &(sg_point){0, 0, {{1, 0}}}, 1, &tap, 1, ends, status));
+    NO(SG_UNAVAILABLE, sg_execute_lanes(device, p, starts, 3, &input, 1, &tap, 1, ends, status));
+    IS(SG_OK, sg_execute_lanes(rt, p, starts, 3, &input, 1, &tap, 1, ends, status));
+    CHECK(status[0] == SG_OK && status[1] == SG_INVALID && status[2] == SG_COLLISION);
+    CHECK(tap.lanes.w[0] == 1 && !tap.lanes.w[1] && !memcmp(ends, &trace[3].bits, sizeof *ends));
+    CHECK(!memcmp(ends+1, &none, sizeof none) && !memcmp(ends+2, &none, sizeof none));
     sg_program_free(p);
     p = sg_program_new(SG_TICKS);
     IS(SG_OK, sg_grid(p, 6, 1));

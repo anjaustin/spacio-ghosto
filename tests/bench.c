@@ -2,7 +2,7 @@
 #include "check.h"
 #include <time.h>
 
-enum { N = 1048576, ROUNDS = 128, BLOCKS = 12 };
+enum { N = 1048576, ROUNDS = SG_LANES, CALLS = 64, BLOCKS = 12 };
 static uint8_t input[N], output[N], expected[N];
 
 static uint64_t now(void) {
@@ -33,13 +33,24 @@ static void measure(sg_runtime *rt, const sg_session *ready, unsigned block, uns
         OK(sg_execute(rt, &rt->program, &zero, rt->trace, SG_TICKS, &stats));
     uint64_t execute = now()-start;
     CHECK(!memcmp(&rt->trace[615].bits, &s.field, sizeof s.field));
+    /* The same program and start again, ROUNDS runs in one call: every
+     * verdict and the final switches, no trace and no counters. The mean of
+     * CALLS calls, as one is short for a clock that counts microseconds. */
+    static sg_plane starts[ROUNDS], ends[ROUNDS];
+    sg_error status[ROUNDS];
+    start = now();
+    for (unsigned j = 0; j < CALLS; ++j)
+        OK(sg_execute_lanes(rt, &rt->program, starts, ROUNDS, NULL, 0, NULL, 0, ends, status));
+    uint64_t lanes = (now()-start)/CALLS;
+    for (unsigned j = 0; j < ROUNDS; ++j)
+        CHECK(!status[j] && !memcmp(ends+j, &s.field, sizeof s.field));
     memset(output, 255, N);
     start = now();
     OK(sg_query(rt, &s, input, output, N));
     uint64_t queries = now()-start;
     CHECK(!memcmp(output, expected, N));
-    printf("%u,%u,%s,%u,%u,%" PRIu64 ",%" PRIu64 ",%" PRIu64 "\n", block, slot,
-           sg_device_name(rt), ROUNDS, N, observe, execute, queries);
+    printf("%u,%u,%s,%u,%u,%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 "\n", block, slot,
+           sg_device_name(rt), ROUNDS, N, observe, execute, lanes, queries);
 }
 
 int main(void) {
@@ -55,7 +66,7 @@ int main(void) {
         input[i] = (i*197+113) & 255;
         expected[i] = oracle(1, input[i]);
     }
-    puts("block,slot,backend,recoveries,questions,observe_ns,execute_ns,query_ns");
+    puts("block,slot,backend,recoveries,questions,observe_ns,execute_ns,lanes_ns,query_ns");
     for (unsigned j = 0; j < BLOCKS; ++j)
         for (unsigned k = 0; k < 2; ++k) measure(rt[(j+k)&1], &s, j, k);
     sg_close(rt[0]); sg_close(rt[1]);

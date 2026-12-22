@@ -57,6 +57,7 @@ void sg_reset(sg_program *p, unsigned ticks) {
     memset(p->claimed, 0, ticks * sizeof(sg_plane));
     memset(p->hold, 0, ticks * sizeof(sg_plane));
     memset(p->incoming, 0, ticks * sizeof(uint16_t));
+    memset(p->outgoing, 0, ticks * sizeof(uint16_t));
 }
 
 sg_program *sg_program_new(unsigned ticks) {
@@ -102,8 +103,8 @@ sg_error sg_wire(sg_program *p, unsigned tick, unsigned site, unsigned later, un
     if (!p || site >= p->sites || tick >= later) return SG_INVALID;
     if (p->wires == SG_WIRES) return SG_LIMIT;
     TRY(reserve(p, later, dest));
-    p->links[++p->wires] = (sg_link){tick, site, later, dest, p->incoming[later]};
-    p->incoming[later] = p->wires;
+    p->links[++p->wires] = (sg_link){tick, site, later, dest, p->incoming[later], p->outgoing[tick]};
+    p->incoming[later] = p->outgoing[tick] = p->wires;
     return SG_OK;
 }
 

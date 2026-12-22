@@ -12,7 +12,8 @@ enum { SG_BANK = 92, SG_READER = 68, SG_VOTER = 276, SG_FINAL = 288,
  * two banks are each followed by eight 13-tick votes. */
 static const unsigned sg_begin[] = {0, 136, 376, 616};
 
-typedef struct { uint16_t tick, src, later, dest, next; } sg_link;
+/* next: the following link into the same tick; after: out of the same tick. */
+typedef struct { uint16_t tick, src, later, dest, next, after; } sg_link;
 typedef struct { uint16_t offset, width, height; } sg_rect;
 struct sg_program {
     unsigned ticks, sites, wires, grids;
@@ -20,7 +21,7 @@ struct sg_program {
     uint16_t neighbor[SG_SITES][2]; /* north, east; SG_SITES absorbs a pulse */
     sg_plane east, north[4], ports, records;
     sg_plane drive[SG_TICKS], claimed[SG_TICKS], hold[SG_TICKS];
-    uint16_t incoming[SG_TICKS];
+    uint16_t incoming[SG_TICKS], outgoing[SG_TICKS];
     sg_link links[SG_WIRES + 1]; /* one-based lists */
 };
 

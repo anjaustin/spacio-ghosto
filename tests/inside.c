@@ -284,7 +284,7 @@ static unsigned recount(void) {
         p->wires = (unsigned)(next64() % SG_WIRES);
         for (unsigned k = 1; k <= p->wires; ++k) {
             unsigned tick = (unsigned)(next64() % ticks), src = (unsigned)(next64() % SG_SITES);
-            p->links[k] = (sg_link){(uint16_t)tick, (uint16_t)src, (uint16_t)(tick+1), 0, 0};
+            p->links[k] = (sg_link){(uint16_t)tick, (uint16_t)src, (uint16_t)(tick+1), 0, 0, 0};
             want.fired += has(&trace[tick].active, src);
         }
         for (unsigned i = 0; i < SG_SITES; ++i) want.footprint += has(&touched, i);

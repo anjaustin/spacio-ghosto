@@ -70,6 +70,12 @@ When a session resumes, the compiler omits completed ticks. A saved positive rai
 
 An explicitly requested backend never silently falls back. A missing OpenCL driver or unattached AIE transport gives an error.
 
+### Many runs at once
+
+`sg_execute_lanes` runs up to 128 independent runs of one program in a single pass. Each run has its own starting switches and may receive its own extra pulses. Each ends with the error code that `sg_execute` gives the same run: an invalid start, an occupied injection, a protected visit or an undrained circuit. A call returns the verdicts, the final switches and the pulses at chosen sites and ticks. It returns no trace and no counters, and it does not add to a history log.
+
+On NEON [the kernel](src/lanes.c) holds one 128-bit vector per site, one bit per run. A vectorized bit-matrix transpose turns the starting planes into that form and the final switches back. Each tick visits only the sites where some run has a pulse, and delivers only the links whose source fired in some run. The scalar backend calls `sg_execute` once per run on a copy of the program and serves as the independent path: [the test](tests/lanes.c) compares both against one run at a time. OpenCL and the AIE routes report `SG_UNAVAILABLE`. One run alone is faster through `sg_execute`. [Measurements and rejected variants](journal/native_lanes.md).
+
 ### Reading the installed field
 
 The full reader uses two 11-tick probes per byte: the requested pins and their complement. Launching twice restores each working switch. Its first north departure is the sampled eligibility signal. Each 2 × 2 parent merges eligible children by OR. The two root taps encode `2 × exists_one + exists_zero`: `0` reject, `1` no, `2` yes, `3` defer. Only the installed working switches cross into query scratch space.

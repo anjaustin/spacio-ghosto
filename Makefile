@@ -5,7 +5,7 @@ CFLAGS ?= -O3
 # measured 2% faster.
 FLAGS = -std=c11 -Wall -Wextra -Werror -fvisibility=hidden -Iinclude -Isrc $(CPPFLAGS) $(CFLAGS)
 LIBS = -ldl $(LDLIBS)
-MODULES = program cpu compiler reader session storage sha256 history opencl aie learning devonn system
+MODULES = program cpu lanes compiler reader session storage sha256 history opencl aie learning devonn system
 OBJECTS = $(addprefix $(BUILD)/,$(addsuffix .o,$(MODULES)))
 LIB = $(BUILD)/libsg.a
 PARTS = $(BUILD)/parts.a
@@ -118,13 +118,14 @@ header-check: $(LIB)
 	$(BUILD)/header
 
 test: $(SG) exports imports $(BUILD)/api $(BUILD)/system $(BUILD)/test $(BUILD)/refuse $(BUILD)/fail \
-      $(BUILD)/inside $(BUILD)/history $(BUILD)/crash $(BUILD)/cli
+      $(BUILD)/inside $(BUILD)/lanes $(BUILD)/history $(BUILD)/crash $(BUILD)/cli
 	$(BUILD)/api
 	$(BUILD)/system
 	$(BUILD)/test $(SG)
 	$(BUILD)/refuse
 	$(BUILD)/fail $(BUILD)/test
 	$(BUILD)/inside
+	$(BUILD)/lanes
 	$(BUILD)/history $(SG)
 	$(BUILD)/crash
 	$(BUILD)/cli $(SG)
