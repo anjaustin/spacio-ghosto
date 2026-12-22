@@ -1,0 +1,13 @@
+{
+  "ticks": 12, "max_pulses": 7, "layouts": 14,
+  "set_single_address_0_by_pulses": [0, 0, 0, 0, 0, 0, 0],
+  "set_single_address_1_by_pulses": [0, 0, 0, 0, 0, 0, 0],
+  "set_layouts_with_both_single": 0, "set_keyed": 0, "set_layouts_with_keyed": 0,
+  "toggle_single_address_0_by_pulses": [0, 0, 0, 0, 0, 0, 0],
+  "toggle_single_address_1_by_pulses": [0, 0, 0, 0, 0, 0, 0],
+  "toggle_layouts_with_both_single": 0, "toggle_keyed": 0, "toggle_layouts_with_keyed": 0,
+  "control_identity_by_pulses": [0, 0, 0, 0, 0, 4792728, 1266736],
+  "control_gate_frame_found_in_layouts": 14,
+  "control_toggle_from_state_0_by_pulses": [0, 242, 0, 840, 0, 1626540, 1897152],
+  "done": 1
+}

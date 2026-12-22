@@ -1,0 +1,8 @@
+{
+  "layout": [240, 3, 1], "max_routed_pulses": 3,
+  "control_i": {"drains": [49140, 581193, 5417488], "own_contract": [0, 0, 0], "first_frame_drains": [34, 607, 6330], "first_frame_own_contract": [0, 0, 0]},
+  "route_i": {"lesson_frames": 2114, "failing_alone": 0, "frames_with_a_route": 0, "by_routed_pulses": [0, 0, 0]},
+  "control_ii": {"drains": [32319, 395384, 3716234], "own_contract": [0, 0, 0], "first_frame_drains": [36, 618, 6901], "first_frame_own_contract": [0, 0, 0]},
+  "route_ii": {"lesson_frames": 1400, "failing_alone": 0, "frames_with_a_route": 0, "by_routed_pulses": [0, 0, 0]},
+  "composite_found": false
+}

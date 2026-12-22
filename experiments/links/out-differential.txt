@@ -1,0 +1,1 @@
+20000 random frames with 0 to 3 links, 9633 valid in learn.simulate; reference simulator agrees on 20000; with exactly one link, 5502 frames, the fast search's path agrees on 5502

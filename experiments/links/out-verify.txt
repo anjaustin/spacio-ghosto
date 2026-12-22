@@ -1,0 +1,7 @@
+dispatch-set0      layout (240, 3, 0): 6 pulses, 1 link(s), all four stored states match
+dispatch-set1      layout (240, 3, 1): 6 pulses, 1 link(s), all four stored states match
+dispatch-clear0    layout (240, 3, 0): 6 pulses, 1 link(s), all four stored states match
+dispatch-set1      layout (240, 3, 1): 6 pulses, 1 link(s), all four stored states match
+dispatch-clear0    layout (240, 3, 1): 6 pulses, 1 link(s), all four stored states match
+gate read in layout (240, 3, 1): match for both keys and all four stored states
+memory written to build/links/memory.txt

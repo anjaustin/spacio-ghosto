@@ -1,0 +1,6 @@
+{
+  "ticks": 12, "max_pulses": 6,
+  "read_address_0_by_pulses": [0, 0, 0, 0, 0, 4631840], "read_address_0_layouts": 14, "read_address_0_fewest_pulses": 6,
+  "read_address_1_by_pulses": [0, 0, 0, 0, 0, 3968952], "read_address_1_layouts": 14, "read_address_1_fewest_pulses": 6,
+  "done": 1
+}

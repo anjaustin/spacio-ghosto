@@ -1,0 +1,8 @@
+{
+  "layouts": 14, "keyed_frames_tested": 131518800,
+  "set_keyed_by_fixed_pulses": [0, 0, 0, 0], "set_layouts_with_keyed": 0,
+  "set_single_address_by_pulses": [0, 0, 0, 0],
+  "toggle_keyed_by_fixed_pulses": [0, 0, 0, 0], "toggle_layouts_with_keyed": 0,
+  "toggle_single_address_by_pulses": [0, 0, 0, 0],
+  "solutions_file": "solutions.txt"
+}

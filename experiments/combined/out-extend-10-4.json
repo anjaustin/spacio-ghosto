@@ -1,0 +1,10 @@
+{
+  "ticks": 10, "max_pulses": 4, "layouts": 14,
+  "set_single_address_0_by_pulses": [0, 0, 0, 0],
+  "set_single_address_1_by_pulses": [0, 0, 0, 0],
+  "set_layouts_with_both_single": 0, "set_keyed": 0, "set_layouts_with_keyed": 0,
+  "toggle_single_address_0_by_pulses": [0, 0, 0, 0],
+  "toggle_single_address_1_by_pulses": [0, 0, 0, 0],
+  "toggle_layouts_with_both_single": 0, "toggle_keyed": 0, "toggle_layouts_with_keyed": 0,
+  "done": 1
+}

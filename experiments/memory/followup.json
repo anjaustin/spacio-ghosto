@@ -1,0 +1,21 @@
+{
+  "contributions_from_logs": 7635, "hold": 6099, "classes": 45,
+  "classes_among_hold_plus_one": 38,
+  "distinct_knowledge": 200, "most_contributions_on_one": 2296,
+  "answers_insert_seconds": 0.005,
+  "knowledge_insert_seconds": 0.008,
+  "miss_25": {"rounds": 2, "status": 0, "identical_keys": 4, "wrong_in_top5": 1},
+  "miss_95": {"rounds": 2, "status": 0, "identical_keys": 3, "wrong_in_top5": 2},
+  "miss_207": {"rounds": 2, "status": 0, "identical_keys": 3, "wrong_in_top5": 2},
+  "miss_248": {"rounds": 2, "status": 0, "identical_keys": 4, "wrong_in_top5": 1},
+  "miss_271": {"rounds": 2, "status": 0, "identical_keys": 3, "wrong_in_top5": 2},
+  "miss_313": {"rounds": 2, "status": 0, "identical_keys": 4, "wrong_in_top5": 1},
+  "miss_345": {"rounds": 2, "status": 0, "identical_keys": 4, "wrong_in_top5": 1},
+  "miss_361": {"rounds": 2, "status": 0, "identical_keys": 3, "wrong_in_top5": 2},
+  "miss_408": {"rounds": 2, "status": 0, "identical_keys": 4, "wrong_in_top5": 1},
+  "miss_409": {"rounds": 2, "status": 0, "identical_keys": 4, "wrong_in_top5": 1},
+  "hold_queries": 369, "hold_queries_top1_is_contribution_0": 369,
+  "answers_exact_hit1": 279, "answers_exact_same_in_top5": 1275, "predicted_by_lowest_ids_hit1": 279, "predicted_by_lowest_ids_same5": 1275,
+  "knowledge_exact_wrong_slots": 14,
+  "once_exact_hit1": 512, "once_graph_hit1": 512, "once_exact_same_in_top5": 846, "once_graph_same_in_top5": 897
+}

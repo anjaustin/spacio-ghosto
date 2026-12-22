@@ -1,0 +1,20 @@
+[
+  {"backend": "scalar", "device": "scalar", "opened": true, "every_frame_every_state": "16/16",
+   "ops": 100000, "queries": 50041, "lessons": 49959, "lessons_already_recorded": 49959,
+   "mismatches": 0, "errors": 0, "links_fired": 0, "visits": 1750004, "ticks": 1200000,
+   "episodes": {"ops": 100000, "queries": 50107, "lessons": 49893, "lessons_already_recorded": 35346,
+     "mismatches": 0, "errors": 0, "links_fired_new_lessons": 14547, "links_fired_repeats": 0,
+     "visits": 1764755, "ticks": 1200000}},
+  {"backend": "neon", "device": "neon", "opened": true, "every_frame_every_state": "16/16",
+   "ops": 100000, "queries": 50041, "lessons": 49959, "lessons_already_recorded": 49959,
+   "mismatches": 0, "errors": 0, "links_fired": 0, "visits": 1750004, "ticks": 1200000,
+   "episodes": {"ops": 100000, "queries": 50107, "lessons": 49893, "lessons_already_recorded": 35346,
+     "mismatches": 0, "errors": 0, "links_fired_new_lessons": 14547, "links_fired_repeats": 0,
+     "visits": 1764755, "ticks": 1200000}},
+  {"backend": "opencl", "device": "Apple M4", "opened": true, "every_frame_every_state": "16/16",
+   "ops": 10000, "queries": 5018, "lessons": 4982, "lessons_already_recorded": 4982,
+   "mismatches": 0, "errors": 0, "links_fired": 0, "visits": 175130, "ticks": 120000,
+   "episodes": {"ops": 10000, "queries": 4981, "lessons": 5019, "lessons_already_recorded": 3568,
+     "mismatches": 0, "errors": 0, "links_fired_new_lessons": 1451, "links_fired_repeats": 0,
+     "visits": 176551, "ticks": 120000}}
+]

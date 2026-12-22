@@ -1,0 +1,1 @@
+route (ii), offset 3, 15 ticks, 4 routing links, 2 lesson links, inverter with 3 links: 64/64 cases end in the contract's state; yes signal right in 64/64, no signal right in 64/64

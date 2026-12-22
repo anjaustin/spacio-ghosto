@@ -1,0 +1,8 @@
+{
+  "layout": [240, 3, 1], "router_max_other_pulses": 0, "inverter": true,
+  "control": {"gate_frame_restoring": false, "gate_yes_at_6_8": false, "gate_has_no_rail": false, "frames_with_yes_only": 0, "frames_with_no_only": 0},
+  "router_frames_restoring": 0, "router_frames_with_both_rails_by_pulses": [0],
+  "memory_pairs_valid": 1124590, "memory_pairs_by_routing_links": {"4 routed, 2 lesson links": 15058, "6 routed, 2 lesson links": 77595, "8 routed, 2 lesson links": 198272, "10 routed, 2 lesson links": 363169, "12 routed, 2 lesson links": 470496},
+  "chosen": {"route": "ii", "routing_links": 4, "lesson_links": 2, "offset": 3, "ticks": 15, "router_other_pulses": 5, "router_frames_with_these_rail_ticks": 1},
+  "composite_found": true
+}

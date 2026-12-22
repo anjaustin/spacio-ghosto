@@ -1,0 +1,22 @@
+{
+  "l1_learners": 4096, "l1_hold": 4096,
+  "l1_reports": {"0x00": 2048, "0x01": 256, "0x02": 256, "0x04": 256, "0x08": 256, "0x10": 256, "0x20": 256, "0x40": 256, "0x80": 256},
+  "l3_learners": 1536, "l3_ready_with_true_pin": 1536, "l3_by_entries": [0, 1069, 467],
+  "contributions": 7635, "append_seconds": 115.0,
+  "logs": 5632, "entries": 7635, "verified_neon": 5632, "verified_scalar": 5632,
+  "ticks_rebuilt": 1249879, "bytes_rebuilt": 179982576, "log_bytes": 1038360, "witness_bytes": 1351680, "verify_seconds": 2.7,
+  "distinct_round_sequences": 5124, "distinct_heads": 5124, "equal_heads_with_unequal_rounds": 0,
+  "signature_seconds": 134.7, "observes": 31272960, "us_per_observe": 32.48, "refusals": {"session sealed": 6291456},
+  "l1_classes": 9, "classes": 45,
+  "answers_fingerprints": 9, "answers_groups_mixing_classes": 1, "answers_contributions_in_mixed_groups": 6099,
+  "knowledge_fingerprints": 200, "knowledge_groups_mixing_classes": 0, "knowledge_contributions_in_mixed_groups": 0,
+  "answers_insert_seconds": 0.007,
+  "knowledge_insert_seconds": 0.011,
+  "queries": 512, "queries_without_stored_class": 0, "queries_with_class": 512, "queries_with_class_of_5": 512,
+  "answers_fingerprint_class_share": 0.3959,
+  "answers_exact_hit1": 279, "answers_exact_same_in_top5": 1275,
+  "answers_graph_hit1": 136, "answers_graph_same_in_top5": 329,
+  "knowledge_exact_hit1": 512, "knowledge_exact_same_in_top5": 2546,
+  "knowledge_graph_hit1": 188, "knowledge_graph_same_in_top5": 940,
+  "seconds": 283.3
+}
