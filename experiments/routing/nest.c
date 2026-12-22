@@ -13,7 +13,9 @@
  *       index, whether any split leaves both bits a part with a harmless
  *       set, whether it has a solution, and the solution's pulses and count
  *   NEST_LESSON_BOUND=B nest SCALE K   lesson complements of up to B pulses (at most 7)
- *   NEST_NO_LINKS=1 nest SCALE K       the lesson search with no lesson links in the cell */
+ *   NEST_NO_LINKS=1 nest SCALE K       the lesson search with no lesson links in the cell
+ *
+ * K = 1 is a control added in the red-team pass: one bit is the search of scale.c. */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -104,6 +106,13 @@ static void search(answer *a) {
             for (unsigned i = 0; i < cur->nz; i++, d /= K) xr[d % K] |= 1u << i;
             unsigned all = (1u << cur->nz) - 1;
             unsigned long long here = 0;
+            if (K == 1) {
+                /* One bit: X_0 is all of Z, and Y_0 alone must be harmless. The search of scale.c. */
+                const list *l = &L[0][total];
+                if (l->n && !a->found) a->found = 1, a->total = total, a->split = sp, a->x[0] = zset(all), a->y[0] = l->y[0];
+                a->at_total += l->n, a->splits_with += l->n > 0;
+                continue;
+            }
             for (unsigned s0 = 0; s0 <= cur->bound && s0 <= total; s0++)
                 for (unsigned s1 = 0; s1 <= cur->bound && s0 + s1 <= total; s1++) {
                     unsigned s2 = total - s0 - s1;
@@ -247,7 +256,7 @@ static void run_kind(const char *name, kind *kd, answer *a) {
 }
 
 int main(int argc, char **argv) {
-    if ((argc != 3 && argc != 5 && argc != 8) || (K = (unsigned)atoi(argv[2])) < 2 || K > 3) { fprintf(stderr, "usage: nest SCALE K [CLEAR0 SET1]\n"); return 2; }
+    if ((argc != 3 && argc != 5 && argc != 8) || (K = (unsigned)atoi(argv[2])) < 1 || K > 3) { fprintf(stderr, "usage: nest SCALE K [CLEAR0 SET1]\n"); return 2; }
     FILE *f = fopen(argv[1], "r");
     if (!f) { perror(argv[1]); return 2; }
     pulses gate, shared, k0, k1, skip;

@@ -124,6 +124,20 @@ To see whether the lesson links are what blocks it, the same search for the pair
 
 After the search had gone through the 200 pairs, the program file it wrote carried the last pair's K0, K1 and links, though no lesson was found. The query lines were right and the checks read only those. The search now writes lesson lines only when it has a lesson; the JSON and the query program are unchanged, and the checks were rerun on the corrected file with the same results.
 
+### Red-team checks, added after the commit
+
+* **A positive control: the same search at one address bit.** With one bit, the split is trivial and the search is the one of [scaling](scaling.md). It reproduces that note: the pair of scaling has 925 lesson complements, the fewest with 4 pulses and the first equal to the one scaling chose; queries have 7,094 at 5 pulses; and going through all pairs, the first with a complement is the 67th. So the lists, the pair order and the scan do find solutions where they exist. New from this control: 1,232 of the 15,058 pairs have a one-bit complement. [Output](../experiments/routing/out-nest-1.json) · [pairs](../experiments/routing/out-nest-1-pairs.json)
+* **An independent recount** in Python, with a simulator that moves one pulse at a time and its own reading of the conditions, gives the same numbers for everything it covers. [Script](../experiments/routing/nest_recount.py) · [output](../experiments/routing/out-nest-recount.txt)
+  * every list of harmless sets for the lesson pair (925, 166, 142, 25 and no others) and for the gate (all 20 parts that have any);
+  * the two-bit query: 5 complement pulses, 318 solutions at that total, in 8 splits;
+  * no two-bit or three-bit lesson and no three-bit query;
+  * 15,058 pairs with 4 routing links, counted from the solution lists;
+  * for 20 pairs drawn by a fixed generator: none has a split that leaves both bits a part with a harmless set, and 3 have a one-bit complement, each matching the search's line for that pair.
+* **The simulator** in `nest.c` is the text of the one in `scale.c`, compared mechanically.
+* **Planted faults in the search,** each compared with the two-bit output: a check of one word only, no probe check, any drained end state accepted, three starting states instead of four, the two-mismatch cell not checked, the lesson links ignored, and a split that gives a pulse to both bits each change the output: 7 caught. One does not: letting the two complements share a slot changes nothing here, because no such pair is harmless at the smallest total. The recount enforces that condition on its own and agrees.
+* **Planted faults in the query program,** each run in `learn.simulate` and in `libsg` on NEON: a pulse dropped from Y₀, X₁ and Y₁ swapped, a pulse of X₀ moved by a tick, and Y₁ emptied. All four are reported by both, with the same counts.
+* **Not rechecked independently:** the lists of the other 15,038 pairs, the search with complements of up to 6 pulses, and the search without lesson links.
+
 ### What this means
 
 * **Reading nests one level, writing does not nest at all.** A query selects one of four cells by two bits with no host decision: 48 links, 2,048 of 2,048 cases. A lesson cannot, for any of the 15,058 lesson pairs, in this design.
@@ -147,6 +161,9 @@ for b in scalar neon opencl; do ./nest_run nest-2.txt $b; done
 for i in 0 1 2 3 4 5 6 7 8 9; do ./nest ../../experiments/routing/out-scale.txt 2 ../routing/solutions-clear0.txt ../routing/solutions-set1.txt all $i 10 > all-$i.txt & done; wait
 NEST_LESSON_BOUND=6 ./nest ../../experiments/routing/out-scale.txt 2 > bound6.json
 NEST_NO_LINKS=1 ./nest ../../experiments/routing/out-scale.txt 2 > nolinks.json
+./nest ../../experiments/routing/out-scale.txt 1 > one.json
+for i in 0 1 2 3 4 5 6 7 8 9; do ./nest ../../experiments/routing/out-scale.txt 1 ../routing/solutions-clear0.txt ../routing/solutions-set1.txt all $i 10 > one-$i.txt & done; wait
+python3 -B -S ../../experiments/routing/nest_recount.py ../../experiments/routing/out-scale.txt ../routing/solutions-clear0.txt ../routing/solutions-set1.txt    # about 7 minutes on 10 cores
 ```
 
 The searches exit with status 1 when a lesson or a query is missing, as here.
