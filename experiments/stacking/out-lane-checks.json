@@ -1,0 +1,14 @@
+{
+  "entrance_without_the_return_condition": [
+    {"lane_rows": 1, "lane_returns_by_pulses": [8, 0, 0, 0, 0, 0, 0], "delivers_input0_by_pulses": [0, 0, 0, 0, 0, 0, 0], "delivers_input1_by_pulses": [0, 0, 0, 5, 5, 0, 0]},
+    {"lane_rows": 2, "lane_returns_by_pulses": [64, 0, 0, 0, 0, 0, 0], "delivers_input0_by_pulses": [0, 0, 70, 490, 2674, 7749, 15449], "delivers_input1_by_pulses": [0, 0, 43, 358, 2466, 3930, 2470]}
+  ],
+  "flush_line_entries_that_vary": [
+    {"tick": 5, "site": 2, "cases": "1010 1111"},
+    {"tick": 6, "site": 1, "cases": "0000 1100"},
+    {"tick": 7, "site": 1, "cases": "1100 0000"},
+    {"tick": 7, "site": 2, "cases": "0101 0000"},
+    {"tick": 10, "site": 1, "cases": "0011 0011"}
+  ],
+  "answers": "0101 0011"
+}

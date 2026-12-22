@@ -1,0 +1,46 @@
+{
+  "drain": [
+    {"lane_rows": 0, "max_auxiliary": 4,
+     "query0_by_pulses": [0, 0, 0, 1252, 0],
+     "query1_by_pulses": [0, 0, 0, 1578, 0],
+     "lesson0_by_pulses": [0, 0, 0, 1570, 0],
+     "lesson1_by_pulses": [0, 0, 0, 0, 0],
+     "all_four_by_pulses": [0, 0, 0, 0, 0],
+     "passes_with_nothing_entering_cell1_by_pulses": [0, 0, 0, 0, 0],
+     "all_four_with_nothing_entering_by_pulses": [0, 0, 0, 0, 0]},
+    {"lane_rows": 1, "max_auxiliary": 4,
+     "query0_by_pulses": [0, 0, 0, 0, 167275],
+     "query1_by_pulses": [0, 0, 0, 0, 190128],
+     "lesson0_by_pulses": [0, 0, 0, 0, 168496],
+     "lesson1_by_pulses": [0, 0, 0, 0, 23233],
+     "all_four_by_pulses": [0, 0, 0, 0, 8600],
+     "passes_with_nothing_entering_cell1_by_pulses": [0, 0, 0, 0, 0],
+     "all_four_with_nothing_entering_by_pulses": [0, 0, 0, 0, 0]},
+    {"lane_rows": 2, "max_auxiliary": 3,
+     "query0_by_pulses": [0, 0, 0, 0],
+     "query1_by_pulses": [0, 0, 0, 0],
+     "lesson0_by_pulses": [0, 0, 0, 0],
+     "lesson1_by_pulses": [0, 0, 0, 0],
+     "all_four_by_pulses": [0, 0, 0, 0],
+     "passes_with_nothing_entering_cell1_by_pulses": [0, 0, 0, 0],
+     "all_four_with_nothing_entering_by_pulses": [0, 0, 0, 0]}
+  ],
+  "entrance": [
+    {"lane_rows": 1,
+     "input0_by_pulses": [0, 0, 0, 0, 0, 0, 0],
+     "input1_by_pulses": [0, 0, 0, 0, 0, 0, 0],
+     "keyed_pairs": 0},
+    {"lane_rows": 2,
+     "input0_by_pulses": [0, 0, 0, 0, 0, 0, 0],
+     "input1_by_pulses": [0, 0, 0, 0, 0, 0, 0],
+     "keyed_pairs": 0}
+  ],
+  "signal": [
+    {"lane_rows": 0, "signals": [],
+     "settings_with_yes": 0, "settings_with_no": 0, "with_yes_and_lane_returns": 0, "with_no_and_lane_returns": 0},
+    {"lane_rows": 1, "signals": [],
+     "settings_with_yes": 0, "settings_with_no": 0, "with_yes_and_lane_returns": 0, "with_no_and_lane_returns": 0},
+    {"lane_rows": 2, "signals": [],
+     "settings_with_yes": 0, "settings_with_no": 0, "with_yes_and_lane_returns": 0, "with_no_and_lane_returns": 0}
+  ]
+}
