@@ -1,0 +1,40 @@
+machine 1x1 wires 2 tame 0 tame-one-to-one-at-every-port 0 tame-ports 0 not-one-to-one 0 states-at-tame-ports 0 recurrent 0 cycles 0 not-a-power-of-two 0 order-cases 0 state-differs 0 exits-differ 0 lengthsmachine 1x2 wires 12 tame 5 tame-one-to-one-at-every-port 2 tame-ports 10 not-one-to-one 6 states-at-tame-ports 40 recurrent 28 cycles 15 not-a-power-of-two 0 order-cases 20 state-differs 0 exits-differ 0 lengths 1 2 4example 1x3 source 2 destination 0 delay 1 port 0 cycle 6
+example 1x3 source 2 destination 0 delay 1 port 1 cycle 3
+example 1x3 source 2 destination 0 delay 1 port 1 cycle 3
+machine 1x3 wires 36 tame 21 tame-one-to-one-at-every-port 9 tame-ports 63 not-one-to-one 32 states-at-tame-ports 504 recurrent 400 cycles 139 not-a-power-of-two 20 order-cases 504 state-differs 0 exits-differ 0 lengths 1 2 3 4 6 8example 1x4 source 2 destination 0 delay 1 port 0 cycle 12
+example 1x4 source 2 destination 0 delay 1 port 1 cycle 6
+example 1x4 source 2 destination 0 delay 1 port 1 cycle 6
+machine 1x4 wires 80 tame 54 tame-one-to-one-at-every-port 24 tame-ports 216 not-one-to-one 100 states-at-tame-ports 3456 recurrent 2916 cycles 750 not-a-power-of-two 125 order-cases 5184 state-differs 0 exits-differ 0 lengths 1 2 3 4 6 7 8 12 14 16example 1x5 source 2 destination 0 delay 1 port 0 cycle 24
+example 1x5 source 2 destination 0 delay 1 port 1 cycle 12
+example 1x5 source 2 destination 0 delay 1 port 1 cycle 12
+machine 1x5 wires 150 tame 110 tame-one-to-one-at-every-port 50 tame-ports 550 not-one-to-one 240 states-at-tame-ports 17600 recurrent 15404 cycles 3110 not-a-power-of-two 480 order-cases 35200 state-differs 0 exits-differ 0 lengths 1 2 3 4 6 7 8 12 14 15 16 24 28 30 32example 1x6 source 2 destination 0 delay 1 port 0 cycle 48
+example 1x6 source 2 destination 0 delay 1 port 1 cycle 24
+example 1x6 source 2 destination 0 delay 1 port 1 cycle 24
+machine 1x6 wires 252 tame 195 tame-one-to-one-at-every-port 90 tame-ports 1170 not-one-to-one 490 states-at-tame-ports 74880 recurrent 67152 cycles 11109 not-a-power-of-two 1498 order-cases 187200 state-differs 0 exits-differ 0 lengths 1 2 3 4 6 7 8 12 14 15 16 24 28 30 31 32 48 56 60 62example 1x7 source 2 destination 0 delay 1 port 0 cycle 96
+example 1x7 source 2 destination 0 delay 1 port 1 cycle 48
+example 1x7 source 2 destination 0 delay 1 port 1 cycle 48
+machine 1x7 wires 392 tame 315 tame-one-to-one-at-every-port 147 tame-ports 2205 not-one-to-one 896 states-at-tame-ports 282240 recurrent 257520 cycles 35989 not-a-power-of-two 4120 order-cases 846720 state-differs 0 exits-differ 0 lengths 1 2 3 4 6 7 8 12 14 15 16 24 28 30 31 32 48 56 60 62 63example 1x8 source 2 destination 0 delay 1 port 0 cycle 192
+example 1x8 source 2 destination 0 delay 1 port 1 cycle 96
+example 1x8 source 2 destination 0 delay 1 port 1 cycle 96
+machine 1x8 wires 576 tame 476 tame-one-to-one-at-every-port 224 tame-ports 3808 not-one-to-one 1512 states-at-tame-ports 974848 recurrent 900940 cycles 108960 not-a-power-of-two 10503 order-cases 3411968 state-differs 0 exits-differ 0 lengths 1 2 3 4 6 7 8 12 14 15 16 24 28 30 31 32 48 56 60 62 63example 1x9 source 2 destination 0 delay 1 port 0 cycle 384
+example 1x9 source 2 destination 0 delay 1 port 1 cycle 192
+example 1x9 source 2 destination 0 delay 1 port 1 cycle 192
+machine 1x9 wires 810 tame 684 tame-one-to-one-at-every-port 324 tame-ports 6156 not-one-to-one 2400 states-at-tame-ports 3151872 recurrent 2941732 cycles 313664 not-a-power-of-two 25380 order-cases 12607488 state-differs 0 exits-differ 0 lengths 1 2 3 4 6 7 8 12 14 15 16 24 28 30 31 32 48 56 60 62 63machine 2x1 wires 12 tame 5 tame-one-to-one-at-every-port 2 tame-ports 10 not-one-to-one 6 states-at-tame-ports 40 recurrent 28 cycles 15 not-a-power-of-two 0 order-cases 20 state-differs 0 exits-differ 0 lengths 1 2 4machine 2x2 wires 48 tame 34 tame-one-to-one-at-every-port 14 tame-ports 102 not-one-to-one 52 states-at-tame-ports 1632 recurrent 1216 cycles 376 not-a-power-of-two 0 order-cases 1632 state-differs 0 exits-differ 0 lengths 2 4 8example 2x3 source 4 destination 0 delay 1 port 0 cycle 12
+example 2x3 source 4 destination 0 delay 1 port 0 cycle 12
+example 2x3 source 4 destination 0 delay 1 port 0 cycle 12
+machine 2x3 wires 120 tame 95 tame-one-to-one-at-every-port 40 tame-ports 380 not-one-to-one 175 states-at-tame-ports 24320 recurrent 19440 cycles 3290 not-a-power-of-two 250 order-cases 36480 state-differs 0 exits-differ 0 lengths 2 4 5 6 8 10 12 16 20 24 32example 2x4 source 4 destination 0 delay 1 port 0 cycle 12
+example 2x4 source 4 destination 0 delay 1 port 0 cycle 12
+example 2x4 source 4 destination 0 delay 1 port 0 cycle 12
+machine 2x4 wires 240 tame 200 tame-one-to-one-at-every-port 86 tame-ports 1000 not-one-to-one 432 states-at-tame-ports 256000 recurrent 213760 cycles 26836 not-a-power-of-two 1956 order-cases 512000 state-differs 0 exits-differ 0 lengths 2 4 5 6 8 10 12 14 16 20 24 28 32 40 48 56example 3x1 source 2 destination 0 delay 1 port 0 cycle 6
+example 3x1 source 2 destination 0 delay 1 port 1 cycle 3
+example 3x1 source 2 destination 0 delay 1 port 1 cycle 3
+machine 3x1 wires 36 tame 21 tame-one-to-one-at-every-port 9 tame-ports 63 not-one-to-one 32 states-at-tame-ports 504 recurrent 400 cycles 139 not-a-power-of-two 20 order-cases 504 state-differs 0 exits-differ 0 lengths 1 2 3 4 6 8example 3x2 source 2 destination 0 delay 1 port 0 cycle 12
+example 3x2 source 2 destination 0 delay 1 port 0 cycle 12
+example 3x2 source 2 destination 0 delay 1 port 0 cycle 12
+machine 3x2 wires 120 tame 95 tame-one-to-one-at-every-port 40 tame-ports 380 not-one-to-one 175 states-at-tame-ports 24320 recurrent 19440 cycles 3290 not-a-power-of-two 250 order-cases 36480 state-differs 0 exits-differ 0 lengths 2 4 5 6 8 10 12 16 20 24 32example 3x3 source 2 destination 0 delay 1 port 0 cycle 12
+example 3x3 source 2 destination 0 delay 1 port 0 cycle 12
+example 3x3 source 2 destination 0 delay 1 port 0 cycle 12
+machine 3x3 wires 270 tame 232 tame-one-to-one-at-every-port 100 tame-ports 1160 not-one-to-one 492 states-at-tame-ports 593920 recurrent 495232 cycles 47456 not-a-power-of-two 4704 order-cases 1187840 state-differs 0 exits-differ 0 lengths 4 6 8 10 12 16 20 24 32 40 48example 6x1 source 2 destination 0 delay 1 port 0 cycle 48
+example 6x1 source 2 destination 0 delay 1 port 1 cycle 24
+example 6x1 source 2 destination 0 delay 1 port 1 cycle 24
+machine 6x1 wires 252 tame 195 tame-one-to-one-at-every-port 90 tame-ports 1170 not-one-to-one 490 states-at-tame-ports 74880 recurrent 67152 cycles 11109 not-a-power-of-two 1498 order-cases 187200 state-differs 0 exits-differ 0 lengths 1 2 3 4 6 7 8 12 14 15 16 24 28 30 31 32 48 56 60 62

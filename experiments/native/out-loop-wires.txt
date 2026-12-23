@@ -1,0 +1,30 @@
+wire 1x2 source 0 destination 1 delay 2 ports-not-one-to-one 0 of 2
+wire 1x2 source 0 destination 1 delay 3 ports-not-one-to-one 0 of 2
+wire 1x2 source 1 destination 0 delay 1 ports-not-one-to-one 2 of 2
+wire 1x2 source 1 destination 0 delay 2 ports-not-one-to-one 2 of 2
+wire 1x2 source 1 destination 0 delay 3 ports-not-one-to-one 2 of 2
+machine 1x2 wires 12 tame 5 tame-one-to-one-at-every-port 2 tame-ports 10 not-one-to-one 6 states-at-tame-ports 40 recurrent 28 cycles 15 not-a-power-of-two 0 order-cases 20 state-differs 0 exits-differ 0 lengths 1 2 4wire 1x3 source 0 destination 1 delay 2 ports-not-one-to-one 0 of 3
+wire 1x3 source 0 destination 1 delay 3 ports-not-one-to-one 0 of 3
+wire 1x3 source 0 destination 1 delay 4 ports-not-one-to-one 0 of 3
+wire 1x3 source 0 destination 2 delay 1 ports-not-one-to-one 0 of 3
+wire 1x3 source 0 destination 2 delay 3 ports-not-one-to-one 0 of 3
+wire 1x3 source 0 destination 2 delay 4 ports-not-one-to-one 0 of 3
+wire 1x3 source 1 destination 0 delay 1 ports-not-one-to-one 2 of 3
+wire 1x3 source 1 destination 0 delay 2 ports-not-one-to-one 2 of 3
+wire 1x3 source 1 destination 0 delay 3 ports-not-one-to-one 2 of 3
+wire 1x3 source 1 destination 0 delay 4 ports-not-one-to-one 2 of 3
+wire 1x3 source 1 destination 2 delay 2 ports-not-one-to-one 0 of 3
+wire 1x3 source 1 destination 2 delay 3 ports-not-one-to-one 0 of 3
+wire 1x3 source 1 destination 2 delay 4 ports-not-one-to-one 0 of 3
+example 1x3 source 2 destination 0 delay 1 port 0 cycle 6
+example 1x3 source 2 destination 0 delay 1 port 1 cycle 3
+example 1x3 source 2 destination 0 delay 1 port 1 cycle 3
+wire 1x3 source 2 destination 0 delay 1 ports-not-one-to-one 3 of 3
+wire 1x3 source 2 destination 0 delay 2 ports-not-one-to-one 3 of 3
+wire 1x3 source 2 destination 0 delay 3 ports-not-one-to-one 3 of 3
+wire 1x3 source 2 destination 0 delay 4 ports-not-one-to-one 3 of 3
+wire 1x3 source 2 destination 1 delay 1 ports-not-one-to-one 3 of 3
+wire 1x3 source 2 destination 1 delay 2 ports-not-one-to-one 3 of 3
+wire 1x3 source 2 destination 1 delay 3 ports-not-one-to-one 3 of 3
+wire 1x3 source 2 destination 1 delay 4 ports-not-one-to-one 3 of 3
+machine 1x3 wires 36 tame 21 tame-one-to-one-at-every-port 9 tame-ports 63 not-one-to-one 32 states-at-tame-ports 504 recurrent 400 cycles 139 not-a-power-of-two 20 order-cases 504 state-differs 0 exits-differ 0 lengths 1 2 3 4 6 8

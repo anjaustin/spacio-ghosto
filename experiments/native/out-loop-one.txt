@@ -1,0 +1,35 @@
+one 1x1 cases 4 rest 0 forever 4 refused 0 arrive-together 0 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 0
+periods 1x1 2:2 4:2 longer 0
+delay 1x1 groups 2 with-two-or-more-clean 2 disagree 0one 1x2 cases 96 rest 64 forever 30 refused 2 arrive-together 0 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 8
+periods 1x2 2:6 4:10 6:6 8:4 12:4 longer 0
+delay 1x2 groups 32 with-two-or-more-clean 32 disagree 0one 1x3 cases 864 rest 716 forever 136 refused 12 arrive-together 0 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 11
+periods 1x3 2:14 4:26 6:14 8:34 12:12 16:20 24:8 32:8 longer 0
+delay 1x3 groups 216 with-two-or-more-clean 216 disagree 0one 1x4 cases 5120 rest 4584 forever 490 refused 46 arrive-together 0 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 14
+periods 1x4 2:30 4:58 6:30 8:82 10:30 12:28 16:68 20:28 24:24 32:40 40:24 48:16 64:16 longer 16
+delay 1x4 groups 1024 with-two-or-more-clean 1024 disagree 0one 1x5 cases 24000 rest 22308 forever 1548 refused 144 arrive-together 0 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 17
+periods 1x5 2:62 4:122 6:62 8:178 10:62 12:122 16:164 20:60 24:116 32:136 40:56 48:104 64:80 longer 224
+delay 1x5 groups 4000 with-two-or-more-clean 4000 disagree 0one 1x6 cases 96768 rest 91872 forever 4494 refused 402 arrive-together 0 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 20
+periods 1x6 2:126 4:250 6:126 8:370 10:126 12:250 14:126 16:356 20:124 24:244 28:124 32:328 40:120 48:232 56:120 64:272 longer 1200
+delay 1x6 groups 13824 with-two-or-more-clean 13824 disagree 0one 1x7 cases 351232 rest 337884 forever 12304 refused 1044 arrive-together 0 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 23
+periods 1x7 2:254 4:506 6:254 8:754 10:254 12:506 14:254 16:994 20:252 24:500 28:252 32:964 40:248 48:488 56:248 64:904 longer 4672
+delay 1x7 groups 43904 with-two-or-more-clean 43904 disagree 0one 1x8 cases 1179648 rest 1144792 forever 32274 refused 2582 arrive-together 0 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 26
+periods 1x8 2:510 4:1018 6:510 8:1522 10:510 12:1018 14:510 16:2018 18:510 20:508 24:1012 28:508 32:1988 36:508 40:504 48:1000 56:504 64:1928 longer 15688
+delay 1x8 groups 131072 with-two-or-more-clean 131072 disagree 0one 1x9 cases 3732480 rest 3644372 forever 81940 refused 6168 arrive-together 0 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 29
+periods 1x9 2:1022 4:2042 6:1022 8:3058 10:1022 12:2042 14:1022 16:4066 18:1022 20:2042 24:2036 28:1020 32:4036 36:1020 40:2036 48:2024 56:1016 64:3976 longer 46416
+delay 1x9 groups 373248 with-two-or-more-clean 373248 disagree 0one 2x1 cases 96 rest 64 forever 30 refused 2 arrive-together 0 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 8
+periods 2x1 2:6 4:10 6:6 8:4 12:4 longer 0
+delay 2x1 groups 32 with-two-or-more-clean 32 disagree 0one 2x2 cases 2304 rest 2032 forever 256 refused 16 arrive-together 4 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 14
+periods 2x2 4:64 8:64 12:64 16:64 longer 0
+delay 2x2 groups 576 with-two-or-more-clean 576 disagree 0one 2x3 cases 30720 rest 28752 forever 1840 refused 128 arrive-together 52 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 19
+periods 2x3 4:208 8:304 12:208 16:368 20:208 24:96 32:160 40:96 48:64 64:64 longer 64
+delay 2x3 groups 6144 with-two-or-more-clean 6144 disagree 0one 2x4 cases 307200 rest 294624 forever 11712 refused 864 arrive-together 444 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 23
+periods 2x4 4:928 8:928 12:928 16:1952 20:928 24:928 32:1024 48:1024 64:1024 longer 2048
+delay 2x4 groups 51200 with-two-or-more-clean 51200 disagree 0one 3x1 cases 864 rest 716 forever 136 refused 12 arrive-together 0 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 11
+periods 3x1 2:14 4:26 6:14 8:34 12:12 16:20 24:8 32:8 longer 0
+delay 3x1 groups 216 with-two-or-more-clean 216 disagree 0one 3x2 cases 30720 rest 28752 forever 1840 refused 128 arrive-together 52 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 19
+periods 3x2 4:208 8:304 12:208 16:368 20:208 24:96 32:160 40:96 48:64 64:64 longer 64
+delay 3x2 groups 6144 with-two-or-more-clean 6144 disagree 0one 3x3 cases 691200 rest 666624 forever 23040 refused 1536 arrive-together 920 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 24
+periods 3x3 8:1792 16:3840 24:1792 32:3840 40:1792 48:3840 64:2048 longer 4096
+delay 3x3 groups 115200 with-two-or-more-clean 115200 disagree 0one 6x1 cases 96768 rest 91872 forever 4494 refused 402 arrive-together 0 forever-source-not-destination 0 rest-though-self-wire-fired 0 longest-rest 20
+periods 6x1 2:126 4:250 6:126 8:370 10:126 12:250 14:126 16:356 20:124 24:244 28:124 32:328 40:120 48:232 56:120 64:272 longer 1200
+delay 6x1 groups 13824 with-two-or-more-clean 13824 disagree 0
