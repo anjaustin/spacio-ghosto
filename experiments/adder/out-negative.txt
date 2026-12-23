@@ -1,0 +1,1 @@
+sound width 4 stride 12 every cases 512 sum 512 files-sum 0 exhaust 0 switches 512 failed 0

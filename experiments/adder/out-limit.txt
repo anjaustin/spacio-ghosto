@@ -1,0 +1,2 @@
+limit stride 12 builds to 21 refused at 22 by sg_grid: circuit capacity exceeded (sites 396 ticks 552 links 783)
+limit stride 4 builds to 21 refused at 22 by sg_grid: circuit capacity exceeded (sites 396 ticks 192 links 783)

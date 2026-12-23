@@ -1,0 +1,10 @@
+recount width 1 stride 12 places 78 cases 8 same 8 right-sum 8 pulses-outside-places 0
+recount width 2 stride 12 places 156 cases 32 same 32 right-sum 32 pulses-outside-places 0
+recount width 21 stride 12 places 1638 cases 8 same 8 right-sum 8 pulses-outside-places 0
+recount width 3 stride 12 places 234 cases 128 same 128 right-sum 128 pulses-outside-places 0
+recount width 8 stride 12 places 624 cases 64 same 64 right-sum 64 pulses-outside-places 0
+recount width 1 stride 4 places 78 cases 8 same 8 right-sum 8 pulses-outside-places 0
+recount width 2 stride 4 places 156 cases 32 same 32 right-sum 32 pulses-outside-places 0
+recount width 21 stride 4 places 1638 cases 8 same 8 right-sum 8 pulses-outside-places 0
+recount width 3 stride 4 places 234 cases 128 same 128 right-sum 128 pulses-outside-places 0
+recount width 8 stride 4 places 624 cases 64 same 64 right-sum 64 pulses-outside-places 0

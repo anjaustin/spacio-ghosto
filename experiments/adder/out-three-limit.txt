@@ -1,0 +1,2 @@
+column-limit builds to 383 refused at 384 by sg_grid: circuit capacity exceeded
+column-limit width 383 sites 384 ticks 386 cases 128 right 128

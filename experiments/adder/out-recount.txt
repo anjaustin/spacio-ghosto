@@ -1,0 +1,10 @@
+recount width 1 stride 12 cases 8 same 8 right-sum 8
+recount width 2 stride 12 cases 32 same 32 right-sum 32
+recount width 3 stride 12 cases 128 same 128 right-sum 128
+recount width 8 stride 12 cases 64 same 64 right-sum 64
+recount width 21 stride 12 cases 8 same 8 right-sum 8
+recount width 1 stride 4 cases 8 same 8 right-sum 8
+recount width 2 stride 4 cases 32 same 32 right-sum 32
+recount width 3 stride 4 cases 128 same 128 right-sum 128
+recount width 8 stride 4 cases 64 same 64 right-sum 64
+recount width 21 stride 4 cases 8 same 8 right-sum 8

@@ -1,0 +1,6 @@
+recount column width 1 cases 8 same 8 right-sum 8
+recount column width 2 cases 32 same 32 right-sum 32
+recount column width 3 cases 128 same 128 right-sum 128
+recount column width 8 cases 64 same 64 right-sum 64
+recount column width 21 cases 8 same 8 right-sum 8
+recount column width 31 cases 8 same 8 right-sum 8

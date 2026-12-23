@@ -1,0 +1,47 @@
+{
+ "unit": "bytes; five runs each of /usr/bin/time -l on the tool checking 1,272 cases at 21 bits, stride 12: [maximum resident set size, peak memory footprint]",
+ "sparse": [
+  [
+   4079616,
+   3555688
+  ],
+  [
+   4079616,
+   3555688
+  ],
+  [
+   4079616,
+   3555688
+  ],
+  [
+   4079616,
+   3555688
+  ],
+  [
+   4079616,
+   3555688
+  ]
+ ],
+ "whole_exhaust": [
+  [
+   21348352,
+   20824424
+  ],
+  [
+   21348352,
+   20824424
+  ],
+  [
+   21348352,
+   20840832
+  ],
+  [
+   21348352,
+   20824424
+  ],
+  [
+   21348352,
+   20824424
+  ]
+ ]
+}
