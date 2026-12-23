@@ -1,0 +1,11 @@
+rule 1x2 tame 5 keep-every-port-one-to-one-in-the-list 2 by-rule-A 2 rule-A-right 5 rule-B-right 5
+rule 1x3 tame 21 keep-every-port-one-to-one-in-the-list 9 by-rule-A 9 rule-A-right 21 rule-B-right 21
+rule 1x4 tame 54 keep-every-port-one-to-one-in-the-list 24 by-rule-A 24 rule-A-right 54 rule-B-right 54
+rule 1x5 tame 110 keep-every-port-one-to-one-in-the-list 50 by-rule-A 50 rule-A-right 110 rule-B-right 110
+rule 1x6 tame 195 keep-every-port-one-to-one-in-the-list 90 by-rule-A 90 rule-A-right 195 rule-B-right 195
+rule 2x1 tame 5 keep-every-port-one-to-one-in-the-list 2 by-rule-A 2 rule-A-right 5 rule-B-right 5
+rule 2x2 tame 34 keep-every-port-one-to-one-in-the-list 14 by-rule-A 14 rule-A-right 34 rule-B-right 34
+rule 2x3 tame 95 keep-every-port-one-to-one-in-the-list 40 by-rule-A 40 rule-A-right 95 rule-B-right 95
+rule 3x1 tame 21 keep-every-port-one-to-one-in-the-list 9 by-rule-A 9 rule-A-right 21 rule-B-right 21
+rule 3x2 tame 95 keep-every-port-one-to-one-in-the-list 40 by-rule-A 40 rule-A-right 95 rule-B-right 95
+rule 6x1 tame 195 keep-every-port-one-to-one-in-the-list 90 by-rule-A 90 rule-A-right 195 rule-B-right 195

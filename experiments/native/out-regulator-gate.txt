@@ -1,0 +1,24 @@
+gate 1x1 idle-programs 0 refused 0 kept-sets 0 not-closed 0 kept-set-not-the-whole-grid 0 intake-runs 0 refused 0 with-a-pulse-outside-the-kept-set 0 with-a-clock-pulse-outside 0 clock-pulses-outside 0
+witness gate programs 0 rest 0 pending 0 refused 0 unbuilt 0 neon-agree 0 scalar-agree 0
+gate 1x2 idle-programs 64 refused 40 kept-sets 24 not-closed 0 kept-set-not-the-whole-grid 16 intake-runs 0 refused 0 with-a-pulse-outside-the-kept-set 0 with-a-clock-pulse-outside 0 clock-pulses-outside 0
+witness gate programs 64 rest 24 pending 0 refused 40 unbuilt 0 neon-agree 64 scalar-agree 64
+gate 1x3 idle-programs 576 refused 288 kept-sets 288 not-closed 0 kept-set-not-the-whole-grid 208 intake-runs 288 refused 268 with-a-pulse-outside-the-kept-set 0 with-a-clock-pulse-outside 0 clock-pulses-outside 0
+witness gate programs 864 rest 308 pending 0 refused 556 unbuilt 0 neon-agree 864 scalar-agree 864
+gate 1x4 idle-programs 3072 refused 1344 kept-sets 1728 not-closed 0 kept-set-not-the-whole-grid 1344 intake-runs 3456 refused 2964 with-a-pulse-outside-the-kept-set 106 with-a-clock-pulse-outside 0 clock-pulses-outside 0
+witness gate programs 6528 rest 2220 pending 0 refused 4308 unbuilt 0 neon-agree 6528 scalar-agree 6528
+gate 1x5 idle-programs 3200 refused 1272 kept-sets 1928 not-closed 0 kept-set-not-the-whole-grid 1568 intake-runs 5784 refused 4484 with-a-pulse-outside-the-kept-set 457 with-a-clock-pulse-outside 0 clock-pulses-outside 0
+witness gate programs 8984 rest 3228 pending 0 refused 5756 unbuilt 0 neon-agree 8984 scalar-agree 8984
+gate 1x6 idle-programs 5760 refused 2120 kept-sets 3640 not-closed 0 kept-set-not-the-whole-grid 3048 intake-runs 14560 refused 9997 with-a-pulse-outside-the-kept-set 1836 with-a-clock-pulse-outside 0 clock-pulses-outside 0
+witness gate programs 20320 rest 8203 pending 0 refused 12117 unbuilt 0 neon-agree 20320 scalar-agree 20320
+gate 2x1 idle-programs 64 refused 40 kept-sets 24 not-closed 0 kept-set-not-the-whole-grid 16 intake-runs 0 refused 0 with-a-pulse-outside-the-kept-set 0 with-a-clock-pulse-outside 0 clock-pulses-outside 0
+witness gate programs 64 rest 24 pending 0 refused 40 unbuilt 0 neon-agree 64 scalar-agree 64
+gate 2x2 idle-programs 1536 refused 576 kept-sets 960 not-closed 0 kept-set-not-the-whole-grid 768 intake-runs 960 refused 800 with-a-pulse-outside-the-kept-set 128 with-a-clock-pulse-outside 0 clock-pulses-outside 0
+witness gate programs 2496 rest 1120 pending 0 refused 1376 unbuilt 0 neon-agree 2496 scalar-agree 2496
+gate 2x3 idle-programs 2304 refused 729 kept-sets 1575 not-closed 0 kept-set-not-the-whole-grid 1296 intake-runs 3150 refused 2329 with-a-pulse-outside-the-kept-set 523 with-a-clock-pulse-outside 0 clock-pulses-outside 0
+witness gate programs 5454 rest 2396 pending 0 refused 3058 unbuilt 0 neon-agree 5454 scalar-agree 5454
+gate 3x1 idle-programs 576 refused 288 kept-sets 288 not-closed 0 kept-set-not-the-whole-grid 208 intake-runs 288 refused 268 with-a-pulse-outside-the-kept-set 0 with-a-clock-pulse-outside 0 clock-pulses-outside 0
+witness gate programs 864 rest 308 pending 0 refused 556 unbuilt 0 neon-agree 864 scalar-agree 864
+gate 3x2 idle-programs 2304 refused 726 kept-sets 1578 not-closed 0 kept-set-not-the-whole-grid 1296 intake-runs 3156 refused 2368 with-a-pulse-outside-the-kept-set 522 with-a-clock-pulse-outside 0 clock-pulses-outside 0
+witness gate programs 5460 rest 2366 pending 0 refused 3094 unbuilt 0 neon-agree 5460 scalar-agree 5460
+gate 6x1 idle-programs 5760 refused 2120 kept-sets 3640 not-closed 0 kept-set-not-the-whole-grid 3048 intake-runs 14560 refused 9976 with-a-pulse-outside-the-kept-set 1859 with-a-clock-pulse-outside 0 clock-pulses-outside 0
+witness gate programs 20320 rest 8224 pending 0 refused 12096 unbuilt 0 neon-agree 20320 scalar-agree 20320

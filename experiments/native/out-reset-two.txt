@@ -1,0 +1,103 @@
+two 1x2 wires-or-pairs 36 tame 0 every-two-pulses-commute 0 corner-never-matters 0 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 of-them-state-unmoved-by-any-pulse 0 one-pulse-forgets 0
+states-left 1x2 two all corner-dropped
+rerun 1x2 two sequences 0 as-programs-leave-the-same-number 0 nothing-refused-or-together 0 runtime-programs 0 agree 0 longer-than-640-ticks 0 not-built-otherwise 0
+reset-up-to-the-corner 1x3 wire 2>0 delay 1 and 0>1 delay 2 leads to 0 by 0[2>0][0>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 1 and 0>1 delay 3 leads to 0 by 0[2>0][0>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 1 and 0>1 delay 4 leads to 0 by 0[2>0][0>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 1 and 1>2 delay 2 leads to 0 by 1[2>0][1>2]
+reset-up-to-the-corner 1x3 wire 2>0 delay 1 and 1>2 delay 3 leads to 0 by 1[2>0][1>2]
+reset-up-to-the-corner 1x3 wire 2>0 delay 1 and 1>2 delay 4 leads to 0 by 1[2>0][1>2]
+reset-up-to-the-corner 1x3 wire 2>0 delay 1 and 2>1 delay 1 leads to 0 by 2[2>0][2>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 1 and 2>1 delay 3 leads to 0 by 2[2>0][2>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 1 and 2>1 delay 4 leads to 0 by 2[2>0][2>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 2 and 0>1 delay 2 leads to 0 by 0[2>0][0>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 2 and 0>1 delay 3 leads to 0 by 0[2>0][0>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 2 and 0>1 delay 4 leads to 0 by 0[2>0][0>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 2 and 1>2 delay 2 leads to 0 by 1[2>0][1>2]
+reset-up-to-the-corner 1x3 wire 2>0 delay 2 and 1>2 delay 3 leads to 0 by 1[2>0][1>2]
+reset-up-to-the-corner 1x3 wire 2>0 delay 2 and 1>2 delay 4 leads to 0 by 1[2>0][1>2]
+reset-up-to-the-corner 1x3 wire 2>0 delay 2 and 2>1 delay 2 leads to 0 by 2[2>0][2>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 2 and 2>1 delay 4 leads to 0 by 2[2>0][2>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 3 and 0>1 delay 2 leads to 0 by 0[2>0][0>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 3 and 0>1 delay 3 leads to 0 by 0[2>0][0>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 3 and 0>1 delay 4 leads to 0 by 0[2>0][0>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 3 and 1>2 delay 2 leads to 0 by 1[2>0][1>2]
+reset-up-to-the-corner 1x3 wire 2>0 delay 3 and 1>2 delay 3 leads to 0 by 1[2>0][1>2]
+reset-up-to-the-corner 1x3 wire 2>0 delay 3 and 1>2 delay 4 leads to 0 by 1[2>0][1>2]
+reset-up-to-the-corner 1x3 wire 2>0 delay 3 and 2>1 delay 1 leads to 0 by 2[2>0][2>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 3 and 2>1 delay 2 leads to 0 by 2[2>0][2>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 3 and 2>1 delay 3 leads to 0 by 2[2>0][2>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 4 and 0>1 delay 2 leads to 0 by 0[2>0][0>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 4 and 0>1 delay 3 leads to 0 by 0[2>0][0>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 4 and 0>1 delay 4 leads to 0 by 0[2>0][0>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 4 and 1>2 delay 2 leads to 0 by 1[2>0][1>2]
+reset-up-to-the-corner 1x3 wire 2>0 delay 4 and 1>2 delay 3 leads to 0 by 1[2>0][1>2]
+reset-up-to-the-corner 1x3 wire 2>0 delay 4 and 1>2 delay 4 leads to 0 by 1[2>0][1>2]
+reset-up-to-the-corner 1x3 wire 2>0 delay 4 and 2>1 delay 1 leads to 0 by 2[2>0][2>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 4 and 2>1 delay 3 leads to 0 by 2[2>0][2>1]
+reset-up-to-the-corner 1x3 wire 2>0 delay 4 and 2>1 delay 4 leads to 0 by 2[2>0][2>1]
+two 1x3 wires-or-pairs 432 tame 82 every-two-pulses-commute 82 corner-never-matters 82 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 35 of-them-state-unmoved-by-any-pulse 35 one-pulse-forgets 0
+states-left 1x3 two all 2:35 4:34 8:13 corner-dropped 1:35 2:34 4:13
+rerun 1x3 two sequences 69 as-programs-leave-the-same-number 69 nothing-refused-or-together 69 runtime-programs 138 agree 138 longer-than-640-ticks 0 not-built-otherwise 0
+two 1x4 wires-or-pairs 2400 tame 833 every-two-pulses-commute 833 corner-never-matters 833 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 of-them-state-unmoved-by-any-pulse 0 one-pulse-forgets 0
+states-left 1x4 two all 4:185 6:78 8:250 10:79 12:98 16:143 corner-dropped 2:185 3:78 4:250 5:79 6:98 8:143
+rerun 1x4 two sequences 690 as-programs-leave-the-same-number 690 nothing-refused-or-together 690 runtime-programs 1380 agree 1380 longer-than-640-ticks 0 not-built-otherwise 0
+two 1x5 wires-or-pairs 9000 tame 4096 every-two-pulses-commute 4096 corner-never-matters 4096 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 of-them-state-unmoved-by-any-pulse 0 one-pulse-forgets 0
+states-left 1x5 two all 8:496 12:372 14:150 16:961 20:300 22:148 24:560 26:149 28:208 32:752 corner-dropped 4:496 6:372 7:150 8:961 10:300 11:148 12:560 13:149 14:208 16:752
+rerun 1x5 two sequences 3344 as-programs-leave-the-same-number 3344 nothing-refused-or-together 3344 runtime-programs 6688 agree 6688 longer-than-640-ticks 0 not-built-otherwise 0
+two 1x6 wires-or-pairs 26460 tame 14090 every-two-pulses-commute 14090 corner-never-matters 14090 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 of-them-state-unmoved-by-any-pulse 0 one-pulse-forgets 0
+states-left 1x6 two all 16:1048 24:962 28:608 30:250 32:2664 36:49 40:756 44:504 46:249 48:1860 52:504 54:250 56:1040 58:251 60:376 64:2719 corner-dropped 8:1048 12:962 14:608 15:250 16:2664 18:49 20:756 22:504 23:249 24:1860 26:504 27:250 28:1040 29:251 30:376 32:2719
+rerun 1x6 two sequences 11371 as-programs-leave-the-same-number 11371 nothing-refused-or-together 11371 runtime-programs 22742 agree 22742 longer-than-640-ticks 0 not-built-otherwise 0
+two 2x1 wires-or-pairs 36 tame 0 every-two-pulses-commute 0 corner-never-matters 0 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 of-them-state-unmoved-by-any-pulse 0 one-pulse-forgets 0
+states-left 2x1 two all corner-dropped
+rerun 2x1 two sequences 0 as-programs-leave-the-same-number 0 nothing-refused-or-together 0 runtime-programs 0 agree 0 longer-than-640-ticks 0 not-built-otherwise 0
+two 2x2 wires-or-pairs 768 tame 112 every-two-pulses-commute 112 corner-never-matters 112 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 of-them-state-unmoved-by-any-pulse 0 one-pulse-forgets 0
+states-left 2x2 two all 4:20 8:68 16:24 corner-dropped 2:20 4:68 8:24
+rerun 2x2 two sequences 88 as-programs-leave-the-same-number 88 nothing-refused-or-together 88 runtime-programs 176 agree 176 longer-than-640-ticks 0 not-built-otherwise 0
+two 2x3 wires-or-pairs 5400 tame 2063 every-two-pulses-commute 2063 corner-never-matters 2063 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 of-them-state-unmoved-by-any-pulse 0 one-pulse-forgets 0
+states-left 2x3 two all 4:17 8:135 12:22 16:431 24:146 32:828 36:18 48:118 64:348 corner-dropped 2:17 4:135 6:22 8:431 12:146 16:828 18:18 24:118 32:348
+rerun 2x3 two sequences 1715 as-programs-leave-the-same-number 1715 nothing-refused-or-together 1715 runtime-programs 3430 agree 3430 longer-than-640-ticks 0 not-built-otherwise 0
+reset-up-to-the-corner 3x1 wire 2>0 delay 1 and 0>1 delay 2 leads to 3 by 0[2>0][0>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 1 and 0>1 delay 3 leads to 3 by 0[2>0][0>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 1 and 0>1 delay 4 leads to 3 by 0[2>0][0>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 1 and 1>2 delay 2 leads to 3 by 1[2>0][1>2]
+reset-up-to-the-corner 3x1 wire 2>0 delay 1 and 1>2 delay 3 leads to 3 by 1[2>0][1>2]
+reset-up-to-the-corner 3x1 wire 2>0 delay 1 and 1>2 delay 4 leads to 3 by 1[2>0][1>2]
+reset-up-to-the-corner 3x1 wire 2>0 delay 1 and 2>1 delay 1 leads to 3 by 2[2>0][2>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 1 and 2>1 delay 3 leads to 3 by 2[2>0][2>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 1 and 2>1 delay 4 leads to 3 by 2[2>0][2>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 2 and 0>1 delay 2 leads to 3 by 0[2>0][0>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 2 and 0>1 delay 3 leads to 3 by 0[2>0][0>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 2 and 0>1 delay 4 leads to 3 by 0[2>0][0>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 2 and 1>2 delay 2 leads to 3 by 1[2>0][1>2]
+reset-up-to-the-corner 3x1 wire 2>0 delay 2 and 1>2 delay 3 leads to 3 by 1[2>0][1>2]
+reset-up-to-the-corner 3x1 wire 2>0 delay 2 and 1>2 delay 4 leads to 3 by 1[2>0][1>2]
+reset-up-to-the-corner 3x1 wire 2>0 delay 2 and 2>1 delay 2 leads to 3 by 2[2>0][2>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 2 and 2>1 delay 4 leads to 3 by 2[2>0][2>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 3 and 0>1 delay 2 leads to 3 by 0[2>0][0>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 3 and 0>1 delay 3 leads to 3 by 0[2>0][0>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 3 and 0>1 delay 4 leads to 3 by 0[2>0][0>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 3 and 1>2 delay 2 leads to 3 by 1[2>0][1>2]
+reset-up-to-the-corner 3x1 wire 2>0 delay 3 and 1>2 delay 3 leads to 3 by 1[2>0][1>2]
+reset-up-to-the-corner 3x1 wire 2>0 delay 3 and 1>2 delay 4 leads to 3 by 1[2>0][1>2]
+reset-up-to-the-corner 3x1 wire 2>0 delay 3 and 2>1 delay 1 leads to 3 by 2[2>0][2>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 3 and 2>1 delay 2 leads to 3 by 2[2>0][2>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 3 and 2>1 delay 3 leads to 3 by 2[2>0][2>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 4 and 0>1 delay 2 leads to 3 by 0[2>0][0>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 4 and 0>1 delay 3 leads to 3 by 0[2>0][0>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 4 and 0>1 delay 4 leads to 3 by 0[2>0][0>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 4 and 1>2 delay 2 leads to 3 by 1[2>0][1>2]
+reset-up-to-the-corner 3x1 wire 2>0 delay 4 and 1>2 delay 3 leads to 3 by 1[2>0][1>2]
+reset-up-to-the-corner 3x1 wire 2>0 delay 4 and 1>2 delay 4 leads to 3 by 1[2>0][1>2]
+reset-up-to-the-corner 3x1 wire 2>0 delay 4 and 2>1 delay 1 leads to 3 by 2[2>0][2>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 4 and 2>1 delay 3 leads to 3 by 2[2>0][2>1]
+reset-up-to-the-corner 3x1 wire 2>0 delay 4 and 2>1 delay 4 leads to 3 by 2[2>0][2>1]
+two 3x1 wires-or-pairs 432 tame 82 every-two-pulses-commute 82 corner-never-matters 82 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 35 of-them-state-unmoved-by-any-pulse 35 one-pulse-forgets 0
+states-left 3x1 two all 2:35 4:34 8:13 corner-dropped 1:35 2:34 4:13
+rerun 3x1 two sequences 69 as-programs-leave-the-same-number 69 nothing-refused-or-together 69 runtime-programs 138 agree 138 longer-than-640-ticks 0 not-built-otherwise 0
+two 3x2 wires-or-pairs 5400 tame 2063 every-two-pulses-commute 2063 corner-never-matters 2063 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 of-them-state-unmoved-by-any-pulse 0 one-pulse-forgets 0
+states-left 3x2 two all 4:17 8:135 12:22 16:431 24:146 32:828 36:18 48:118 64:348 corner-dropped 2:17 4:135 6:22 8:431 12:146 16:828 18:18 24:118 32:348
+rerun 3x2 two sequences 1715 as-programs-leave-the-same-number 1715 nothing-refused-or-together 1715 runtime-programs 3430 agree 3430 longer-than-640-ticks 0 not-built-otherwise 0
+two 6x1 wires-or-pairs 26460 tame 14090 every-two-pulses-commute 14090 corner-never-matters 14090 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 of-them-state-unmoved-by-any-pulse 0 one-pulse-forgets 0
+states-left 6x1 two all 16:1048 24:962 28:608 30:250 32:2664 36:49 40:756 44:504 46:249 48:1860 52:504 54:250 56:1040 58:251 60:376 64:2719 corner-dropped 8:1048 12:962 14:608 15:250 16:2664 18:49 20:756 22:504 23:249 24:1860 26:504 27:250 28:1040 29:251 30:376 32:2719
+rerun 6x1 two sequences 11371 as-programs-leave-the-same-number 11371 nothing-refused-or-together 11371 runtime-programs 22742 agree 22742 longer-than-640-ticks 0 not-built-otherwise 0

@@ -1,0 +1,46 @@
+recount 1x1 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200
+recount 1x2 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 108 same 108
+recount 1x3 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 134 same 134
+recount 1x4 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 155 same 155
+recount 1x5 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 164 same 164
+recount 1x6 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 160 same 160
+recount 1x7 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 174 same 174 other-ports 174 same 174
+recount 1x8 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 other-ports 170 same 170 same-port 142 same 142
+recount 1x9 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 other-ports 176 same 176 same-port 109 same 109
+recount 1x10 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 other-ports 186 same 186 same-port 109 same 109
+recount 11x1 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 other-ports 182 same 182 same-port 80 same 80
+recount 1x12 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 81 same 81 other-ports 189 same 189
+recount 1x13 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 other-ports 187 same 187 same-port 74 same 74
+recount 1x14 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 other-ports 191 same 191 same-port 67 same 67
+recount 1x15 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 other-ports 187 same 187 same-port 72 same 72
+recount 1x16 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 other-ports 187 same 187 same-port 60 same 60
+recount 1x17 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 67 same 67 other-ports 192 same 192
+recount 18x1 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 other-ports 183 same 183 same-port 57 same 57
+recount 2x1 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 103 same 103
+recount 2x2 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 129 same 129
+recount 2x3 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 156 same 156
+recount 2x4 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 167 same 167
+recount 2x5 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 165 same 165
+recount 2x6 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 181 same 181
+recount 2x7 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 other-ports 173 same 173 same-port 145 same 145
+recount 2x8 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 other-ports 187 same 187 same-port 91 same 91
+recount 2x9 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 other-ports 179 same 179 same-port 65 same 65
+recount 3x1 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 130 same 130
+recount 3x2 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 141 same 141
+recount 3x3 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 155 same 155
+recount 3x4 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 167 same 167
+recount 3x5 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 173 same 173 other-ports 173 same 173
+recount 3x6 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 146 same 146 other-ports 172 same 172
+recount 6x1 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 164 same 164
+recount 6x2 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 200 same 200 other-ports 176 same 176
+recount 6x3 forward 200 same 200 complemented 200 same 200 transposed 200 same 200 same-port 155 same 155 other-ports 177 same 177
+recount 1x2 adder 20 same 20
+recount 1x3 adder 20 same 20
+recount 1x4 adder 20 same 20
+recount 1x9 adder 20 same 20
+recount 1x22 adder 20 same 20
+recount 1x32 adder 20 same 20
+recount 1x64 adder 20 same 20
+recount 1x65 adder 20 same 20
+recount 1x101 adder 20 same 20
+recount 1x318 adder 20 same 20

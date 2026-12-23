@@ -1,0 +1,1 @@
+recount programs 793 bare 38 wired 755 ticks 384390 same 793

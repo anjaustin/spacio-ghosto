@@ -1,0 +1,942 @@
+reach 1x2 wires 0 N 2 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry north-exit-of-site 1
+reach 1x2 wires 0 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 start 0 carry north-exit-of-site 1
+designs 1x2 wires 0 tried 2 with-a-cycle-longer-than-64 0
+reach 1x2 wires 1 N 1 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 1 1>0/1 start 0 carry east-exit-of-site 0
+reach 1x2 wires 1 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 1x2 wires 1 tried 2 with-a-cycle-longer-than-64 0
+designs 1x2 wires 2 tried 0 with-a-cycle-longer-than-64 0
+reach 1x3 wires 0 N 2 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 start 0 carry north-exit-of-site 2
+reach 1x3 wires 0 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry north-exit-of-site 2
+reach 1x3 wires 0 N 8 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 start 0 carry north-exit-of-site 2
+designs 1x3 wires 0 tried 3 with-a-cycle-longer-than-64 0
+reach 1x3 wires 1 N 1 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 2 2>1/1 start 0 carry east-exit-of-site 1
+reach 1x3 wires 1 N 2 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 start 0 carry north-exit-of-site 2
+reach 1x3 wires 1 N 3 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 start 0 carry east-exit-of-site 0
+reach 1x3 wires 1 N 4 designs-that-cycle 3 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 start 0 carry north-exit-of-site 2
+reach 1x3 wires 1 N 8 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 1x3 wires 1 tried 12 with-a-cycle-longer-than-64 0
+reach 1x3 wires 2 N 1 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 3 with-a-site-active-once 0 | 
+reach 1x3 wires 2 N 2 designs-that-cycle 3 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/1 1>0/1 start 0 carry north-exit-of-site 2
+reach 1x3 wires 2 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x3 wires 2 N 8 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 1x3 wires 2 tried 12 with-a-cycle-longer-than-64 0
+reach 1x4 wires 0 N 2 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 start 0 carry north-exit-of-site 3
+reach 1x4 wires 0 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 start 0 carry north-exit-of-site 3
+reach 1x4 wires 0 N 8 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry north-exit-of-site 3
+reach 1x4 wires 0 N 16 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 start 0 carry north-exit-of-site 3
+designs 1x4 wires 0 tried 4 with-a-cycle-longer-than-64 0
+reach 1x4 wires 1 N 1 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 3 3>2/1 start 0 carry east-exit-of-site 2
+reach 1x4 wires 1 N 2 designs-that-cycle 7 with-an-exit-once-a-cycle 7 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>1/1 start 0 carry north-exit-of-site 3
+reach 1x4 wires 1 N 3 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 start 0 carry east-exit-of-site 1
+reach 1x4 wires 1 N 4 designs-that-cycle 7 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 start 0 carry north-exit-of-site 3
+reach 1x4 wires 1 N 6 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 start 0 carry north-exit-of-site 3
+reach 1x4 wires 1 N 7 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 3>0/1 start 0 carry east-exit-of-site 0
+reach 1x4 wires 1 N 8 designs-that-cycle 7 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 start 0 carry north-exit-of-site 3
+reach 1x4 wires 1 N 12 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>1/1 start 0 carry north-exit-of-site 3
+reach 1x4 wires 1 N 16 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 1x4 wires 1 tried 36 with-a-cycle-longer-than-64 0
+reach 1x4 wires 2 N 1 designs-that-cycle 8 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 8 with-a-site-active-once 0 | entry 2 0>1/2 2>0/1 start 0 carry north-exit-of-site 3
+reach 1x4 wires 2 N 2 designs-that-cycle 21 with-an-exit-once-a-cycle 17 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 3>2/1 start 0 carry north-exit-of-site 3
+reach 1x4 wires 2 N 3 designs-that-cycle 13 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 3>0/1 start 0 carry east-exit-of-site 0
+reach 1x4 wires 2 N 4 designs-that-cycle 19 with-an-exit-once-a-cycle 7 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>1/1 3>2/1 start 0 carry north-exit-of-site 3
+reach 1x4 wires 2 N 5 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x4 wires 2 N 6 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x4 wires 2 N 8 designs-that-cycle 13 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 0>3/1 start 0 carry north-exit-of-site 3
+reach 1x4 wires 2 N 12 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x4 wires 2 N 16 designs-that-cycle 11 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 1x4 wires 2 tried 108 with-a-cycle-longer-than-64 0
+reach 1x5 wires 0 N 2 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 start 0 carry north-exit-of-site 4
+reach 1x5 wires 0 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 start 0 carry north-exit-of-site 4
+reach 1x5 wires 0 N 8 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 start 0 carry north-exit-of-site 4
+reach 1x5 wires 0 N 16 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 0 N 32 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 start 0 carry north-exit-of-site 4
+designs 1x5 wires 0 tried 5 with-a-cycle-longer-than-64 0
+reach 1x5 wires 1 N 1 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 4 4>3/1 start 0 carry east-exit-of-site 3
+reach 1x5 wires 1 N 2 designs-that-cycle 13 with-an-exit-once-a-cycle 13 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>2/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 1 N 3 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>1/1 start 0 carry east-exit-of-site 2
+reach 1x5 wires 1 N 4 designs-that-cycle 12 with-an-exit-once-a-cycle 11 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>1/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 1 N 6 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 1 N 7 designs-that-cycle 5 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 3>0/1 start 0 carry east-exit-of-site 1
+reach 1x5 wires 1 N 8 designs-that-cycle 12 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 1 N 12 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 1 N 14 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 3>0/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 1 N 15 designs-that-cycle 4 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>0/1 start 0 carry east-exit-of-site 0
+reach 1x5 wires 1 N 16 designs-that-cycle 12 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 1 N 24 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>1/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 1 N 28 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 4>1/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 1 N 32 designs-that-cycle 10 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 1x5 wires 1 tried 80 with-a-cycle-longer-than-64 0
+reach 1x5 wires 2 N 1 designs-that-cycle 12 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 12 with-a-site-active-once 0 | entry 3 1>2/2 3>1/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 2 N 2 designs-that-cycle 69 with-an-exit-once-a-cycle 65 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 2>0/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 2 N 3 designs-that-cycle 32 with-an-exit-once-a-cycle 26 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 1>3/1 2>0/1 start 0 carry east-exit-of-site 1
+reach 1x5 wires 2 N 4 designs-that-cycle 61 with-an-exit-once-a-cycle 42 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 3>2/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 2 N 5 designs-that-cycle 17 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 3>0/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 2 N 6 designs-that-cycle 20 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 3>0/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 2 N 7 designs-that-cycle 29 with-an-exit-once-a-cycle 24 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>3/1 4>0/1 start 0 carry east-exit-of-site 0
+reach 1x5 wires 2 N 8 designs-that-cycle 63 with-an-exit-once-a-cycle 24 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>1/2 4>2/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 2 N 10 designs-that-cycle 5 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 3>0/1 4>2/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 2 N 11 designs-that-cycle 15 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 4>0/1 start 0 carry east-exit-of-site 0
+reach 1x5 wires 2 N 12 designs-that-cycle 15 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>2/1 4>1/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 2 N 13 designs-that-cycle 15 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x5 wires 2 N 14 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x5 wires 2 N 16 designs-that-cycle 48 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>1/1 4>2/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 2 N 20 designs-that-cycle 4 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 4>1/1 4>2/1 start 0 carry north-exit-of-site 4
+reach 1x5 wires 2 N 24 designs-that-cycle 7 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x5 wires 2 N 28 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x5 wires 2 N 32 designs-that-cycle 35 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 1x5 wires 2 tried 480 with-a-cycle-longer-than-64 0
+reach 1x6 wires 0 N 2 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 start 0 carry north-exit-of-site 5
+reach 1x6 wires 0 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 start 0 carry north-exit-of-site 5
+reach 1x6 wires 0 N 8 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 start 0 carry north-exit-of-site 5
+reach 1x6 wires 0 N 16 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 start 0 carry north-exit-of-site 5
+reach 1x6 wires 0 N 32 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 0 N 64 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 start 0 carry north-exit-of-site 5
+designs 1x6 wires 0 tried 6 with-a-cycle-longer-than-64 0
+reach 1x6 wires 1 N 1 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 5 5>4/1 start 0 carry east-exit-of-site 4
+reach 1x6 wires 1 N 2 designs-that-cycle 21 with-an-exit-once-a-cycle 21 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>3/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 3 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>2/1 start 0 carry east-exit-of-site 3
+reach 1x6 wires 1 N 4 designs-that-cycle 19 with-an-exit-once-a-cycle 18 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>2/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 6 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>1/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 7 designs-that-cycle 6 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>0/1 start 0 carry east-exit-of-site 2
+reach 1x6 wires 1 N 8 designs-that-cycle 18 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>1/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 12 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 14 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 3>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 15 designs-that-cycle 7 with-an-exit-once-a-cycle 7 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 4>0/1 start 0 carry east-exit-of-site 1
+reach 1x6 wires 1 N 16 designs-that-cycle 18 with-an-exit-once-a-cycle 12 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 24 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 28 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 3>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 30 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 31 designs-that-cycle 5 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 5>0/1 start 0 carry east-exit-of-site 0
+reach 1x6 wires 1 N 32 designs-that-cycle 18 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 48 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>1/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 56 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 4>1/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 60 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 5>1/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 1 N 64 designs-that-cycle 15 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 1x6 wires 1 tried 150 with-a-cycle-longer-than-64 0
+reach 1x6 wires 2 N 1 designs-that-cycle 18 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 18 with-a-site-active-once 0 | entry 4 2>3/2 4>2/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 2 designs-that-cycle 180 with-an-exit-once-a-cycle 176 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 1>2/2 3>1/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 3 designs-that-cycle 49 with-an-exit-once-a-cycle 43 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>2/1 3>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 4 designs-that-cycle 151 with-an-exit-once-a-cycle 126 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 2>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 5 designs-that-cycle 22 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>1/2 3>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 6 designs-that-cycle 37 with-an-exit-once-a-cycle 26 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 1>3/1 2>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 7 designs-that-cycle 76 with-an-exit-once-a-cycle 68 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>3/1 4>0/1 start 0 carry east-exit-of-site 1
+reach 1x6 wires 2 N 8 designs-that-cycle 142 with-an-exit-once-a-cycle 85 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 3>2/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 9 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 5>3/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 10 designs-that-cycle 13 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 3>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 11 designs-that-cycle 31 with-an-exit-once-a-cycle 13 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 1>3/1 4>0/1 start 0 carry east-exit-of-site 1
+reach 1x6 wires 2 N 12 designs-that-cycle 46 with-an-exit-once-a-cycle 21 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>2/1 5>1/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 13 designs-that-cycle 32 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 4>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 14 designs-that-cycle 26 with-an-exit-once-a-cycle 11 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>3/1 4>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 15 designs-that-cycle 51 with-an-exit-once-a-cycle 45 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>4/1 5>0/1 start 0 carry east-exit-of-site 0
+reach 1x6 wires 2 N 16 designs-that-cycle 145 with-an-exit-once-a-cycle 49 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>1/2 4>2/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 18 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 5>3/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 20 designs-that-cycle 15 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 5>2/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 22 designs-that-cycle 7 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 4>0/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 23 designs-that-cycle 24 with-an-exit-once-a-cycle 12 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>3/1 5>0/1 start 0 carry east-exit-of-site 0
+reach 1x6 wires 2 N 24 designs-that-cycle 40 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 5>2/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 26 designs-that-cycle 6 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>0/1 5>2/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 27 designs-that-cycle 24 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 5>0/1 start 0 carry east-exit-of-site 0
+reach 1x6 wires 2 N 28 designs-that-cycle 21 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>2/1 5>1/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 29 designs-that-cycle 24 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x6 wires 2 N 30 designs-that-cycle 5 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x6 wires 2 N 32 designs-that-cycle 120 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>1/1 4>2/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 40 designs-that-cycle 10 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>1/1 5>2/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 44 designs-that-cycle 5 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 4>2/1 5>1/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 48 designs-that-cycle 22 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 4>1/1 5>2/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 52 designs-that-cycle 5 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 5>1/1 5>2/1 start 0 carry north-exit-of-site 5
+reach 1x6 wires 2 N 56 designs-that-cycle 15 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x6 wires 2 N 60 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x6 wires 2 N 64 designs-that-cycle 85 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 1x6 wires 2 tried 1500 with-a-cycle-longer-than-64 0
+reach 1x7 wires 0 N 2 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 start 0 carry north-exit-of-site 6
+reach 1x7 wires 0 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 start 0 carry north-exit-of-site 6
+reach 1x7 wires 0 N 8 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 start 0 carry north-exit-of-site 6
+reach 1x7 wires 0 N 16 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 start 0 carry north-exit-of-site 6
+reach 1x7 wires 0 N 32 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 start 0 carry north-exit-of-site 6
+reach 1x7 wires 0 N 64 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry north-exit-of-site 6
+designs 1x7 wires 0 tried 7 with-a-cycle-longer-than-64 1
+reach 1x7 wires 1 N 1 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 6 6>5/1 start 0 carry east-exit-of-site 5
+reach 1x7 wires 1 N 2 designs-that-cycle 31 with-an-exit-once-a-cycle 31 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 5>4/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 3 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 5>3/1 start 0 carry east-exit-of-site 4
+reach 1x7 wires 1 N 4 designs-that-cycle 28 with-an-exit-once-a-cycle 27 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>3/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 6 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>2/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 7 designs-that-cycle 6 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>1/1 start 0 carry east-exit-of-site 3
+reach 1x7 wires 1 N 8 designs-that-cycle 26 with-an-exit-once-a-cycle 23 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>2/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 12 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>1/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 14 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 15 designs-that-cycle 9 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 4>0/1 start 0 carry east-exit-of-site 2
+reach 1x7 wires 1 N 16 designs-that-cycle 25 with-an-exit-once-a-cycle 19 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>1/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 24 designs-that-cycle 4 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 28 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 3>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 30 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 4>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 31 designs-that-cycle 9 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 5>0/1 start 0 carry east-exit-of-site 1
+reach 1x7 wires 1 N 32 designs-that-cycle 25 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 48 designs-that-cycle 4 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 56 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 3>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 60 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 62 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 5>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 1 N 63 designs-that-cycle 6 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 6>0/1 start 0 carry east-exit-of-site 0
+reach 1x7 wires 1 N 64 designs-that-cycle 25 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 start 0 carry north-exit-of-site 6
+designs 1x7 wires 1 tried 252 with-a-cycle-longer-than-64 31
+reach 1x7 wires 2 N 1 designs-that-cycle 26 with-an-exit-once-a-cycle 23 with-a-site-active-in-one-pulse-only 26 with-a-site-active-once 0 | entry 5 3>4/2 5>3/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 2 designs-that-cycle 402 with-an-exit-once-a-cycle 398 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 2>3/2 4>2/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 3 designs-that-cycle 69 with-an-exit-once-a-cycle 63 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 1>3/1 4>1/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 4 designs-that-cycle 330 with-an-exit-once-a-cycle 297 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 1>2/2 3>1/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 5 designs-that-cycle 22 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 1>2/2 4>1/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 6 designs-that-cycle 51 with-an-exit-once-a-cycle 40 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>2/1 3>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 7 designs-that-cycle 123 with-an-exit-once-a-cycle 113 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 1>4/1 3>0/1 start 0 carry east-exit-of-site 2
+reach 1x7 wires 2 N 8 designs-that-cycle 292 with-an-exit-once-a-cycle 214 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 2>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 9 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>1/1 6>4/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 10 designs-that-cycle 18 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>1/2 3>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 11 designs-that-cycle 43 with-an-exit-once-a-cycle 21 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>2/1 4>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 12 designs-that-cycle 73 with-an-exit-once-a-cycle 47 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>3/1 6>2/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 13 designs-that-cycle 46 with-an-exit-once-a-cycle 11 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>1/2 4>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 14 designs-that-cycle 59 with-an-exit-once-a-cycle 32 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>3/1 4>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 15 designs-that-cycle 136 with-an-exit-once-a-cycle 126 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>4/1 5>0/1 start 0 carry east-exit-of-site 1
+reach 1x7 wires 2 N 16 designs-that-cycle 278 with-an-exit-once-a-cycle 143 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 3>2/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 18 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 5>3/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 20 designs-that-cycle 23 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 3>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 21 designs-that-cycle 3 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 6>3/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 22 designs-that-cycle 17 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 1>3/1 4>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 23 designs-that-cycle 50 with-an-exit-once-a-cycle 28 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>3/1 5>0/1 start 0 carry east-exit-of-site 1
+reach 1x7 wires 2 N 24 designs-that-cycle 90 with-an-exit-once-a-cycle 43 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>2/1 5>1/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 26 designs-that-cycle 15 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 4>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 27 designs-that-cycle 50 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 1>3/1 5>0/1 start 0 carry east-exit-of-site 1
+reach 1x7 wires 2 N 28 designs-that-cycle 58 with-an-exit-once-a-cycle 25 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>3/1 4>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 29 designs-that-cycle 51 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 5>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 30 designs-that-cycle 32 with-an-exit-once-a-cycle 13 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>4/1 5>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 31 designs-that-cycle 79 with-an-exit-once-a-cycle 72 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>5/1 6>0/1 start 0 carry east-exit-of-site 0
+reach 1x7 wires 2 N 32 designs-that-cycle 285 with-an-exit-once-a-cycle 83 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>1/2 4>2/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 36 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 5>3/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 40 designs-that-cycle 26 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>1/2 6>2/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 42 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 6>3/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 44 designs-that-cycle 16 with-an-exit-once-a-cycle 7 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 4>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 46 designs-that-cycle 8 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>3/1 5>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 47 designs-that-cycle 35 with-an-exit-once-a-cycle 21 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>4/1 6>0/1 start 0 carry east-exit-of-site 0
+reach 1x7 wires 2 N 48 designs-that-cycle 79 with-an-exit-once-a-cycle 31 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 5>2/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 52 designs-that-cycle 15 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 3>0/1 6>2/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 54 designs-that-cycle 8 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 5>0/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 55 designs-that-cycle 35 with-an-exit-once-a-cycle 14 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>3/1 6>0/1 start 0 carry east-exit-of-site 0
+reach 1x7 wires 2 N 56 designs-that-cycle 55 with-an-exit-once-a-cycle 19 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 6>2/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 58 designs-that-cycle 7 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 5>0/1 6>2/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 59 designs-that-cycle 35 with-an-exit-once-a-cycle 7 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 6>0/1 start 0 carry east-exit-of-site 0
+reach 1x7 wires 2 N 60 designs-that-cycle 23 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>2/1 6>1/1 start 0 carry north-exit-of-site 6
+reach 1x7 wires 2 N 61 designs-that-cycle 35 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x7 wires 2 N 62 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 1x7 wires 2 N 64 designs-that-cycle 245 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>1/1 4>2/1 start 0 carry north-exit-of-site 6
+designs 1x7 wires 2 tried 3780 with-a-cycle-longer-than-64 338
+reach 1x8 wires 0 N 2 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 7 start 0 carry north-exit-of-site 7
+reach 1x8 wires 0 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 start 0 carry north-exit-of-site 7
+reach 1x8 wires 0 N 8 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 start 0 carry north-exit-of-site 7
+reach 1x8 wires 0 N 16 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 start 0 carry north-exit-of-site 7
+reach 1x8 wires 0 N 32 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 start 0 carry north-exit-of-site 7
+reach 1x8 wires 0 N 64 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 start 0 carry north-exit-of-site 7
+designs 1x8 wires 0 tried 8 with-a-cycle-longer-than-64 2
+reach 1x8 wires 1 N 1 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 7 7>6/1 start 0 carry east-exit-of-site 6
+reach 1x8 wires 1 N 2 designs-that-cycle 43 with-an-exit-once-a-cycle 43 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 6>5/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 3 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 6>4/1 start 0 carry east-exit-of-site 5
+reach 1x8 wires 1 N 4 designs-that-cycle 39 with-an-exit-once-a-cycle 38 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 5>4/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 6 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 5>3/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 7 designs-that-cycle 6 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 5>2/1 start 0 carry east-exit-of-site 4
+reach 1x8 wires 1 N 8 designs-that-cycle 36 with-an-exit-once-a-cycle 33 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>3/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 12 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>2/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 14 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>1/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 15 designs-that-cycle 10 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>0/1 start 0 carry east-exit-of-site 3
+reach 1x8 wires 1 N 16 designs-that-cycle 34 with-an-exit-once-a-cycle 28 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>2/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 24 designs-that-cycle 4 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>1/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 28 designs-that-cycle 4 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 30 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 4>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 31 designs-that-cycle 12 with-an-exit-once-a-cycle 12 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 5>0/1 start 0 carry east-exit-of-site 2
+reach 1x8 wires 1 N 32 designs-that-cycle 33 with-an-exit-once-a-cycle 23 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>1/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 48 designs-that-cycle 5 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 56 designs-that-cycle 4 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 3>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 60 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 4>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 62 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 5>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 1 N 63 designs-that-cycle 11 with-an-exit-once-a-cycle 11 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 6>0/1 start 0 carry east-exit-of-site 1
+reach 1x8 wires 1 N 64 designs-that-cycle 33 with-an-exit-once-a-cycle 18 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 start 0 carry north-exit-of-site 7
+designs 1x8 wires 1 tried 392 with-a-cycle-longer-than-64 98
+reach 1x8 wires 2 N 1 designs-that-cycle 36 with-an-exit-once-a-cycle 33 with-a-site-active-in-one-pulse-only 36 with-a-site-active-once 0 | entry 6 4>5/2 6>4/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 2 designs-that-cycle 792 with-an-exit-once-a-cycle 788 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 3>4/2 5>3/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 3 designs-that-cycle 95 with-an-exit-once-a-cycle 89 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 2>4/1 5>2/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 4 designs-that-cycle 652 with-an-exit-once-a-cycle 609 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 2>3/2 4>2/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 5 designs-that-cycle 22 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 2>3/2 5>2/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 6 designs-that-cycle 66 with-an-exit-once-a-cycle 55 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 1>3/1 4>1/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 7 designs-that-cycle 170 with-an-exit-once-a-cycle 160 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>3/1 4>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 8 designs-that-cycle 561 with-an-exit-once-a-cycle 456 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 1>2/2 3>1/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 9 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>2/1 7>5/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 10 designs-that-cycle 18 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 1>2/2 4>1/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 11 designs-that-cycle 48 with-an-exit-once-a-cycle 26 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>2/1 4>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 12 designs-that-cycle 97 with-an-exit-once-a-cycle 71 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>4/1 7>3/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 13 designs-that-cycle 53 with-an-exit-once-a-cycle 18 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>1/2 4>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 14 designs-that-cycle 91 with-an-exit-once-a-cycle 64 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 1>4/1 3>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 15 designs-that-cycle 235 with-an-exit-once-a-cycle 222 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>4/1 5>0/1 start 0 carry east-exit-of-site 2
+reach 1x8 wires 2 N 16 designs-that-cycle 509 with-an-exit-once-a-cycle 326 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 2>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 18 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>1/1 6>4/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 20 designs-that-cycle 28 with-an-exit-once-a-cycle 12 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>1/2 3>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 21 designs-that-cycle 5 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>0/1 6>4/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 22 designs-that-cycle 24 with-an-exit-once-a-cycle 13 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>2/1 4>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 23 designs-that-cycle 72 with-an-exit-once-a-cycle 43 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 1>4/1 5>0/1 start 0 carry east-exit-of-site 2
+reach 1x8 wires 2 N 24 designs-that-cycle 128 with-an-exit-once-a-cycle 80 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>3/1 6>2/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 26 designs-that-cycle 26 with-an-exit-once-a-cycle 12 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>1/2 4>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 27 designs-that-cycle 73 with-an-exit-once-a-cycle 26 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>2/1 5>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 28 designs-that-cycle 110 with-an-exit-once-a-cycle 57 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>3/1 7>1/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 29 designs-that-cycle 76 with-an-exit-once-a-cycle 11 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>1/2 5>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 30 designs-that-cycle 73 with-an-exit-once-a-cycle 37 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>4/1 5>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 31 designs-that-cycle 212 with-an-exit-once-a-cycle 200 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>5/1 6>0/1 start 0 carry east-exit-of-site 1
+reach 1x8 wires 2 N 32 designs-that-cycle 492 with-an-exit-once-a-cycle 217 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 3>2/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 36 designs-that-cycle 5 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 5>3/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 40 designs-that-cycle 34 with-an-exit-once-a-cycle 12 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>2/2 7>3/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 42 designs-that-cycle 6 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 6>3/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 44 designs-that-cycle 26 with-an-exit-once-a-cycle 12 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 1>3/1 4>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 45 designs-that-cycle 4 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 7>3/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 46 designs-that-cycle 20 with-an-exit-once-a-cycle 11 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>3/1 5>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 47 designs-that-cycle 73 with-an-exit-once-a-cycle 47 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>4/1 6>0/1 start 0 carry east-exit-of-site 1
+reach 1x8 wires 2 N 48 designs-that-cycle 151 with-an-exit-once-a-cycle 72 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>2/1 5>1/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 49 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 3>0/1 7>4/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 52 designs-that-cycle 28 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 4>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 54 designs-that-cycle 19 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 1>3/1 5>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 55 designs-that-cycle 73 with-an-exit-once-a-cycle 32 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>3/1 6>0/1 start 0 carry east-exit-of-site 1
+reach 1x8 wires 2 N 56 designs-that-cycle 111 with-an-exit-once-a-cycle 49 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>3/1 4>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 58 designs-that-cycle 17 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 5>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 59 designs-that-cycle 73 with-an-exit-once-a-cycle 17 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 1>3/1 6>0/1 start 0 carry east-exit-of-site 1
+reach 1x8 wires 2 N 60 designs-that-cycle 67 with-an-exit-once-a-cycle 30 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>4/1 5>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 61 designs-that-cycle 74 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 6>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 62 designs-that-cycle 38 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>5/1 6>0/1 start 0 carry north-exit-of-site 7
+reach 1x8 wires 2 N 63 designs-that-cycle 113 with-an-exit-once-a-cycle 105 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>6/1 7>0/1 start 0 carry east-exit-of-site 0
+reach 1x8 wires 2 N 64 designs-that-cycle 502 with-an-exit-once-a-cycle 125 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>1/2 4>2/1 start 0 carry north-exit-of-site 7
+designs 1x8 wires 2 tried 8232 with-a-cycle-longer-than-64 1895
+reach 1x9 wires 0 N 2 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 8 start 0 carry north-exit-of-site 8
+reach 1x9 wires 0 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 7 start 0 carry north-exit-of-site 8
+reach 1x9 wires 0 N 8 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 start 0 carry north-exit-of-site 8
+reach 1x9 wires 0 N 16 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 start 0 carry north-exit-of-site 8
+reach 1x9 wires 0 N 32 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 start 0 carry north-exit-of-site 8
+reach 1x9 wires 0 N 64 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 start 0 carry north-exit-of-site 8
+designs 1x9 wires 0 tried 9 with-a-cycle-longer-than-64 3
+reach 1x9 wires 1 N 1 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 8 8>7/1 start 0 carry east-exit-of-site 7
+reach 1x9 wires 1 N 2 designs-that-cycle 57 with-an-exit-once-a-cycle 57 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 7 7>6/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 3 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 7 7>5/1 start 0 carry east-exit-of-site 6
+reach 1x9 wires 1 N 4 designs-that-cycle 52 with-an-exit-once-a-cycle 51 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 6>5/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 6 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 6>4/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 7 designs-that-cycle 6 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 6>3/1 start 0 carry east-exit-of-site 5
+reach 1x9 wires 1 N 8 designs-that-cycle 48 with-an-exit-once-a-cycle 45 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 5>4/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 12 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 5>3/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 14 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 5>2/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 15 designs-that-cycle 10 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 5>1/1 start 0 carry east-exit-of-site 4
+reach 1x9 wires 1 N 16 designs-that-cycle 45 with-an-exit-once-a-cycle 39 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>3/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 24 designs-that-cycle 4 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>2/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 28 designs-that-cycle 4 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>1/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 30 designs-that-cycle 4 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 31 designs-that-cycle 14 with-an-exit-once-a-cycle 14 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 5>0/1 start 0 carry east-exit-of-site 3
+reach 1x9 wires 1 N 32 designs-that-cycle 43 with-an-exit-once-a-cycle 33 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>2/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 48 designs-that-cycle 5 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>1/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 56 designs-that-cycle 5 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 60 designs-that-cycle 4 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 4>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 62 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 5>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 1 N 63 designs-that-cycle 15 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 6>0/1 start 0 carry east-exit-of-site 2
+reach 1x9 wires 1 N 64 designs-that-cycle 42 with-an-exit-once-a-cycle 27 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>1/1 start 0 carry north-exit-of-site 8
+designs 1x9 wires 1 tried 576 with-a-cycle-longer-than-64 203
+reach 1x9 wires 2 N 1 designs-that-cycle 48 with-an-exit-once-a-cycle 45 with-a-site-active-in-one-pulse-only 48 with-a-site-active-once 0 | entry 7 5>6/2 7>5/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 2 designs-that-cycle 1419 with-an-exit-once-a-cycle 1415 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 4>5/2 6>4/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 3 designs-that-cycle 127 with-an-exit-once-a-cycle 121 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 3>5/1 6>3/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 4 designs-that-cycle 1180 with-an-exit-once-a-cycle 1125 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 3>4/2 5>3/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 5 designs-that-cycle 22 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 3>4/2 6>3/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 6 designs-that-cycle 85 with-an-exit-once-a-cycle 74 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 2>4/1 5>2/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 7 designs-that-cycle 226 with-an-exit-once-a-cycle 216 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 1>4/1 5>1/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 8 designs-that-cycle 1009 with-an-exit-once-a-cycle 871 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 2>3/2 4>2/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 9 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 5>3/1 8>6/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 10 designs-that-cycle 18 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 2>3/2 5>2/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 11 designs-that-cycle 48 with-an-exit-once-a-cycle 26 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 1>3/1 5>1/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 12 designs-that-cycle 124 with-an-exit-once-a-cycle 98 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>5/1 8>4/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 13 designs-that-cycle 53 with-an-exit-once-a-cycle 18 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 1>2/2 5>1/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 14 designs-that-cycle 118 with-an-exit-once-a-cycle 91 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>3/1 4>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 15 designs-that-cycle 334 with-an-exit-once-a-cycle 319 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 1>5/1 4>0/1 start 0 carry east-exit-of-site 3
+reach 1x9 wires 2 N 16 designs-that-cycle 893 with-an-exit-once-a-cycle 650 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 1>2/2 3>1/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 18 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>2/1 7>5/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 20 designs-that-cycle 28 with-an-exit-once-a-cycle 12 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 1>2/2 4>1/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 21 designs-that-cycle 5 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>1/1 7>5/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 22 designs-that-cycle 29 with-an-exit-once-a-cycle 17 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>2/1 4>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 23 designs-that-cycle 84 with-an-exit-once-a-cycle 51 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>3/1 5>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 24 designs-that-cycle 164 with-an-exit-once-a-cycle 116 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>4/1 7>3/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 26 designs-that-cycle 33 with-an-exit-once-a-cycle 18 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>1/2 4>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 27 designs-that-cycle 89 with-an-exit-once-a-cycle 36 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>2/1 5>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 28 designs-that-cycle 156 with-an-exit-once-a-cycle 102 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>4/1 8>2/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 29 designs-that-cycle 95 with-an-exit-once-a-cycle 21 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>1/2 5>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 30 designs-that-cycle 130 with-an-exit-once-a-cycle 74 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>4/1 5>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 31 designs-that-cycle 377 with-an-exit-once-a-cycle 361 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>5/1 6>0/1 start 0 carry east-exit-of-site 2
+reach 1x9 wires 2 N 32 designs-that-cycle 828 with-an-exit-once-a-cycle 463 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 2>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 36 designs-that-cycle 5 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>1/1 6>4/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 40 designs-that-cycle 39 with-an-exit-once-a-cycle 16 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>3/2 8>4/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 42 designs-that-cycle 9 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>0/1 6>4/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 44 designs-that-cycle 33 with-an-exit-once-a-cycle 17 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>2/1 4>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 45 designs-that-cycle 8 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>1/1 8>4/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 46 designs-that-cycle 30 with-an-exit-once-a-cycle 17 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 1>4/1 5>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 47 designs-that-cycle 108 with-an-exit-once-a-cycle 73 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>4/1 6>0/1 start 0 carry east-exit-of-site 2
+reach 1x9 wires 2 N 48 designs-that-cycle 202 with-an-exit-once-a-cycle 122 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>3/1 6>2/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 49 designs-that-cycle 4 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>0/1 7>4/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 52 designs-that-cycle 39 with-an-exit-once-a-cycle 17 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>1/2 4>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 54 designs-that-cycle 32 with-an-exit-once-a-cycle 16 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>2/1 5>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 55 designs-that-cycle 108 with-an-exit-once-a-cycle 51 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 1>4/1 6>0/1 start 0 carry east-exit-of-site 2
+reach 1x9 wires 2 N 56 designs-that-cycle 187 with-an-exit-once-a-cycle 96 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>3/1 7>1/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 58 designs-that-cycle 29 with-an-exit-once-a-cycle 12 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>1/2 5>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 59 designs-that-cycle 109 with-an-exit-once-a-cycle 29 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>2/1 6>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 60 designs-that-cycle 128 with-an-exit-once-a-cycle 65 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>4/1 5>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 61 designs-that-cycle 112 with-an-exit-once-a-cycle 11 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>1/2 6>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 62 designs-that-cycle 87 with-an-exit-once-a-cycle 42 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>5/1 6>0/1 start 0 carry north-exit-of-site 8
+reach 1x9 wires 2 N 63 designs-that-cycle 304 with-an-exit-once-a-cycle 290 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>6/1 7>0/1 start 0 carry east-exit-of-site 1
+reach 1x9 wires 2 N 64 designs-that-cycle 806 with-an-exit-once-a-cycle 306 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 3>2/1 start 0 carry north-exit-of-site 8
+designs 1x9 wires 2 tried 16128 with-a-cycle-longer-than-64 5827
+reach 2x1 wires 0 N 2 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry north-exit-of-site 1
+reach 2x1 wires 0 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 start 0 carry north-exit-of-site 1
+designs 2x1 wires 0 tried 2 with-a-cycle-longer-than-64 0
+reach 2x1 wires 1 N 1 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 1 1>0/1 start 3 carry north-exit-of-site 0
+reach 2x1 wires 1 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 2x1 wires 1 tried 2 with-a-cycle-longer-than-64 0
+designs 2x1 wires 2 tried 0 with-a-cycle-longer-than-64 0
+reach 3x1 wires 0 N 2 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 start 0 carry north-exit-of-site 2
+reach 3x1 wires 0 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry north-exit-of-site 2
+reach 3x1 wires 0 N 8 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 start 0 carry north-exit-of-site 2
+designs 3x1 wires 0 tried 3 with-a-cycle-longer-than-64 0
+reach 3x1 wires 1 N 1 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 2 2>1/1 start 6 carry north-exit-of-site 1
+reach 3x1 wires 1 N 2 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 start 3 carry north-exit-of-site 2
+reach 3x1 wires 1 N 3 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 start 2 carry north-exit-of-site 0
+reach 3x1 wires 1 N 4 designs-that-cycle 3 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 start 2 carry north-exit-of-site 2
+reach 3x1 wires 1 N 8 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 3x1 wires 1 tried 12 with-a-cycle-longer-than-64 0
+reach 3x1 wires 2 N 1 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 3 with-a-site-active-once 0 | 
+reach 3x1 wires 2 N 2 designs-that-cycle 3 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/1 1>0/1 start 0 carry north-exit-of-site 2
+reach 3x1 wires 2 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x1 wires 2 N 8 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 3x1 wires 2 tried 12 with-a-cycle-longer-than-64 0
+reach 6x1 wires 0 N 2 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 start 0 carry north-exit-of-site 5
+reach 6x1 wires 0 N 4 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 start 0 carry north-exit-of-site 5
+reach 6x1 wires 0 N 8 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 start 0 carry north-exit-of-site 5
+reach 6x1 wires 0 N 16 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 start 0 carry north-exit-of-site 5
+reach 6x1 wires 0 N 32 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry north-exit-of-site 5
+reach 6x1 wires 0 N 64 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 start 0 carry north-exit-of-site 5
+designs 6x1 wires 0 tried 6 with-a-cycle-longer-than-64 0
+reach 6x1 wires 1 N 1 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 5 5>4/1 start 30 carry north-exit-of-site 4
+reach 6x1 wires 1 N 2 designs-that-cycle 21 with-an-exit-once-a-cycle 21 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>3/1 start 18 carry north-exit-of-site 5
+reach 6x1 wires 1 N 3 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 4>2/1 start 14 carry north-exit-of-site 3
+reach 6x1 wires 1 N 4 designs-that-cycle 19 with-an-exit-once-a-cycle 18 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>2/1 start c carry north-exit-of-site 5
+reach 6x1 wires 1 N 6 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>1/1 start a carry north-exit-of-site 5
+reach 6x1 wires 1 N 7 designs-that-cycle 6 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>0/1 start 9 carry north-exit-of-site 2
+reach 6x1 wires 1 N 8 designs-that-cycle 18 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>1/1 start 6 carry north-exit-of-site 5
+reach 6x1 wires 1 N 12 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 start 5 carry north-exit-of-site 5
+reach 6x1 wires 1 N 14 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 3>0/1 start 4 carry north-exit-of-site 5
+reach 6x1 wires 1 N 15 designs-that-cycle 7 with-an-exit-once-a-cycle 7 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 4>0/1 start 4 carry north-exit-of-site 1
+reach 6x1 wires 1 N 16 designs-that-cycle 18 with-an-exit-once-a-cycle 12 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 start 3 carry north-exit-of-site 5
+reach 6x1 wires 1 N 24 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 start 2 carry north-exit-of-site 5
+reach 6x1 wires 1 N 28 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 3>0/1 start 2 carry north-exit-of-site 5
+reach 6x1 wires 1 N 30 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>0/1 start 2 carry north-exit-of-site 5
+reach 6x1 wires 1 N 31 designs-that-cycle 5 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 5>0/1 start 2 carry north-exit-of-site 0
+reach 6x1 wires 1 N 32 designs-that-cycle 18 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 start 2 carry north-exit-of-site 5
+reach 6x1 wires 1 N 48 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>1/1 start 2 carry north-exit-of-site 5
+reach 6x1 wires 1 N 56 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 4>1/1 start 2 carry north-exit-of-site 5
+reach 6x1 wires 1 N 60 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 5>1/1 start 2 carry north-exit-of-site 5
+reach 6x1 wires 1 N 64 designs-that-cycle 15 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 6x1 wires 1 tried 150 with-a-cycle-longer-than-64 0
+reach 6x1 wires 2 N 1 designs-that-cycle 18 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 18 with-a-site-active-once 0 | entry 4 2>3/2 4>2/1 start 1c carry north-exit-of-site 5
+reach 6x1 wires 2 N 2 designs-that-cycle 180 with-an-exit-once-a-cycle 176 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 1>2/2 3>1/1 start e carry north-exit-of-site 5
+reach 6x1 wires 2 N 3 designs-that-cycle 49 with-an-exit-once-a-cycle 43 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>2/1 3>0/1 start d carry north-exit-of-site 5
+reach 6x1 wires 2 N 4 designs-that-cycle 151 with-an-exit-once-a-cycle 126 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 2>0/1 start 7 carry north-exit-of-site 5
+reach 6x1 wires 2 N 5 designs-that-cycle 22 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>1/2 3>0/1 start b carry north-exit-of-site 5
+reach 6x1 wires 2 N 6 designs-that-cycle 37 with-an-exit-once-a-cycle 26 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 1>3/1 2>0/1 start 5 carry north-exit-of-site 5
+reach 6x1 wires 2 N 7 designs-that-cycle 76 with-an-exit-once-a-cycle 68 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>3/1 4>0/1 start c carry north-exit-of-site 1
+reach 6x1 wires 2 N 8 designs-that-cycle 142 with-an-exit-once-a-cycle 85 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 3>2/1 start 7 carry north-exit-of-site 5
+reach 6x1 wires 2 N 9 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 2>0/1 5>3/1 start a carry north-exit-of-site 5
+reach 6x1 wires 2 N 10 designs-that-cycle 13 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 3>0/1 start 4 carry north-exit-of-site 5
+reach 6x1 wires 2 N 11 designs-that-cycle 31 with-an-exit-once-a-cycle 13 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 1>3/1 4>0/1 start c carry north-exit-of-site 1
+reach 6x1 wires 2 N 12 designs-that-cycle 46 with-an-exit-once-a-cycle 21 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>2/1 5>1/1 start 5 carry north-exit-of-site 5
+reach 6x1 wires 2 N 13 designs-that-cycle 32 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 4>0/1 start 4 carry north-exit-of-site 5
+reach 6x1 wires 2 N 14 designs-that-cycle 26 with-an-exit-once-a-cycle 11 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>3/1 4>0/1 start a carry north-exit-of-site 5
+reach 6x1 wires 2 N 15 designs-that-cycle 51 with-an-exit-once-a-cycle 45 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>4/1 5>0/1 start 12 carry north-exit-of-site 0
+reach 6x1 wires 2 N 16 designs-that-cycle 145 with-an-exit-once-a-cycle 49 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>1/2 4>2/1 start 6 carry north-exit-of-site 5
+reach 6x1 wires 2 N 18 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 5>3/1 start a carry north-exit-of-site 5
+reach 6x1 wires 2 N 20 designs-that-cycle 15 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 5>2/1 start 7 carry north-exit-of-site 5
+reach 6x1 wires 2 N 22 designs-that-cycle 7 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 4>0/1 start 6 carry north-exit-of-site 5
+reach 6x1 wires 2 N 23 designs-that-cycle 24 with-an-exit-once-a-cycle 12 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>3/1 5>0/1 start a carry north-exit-of-site 0
+reach 6x1 wires 2 N 24 designs-that-cycle 40 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 5>2/1 start a carry north-exit-of-site 5
+reach 6x1 wires 2 N 26 designs-that-cycle 6 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>0/1 5>2/1 start 6 carry north-exit-of-site 5
+reach 6x1 wires 2 N 27 designs-that-cycle 24 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 5>0/1 start 6 carry north-exit-of-site 0
+reach 6x1 wires 2 N 28 designs-that-cycle 21 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>2/1 5>1/1 start 6 carry north-exit-of-site 5
+reach 6x1 wires 2 N 29 designs-that-cycle 24 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x1 wires 2 N 30 designs-that-cycle 5 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x1 wires 2 N 32 designs-that-cycle 120 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>1/1 4>2/1 start 6 carry north-exit-of-site 5
+reach 6x1 wires 2 N 40 designs-that-cycle 10 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>1/1 5>2/1 start 6 carry north-exit-of-site 5
+reach 6x1 wires 2 N 44 designs-that-cycle 5 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 4>2/1 5>1/1 start 6 carry north-exit-of-site 5
+reach 6x1 wires 2 N 48 designs-that-cycle 22 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 4>1/1 5>2/1 start 6 carry north-exit-of-site 5
+reach 6x1 wires 2 N 52 designs-that-cycle 5 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 5>1/1 5>2/1 start 6 carry north-exit-of-site 5
+reach 6x1 wires 2 N 56 designs-that-cycle 15 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x1 wires 2 N 60 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x1 wires 2 N 64 designs-that-cycle 85 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 6x1 wires 2 tried 1500 with-a-cycle-longer-than-64 0
+reach 2x2 wires 0 N 4 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 start 0 carry east-exit-of-site 1
+designs 2x2 wires 0 tried 3 with-a-cycle-longer-than-64 0
+reach 2x2 wires 1 N 2 designs-that-cycle 4 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 4 with-a-site-active-once 0 | entry 1 1>2/1 start 0 carry east-exit-of-site 1
+reach 2x2 wires 1 N 4 designs-that-cycle 12 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>1/2 start 0 carry north-exit-of-site 2
+reach 2x2 wires 1 N 8 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 2x2 wires 1 tried 18 with-a-cycle-longer-than-64 0
+reach 2x2 wires 2 N 2 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x2 wires 2 N 4 designs-that-cycle 9 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 2>0/1 start 0 carry north-exit-of-site 3
+reach 2x2 wires 2 N 8 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 2x2 wires 2 tried 27 with-a-cycle-longer-than-64 0
+reach 2x3 wires 0 N 4 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 start 0 carry east-exit-of-site 3
+reach 2x3 wires 0 N 8 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry north-exit-of-site 5
+reach 2x3 wires 0 N 16 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 2x3 wires 0 tried 4 with-a-cycle-longer-than-64 0
+reach 2x3 wires 1 N 4 designs-that-cycle 20 with-an-exit-once-a-cycle 19 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 1 1>0/1 start 3f carry north-exit-of-site 4
+reach 2x3 wires 1 N 5 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 4 5>0/1 start 0 carry east-exit-of-site 1
+reach 2x3 wires 1 N 6 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 5>1/1 start 0 carry east-exit-of-site 3
+reach 2x3 wires 1 N 8 designs-that-cycle 18 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 start 0 carry north-exit-of-site 4
+reach 2x3 wires 1 N 12 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x3 wires 1 N 16 designs-that-cycle 14 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x3 wires 1 N 20 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 5>0/1 start 0 carry north-exit-of-site 4
+reach 2x3 wires 1 N 24 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x3 wires 1 N 32 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 2x3 wires 1 tried 60 with-a-cycle-longer-than-64 0
+reach 2x3 wires 2 N 1 designs-that-cycle 22 with-an-exit-once-a-cycle 22 with-a-site-active-in-one-pulse-only 22 with-a-site-active-once 0 | entry 4 0>2/2 4>0/1 start 0 carry east-exit-of-site 1
+reach 2x3 wires 2 N 2 designs-that-cycle 4 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 2 2>0/1 3>1/2 start 0 carry north-exit-of-site 4
+reach 2x3 wires 2 N 3 designs-that-cycle 10 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 4 with-a-site-active-once 0 | 
+reach 2x3 wires 2 N 4 designs-that-cycle 82 with-an-exit-once-a-cycle 43 with-a-site-active-in-one-pulse-only 4 with-a-site-active-once 0 | entry 0 3>1/1 4>2/1 start 0 carry north-exit-of-site 4
+reach 2x3 wires 2 N 6 designs-that-cycle 8 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>2/1 5>0/1 start 0 carry north-exit-of-site 4
+reach 2x3 wires 2 N 8 designs-that-cycle 70 with-an-exit-once-a-cycle 13 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 0>4/1 start 0 carry north-exit-of-site 5
+reach 2x3 wires 2 N 12 designs-that-cycle 12 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x3 wires 2 N 16 designs-that-cycle 45 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x3 wires 2 N 18 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x3 wires 2 N 24 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x3 wires 2 N 32 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 2x3 wires 2 tried 300 with-a-cycle-longer-than-64 0
+reach 2x4 wires 0 N 4 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 start 0 carry east-exit-of-site 5
+reach 2x4 wires 0 N 16 designs-that-cycle 3 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 start 0 carry north-exit-of-site 6
+designs 2x4 wires 0 tried 5 with-a-cycle-longer-than-64 0
+reach 2x4 wires 1 N 4 designs-that-cycle 37 with-an-exit-once-a-cycle 36 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>1/1 start 0 carry east-exit-of-site 5
+reach 2x4 wires 1 N 5 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 6 7>2/1 start 0 carry east-exit-of-site 3
+reach 2x4 wires 1 N 6 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 1 N 8 designs-that-cycle 9 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 1 1>2/1 start 0 carry north-exit-of-site 6
+reach 2x4 wires 1 N 12 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 1 N 14 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 7>1/1 start 0 carry east-exit-of-site 5
+reach 2x4 wires 1 N 16 designs-that-cycle 57 with-an-exit-once-a-cycle 16 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>1/2 start 0 carry north-exit-of-site 6
+reach 2x4 wires 1 N 20 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 1 N 24 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 1 N 28 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 1 N 32 designs-that-cycle 9 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 1 N 40 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 7>2/1 start 0 carry north-exit-of-site 6
+reach 2x4 wires 1 N 48 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 1 N 56 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 1 N 64 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 2x4 wires 1 tried 140 with-a-cycle-longer-than-64 8
+reach 2x4 wires 2 N 1 designs-that-cycle 10 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 10 with-a-site-active-once 0 | entry 6 2>4/2 6>2/1 start 0 carry east-exit-of-site 3
+reach 2x4 wires 2 N 2 designs-that-cycle 14 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 3 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 4 designs-that-cycle 284 with-an-exit-once-a-cycle 252 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 0 5>1/1 5>2/1 start 57 carry north-exit-of-site 6
+reach 2x4 wires 2 N 5 designs-that-cycle 7 with-an-exit-once-a-cycle 7 with-a-site-active-in-one-pulse-only 6 with-a-site-active-once 0 | entry 6 0>1/1 7>2/1 start 0 carry east-exit-of-site 3
+reach 2x4 wires 2 N 6 designs-that-cycle 34 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>0/1 5>2/1 start 0 carry north-exit-of-site 6
+reach 2x4 wires 2 N 7 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 8 designs-that-cycle 186 with-an-exit-once-a-cycle 27 with-a-site-active-in-one-pulse-only 12 with-a-site-active-once 0 | entry 0 0>1/2 6>4/1 start 0 carry north-exit-of-site 6
+reach 2x4 wires 2 N 9 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 10 designs-that-cycle 11 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 11 designs-that-cycle 7 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 12 designs-that-cycle 36 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 6>1/1 6>2/1 start 1 carry north-exit-of-site 6
+reach 2x4 wires 2 N 13 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 14 designs-that-cycle 11 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 0>2/1 7>1/1 start 0 carry east-exit-of-site 5
+reach 2x4 wires 2 N 15 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 16 designs-that-cycle 372 with-an-exit-once-a-cycle 58 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 0>4/1 start 0 carry north-exit-of-site 7
+reach 2x4 wires 2 N 17 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 18 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 19 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 20 designs-that-cycle 27 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 21 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 22 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>0/1 7>2/1 start 0 carry north-exit-of-site 6
+reach 2x4 wires 2 N 23 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 24 designs-that-cycle 38 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 28 designs-that-cycle 14 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 31 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 32 designs-that-cycle 112 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 33 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 34 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 36 designs-that-cycle 3 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>2/1 7>0/1 start 0 carry north-exit-of-site 6
+reach 2x4 wires 2 N 40 designs-that-cycle 8 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>4/1 7>2/1 start 0 carry north-exit-of-site 6
+reach 2x4 wires 2 N 42 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 44 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 46 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 47 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 48 designs-that-cycle 45 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 49 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 52 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 56 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 62 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x4 wires 2 N 64 designs-that-cycle 38 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 2x4 wires 2 tried 1470 with-a-cycle-longer-than-64 67
+reach 2x5 wires 0 N 4 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 start 0 carry east-exit-of-site 7
+reach 2x5 wires 0 N 16 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 start 0 carry north-exit-of-site 8
+reach 2x5 wires 0 N 32 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry north-exit-of-site 9
+reach 2x5 wires 0 N 64 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 2x5 wires 0 tried 6 with-a-cycle-longer-than-64 0
+reach 2x5 wires 1 N 4 designs-that-cycle 65 with-an-exit-once-a-cycle 64 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 0>1/1 start 0 carry east-exit-of-site 7
+reach 2x5 wires 1 N 5 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 8 9>4/1 start 0 carry east-exit-of-site 5
+reach 2x5 wires 1 N 6 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 8 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 12 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 15 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 16 designs-that-cycle 59 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 0 6>4/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 1 N 20 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 24 designs-that-cycle 5 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 27 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 28 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 30 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 8 9>1/1 start 0 carry east-exit-of-site 7
+reach 2x5 wires 1 N 32 designs-that-cycle 46 with-an-exit-once-a-cycle 24 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 1 N 36 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 40 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 48 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 56 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 60 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 1 N 64 designs-that-cycle 36 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 2x5 wires 1 tried 270 with-a-cycle-longer-than-64 37
+reach 2x5 wires 2 N 1 designs-that-cycle 10 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 10 with-a-site-active-once 0 | entry 8 4>6/2 8>4/1 start 0 carry east-exit-of-site 5
+reach 2x5 wires 2 N 2 designs-that-cycle 24 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 4 0>2/2 4>0/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 4 designs-that-cycle 859 with-an-exit-once-a-cycle 832 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 1>2/1 4>1/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 5 designs-that-cycle 15 with-an-exit-once-a-cycle 15 with-a-site-active-in-one-pulse-only 13 with-a-site-active-once 0 | entry 8 0>1/1 9>4/1 start 0 carry east-exit-of-site 5
+reach 2x5 wires 2 N 6 designs-that-cycle 39 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>1/2 4>0/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 7 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 8 designs-that-cycle 135 with-an-exit-once-a-cycle 32 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 0 0>1/2 7>4/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 9 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 10 designs-that-cycle 18 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 11 designs-that-cycle 18 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 12 designs-that-cycle 37 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 6>2/1 7>4/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 13 designs-that-cycle 13 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 8 5>6/1 9>1/1 start 0 carry east-exit-of-site 5
+reach 2x5 wires 2 N 14 designs-that-cycle 15 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 15 designs-that-cycle 7 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 16 designs-that-cycle 697 with-an-exit-once-a-cycle 65 with-a-site-active-in-one-pulse-only 24 with-a-site-active-once 0 | entry 0 2>1/1 8>6/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 17 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 18 designs-that-cycle 10 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 19 designs-that-cycle 13 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 20 designs-that-cycle 61 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 3>0/1 6>2/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 21 designs-that-cycle 7 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 22 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 23 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 24 designs-that-cycle 127 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>1/2 8>4/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 25 designs-that-cycle 9 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 26 designs-that-cycle 10 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 27 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 28 designs-that-cycle 39 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 30 designs-that-cycle 24 with-an-exit-once-a-cycle 12 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 8 0>2/1 9>1/1 start 0 carry east-exit-of-site 7
+reach 2x5 wires 2 N 31 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 32 designs-that-cycle 707 with-an-exit-once-a-cycle 173 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 0>4/1 start 0 carry north-exit-of-site 9
+reach 2x5 wires 2 N 33 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 34 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 35 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 36 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 37 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 38 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 39 designs-that-cycle 5 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 40 designs-that-cycle 49 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>0/1 9>4/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 42 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 43 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 44 designs-that-cycle 23 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 6>2/1 9>4/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 45 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 46 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 47 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 48 designs-that-cycle 99 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 49 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 50 designs-that-cycle 7 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 52 designs-that-cycle 16 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 5>0/1 6>2/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 54 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 56 designs-that-cycle 74 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 9>2/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 60 designs-that-cycle 21 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x5 wires 2 N 62 designs-that-cycle 5 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 6>0/1 7>2/1 start 0 carry north-exit-of-site 8
+reach 2x5 wires 2 N 64 designs-that-cycle 470 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 2x5 wires 2 tried 4860 with-a-cycle-longer-than-64 950
+reach 2x6 wires 0 N 4 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 8 start 0 carry east-exit-of-site 9
+reach 2x6 wires 0 N 16 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 start 0 carry north-exit-of-site 10
+reach 2x6 wires 0 N 64 designs-that-cycle 3 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 start 0 carry north-exit-of-site 10
+designs 2x6 wires 0 tried 7 with-a-cycle-longer-than-64 0
+reach 2x6 wires 1 N 4 designs-that-cycle 101 with-an-exit-once-a-cycle 100 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 8 0>1/1 start 0 carry east-exit-of-site 9
+reach 2x6 wires 1 N 5 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 10 11>6/1 start 0 carry east-exit-of-site 7
+reach 2x6 wires 1 N 6 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 8 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 12 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 15 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 16 designs-that-cycle 82 with-an-exit-once-a-cycle 23 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 8>6/1 start 0 carry north-exit-of-site 10
+reach 2x6 wires 1 N 20 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 24 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 27 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 28 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 30 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 32 designs-that-cycle 18 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 0 10>8/1 start 0 carry north-exit-of-site 10
+reach 2x6 wires 1 N 36 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 48 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 54 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 56 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 58 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 1 N 62 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 10 11>1/1 start 0 carry east-exit-of-site 9
+reach 2x6 wires 1 N 64 designs-that-cycle 129 with-an-exit-once-a-cycle 35 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>1/2 start 0 carry north-exit-of-site 10
+designs 2x6 wires 1 tried 462 with-a-cycle-longer-than-64 104
+reach 2x6 wires 2 N 1 designs-that-cycle 10 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 10 with-a-site-active-once 0 | entry 10 6>8/2 10>6/1 start 0 carry east-exit-of-site 7
+reach 2x6 wires 2 N 2 designs-that-cycle 24 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 6 2>4/2 6>2/1 start 0 carry north-exit-of-site 10
+reach 2x6 wires 2 N 4 designs-that-cycle 2132 with-an-exit-once-a-cycle 2090 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 8 0>1/1 0>2/1 start 0 carry east-exit-of-site 9
+reach 2x6 wires 2 N 5 designs-that-cycle 26 with-an-exit-once-a-cycle 26 with-a-site-active-in-one-pulse-only 26 with-a-site-active-once 0 | entry 10 0>1/1 11>6/1 start 0 carry east-exit-of-site 7
+reach 2x6 wires 2 N 6 designs-that-cycle 40 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 1>0/1 6>1/1 start f1b carry north-exit-of-site 10
+reach 2x6 wires 2 N 7 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 8 designs-that-cycle 158 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 9>6/1 start f3f carry north-exit-of-site 10
+reach 2x6 wires 2 N 9 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 10 designs-that-cycle 19 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 5>0/1 10>6/1 start 0 carry north-exit-of-site 10
+reach 2x6 wires 2 N 11 designs-that-cycle 19 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 12 designs-that-cycle 40 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 5>1/1 10>6/1 start 0 carry north-exit-of-site 10
+reach 2x6 wires 2 N 13 designs-that-cycle 14 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 8 7>1/1 9>6/1 start 0 carry east-exit-of-site 5
+reach 2x6 wires 2 N 14 designs-that-cycle 10 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 15 designs-that-cycle 20 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 16 designs-that-cycle 1398 with-an-exit-once-a-cycle 233 with-a-site-active-in-one-pulse-only 4 with-a-site-active-once 0 | entry 0 2>1/1 9>6/1 start 0 carry north-exit-of-site 10
+reach 2x6 wires 2 N 17 designs-that-cycle 8 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 8 7>1/1 11>6/1 start 0 carry east-exit-of-site 5
+reach 2x6 wires 2 N 18 designs-that-cycle 10 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 19 designs-that-cycle 17 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 20 designs-that-cycle 98 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 21 designs-that-cycle 12 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 8 7>1/1 10>6/1 start 0 carry east-exit-of-site 5
+reach 2x6 wires 2 N 22 designs-that-cycle 19 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 23 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 24 designs-that-cycle 158 with-an-exit-once-a-cycle 7 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>0/1 10>6/1 start f3f carry north-exit-of-site 10
+reach 2x6 wires 2 N 25 designs-that-cycle 17 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 26 designs-that-cycle 18 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 27 designs-that-cycle 27 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 28 designs-that-cycle 57 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 29 designs-that-cycle 7 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 10 7>8/1 11>1/1 start 0 carry east-exit-of-site 7
+reach 2x6 wires 2 N 30 designs-that-cycle 35 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 31 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 32 designs-that-cycle 678 with-an-exit-once-a-cycle 88 with-a-site-active-in-one-pulse-only 40 with-a-site-active-once 0 | entry 0 0>1/2 6>4/1 start 0 carry north-exit-of-site 10
+reach 2x6 wires 2 N 33 designs-that-cycle 5 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 34 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 35 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 36 designs-that-cycle 18 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 37 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 38 designs-that-cycle 15 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 39 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 40 designs-that-cycle 60 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 5>1/1 11>4/1 start 0 carry north-exit-of-site 10
+reach 2x6 wires 2 N 41 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 42 designs-that-cycle 13 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 43 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 44 designs-that-cycle 15 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 9>1/1 9>2/1 start 2 carry north-exit-of-site 10
+reach 2x6 wires 2 N 45 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 46 designs-that-cycle 14 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 48 designs-that-cycle 146 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 2>1/1 10>6/1 start 0 carry north-exit-of-site 10
+reach 2x6 wires 2 N 49 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 50 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 51 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 52 designs-that-cycle 29 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 11>1/1 11>2/1 start 1 carry north-exit-of-site 10
+reach 2x6 wires 2 N 53 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 54 designs-that-cycle 15 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 56 designs-that-cycle 117 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 6>1/1 10>4/1 start 0 carry north-exit-of-site 10
+reach 2x6 wires 2 N 57 designs-that-cycle 5 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 58 designs-that-cycle 5 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 59 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 60 designs-that-cycle 31 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 10>1/1 10>2/1 start 1 carry north-exit-of-site 10
+reach 2x6 wires 2 N 61 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 2x6 wires 2 N 62 designs-that-cycle 34 with-an-exit-once-a-cycle 20 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 10 0>2/1 11>1/1 start 0 carry east-exit-of-site 9
+reach 2x6 wires 2 N 64 designs-that-cycle 2218 with-an-exit-once-a-cycle 400 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 0>2/1 0>4/1 start 0 carry north-exit-of-site 11
+designs 2x6 wires 2 tried 12705 with-a-cycle-longer-than-64 4531
+reach 3x2 wires 0 N 4 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry east-exit-of-site 2
+reach 3x2 wires 0 N 8 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 start 0 carry north-exit-of-site 5
+reach 3x2 wires 0 N 16 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 3x2 wires 0 tried 4 with-a-cycle-longer-than-64 0
+reach 3x2 wires 1 N 4 designs-that-cycle 20 with-an-exit-once-a-cycle 19 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 1 0>2/1 start 0 carry east-exit-of-site 2
+reach 3x2 wires 1 N 5 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 2 5>0/1 start 0 carry north-exit-of-site 3
+reach 3x2 wires 1 N 6 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 5>3/1 start 2c carry north-exit-of-site 4
+reach 3x2 wires 1 N 8 designs-that-cycle 18 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 1>3/1 start 0 carry east-exit-of-site 2
+reach 3x2 wires 1 N 12 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x2 wires 1 N 16 designs-that-cycle 14 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x2 wires 1 N 20 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 5>0/1 start 0 carry east-exit-of-site 2
+reach 3x2 wires 1 N 24 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x2 wires 1 N 32 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 3x2 wires 1 tried 60 with-a-cycle-longer-than-64 0
+reach 3x2 wires 2 N 1 designs-that-cycle 22 with-an-exit-once-a-cycle 22 with-a-site-active-in-one-pulse-only 22 with-a-site-active-once 0 | entry 2 0>1/2 2>0/1 start 3f carry north-exit-of-site 3
+reach 3x2 wires 2 N 2 designs-that-cycle 4 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 1 1>0/1 4>3/2 start 2b carry east-exit-of-site 2
+reach 3x2 wires 2 N 3 designs-that-cycle 10 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 4 with-a-site-active-once 0 | 
+reach 3x2 wires 2 N 4 designs-that-cycle 82 with-an-exit-once-a-cycle 43 with-a-site-active-in-one-pulse-only 4 with-a-site-active-once 0 | entry 0 2>1/1 4>3/1 start 2a carry east-exit-of-site 2
+reach 3x2 wires 2 N 6 designs-that-cycle 8 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/1 5>3/1 start 2c carry north-exit-of-site 4
+reach 3x2 wires 2 N 8 designs-that-cycle 70 with-an-exit-once-a-cycle 13 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 0>1/1 0>2/1 start 0 carry north-exit-of-site 5
+reach 3x2 wires 2 N 12 designs-that-cycle 12 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x2 wires 2 N 16 designs-that-cycle 45 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x2 wires 2 N 18 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x2 wires 2 N 24 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x2 wires 2 N 32 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 3x2 wires 2 tried 300 with-a-cycle-longer-than-64 0
+reach 3x3 wires 0 N 8 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 start 0 carry north-exit-of-site 8
+reach 3x3 wires 0 N 16 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 3x3 wires 0 tried 5 with-a-cycle-longer-than-64 0
+reach 3x3 wires 1 N 4 designs-that-cycle 14 with-an-exit-once-a-cycle 14 with-a-site-active-in-one-pulse-only 12 with-a-site-active-once 0 | entry 1 2>6/1 start 0 carry east-exit-of-site 2
+reach 3x3 wires 1 N 8 designs-that-cycle 48 with-an-exit-once-a-cycle 44 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>2/1 start 0 carry north-exit-of-site 7
+reach 3x3 wires 1 N 10 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 2 8>3/1 start 0 carry north-exit-of-site 6
+reach 3x3 wires 1 N 12 designs-that-cycle 4 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 8>6/1 start 164 carry north-exit-of-site 7
+reach 3x3 wires 1 N 16 designs-that-cycle 48 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 1 N 20 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 8>1/1 start 0 carry north-exit-of-site 7
+reach 3x3 wires 1 N 24 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 1 N 32 designs-that-cycle 16 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 1 N 40 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 1 N 48 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 1 N 64 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 3x3 wires 1 tried 160 with-a-cycle-longer-than-64 8
+reach 3x3 wires 2 N 4 designs-that-cycle 123 with-an-exit-once-a-cycle 80 with-a-site-active-in-one-pulse-only 58 with-a-site-active-once 0 | entry 1 0>2/1 2>6/1 start 0 carry east-exit-of-site 2
+reach 3x3 wires 2 N 6 designs-that-cycle 48 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 8 with-a-site-active-once 0 | entry 2 3>1/1 5>0/1 start 0 carry north-exit-of-site 6
+reach 3x3 wires 2 N 8 designs-that-cycle 527 with-an-exit-once-a-cycle 344 with-a-site-active-in-one-pulse-only 4 with-a-site-active-once 0 | entry 0 1>3/1 4>6/1 start b carry east-exit-of-site 2
+reach 3x3 wires 2 N 10 designs-that-cycle 10 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 8 with-a-site-active-once 0 | entry 2 0>1/1 8>3/1 start 0 carry north-exit-of-site 6
+reach 3x3 wires 2 N 12 designs-that-cycle 68 with-an-exit-once-a-cycle 20 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 6>2/1 8>0/1 start 0 carry north-exit-of-site 6
+reach 3x3 wires 2 N 14 designs-that-cycle 14 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 3>1/1 8>0/1 start 0 carry north-exit-of-site 6
+reach 3x3 wires 2 N 16 designs-that-cycle 443 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 18 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 20 designs-that-cycle 38 with-an-exit-once-a-cycle 16 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>2/1 7>0/1 start 0 carry north-exit-of-site 6
+reach 3x3 wires 2 N 22 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 24 designs-that-cycle 66 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 26 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 28 designs-that-cycle 20 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 30 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 32 designs-that-cycle 220 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 34 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 36 designs-that-cycle 10 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 38 designs-that-cycle 6 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 7>0/1 8>1/1 start 1 carry north-exit-of-site 6
+reach 3x3 wires 2 N 40 designs-that-cycle 30 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 48 designs-that-cycle 58 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 56 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 60 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x3 wires 2 N 64 designs-that-cycle 74 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 3x3 wires 2 tried 1920 with-a-cycle-longer-than-64 40
+reach 3x4 wires 0 N 8 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 9 start 0 carry north-exit-of-site 11
+reach 3x4 wires 0 N 16 designs-that-cycle 4 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 start 0 carry north-exit-of-site 10
+reach 3x4 wires 0 N 32 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 3x4 wires 0 tried 6 with-a-cycle-longer-than-64 0
+reach 3x4 wires 1 N 4 designs-that-cycle 3 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 2 2>6/1 start 0 carry east-exit-of-site 5
+reach 3x4 wires 1 N 8 designs-that-cycle 43 with-an-exit-once-a-cycle 43 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 2 5>9/1 start 0 carry east-exit-of-site 8
+reach 3x4 wires 1 N 16 designs-that-cycle 134 with-an-exit-once-a-cycle 58 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 1>2/2 start 0 carry north-exit-of-site 9
+reach 3x4 wires 1 N 20 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 2 11>6/1 start 0 carry north-exit-of-site 9
+reach 3x4 wires 1 N 24 designs-that-cycle 5 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 11>9/1 start b24 carry north-exit-of-site 10
+reach 3x4 wires 1 N 28 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 9 11>2/1 start 0 carry east-exit-of-site 8
+reach 3x4 wires 1 N 32 designs-that-cycle 53 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 1 N 40 designs-that-cycle 4 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 8>0/1 start 0 carry north-exit-of-site 9
+reach 3x4 wires 1 N 44 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 1 N 48 designs-that-cycle 13 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 1 N 56 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 1 N 64 designs-that-cycle 22 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 3x4 wires 1 tried 330 with-a-cycle-longer-than-64 46
+reach 3x4 wires 2 N 4 designs-that-cycle 53 with-an-exit-once-a-cycle 50 with-a-site-active-in-one-pulse-only 26 with-a-site-active-once 0 | entry 2 0>1/1 2>6/1 start 0 carry east-exit-of-site 5
+reach 3x4 wires 2 N 5 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 9 8>1/1 9>6/1 start 0 carry east-exit-of-site 2
+reach 3x4 wires 2 N 6 designs-that-cycle 6 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 9 4>6/1 10>3/1 start 0 carry east-exit-of-site 5
+reach 3x4 wires 2 N 7 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 8 designs-that-cycle 919 with-an-exit-once-a-cycle 738 with-a-site-active-in-one-pulse-only 23 with-a-site-active-once 0 | entry 1 1>2/2 1>3/1 start e carry north-exit-of-site 9
+reach 3x4 wires 2 N 9 designs-that-cycle 10 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 10 with-a-site-active-once 0 | entry 9 2>6/1 11>1/1 start 0 carry east-exit-of-site 2
+reach 3x4 wires 2 N 10 designs-that-cycle 16 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 12 designs-that-cycle 72 with-an-exit-once-a-cycle 6 with-a-site-active-in-one-pulse-only 4 with-a-site-active-once 0 | entry 6 2>9/1 8>2/1 start 0 carry east-exit-of-site 5
+reach 3x4 wires 2 N 14 designs-that-cycle 5 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 9 4>6/1 11>3/1 start 0 carry east-exit-of-site 5
+reach 3x4 wires 2 N 16 designs-that-cycle 1760 with-an-exit-once-a-cycle 636 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>1/2 1>2/7 start 0 carry north-exit-of-site 9
+reach 3x4 wires 2 N 18 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 19 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 20 designs-that-cycle 71 with-an-exit-once-a-cycle 35 with-a-site-active-in-one-pulse-only 13 with-a-site-active-once 0 | entry 2 0>1/1 11>6/1 start 0 carry north-exit-of-site 9
+reach 3x4 wires 2 N 21 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 9 8>1/1 11>6/1 start 0 carry east-exit-of-site 2
+reach 3x4 wires 2 N 22 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 24 designs-that-cycle 165 with-an-exit-once-a-cycle 25 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/1 11>9/1 start b24 carry north-exit-of-site 10
+reach 3x4 wires 2 N 26 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 27 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 28 designs-that-cycle 61 with-an-exit-once-a-cycle 21 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 9 0>1/1 11>2/1 start 0 carry east-exit-of-site 8
+reach 3x4 wires 2 N 29 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 30 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 32 designs-that-cycle 974 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>2/1 11>0/1 start 1 carry north-exit-of-site 9
+reach 3x4 wires 2 N 34 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 35 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 36 designs-that-cycle 19 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 8>1/1 10>6/1 start 0 carry north-exit-of-site 9
+reach 3x4 wires 2 N 37 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 38 designs-that-cycle 4 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 9 8>3/1 11>6/1 start a48 carry east-exit-of-site 5
+reach 3x4 wires 2 N 40 designs-that-cycle 108 with-an-exit-once-a-cycle 5 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>2/2 10>3/1 start 0 carry north-exit-of-site 9
+reach 3x4 wires 2 N 42 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 44 designs-that-cycle 16 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 2 7>9/1 11>1/1 start 0 carry north-exit-of-site 9
+reach 3x4 wires 2 N 46 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 48 designs-that-cycle 357 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 52 designs-that-cycle 9 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 54 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 56 designs-that-cycle 77 with-an-exit-once-a-cycle 4 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 0>1/2 11>0/1 start 0 carry north-exit-of-site 9
+reach 3x4 wires 2 N 58 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 60 designs-that-cycle 9 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 62 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 3x4 wires 2 N 64 designs-that-cycle 588 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+designs 3x4 wires 2 tried 7260 with-a-cycle-longer-than-64 1717
+reach 6x2 wires 0 N 4 designs-that-cycle 2 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 start 0 carry east-exit-of-site 5
+reach 6x2 wires 0 N 16 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 start 0 carry east-exit-of-site 5
+reach 6x2 wires 0 N 64 designs-that-cycle 3 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 start 0 carry east-exit-of-site 5
+designs 6x2 wires 0 tried 7 with-a-cycle-longer-than-64 0
+reach 6x2 wires 1 N 4 designs-that-cycle 101 with-an-exit-once-a-cycle 100 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>1/1 start 0 carry east-exit-of-site 5
+reach 6x2 wires 1 N 5 designs-that-cycle 1 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 5 11>3/1 start 0 carry north-exit-of-site 9
+reach 6x2 wires 1 N 6 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 8 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 12 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 15 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 16 designs-that-cycle 82 with-an-exit-once-a-cycle 23 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 4>3/1 start 408 carry east-exit-of-site 5
+reach 6x2 wires 1 N 20 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 24 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 27 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 28 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 30 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 32 designs-that-cycle 18 with-an-exit-once-a-cycle 9 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 0 5>4/1 start c10 carry east-exit-of-site 5
+reach 6x2 wires 1 N 36 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 48 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 54 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 56 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 58 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 1 N 62 designs-that-cycle 2 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 11>6/1 start 860 carry north-exit-of-site 10
+reach 6x2 wires 1 N 64 designs-that-cycle 129 with-an-exit-once-a-cycle 35 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 0>6/2 start 0 carry east-exit-of-site 5
+designs 6x2 wires 1 tried 462 with-a-cycle-longer-than-64 104
+reach 6x2 wires 2 N 1 designs-that-cycle 10 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 10 with-a-site-active-once 0 | entry 5 3>4/2 5>3/1 start e38 carry north-exit-of-site 9
+reach 6x2 wires 2 N 2 designs-that-cycle 24 with-an-exit-once-a-cycle 10 with-a-site-active-in-one-pulse-only 1 with-a-site-active-once 0 | entry 3 1>2/2 3>1/1 start 38e carry east-exit-of-site 5
+reach 6x2 wires 2 N 4 designs-that-cycle 2132 with-an-exit-once-a-cycle 2090 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 0>1/1 0>2/1 start 0 carry east-exit-of-site 5
+reach 6x2 wires 2 N 5 designs-that-cycle 26 with-an-exit-once-a-cycle 26 with-a-site-active-in-one-pulse-only 26 with-a-site-active-once 0 | entry 5 0>1/1 11>3/1 start 0 carry north-exit-of-site 9
+reach 6x2 wires 2 N 6 designs-that-cycle 40 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 3 3>6/1 6>0/1 start 30a carry east-exit-of-site 5
+reach 6x2 wires 2 N 7 designs-that-cycle 2 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 8 designs-that-cycle 158 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 1>2/2 5>3/1 start 48c carry east-exit-of-site 5
+reach 6x2 wires 2 N 9 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 10 designs-that-cycle 19 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 3>0/1 5>3/1 start 44d carry east-exit-of-site 5
+reach 6x2 wires 2 N 11 designs-that-cycle 19 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 12 designs-that-cycle 40 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 2 3>6/1 5>3/1 start 348 carry east-exit-of-site 5
+reach 6x2 wires 2 N 13 designs-that-cycle 14 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 9>6/1 10>3/1 start 240 carry north-exit-of-site 8
+reach 6x2 wires 2 N 14 designs-that-cycle 10 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 15 designs-that-cycle 20 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 16 designs-that-cycle 1398 with-an-exit-once-a-cycle 233 with-a-site-active-in-one-pulse-only 4 with-a-site-active-once 0 | entry 0 1>6/1 10>3/1 start 0 carry east-exit-of-site 5
+reach 6x2 wires 2 N 17 designs-that-cycle 8 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 9>6/1 11>3/1 start e68 carry north-exit-of-site 8
+reach 6x2 wires 2 N 18 designs-that-cycle 10 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 19 designs-that-cycle 17 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 20 designs-that-cycle 98 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 21 designs-that-cycle 12 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 4 5>3/1 9>6/1 start e68 carry north-exit-of-site 8
+reach 6x2 wires 2 N 22 designs-that-cycle 19 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 23 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 24 designs-that-cycle 158 with-an-exit-once-a-cycle 7 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 1 2>0/1 8>6/1 start 83 carry east-exit-of-site 5
+reach 6x2 wires 2 N 25 designs-that-cycle 17 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 26 designs-that-cycle 18 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 27 designs-that-cycle 27 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 28 designs-that-cycle 57 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 29 designs-that-cycle 7 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 2 with-a-site-active-once 0 | entry 5 9>4/1 11>6/1 start 840 carry north-exit-of-site 9
+reach 6x2 wires 2 N 30 designs-that-cycle 35 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 31 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 32 designs-that-cycle 678 with-an-exit-once-a-cycle 88 with-a-site-active-in-one-pulse-only 40 with-a-site-active-once 0 | entry 0 0>6/2 3>2/1 start 304 carry east-exit-of-site 5
+reach 6x2 wires 2 N 33 designs-that-cycle 5 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 34 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 35 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 36 designs-that-cycle 18 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 37 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 38 designs-that-cycle 15 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 39 designs-that-cycle 6 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 40 designs-that-cycle 60 with-an-exit-once-a-cycle 3 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 8>6/1 11>2/1 start 41 carry east-exit-of-site 5
+reach 6x2 wires 2 N 41 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 42 designs-that-cycle 13 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 43 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 44 designs-that-cycle 15 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 10>1/1 10>6/1 start 145 carry east-exit-of-site 5
+reach 6x2 wires 2 N 45 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 46 designs-that-cycle 14 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 48 designs-that-cycle 146 with-an-exit-once-a-cycle 8 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 1>6/1 5>3/1 start 608 carry east-exit-of-site 5
+reach 6x2 wires 2 N 49 designs-that-cycle 3 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 50 designs-that-cycle 8 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 51 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 52 designs-that-cycle 29 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 11>1/1 11>6/1 start 41 carry east-exit-of-site 5
+reach 6x2 wires 2 N 53 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 54 designs-that-cycle 15 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 56 designs-that-cycle 117 with-an-exit-once-a-cycle 2 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 3>6/1 5>2/1 start 204 carry east-exit-of-site 5
+reach 6x2 wires 2 N 57 designs-that-cycle 5 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 58 designs-that-cycle 5 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 59 designs-that-cycle 4 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 60 designs-that-cycle 31 with-an-exit-once-a-cycle 1 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 0 5>1/1 5>6/1 start c2 carry east-exit-of-site 5
+reach 6x2 wires 2 N 61 designs-that-cycle 1 with-an-exit-once-a-cycle 0 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | 
+reach 6x2 wires 2 N 62 designs-that-cycle 34 with-an-exit-once-a-cycle 20 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 5 0>1/1 11>6/1 start 860 carry north-exit-of-site 10
+reach 6x2 wires 2 N 64 designs-that-cycle 2218 with-an-exit-once-a-cycle 400 with-a-site-active-in-one-pulse-only 0 with-a-site-active-once 0 | entry 6 0>1/1 0>2/1 start 0 carry north-exit-of-site 11
+designs 6x2 wires 2 tried 12705 with-a-cycle-longer-than-64 4531

@@ -1,0 +1,109 @@
+split 1x2 wires 0 shares 3 3 2 of 8 nets 2 clean 2 split 0
+split 1x3 wires 0 shares 3 3 2 of 8 nets 3 clean 3 split 0
+split 1x4 wires 0 shares 3 3 2 of 8 nets 4 clean 4 split 0
+split 1x5 wires 0 shares 3 3 2 of 8 nets 5 clean 5 split 0
+split 1x6 wires 0 shares 3 3 2 of 8 nets 6 clean 6 split 0
+split 1x7 wires 0 shares 3 3 2 of 8 nets 7 clean 7 split 0
+split 1x8 wires 0 shares 3 3 2 of 8 nets 8 clean 8 split 0
+split 1x9 wires 0 shares 3 3 2 of 8 nets 9 clean 9 split 0
+split 1x10 wires 0 shares 3 3 2 of 8 nets 10 clean 10 split 0
+split 1x11 wires 0 shares 3 3 2 of 8 nets 11 clean 11 split 0
+split 1x12 wires 0 shares 3 3 2 of 8 nets 12 clean 12 split 0
+split 1x13 wires 0 shares 3 3 2 of 8 nets 13 clean 13 split 0
+split 1x14 wires 0 shares 3 3 2 of 8 nets 14 clean 14 split 0
+split 1x15 wires 0 shares 3 3 2 of 8 nets 15 clean 15 split 0
+split 1x16 wires 0 shares 3 3 2 of 8 nets 16 clean 16 split 0
+split 2x1 wires 0 shares 3 3 2 of 8 nets 2 clean 2 split 0
+split 2x2 wires 0 shares 3 3 2 of 8 nets 3 clean 3 split 0
+splits grids 2x3 sites 6 port 0 wires 0 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by N5 E5 | 3 by N4 E3 | 2 by E1
+split 2x3 wires 0 shares 3 3 2 of 8 nets 4 clean 4 split 1
+splits grids 2x4 sites 8 port 2 wires 0 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by N7 E1 E7 | 3 by N6 E5 | 2 by E3
+split 2x4 wires 0 shares 3 3 2 of 8 nets 5 clean 5 split 1
+splits grids 2x5 sites 10 port 4 wires 0 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by N9 E1 E3 E9 | 3 by N8 E7 | 2 by E5
+split 2x5 wires 0 shares 3 3 2 of 8 nets 6 clean 6 split 1
+splits grids 2x6 sites 12 port 6 wires 0 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by N11 E1 E3 E5 E11 | 3 by N10 E9 | 2 by E7
+split 2x6 wires 0 shares 3 3 2 of 8 nets 7 clean 7 split 1
+splits grids 2x7 sites 14 port 8 wires 0 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by N13 E1 E3 E5 E7 E13 | 3 by N12 E11 | 2 by E9
+split 2x7 wires 0 shares 3 3 2 of 8 nets 8 clean 8 split 1
+splits grids 2x8 sites 16 port 10 wires 0 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by N15 E1 E3 E5 E7 E9 E15 | 3 by N14 E13 | 2 by E11
+split 2x8 wires 0 shares 3 3 2 of 8 nets 9 clean 9 split 1
+split 3x1 wires 0 shares 3 3 2 of 8 nets 3 clean 3 split 0
+splits grids 3x2 sites 6 port 0 wires 0 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by N5 E5 | 3 by N4 E2 | 2 by N3
+split 3x2 wires 0 shares 3 3 2 of 8 nets 4 clean 4 split 1
+splits grids 3x3 sites 9 port 1 wires 0 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by N6 N8 E8 | 3 by N7 E5 | 2 by E2
+splits grids 3x3 sites 9 port 3 wires 0 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by N8 E2 E8 | 3 by N7 E5 | 2 by N6
+split 3x3 wires 0 shares 3 3 2 of 8 nets 5 clean 5 split 2
+splits grids 3x4 sites 12 port 6 wires 0 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by N11 E2 E5 E11 | 3 by N10 E8 | 2 by N9
+split 3x4 wires 0 shares 3 3 2 of 8 nets 6 clean 6 split 1
+splits grids 3x5 sites 15 port 9 wires 0 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by N14 E2 E5 E8 E14 | 3 by N13 E11 | 2 by N12
+split 3x5 wires 0 shares 3 3 2 of 8 nets 7 clean 7 split 1
+split 6x1 wires 0 shares 3 3 2 of 8 nets 6 clean 6 split 0
+splits grids 6x2 sites 12 port 3 wires 0 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by N6 N7 N8 N11 E11 | 3 by N10 E5 | 2 by N9
+split 6x2 wires 0 shares 3 3 2 of 8 nets 7 clean 7 split 1
+split 1x2 wires 1 shares 3 3 2 of 8 nets 12 clean 8 split 0
+splits grids 1x3 sites 3 port 0 wires 1 1>2+2 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by E2 | 3 by N2 | 2 by E1
+splits grids 1x3 sites 3 port 0 wires 1 1>2+4 warm-up-at-most 0 longest-pulse-ticks 6 | 3 by E2 | 3 by N2 | 2 by E1
+split 1x3 wires 1 shares 3 3 2 of 8 nets 54 clean 41 split 2
+splits grids 1x4 sites 4 port 0 wires 1 1>2+2 warm-up-at-most 0 longest-pulse-ticks 5 | 3 by N3 E3 | 3 by E2 | 2 by E1
+splits grids 1x4 sites 4 port 0 wires 1 1>2+5 warm-up-at-most 0 longest-pulse-ticks 8 | 3 by N3 E3 | 3 by E2 | 2 by E1
+splits grids 1x4 sites 4 port 1 wires 1 2>3+2 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by E0 E3 | 3 by N3 | 2 by E2
+splits grids 1x4 sites 4 port 1 wires 1 2>3+5 warm-up-at-most 0 longest-pulse-ticks 7 | 3 by E0 E3 | 3 by N3 | 2 by E2
+split 1x4 wires 1 shares 3 3 2 of 8 nets 144 clean 117 split 4
+splits grids 1x5 sites 5 port 0 wires 1 1>2+2 warm-up-at-most 0 longest-pulse-ticks 6 | 3 by N4 E3 E4 | 3 by E2 | 2 by E1
+splits grids 1x5 sites 5 port 0 wires 1 1>2+6 warm-up-at-most 0 longest-pulse-ticks 10 | 3 by N4 E3 E4 | 3 by E2 | 2 by E1
+splits grids 1x5 sites 5 port 1 wires 1 2>3+2 warm-up-at-most 0 longest-pulse-ticks 5 | 3 by N4 E0 E4 | 3 by E3 | 2 by E2
+splits grids 1x5 sites 5 port 1 wires 1 2>3+6 warm-up-at-most 0 longest-pulse-ticks 9 | 3 by N4 E0 E4 | 3 by E3 | 2 by E2
+split 1x5 wires 1 shares 3 3 2 of 8 nets 300 clean 254 split 6
+splits grids 1x6 sites 6 port 0 wires 1 1>2+2 warm-up-at-most 0 longest-pulse-ticks 7 | 3 by N5 E3 E4 E5 | 3 by E2 | 2 by E1
+splits grids 1x6 sites 6 port 0 wires 1 1>2+7 warm-up-at-most 0 longest-pulse-ticks 12 | 3 by N5 E3 E4 E5 | 3 by E2 | 2 by E1
+splits grids 1x6 sites 6 port 1 wires 1 2>3+2 warm-up-at-most 0 longest-pulse-ticks 6 | 3 by N5 E0 E4 E5 | 3 by E3 | 2 by E2
+splits grids 1x6 sites 6 port 1 wires 1 2>3+7 warm-up-at-most 0 longest-pulse-ticks 11 | 3 by N5 E0 E4 E5 | 3 by E3 | 2 by E2
+split 1x6 wires 1 shares 3 3 2 of 8 nets 540 clean 470 split 8
+splits grids 1x7 sites 7 port 0 wires 1 1>2+2 warm-up-at-most 0 longest-pulse-ticks 8 | 3 by N6 E3 E4 E5 E6 | 3 by E2 | 2 by E1
+splits grids 1x7 sites 7 port 0 wires 1 1>2+8 warm-up-at-most 0 longest-pulse-ticks 14 | 3 by N6 E3 E4 E5 E6 | 3 by E2 | 2 by E1
+splits grids 1x7 sites 7 port 1 wires 1 2>3+2 warm-up-at-most 0 longest-pulse-ticks 7 | 3 by N6 E0 E4 E5 E6 | 3 by E3 | 2 by E2
+splits grids 1x7 sites 7 port 1 wires 1 2>3+8 warm-up-at-most 0 longest-pulse-ticks 13 | 3 by N6 E0 E4 E5 E6 | 3 by E3 | 2 by E2
+split 1x7 wires 1 shares 3 3 2 of 8 nets 882 clean 783 split 10
+split 2x1 wires 1 shares 3 3 2 of 8 nets 12 clean 8 split 0
+splits grids 2x2 sites 4 port 0 wires 1 1>2+1 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by E3 | 3 by N3 | 2 by E1
+splits grids 2x2 sites 4 port 0 wires 1 1>2+2 warm-up-at-most 0 longest-pulse-ticks 5 | 3 by E3 | 3 by N3 | 2 by E1
+splits grids 2x2 sites 4 port 0 wires 1 1>2+4 warm-up-at-most 0 longest-pulse-ticks 7 | 3 by E3 | 3 by N3 | 2 by E1
+splits grids 2x2 sites 4 port 0 wires 1 2>1+1 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by E3 | 3 by N3 | 2 by N2
+split 2x2 wires 1 shares 3 3 2 of 8 nets 72 clean 64 split 6
+splits grids 2x3 sites 6 port 1 wires 1 1>2+1 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by E5 | 3 by N5 | 2 by N4
+splits grids 2x3 sites 6 port 1 wires 1 1>2+2 warm-up-at-most 0 longest-pulse-ticks 5 | 3 by E5 | 3 by N5 | 2 by N4
+splits grids 2x3 sites 6 port 1 wires 1 1>2+5 warm-up-at-most 0 longest-pulse-ticks 8 | 3 by E5 | 3 by N5 | 2 by N4
+splits grids 2x3 sites 6 port 1 wires 1 1>4+2 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by E5 | 3 by N5 | 2 by E3
+split 2x3 wires 1 shares 3 3 2 of 8 nets 216 clean 197 split 32
+splits grids 3x1 sites 3 port 0 wires 1 1>2+2 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by E2 | 3 by N2 | 2 by N1
+splits grids 3x1 sites 3 port 0 wires 1 1>2+4 warm-up-at-most 0 longest-pulse-ticks 6 | 3 by E2 | 3 by N2 | 2 by N1
+split 3x1 wires 1 shares 3 3 2 of 8 nets 54 clean 41 split 2
+splits grids 3x2 sites 6 port 0 wires 1 1>3+1 warm-up-at-most 0 longest-pulse-ticks 5 | 3 by E2 E5 | 3 by N4 | 2 by N5
+splits grids 3x2 sites 6 port 1 wires 1 1>3+1 warm-up-at-most 0 longest-pulse-ticks 4 | 3 by E5 | 3 by N5 | 2 by E2
+splits grids 3x2 sites 6 port 0 wires 1 1>3+2 warm-up-at-most 0 longest-pulse-ticks 6 | 3 by E2 E5 | 3 by N4 | 2 by N5
+splits grids 3x2 sites 6 port 1 wires 1 1>3+2 warm-up-at-most 0 longest-pulse-ticks 5 | 3 by E5 | 3 by N5 | 2 by E2
+split 3x2 wires 1 shares 3 3 2 of 8 nets 216 clean 197 split 32
+splits grids 6x1 sites 6 port 0 wires 1 1>2+2 warm-up-at-most 0 longest-pulse-ticks 7 | 3 by N3 N4 N5 E5 | 3 by N2 | 2 by N1
+splits grids 6x1 sites 6 port 0 wires 1 1>2+7 warm-up-at-most 0 longest-pulse-ticks 12 | 3 by N3 N4 N5 E5 | 3 by N2 | 2 by N1
+splits grids 6x1 sites 6 port 1 wires 1 2>3+2 warm-up-at-most 0 longest-pulse-ticks 6 | 3 by N0 N4 N5 E5 | 3 by N3 | 2 by N2
+splits grids 6x1 sites 6 port 1 wires 1 2>3+7 warm-up-at-most 0 longest-pulse-ticks 11 | 3 by N0 N4 N5 E5 | 3 by N3 | 2 by N2
+split 6x1 wires 1 shares 3 3 2 of 8 nets 540 clean 470 split 8
+split 1x2 wires 2 shares 3 3 2 of 8 nets 0 clean 0 split 0
+split 2x1 wires 2 shares 3 3 2 of 8 nets 0 clean 0 split 0
+split 1x2 wires 3 shares 3 3 2 of 8 nets 0 clean 0 split 0
+split 2x1 wires 3 shares 3 3 2 of 8 nets 0 clean 0 split 0
+distribute 8: 3 3 2 grids 1x1 1x4 1x4 1x4 sites 13 port 0 wires 5 0>1+2 0>2+2 0>5+2 0>6+2 0>10+2 warm-up 0 program-ticks 18 links 80
+  output 1, 3 in 8: both exits of site 4
+  output 2, 3 in 8: both exits of site 8
+  output 3, 2 in 8: both exits of site 12
+measured from every state: states 8192 clean yes longest-pulse-ticks 6 works yes worst-discrepancy 7/8 recurrent-states 8192 of-them-one-signal-on-the-pulse 3680
+measured from a drawn state: clean yes every-window-exact yes worst-discrepancy 7/8 pulses 24 with-no-signal 9 with-one 9 with-more 6
+measured from a drawn state: clean yes every-window-exact yes worst-discrepancy 7/8 pulses 24 with-no-signal 6 with-one 12 with-more 6
+design column 5 in 17 grids 1x9 sites 9 port 4 wires 4 5>0+1 0>1+2 0>2+1 0>3+1 signal: exits N8 E6; warm-up 1 program-ticks 22 links 83
+measured: states 512 clean yes longest-pulse-ticks 8 warm-up-needed 1 works yes discrepancy 26/17
+design even 5 in 17 grids 1x1 1x6 1x3 sites 10 port 0 wires 7 0>9+1 6>8+8 8>7+1 9>1+1 6>2+5 9>3+1 6>4+5 signal: exits N6 E6; warm-up 8 program-ticks 26 links 160
+measured: states 1024 clean yes longest-pulse-ticks 22 warm-up-needed 8 works yes discrepancy 16/17
+design column 3 in 8 grids 1x3 sites 3 port 0 wires 0 signal: exits N2 E1; warm-up 0 program-ticks 10 links 0
+measured: states 8 clean yes longest-pulse-ticks 3 warm-up-needed 0 works yes discrepancy 9/8
+design even 3 in 8 grids 1x1 1x4 sites 5 port 0 wires 2 0>1+2 0>2+2 signal: exits N4 E4; warm-up 0 program-ticks 18 links 32
+measured: states 32 clean yes longest-pulse-ticks 6 warm-up-needed 0 works yes discrepancy 7/8

@@ -1,0 +1,8 @@
+both 2x2 dmax 4 designs 11664 with-a-site-that-takes-each-source-alone 0 with-a-site-that-takes-both 0 runs 20512 refused 1200
+witness both runtime-rule programs 20512 rest 19312 pending 0 refused 1200 unbuilt 0 neon-agree 20512 scalar-agree 20512
+both 2x3 dmax 3 designs 153664 with-a-site-that-takes-each-source-alone 0 with-a-site-that-takes-both 0 runs 271360 refused 32896
+witness both runtime-rule programs 271360 rest 238464 pending 0 refused 32896 unbuilt 0 neon-agree 271360 scalar-agree 271360
+both 3x2 dmax 3 designs 153664 with-a-site-that-takes-each-source-alone 0 with-a-site-that-takes-both 0 runs 271360 refused 32896
+witness both runtime-rule programs 271360 rest 238464 pending 0 refused 32896 unbuilt 0 neon-agree 271360 scalar-agree 271360
+both 3x3 dmax 2 designs 1600000 with-a-site-that-takes-each-source-alone 0 with-a-site-that-takes-both 0 runs 2840432 refused 409600
+witness both runtime-rule programs 2840432 rest 2430832 pending 0 refused 409600 unbuilt 0 neon-agree 2840432 scalar-agree 2840432

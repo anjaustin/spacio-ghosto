@@ -1,0 +1,13 @@
+fan column 2 wires 1 states 4 reset-with-no-clock 4 rest-by-the-clock-within-640-ticks 4 of-them-the-same 4 longest 3 as-a-program resets-from 4 programs 4 ticks 12 links 8 rest 4 refused 0 pending 0 unbuilt 0 neon-agrees 4 scalar-agrees 4
+fan column 3 wires 2 states 8 reset-with-no-clock 8 rest-by-the-clock-within-640-ticks 8 of-them-the-same 8 longest 14 as-a-program resets-from 8 programs 8 ticks 112 links 200 rest 8 refused 0 pending 0 unbuilt 0 neon-agrees 8 scalar-agrees 8
+fan column 4 wires 3 states 16 reset-with-no-clock 16 rest-by-the-clock-within-640-ticks 16 of-them-the-same 16 longest 29 as-a-program resets-from 16 programs 16 ticks 464 links 1328 rest 16 refused 0 pending 0 unbuilt 0 neon-agrees 16 scalar-agrees 16
+fan column 5 wires 4 states 32 reset-with-no-clock 32 rest-by-the-clock-within-640-ticks 32 of-them-the-same 32 longest 75 as-a-program resets-from 32 programs 32 ticks 2400 links 9408 rest 32 refused 0 pending 0 unbuilt 0 neon-agrees 32 scalar-agrees 32
+fan column 6 wires 5 states 64 reset-with-no-clock 64 rest-by-the-clock-within-640-ticks 64 of-them-the-same 64 longest 185 as-a-program resets-from 64 programs 64 ticks 11840 links 58688 rest 64 refused 0 pending 0 unbuilt 0 neon-agrees 64 scalar-agrees 64
+fan column 7 wires 6 states 128 reset-with-no-clock 128 rest-by-the-clock-within-640-ticks 128 of-them-the-same 128 longest 439 too-long-for-the-runtime
+fan column 8 wires 7 states 256 reset-with-no-clock 256 rest-by-the-clock-within-640-ticks 148 of-them-the-same 148 longest 635 too-long-for-the-runtime
+fan column 9 wires 8 states 512 reset-with-no-clock 512 rest-by-the-clock-within-640-ticks 116 of-them-the-same 116 longest 631 too-long-for-the-runtime
+fan column 10 wires 9 states 1024 reset-with-no-clock 1024 rest-by-the-clock-within-640-ticks 98 of-them-the-same 98 longest 637 too-long-for-the-runtime
+fan column 11 wires 10 states 2048 reset-with-no-clock 2048 rest-by-the-clock-within-640-ticks 84 of-them-the-same 84 longest 635 too-long-for-the-runtime
+fan column 12 wires 11 states 4096 reset-with-no-clock 4096 rest-by-the-clock-within-640-ticks 74 of-them-the-same 74 longest 637 too-long-for-the-runtime
+fan column 13 wires 12 states 8192 reset-with-no-clock 8192 rest-by-the-clock-within-640-ticks 66 of-them-the-same 66 longest 637 too-long-for-the-runtime
+fan column 14 wires 13 states 16384 reset-with-no-clock 16384 rest-by-the-clock-within-640-ticks 60 of-them-the-same 60 longest 639 too-long-for-the-runtime

@@ -1,0 +1,144 @@
+witness-mirror 1x1 neon cases 2 forward-agrees 2 complemented-agrees 2 transposed-shape-builds yes transposed-agrees 2
+witness-mirror 1x1 scalar cases 2 forward-agrees 2 complemented-agrees 2 transposed-shape-builds yes transposed-agrees 2
+witness-undo 1x1 neon every cases 2 same-port-programs 2 the-tool-says-restored 2 the-runtime-agrees 2 other-ports-programs 0 the-tool-says-restored 0 the-runtime-agrees 0
+witness-undo 1x1 scalar every cases 2 same-port-programs 2 the-tool-says-restored 2 the-runtime-agrees 2 other-ports-programs 0 the-tool-says-restored 0 the-runtime-agrees 0
+witness-mirror 1x2 neon cases 8 forward-agrees 8 complemented-agrees 8 transposed-shape-builds yes transposed-agrees 8
+witness-mirror 1x2 scalar cases 8 forward-agrees 8 complemented-agrees 8 transposed-shape-builds yes transposed-agrees 8
+witness-undo 1x2 neon every cases 8 same-port-programs 8 the-tool-says-restored 8 the-runtime-agrees 8 other-ports-programs 4 the-tool-says-restored 4 the-runtime-agrees 4
+witness-undo 1x2 scalar every cases 8 same-port-programs 8 the-tool-says-restored 8 the-runtime-agrees 8 other-ports-programs 4 the-tool-says-restored 4 the-runtime-agrees 4
+witness-mirror 1x3 neon cases 24 forward-agrees 24 complemented-agrees 24 transposed-shape-builds yes transposed-agrees 24
+witness-mirror 1x3 scalar cases 24 forward-agrees 24 complemented-agrees 24 transposed-shape-builds yes transposed-agrees 24
+witness-undo 1x3 neon every cases 24 same-port-programs 24 the-tool-says-restored 24 the-runtime-agrees 24 other-ports-programs 16 the-tool-says-restored 16 the-runtime-agrees 16
+witness-undo 1x3 scalar every cases 24 same-port-programs 24 the-tool-says-restored 24 the-runtime-agrees 24 other-ports-programs 16 the-tool-says-restored 16 the-runtime-agrees 16
+witness-mirror 1x4 neon cases 64 forward-agrees 64 complemented-agrees 64 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x4 scalar cases 64 forward-agrees 64 complemented-agrees 64 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x4 neon every cases 64 same-port-programs 64 the-tool-says-restored 64 the-runtime-agrees 64 other-ports-programs 48 the-tool-says-restored 48 the-runtime-agrees 48
+witness-undo 1x4 scalar every cases 64 same-port-programs 64 the-tool-says-restored 64 the-runtime-agrees 64 other-ports-programs 48 the-tool-says-restored 48 the-runtime-agrees 48
+witness-mirror 1x5 neon cases 160 forward-agrees 160 complemented-agrees 160 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x5 scalar cases 160 forward-agrees 160 complemented-agrees 160 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x5 neon every cases 160 same-port-programs 160 the-tool-says-restored 160 the-runtime-agrees 160 other-ports-programs 128 the-tool-says-restored 128 the-runtime-agrees 128
+witness-undo 1x5 scalar every cases 160 same-port-programs 160 the-tool-says-restored 160 the-runtime-agrees 160 other-ports-programs 128 the-tool-says-restored 128 the-runtime-agrees 128
+witness-mirror 1x6 neon cases 384 forward-agrees 384 complemented-agrees 384 transposed-shape-builds yes transposed-agrees 384
+witness-mirror 1x6 scalar cases 384 forward-agrees 384 complemented-agrees 384 transposed-shape-builds yes transposed-agrees 384
+witness-undo 1x6 neon every cases 384 same-port-programs 384 the-tool-says-restored 384 the-runtime-agrees 384 other-ports-programs 320 the-tool-says-restored 320 the-runtime-agrees 320
+witness-undo 1x6 scalar every cases 384 same-port-programs 384 the-tool-says-restored 384 the-runtime-agrees 384 other-ports-programs 320 the-tool-says-restored 320 the-runtime-agrees 320
+witness-mirror 1x7 neon cases 896 forward-agrees 896 complemented-agrees 896 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x7 scalar cases 896 forward-agrees 896 complemented-agrees 896 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x7 neon every cases 896 same-port-programs 768 the-tool-says-restored 768 the-runtime-agrees 768 other-ports-programs 768 the-tool-says-restored 768 the-runtime-agrees 768
+witness-undo 1x7 scalar every cases 896 same-port-programs 768 the-tool-says-restored 768 the-runtime-agrees 768 other-ports-programs 768 the-tool-says-restored 768 the-runtime-agrees 768
+witness-mirror 1x8 neon cases 2048 forward-agrees 2048 complemented-agrees 2048 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x8 scalar cases 2048 forward-agrees 2048 complemented-agrees 2048 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x8 neon every cases 2048 same-port-programs 1536 the-tool-says-restored 1536 the-runtime-agrees 1536 other-ports-programs 1792 the-tool-says-restored 1792 the-runtime-agrees 1792
+witness-undo 1x8 scalar every cases 2048 same-port-programs 1536 the-tool-says-restored 1536 the-runtime-agrees 1536 other-ports-programs 1792 the-tool-says-restored 1792 the-runtime-agrees 1792
+witness-mirror 1x9 neon cases 4608 forward-agrees 4608 complemented-agrees 4608 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x9 scalar cases 4608 forward-agrees 4608 complemented-agrees 4608 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x9 neon every cases 4608 same-port-programs 2560 the-tool-says-restored 2560 the-runtime-agrees 2560 other-ports-programs 4096 the-tool-says-restored 4096 the-runtime-agrees 4096
+witness-undo 1x9 scalar every cases 4608 same-port-programs 2560 the-tool-says-restored 2560 the-runtime-agrees 2560 other-ports-programs 4096 the-tool-says-restored 4096 the-runtime-agrees 4096
+witness-mirror 1x10 neon cases 10240 forward-agrees 10240 complemented-agrees 10240 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x10 scalar cases 10240 forward-agrees 10240 complemented-agrees 10240 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x10 neon every cases 10240 same-port-programs 5120 the-tool-says-restored 5120 the-runtime-agrees 5120 other-ports-programs 9216 the-tool-says-restored 9216 the-runtime-agrees 9216
+witness-undo 1x10 scalar every cases 10240 same-port-programs 5120 the-tool-says-restored 5120 the-runtime-agrees 5120 other-ports-programs 9216 the-tool-says-restored 9216 the-runtime-agrees 9216
+witness-mirror 1x11 neon cases 22528 forward-agrees 22528 complemented-agrees 22528 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x11 scalar cases 22528 forward-agrees 22528 complemented-agrees 22528 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x11 neon every cases 22528 same-port-programs 10240 the-tool-says-restored 10240 the-runtime-agrees 10240 other-ports-programs 20480 the-tool-says-restored 20480 the-runtime-agrees 20480
+witness-undo 1x11 scalar every cases 22528 same-port-programs 10240 the-tool-says-restored 10240 the-runtime-agrees 10240 other-ports-programs 20480 the-tool-says-restored 20480 the-runtime-agrees 20480
+witness-mirror 1x12 neon cases 49152 forward-agrees 49152 complemented-agrees 49152 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x12 scalar cases 49152 forward-agrees 49152 complemented-agrees 49152 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x12 neon every cases 49152 same-port-programs 20480 the-tool-says-restored 20480 the-runtime-agrees 20480 other-ports-programs 45056 the-tool-says-restored 45056 the-runtime-agrees 45056
+witness-undo 1x12 scalar every cases 49152 same-port-programs 20480 the-tool-says-restored 20480 the-runtime-agrees 20480 other-ports-programs 45056 the-tool-says-restored 45056 the-runtime-agrees 45056
+witness-mirror 1x13 neon cases 106496 forward-agrees 106496 complemented-agrees 106496 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x13 scalar cases 106496 forward-agrees 106496 complemented-agrees 106496 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x13 neon drawn cases 2000 same-port-programs 765 the-tool-says-restored 765 the-runtime-agrees 765 other-ports-programs 1847 the-tool-says-restored 1847 the-runtime-agrees 1847
+witness-undo 1x13 scalar drawn cases 2000 same-port-programs 765 the-tool-says-restored 765 the-runtime-agrees 765 other-ports-programs 1847 the-tool-says-restored 1847 the-runtime-agrees 1847
+witness-mirror 1x14 neon cases 229376 forward-agrees 229376 complemented-agrees 229376 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x14 scalar cases 229376 forward-agrees 229376 complemented-agrees 229376 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x14 neon drawn cases 2000 same-port-programs 693 the-tool-says-restored 693 the-runtime-agrees 693 other-ports-programs 1864 the-tool-says-restored 1864 the-runtime-agrees 1864
+witness-undo 1x14 scalar drawn cases 2000 same-port-programs 693 the-tool-says-restored 693 the-runtime-agrees 693 other-ports-programs 1864 the-tool-says-restored 1864 the-runtime-agrees 1864
+witness-mirror 1x15 neon cases 491520 forward-agrees 491520 complemented-agrees 491520 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x15 scalar cases 491520 forward-agrees 491520 complemented-agrees 491520 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x15 neon drawn cases 2000 same-port-programs 686 the-tool-says-restored 686 the-runtime-agrees 686 other-ports-programs 1866 the-tool-says-restored 1866 the-runtime-agrees 1866
+witness-undo 1x15 scalar drawn cases 2000 same-port-programs 686 the-tool-says-restored 686 the-runtime-agrees 686 other-ports-programs 1866 the-tool-says-restored 1866 the-runtime-agrees 1866
+witness-mirror 1x16 neon cases 1048576 forward-agrees 1048576 complemented-agrees 1048576 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x16 scalar cases 1048576 forward-agrees 1048576 complemented-agrees 1048576 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x16 neon drawn cases 2000 same-port-programs 637 the-tool-says-restored 637 the-runtime-agrees 637 other-ports-programs 1885 the-tool-says-restored 1885 the-runtime-agrees 1885
+witness-undo 1x16 scalar drawn cases 2000 same-port-programs 637 the-tool-says-restored 637 the-runtime-agrees 637 other-ports-programs 1885 the-tool-says-restored 1885 the-runtime-agrees 1885
+witness-mirror 1x17 neon cases 2228224 forward-agrees 2228224 complemented-agrees 2228224 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x17 scalar cases 2228224 forward-agrees 2228224 complemented-agrees 2228224 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x17 neon drawn cases 2000 same-port-programs 601 the-tool-says-restored 601 the-runtime-agrees 601 other-ports-programs 1897 the-tool-says-restored 1897 the-runtime-agrees 1897
+witness-undo 1x17 scalar drawn cases 2000 same-port-programs 601 the-tool-says-restored 601 the-runtime-agrees 601 other-ports-programs 1897 the-tool-says-restored 1897 the-runtime-agrees 1897
+witness-mirror 1x18 neon cases 4718592 forward-agrees 4718592 complemented-agrees 4718592 transposed-shape-builds no transposed-agrees 0
+witness-mirror 1x18 scalar cases 4718592 forward-agrees 4718592 complemented-agrees 4718592 transposed-shape-builds no transposed-agrees 0
+witness-undo 1x18 neon drawn cases 2000 same-port-programs 574 the-tool-says-restored 574 the-runtime-agrees 574 other-ports-programs 1875 the-tool-says-restored 1875 the-runtime-agrees 1875
+witness-undo 1x18 scalar drawn cases 2000 same-port-programs 574 the-tool-says-restored 574 the-runtime-agrees 574 other-ports-programs 1875 the-tool-says-restored 1875 the-runtime-agrees 1875
+witness-mirror 2x1 neon cases 8 forward-agrees 8 complemented-agrees 8 transposed-shape-builds yes transposed-agrees 8
+witness-mirror 2x1 scalar cases 8 forward-agrees 8 complemented-agrees 8 transposed-shape-builds yes transposed-agrees 8
+witness-undo 2x1 neon every cases 8 same-port-programs 8 the-tool-says-restored 8 the-runtime-agrees 8 other-ports-programs 4 the-tool-says-restored 4 the-runtime-agrees 4
+witness-undo 2x1 scalar every cases 8 same-port-programs 8 the-tool-says-restored 8 the-runtime-agrees 8 other-ports-programs 4 the-tool-says-restored 4 the-runtime-agrees 4
+witness-mirror 2x2 neon cases 48 forward-agrees 48 complemented-agrees 48 transposed-shape-builds yes transposed-agrees 48
+witness-mirror 2x2 scalar cases 48 forward-agrees 48 complemented-agrees 48 transposed-shape-builds yes transposed-agrees 48
+witness-undo 2x2 neon every cases 48 same-port-programs 48 the-tool-says-restored 48 the-runtime-agrees 48 other-ports-programs 32 the-tool-says-restored 32 the-runtime-agrees 32
+witness-undo 2x2 scalar every cases 48 same-port-programs 48 the-tool-says-restored 48 the-runtime-agrees 48 other-ports-programs 32 the-tool-says-restored 32 the-runtime-agrees 32
+witness-mirror 2x3 neon cases 256 forward-agrees 256 complemented-agrees 256 transposed-shape-builds yes transposed-agrees 256
+witness-mirror 2x3 scalar cases 256 forward-agrees 256 complemented-agrees 256 transposed-shape-builds yes transposed-agrees 256
+witness-undo 2x3 neon every cases 256 same-port-programs 256 the-tool-says-restored 256 the-runtime-agrees 256 other-ports-programs 192 the-tool-says-restored 192 the-runtime-agrees 192
+witness-undo 2x3 scalar every cases 256 same-port-programs 256 the-tool-says-restored 256 the-runtime-agrees 256 other-ports-programs 192 the-tool-says-restored 192 the-runtime-agrees 192
+witness-mirror 2x4 neon cases 1280 forward-agrees 1280 complemented-agrees 1280 transposed-shape-builds no transposed-agrees 0
+witness-mirror 2x4 scalar cases 1280 forward-agrees 1280 complemented-agrees 1280 transposed-shape-builds no transposed-agrees 0
+witness-undo 2x4 neon every cases 1280 same-port-programs 1280 the-tool-says-restored 1280 the-runtime-agrees 1280 other-ports-programs 1024 the-tool-says-restored 1024 the-runtime-agrees 1024
+witness-undo 2x4 scalar every cases 1280 same-port-programs 1280 the-tool-says-restored 1280 the-runtime-agrees 1280 other-ports-programs 1024 the-tool-says-restored 1024 the-runtime-agrees 1024
+witness-mirror 2x5 neon cases 6144 forward-agrees 6144 complemented-agrees 6144 transposed-shape-builds no transposed-agrees 0
+witness-mirror 2x5 scalar cases 6144 forward-agrees 6144 complemented-agrees 6144 transposed-shape-builds no transposed-agrees 0
+witness-undo 2x5 neon every cases 6144 same-port-programs 6144 the-tool-says-restored 6144 the-runtime-agrees 6144 other-ports-programs 5120 the-tool-says-restored 5120 the-runtime-agrees 5120
+witness-undo 2x5 scalar every cases 6144 same-port-programs 6144 the-tool-says-restored 6144 the-runtime-agrees 6144 other-ports-programs 5120 the-tool-says-restored 5120 the-runtime-agrees 5120
+witness-mirror 2x6 neon cases 28672 forward-agrees 28672 complemented-agrees 28672 transposed-shape-builds yes transposed-agrees 28672
+witness-mirror 2x6 scalar cases 28672 forward-agrees 28672 complemented-agrees 28672 transposed-shape-builds yes transposed-agrees 28672
+witness-undo 2x6 neon every cases 28672 same-port-programs 28672 the-tool-says-restored 28672 the-runtime-agrees 28672 other-ports-programs 24576 the-tool-says-restored 24576 the-runtime-agrees 24576
+witness-undo 2x6 scalar every cases 28672 same-port-programs 28672 the-tool-says-restored 28672 the-runtime-agrees 28672 other-ports-programs 24576 the-tool-says-restored 24576 the-runtime-agrees 24576
+witness-mirror 2x7 neon cases 131072 forward-agrees 131072 complemented-agrees 131072 transposed-shape-builds no transposed-agrees 0
+witness-mirror 2x7 scalar cases 131072 forward-agrees 131072 complemented-agrees 131072 transposed-shape-builds no transposed-agrees 0
+witness-undo 2x7 neon drawn cases 2000 same-port-programs 1446 the-tool-says-restored 1446 the-runtime-agrees 1446 other-ports-programs 1731 the-tool-says-restored 1731 the-runtime-agrees 1731
+witness-undo 2x7 scalar drawn cases 2000 same-port-programs 1446 the-tool-says-restored 1446 the-runtime-agrees 1446 other-ports-programs 1731 the-tool-says-restored 1731 the-runtime-agrees 1731
+witness-mirror 2x8 neon cases 589824 forward-agrees 589824 complemented-agrees 589824 transposed-shape-builds no transposed-agrees 0
+witness-mirror 2x8 scalar cases 589824 forward-agrees 589824 complemented-agrees 589824 transposed-shape-builds no transposed-agrees 0
+witness-undo 2x8 neon drawn cases 2000 same-port-programs 880 the-tool-says-restored 880 the-runtime-agrees 880 other-ports-programs 1786 the-tool-says-restored 1786 the-runtime-agrees 1786
+witness-undo 2x8 scalar drawn cases 2000 same-port-programs 880 the-tool-says-restored 880 the-runtime-agrees 880 other-ports-programs 1786 the-tool-says-restored 1786 the-runtime-agrees 1786
+witness-mirror 2x9 neon cases 2621440 forward-agrees 2621440 complemented-agrees 2621440 transposed-shape-builds no transposed-agrees 0
+witness-mirror 2x9 scalar cases 2621440 forward-agrees 2621440 complemented-agrees 2621440 transposed-shape-builds no transposed-agrees 0
+witness-undo 2x9 neon drawn cases 2000 same-port-programs 752 the-tool-says-restored 752 the-runtime-agrees 752 other-ports-programs 1787 the-tool-says-restored 1787 the-runtime-agrees 1787
+witness-undo 2x9 scalar drawn cases 2000 same-port-programs 752 the-tool-says-restored 752 the-runtime-agrees 752 other-ports-programs 1787 the-tool-says-restored 1787 the-runtime-agrees 1787
+witness-mirror 3x1 neon cases 24 forward-agrees 24 complemented-agrees 24 transposed-shape-builds yes transposed-agrees 24
+witness-mirror 3x1 scalar cases 24 forward-agrees 24 complemented-agrees 24 transposed-shape-builds yes transposed-agrees 24
+witness-undo 3x1 neon every cases 24 same-port-programs 24 the-tool-says-restored 24 the-runtime-agrees 24 other-ports-programs 16 the-tool-says-restored 16 the-runtime-agrees 16
+witness-undo 3x1 scalar every cases 24 same-port-programs 24 the-tool-says-restored 24 the-runtime-agrees 24 other-ports-programs 16 the-tool-says-restored 16 the-runtime-agrees 16
+witness-mirror 3x2 neon cases 256 forward-agrees 256 complemented-agrees 256 transposed-shape-builds yes transposed-agrees 256
+witness-mirror 3x2 scalar cases 256 forward-agrees 256 complemented-agrees 256 transposed-shape-builds yes transposed-agrees 256
+witness-undo 3x2 neon every cases 256 same-port-programs 256 the-tool-says-restored 256 the-runtime-agrees 256 other-ports-programs 192 the-tool-says-restored 192 the-runtime-agrees 192
+witness-undo 3x2 scalar every cases 256 same-port-programs 256 the-tool-says-restored 256 the-runtime-agrees 256 other-ports-programs 192 the-tool-says-restored 192 the-runtime-agrees 192
+witness-mirror 3x3 neon cases 2560 forward-agrees 2560 complemented-agrees 2560 transposed-shape-builds yes transposed-agrees 2560
+witness-mirror 3x3 scalar cases 2560 forward-agrees 2560 complemented-agrees 2560 transposed-shape-builds yes transposed-agrees 2560
+witness-undo 3x3 neon every cases 2560 same-port-programs 2560 the-tool-says-restored 2560 the-runtime-agrees 2560 other-ports-programs 2048 the-tool-says-restored 2048 the-runtime-agrees 2048
+witness-undo 3x3 scalar every cases 2560 same-port-programs 2560 the-tool-says-restored 2560 the-runtime-agrees 2560 other-ports-programs 2048 the-tool-says-restored 2048 the-runtime-agrees 2048
+witness-mirror 3x4 neon cases 24576 forward-agrees 24576 complemented-agrees 24576 transposed-shape-builds no transposed-agrees 0
+witness-mirror 3x4 scalar cases 24576 forward-agrees 24576 complemented-agrees 24576 transposed-shape-builds no transposed-agrees 0
+witness-undo 3x4 neon every cases 24576 same-port-programs 24576 the-tool-says-restored 24576 the-runtime-agrees 24576 other-ports-programs 20480 the-tool-says-restored 20480 the-runtime-agrees 20480
+witness-undo 3x4 scalar every cases 24576 same-port-programs 24576 the-tool-says-restored 24576 the-runtime-agrees 24576 other-ports-programs 20480 the-tool-says-restored 20480 the-runtime-agrees 20480
+witness-mirror 3x5 neon cases 229376 forward-agrees 229376 complemented-agrees 229376 transposed-shape-builds no transposed-agrees 0
+witness-mirror 3x5 scalar cases 229376 forward-agrees 229376 complemented-agrees 229376 transposed-shape-builds no transposed-agrees 0
+witness-undo 3x5 neon drawn cases 2000 same-port-programs 1708 the-tool-says-restored 1708 the-runtime-agrees 1708 other-ports-programs 1708 the-tool-says-restored 1708 the-runtime-agrees 1708
+witness-undo 3x5 scalar drawn cases 2000 same-port-programs 1708 the-tool-says-restored 1708 the-runtime-agrees 1708 other-ports-programs 1708 the-tool-says-restored 1708 the-runtime-agrees 1708
+witness-mirror 3x6 neon cases 2097152 forward-agrees 2097152 complemented-agrees 2097152 transposed-shape-builds yes transposed-agrees 2097152
+witness-mirror 3x6 scalar cases 2097152 forward-agrees 2097152 complemented-agrees 2097152 transposed-shape-builds yes transposed-agrees 2097152
+witness-undo 3x6 neon drawn cases 2000 same-port-programs 1504 the-tool-says-restored 1504 the-runtime-agrees 1504 other-ports-programs 1750 the-tool-says-restored 1750 the-runtime-agrees 1750
+witness-undo 3x6 scalar drawn cases 2000 same-port-programs 1504 the-tool-says-restored 1504 the-runtime-agrees 1504 other-ports-programs 1750 the-tool-says-restored 1750 the-runtime-agrees 1750
+witness-mirror 6x1 neon cases 384 forward-agrees 384 complemented-agrees 384 transposed-shape-builds yes transposed-agrees 384
+witness-mirror 6x1 scalar cases 384 forward-agrees 384 complemented-agrees 384 transposed-shape-builds yes transposed-agrees 384
+witness-undo 6x1 neon every cases 384 same-port-programs 384 the-tool-says-restored 384 the-runtime-agrees 384 other-ports-programs 320 the-tool-says-restored 320 the-runtime-agrees 320
+witness-undo 6x1 scalar every cases 384 same-port-programs 384 the-tool-says-restored 384 the-runtime-agrees 384 other-ports-programs 320 the-tool-says-restored 320 the-runtime-agrees 320
+witness-mirror 6x2 neon cases 28672 forward-agrees 28672 complemented-agrees 28672 transposed-shape-builds yes transposed-agrees 28672
+witness-mirror 6x2 scalar cases 28672 forward-agrees 28672 complemented-agrees 28672 transposed-shape-builds yes transposed-agrees 28672
+witness-undo 6x2 neon every cases 28672 same-port-programs 28672 the-tool-says-restored 28672 the-runtime-agrees 28672 other-ports-programs 24576 the-tool-says-restored 24576 the-runtime-agrees 24576
+witness-undo 6x2 scalar every cases 28672 same-port-programs 28672 the-tool-says-restored 28672 the-runtime-agrees 28672 other-ports-programs 24576 the-tool-says-restored 24576 the-runtime-agrees 24576
+witness-mirror 6x3 neon cases 2097152 forward-agrees 2097152 complemented-agrees 2097152 transposed-shape-builds yes transposed-agrees 2097152
+witness-mirror 6x3 scalar cases 2097152 forward-agrees 2097152 complemented-agrees 2097152 transposed-shape-builds yes transposed-agrees 2097152
+witness-undo 6x3 neon drawn cases 2000 same-port-programs 1490 the-tool-says-restored 1490 the-runtime-agrees 1490 other-ports-programs 1737 the-tool-says-restored 1737 the-runtime-agrees 1737
+witness-undo 6x3 scalar drawn cases 2000 same-port-programs 1490 the-tool-says-restored 1490 the-runtime-agrees 1490 other-ports-programs 1737 the-tool-says-restored 1737 the-runtime-agrees 1737

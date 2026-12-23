@@ -1,0 +1,5 @@
+rule 1x7 tame 315 keep-every-port-one-to-one-in-the-list 147 by-rule-A 147 rule-A-right 315 rule-B-right 315
+rule 1x8 tame 476 keep-every-port-one-to-one-in-the-list 224 by-rule-A 224 rule-A-right 476 rule-B-right 476
+rule 1x9 tame 684 keep-every-port-one-to-one-in-the-list 324 by-rule-A 324 rule-A-right 684 rule-B-right 684
+rule 2x4 tame 200 keep-every-port-one-to-one-in-the-list 86 by-rule-A 86 rule-A-right 200 rule-B-right 200
+rule 3x3 tame 232 keep-every-port-one-to-one-in-the-list 100 by-rule-A 100 rule-A-right 232 rule-B-right 232

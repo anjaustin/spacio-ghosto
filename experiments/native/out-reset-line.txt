@@ -1,0 +1,418 @@
+reset 1x2 sites 2 pulses 1 ticks 3 links 2 starts 4 every at-rest-nothing-refused-or-together 4 every-site-but-the-far-end-at-0 4
+reset runtime-programs 4 agree 4 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x2 pulses 2 ticks 5
+chosen 1x2 targets 16 cases 64 at-the-chosen-state 64
+chosen runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x2 cases 0 upper-sites-reset-and-lower-sites-as-they-were 0
+part runtime-programs 0 agree 0 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x2 pulses-after 0..4 cases 20 reads-as-a-bare-line-counts 20
+count runtime-programs 20 agree 20 longer-than-640-ticks 0 not-built-otherwise 0
+again 1x2 reset-5-pulses-reset-then 0..8 cases 36 reads-as-after-one-reset 36
+again runtime-programs 36 agree 36 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x3 sites 3 pulses 2 ticks 6 links 4 starts 8 every at-rest-nothing-refused-or-together 8 every-site-but-the-far-end-at-0 8
+reset runtime-programs 8 agree 8 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x3 pulses 4 ticks 11
+chosen 1x3 targets 16 cases 128 at-the-chosen-state 128
+chosen runtime-programs 128 agree 128 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x3 cases 8 upper-sites-reset-and-lower-sites-as-they-were 8
+part runtime-programs 8 agree 8 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x3 pulses-after 0..6 cases 56 reads-as-a-bare-line-counts 56
+count runtime-programs 56 agree 56 longer-than-640-ticks 0 not-built-otherwise 0
+again 1x3 reset-5-pulses-reset-then 0..8 cases 72 reads-as-after-one-reset 72
+again runtime-programs 72 agree 72 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x4 sites 4 pulses 3 ticks 10 links 7 starts 16 every at-rest-nothing-refused-or-together 16 every-site-but-the-far-end-at-0 16
+reset runtime-programs 16 agree 16 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x4 pulses 6 ticks 19
+chosen 1x4 targets 16 cases 256 at-the-chosen-state 256
+chosen runtime-programs 256 agree 256 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x4 cases 32 upper-sites-reset-and-lower-sites-as-they-were 32
+part runtime-programs 32 agree 32 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x4 pulses-after 0..10 cases 176 reads-as-a-bare-line-counts 176
+count runtime-programs 176 agree 176 longer-than-640-ticks 0 not-built-otherwise 0
+again 1x4 reset-5-pulses-reset-then 0..8 cases 144 reads-as-after-one-reset 144
+again runtime-programs 144 agree 144 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x5 sites 5 pulses 4 ticks 15 links 11 starts 32 every at-rest-nothing-refused-or-together 32 every-site-but-the-far-end-at-0 32
+reset runtime-programs 32 agree 32 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x5 pulses 8 ticks 29
+chosen 1x5 targets 16 cases 512 at-the-chosen-state 512
+chosen runtime-programs 512 agree 512 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x5 cases 96 upper-sites-reset-and-lower-sites-as-they-were 96
+part runtime-programs 96 agree 96 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x5 pulses-after 0..18 cases 608 reads-as-a-bare-line-counts 608
+count runtime-programs 380 agree 380 longer-than-640-ticks 0 not-built-otherwise 0
+again 1x5 reset-5-pulses-reset-then 0..8 cases 288 reads-as-after-one-reset 288
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x6 sites 6 pulses 5 ticks 21 links 16 starts 64 every at-rest-nothing-refused-or-together 64 every-site-but-the-far-end-at-0 64
+reset runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x6 pulses 10 ticks 41
+chosen 1x6 targets 16 cases 1024 at-the-chosen-state 1024
+chosen runtime-programs 1024 agree 1024 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x6 cases 256 upper-sites-reset-and-lower-sites-as-they-were 256
+part runtime-programs 256 agree 256 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x6 pulses-after 0..34 cases 2240 reads-as-a-bare-line-counts 2240
+count runtime-programs 700 agree 700 longer-than-640-ticks 0 not-built-otherwise 0
+again 1x6 reset-5-pulses-reset-then 0..8 cases 576 reads-as-after-one-reset 576
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x7 sites 7 pulses 6 ticks 28 links 22 starts 128 every at-rest-nothing-refused-or-together 128 every-site-but-the-far-end-at-0 128
+reset runtime-programs 128 agree 128 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x7 pulses 12 ticks 55
+chosen 1x7 targets 16 cases 2048 at-the-chosen-state 2048
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x7 cases 640 upper-sites-reset-and-lower-sites-as-they-were 640
+part runtime-programs 500 agree 500 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x7 pulses-after 0..40 cases 5248 reads-as-a-bare-line-counts 5248
+count runtime-programs 820 agree 820 longer-than-640-ticks 0 not-built-otherwise 0
+again 1x7 reset-5-pulses-reset-then 0..8 cases 1152 reads-as-after-one-reset 1152
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x8 sites 8 pulses 7 ticks 36 links 29 starts 256 every at-rest-nothing-refused-or-together 256 every-site-but-the-far-end-at-0 256
+reset runtime-programs 256 agree 256 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x8 pulses 14 ticks 71
+chosen 1x8 targets 16 cases 4096 at-the-chosen-state 4096
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x8 cases 1536 upper-sites-reset-and-lower-sites-as-they-were 1536
+part runtime-programs 600 agree 600 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x8 pulses-after 0..40 cases 10496 reads-as-a-bare-line-counts 10496
+count runtime-programs 820 agree 820 longer-than-640-ticks 0 not-built-otherwise 0
+again 1x8 reset-5-pulses-reset-then 0..8 cases 2304 reads-as-after-one-reset 2304
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x9 sites 9 pulses 8 ticks 45 links 37 starts 512 every at-rest-nothing-refused-or-together 512 every-site-but-the-far-end-at-0 512
+reset runtime-programs 512 agree 512 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x9 pulses 16 ticks 89
+chosen 1x9 targets 16 cases 8192 at-the-chosen-state 8192
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x9 cases 3584 upper-sites-reset-and-lower-sites-as-they-were 3584
+part runtime-programs 700 agree 700 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x9 pulses-after 0..40 cases 20992 reads-as-a-bare-line-counts 20992
+count runtime-programs 820 agree 820 longer-than-640-ticks 0 not-built-otherwise 0
+again 1x9 reset-5-pulses-reset-then 0..8 cases 4608 reads-as-after-one-reset 4608
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x10 sites 10 pulses 9 ticks 55 links 46 starts 1024 every at-rest-nothing-refused-or-together 1024 every-site-but-the-far-end-at-0 1024
+reset runtime-programs 1024 agree 1024 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x10 pulses 18 ticks 109
+chosen 1x10 targets 16 cases 16384 at-the-chosen-state 16384
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x10 cases 8192 upper-sites-reset-and-lower-sites-as-they-were 8192
+part runtime-programs 800 agree 800 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x10 pulses-after 0..40 cases 41984 reads-as-a-bare-line-counts 41984
+count runtime-programs 820 agree 820 longer-than-640-ticks 0 not-built-otherwise 0
+again 1x10 reset-5-pulses-reset-then 0..8 cases 9216 reads-as-after-one-reset 9216
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x11 sites 11 pulses 10 ticks 66 links 56 starts 2048 every at-rest-nothing-refused-or-together 2048 every-site-but-the-far-end-at-0 2048
+reset runtime-programs 2048 agree 2048 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x11 pulses 20 ticks 131
+chosen 1x11 targets 16 cases 32768 at-the-chosen-state 32768
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x11 cases 18432 upper-sites-reset-and-lower-sites-as-they-were 18432
+part runtime-programs 900 agree 900 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x11 pulses-after 0..40 cases 83968 reads-as-a-bare-line-counts 83968
+count runtime-programs 820 agree 820 longer-than-640-ticks 0 not-built-otherwise 0
+again 1x11 reset-5-pulses-reset-then 0..8 cases 18432 reads-as-after-one-reset 18432
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x12 sites 12 pulses 11 ticks 78 links 67 starts 4096 every at-rest-nothing-refused-or-together 4096 every-site-but-the-far-end-at-0 4096
+reset runtime-programs 4096 agree 4096 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x12 pulses 22 ticks 155
+chosen 1x12 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x12 cases 40960 upper-sites-reset-and-lower-sites-as-they-were 40960
+part runtime-programs 1000 agree 1000 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x12 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 820 agree 820 longer-than-640-ticks 0 not-built-otherwise 0
+again 1x12 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x13 sites 13 pulses 12 ticks 91 links 79 starts 8192 every at-rest-nothing-refused-or-together 8192 every-site-but-the-far-end-at-0 8192
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x13 pulses 24 ticks 181
+chosen 1x13 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x13 cases 45056 upper-sites-reset-and-lower-sites-as-they-were 45056
+part runtime-programs 1100 agree 1100 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x13 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 820 agree 820 longer-than-640-ticks 0 not-built-otherwise 0
+again 1x13 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x14 sites 14 pulses 13 ticks 105 links 92 starts 16384 every at-rest-nothing-refused-or-together 16384 every-site-but-the-far-end-at-0 16384
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x14 pulses 26 ticks 209
+chosen 1x14 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x14 cases 49152 upper-sites-reset-and-lower-sites-as-they-were 49152
+part runtime-programs 1200 agree 1200 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x14 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 780 agree 780 longer-than-640-ticks 40 not-built-otherwise 0
+again 1x14 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x15 sites 15 pulses 14 ticks 120 links 106 starts 32768 every at-rest-nothing-refused-or-together 32768 every-site-but-the-far-end-at-0 32768
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x15 pulses 28 ticks 239
+chosen 1x15 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x15 cases 53248 upper-sites-reset-and-lower-sites-as-they-were 53248
+part runtime-programs 1300 agree 1300 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x15 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 700 agree 700 longer-than-640-ticks 120 not-built-otherwise 0
+again 1x15 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x16 sites 16 pulses 15 ticks 136 links 121 starts 65536 every at-rest-nothing-refused-or-together 65536 every-site-but-the-far-end-at-0 65536
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x16 pulses 30 ticks 271
+chosen 1x16 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x16 cases 57344 upper-sites-reset-and-lower-sites-as-they-were 57344
+part runtime-programs 1400 agree 1400 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x16 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 640 agree 640 longer-than-640-ticks 180 not-built-otherwise 0
+again 1x16 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x17 sites 17 pulses 16 ticks 153 links 137 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x17 pulses 32 ticks 305
+chosen 1x17 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x17 cases 61440 upper-sites-reset-and-lower-sites-as-they-were 61440
+part runtime-programs 1500 agree 1500 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x17 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 580 agree 580 longer-than-640-ticks 240 not-built-otherwise 0
+again 1x17 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x18 sites 18 pulses 17 ticks 171 links 154 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x18 pulses 34 ticks 341
+chosen 1x18 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x18 cases 65536 upper-sites-reset-and-lower-sites-as-they-were 65536
+part runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x18 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 540 agree 540 longer-than-640-ticks 280 not-built-otherwise 0
+again 1x18 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x19 sites 19 pulses 18 ticks 190 links 172 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x19 pulses 36 ticks 379
+chosen 1x19 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x19 cases 69632 upper-sites-reset-and-lower-sites-as-they-were 69632
+part runtime-programs 1700 agree 1700 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x19 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 480 agree 480 longer-than-640-ticks 340 not-built-otherwise 0
+again 1x19 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0
+reset 1x20 sites 20 pulses 19 ticks 210 links 191 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x20 pulses 38 ticks 419
+chosen 1x20 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x20 cases 73728 upper-sites-reset-and-lower-sites-as-they-were 73728
+part runtime-programs 1800 agree 1800 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x20 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 440 agree 440 longer-than-640-ticks 380 not-built-otherwise 0
+again 1x20 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 140 agree 140 longer-than-640-ticks 40 not-built-otherwise 0
+reset 1x21 sites 21 pulses 20 ticks 231 links 211 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x21 pulses 40 ticks 461
+chosen 1x21 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x21 cases 77824 upper-sites-reset-and-lower-sites-as-they-were 77824
+part runtime-programs 1900 agree 1900 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x21 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 400 agree 400 longer-than-640-ticks 420 not-built-otherwise 0
+again 1x21 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 80 agree 80 longer-than-640-ticks 100 not-built-otherwise 0
+reset 1x22 sites 22 pulses 21 ticks 253 links 232 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x22 pulses 42 ticks 505
+chosen 1x22 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x22 cases 81920 upper-sites-reset-and-lower-sites-as-they-were 81920
+part runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x22 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 360 agree 360 longer-than-640-ticks 460 not-built-otherwise 0
+again 1x22 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 40 agree 40 longer-than-640-ticks 140 not-built-otherwise 0
+reset 1x23 sites 23 pulses 22 ticks 276 links 254 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x23 pulses 44 ticks 551
+chosen 1x23 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x23 cases 86016 upper-sites-reset-and-lower-sites-as-they-were 86016
+part runtime-programs 2100 agree 2100 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x23 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 320 agree 320 longer-than-640-ticks 500 not-built-otherwise 0
+again 1x23 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x24 sites 24 pulses 23 ticks 300 links 277 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x24 pulses 46 ticks 599
+chosen 1x24 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1600 agree 1600 longer-than-640-ticks 0 not-built-otherwise 0
+part 1x24 cases 90112 upper-sites-reset-and-lower-sites-as-they-were 90112
+part runtime-programs 2200 agree 2200 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x24 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 300 agree 300 longer-than-640-ticks 520 not-built-otherwise 0
+again 1x24 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x25 sites 25 pulses 24 ticks 325 links 301 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x25 pulses 48 ticks 649
+chosen 1x25 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1500 agree 1500 longer-than-640-ticks 100 not-built-otherwise 0
+part 1x25 cases 94208 upper-sites-reset-and-lower-sites-as-they-were 94208
+part runtime-programs 2300 agree 2300 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x25 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 260 agree 260 longer-than-640-ticks 560 not-built-otherwise 0
+again 1x25 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x26 sites 26 pulses 25 ticks 351 links 326 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x26 pulses 50 ticks 701
+chosen 1x26 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1500 agree 1500 longer-than-640-ticks 100 not-built-otherwise 0
+part 1x26 cases 98304 upper-sites-reset-and-lower-sites-as-they-were 98304
+part runtime-programs 2400 agree 2400 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x26 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 240 agree 240 longer-than-640-ticks 580 not-built-otherwise 0
+again 1x26 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x27 sites 27 pulses 26 ticks 378 links 352 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x27 pulses 52 ticks 755
+chosen 1x27 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1400 agree 1400 longer-than-640-ticks 200 not-built-otherwise 0
+part 1x27 cases 102400 upper-sites-reset-and-lower-sites-as-they-were 102400
+part runtime-programs 2500 agree 2500 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x27 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 200 agree 200 longer-than-640-ticks 620 not-built-otherwise 0
+again 1x27 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x28 sites 28 pulses 27 ticks 406 links 379 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x28 pulses 54 ticks 811
+chosen 1x28 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 1100 agree 1100 longer-than-640-ticks 500 not-built-otherwise 0
+part 1x28 cases 106496 upper-sites-reset-and-lower-sites-as-they-were 106496
+part runtime-programs 2600 agree 2600 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x28 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 180 agree 180 longer-than-640-ticks 640 not-built-otherwise 0
+again 1x28 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x29 sites 29 pulses 28 ticks 435 links 407 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x29 pulses 56 ticks 869
+chosen 1x29 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 400 agree 400 longer-than-640-ticks 1200 not-built-otherwise 0
+part 1x29 cases 110592 upper-sites-reset-and-lower-sites-as-they-were 110592
+part runtime-programs 2700 agree 2700 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x29 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 160 agree 160 longer-than-640-ticks 660 not-built-otherwise 0
+again 1x29 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x30 sites 30 pulses 29 ticks 465 links 436 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x30 pulses 58 ticks 929
+chosen 1x30 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 200 agree 200 longer-than-640-ticks 1400 not-built-otherwise 0
+part 1x30 cases 114688 upper-sites-reset-and-lower-sites-as-they-were 114688
+part runtime-programs 2800 agree 2800 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x30 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 120 agree 120 longer-than-640-ticks 700 not-built-otherwise 0
+again 1x30 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x31 sites 31 pulses 30 ticks 496 links 466 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x31 pulses 60 ticks 991
+chosen 1x31 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 100 agree 100 longer-than-640-ticks 1500 not-built-otherwise 0
+part 1x31 cases 118784 upper-sites-reset-and-lower-sites-as-they-were 118784
+part runtime-programs 2900 agree 2900 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x31 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 100 agree 100 longer-than-640-ticks 720 not-built-otherwise 0
+again 1x31 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x32 sites 32 pulses 31 ticks 528 links 497 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x32 pulses 62 ticks 1055
+chosen 1x32 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 0 agree 0 longer-than-640-ticks 1600 not-built-otherwise 0
+part 1x32 cases 122880 upper-sites-reset-and-lower-sites-as-they-were 122880
+part runtime-programs 3000 agree 3000 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x32 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 80 agree 80 longer-than-640-ticks 740 not-built-otherwise 0
+again 1x32 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x33 sites 33 pulses 32 ticks 561 links 529 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x33 pulses 64 ticks 1121
+chosen 1x33 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 0 agree 0 longer-than-640-ticks 1600 not-built-otherwise 0
+part 1x33 cases 126976 upper-sites-reset-and-lower-sites-as-they-were 126976
+part runtime-programs 3100 agree 3100 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x33 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 60 agree 60 longer-than-640-ticks 760 not-built-otherwise 0
+again 1x33 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x34 sites 34 pulses 33 ticks 595 links 562 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x34 pulses 66 ticks 1189
+chosen 1x34 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 0 agree 0 longer-than-640-ticks 1600 not-built-otherwise 0
+part 1x34 cases 131072 upper-sites-reset-and-lower-sites-as-they-were 131072
+part runtime-programs 3200 agree 3200 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x34 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 40 agree 40 longer-than-640-ticks 780 not-built-otherwise 0
+again 1x34 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x35 sites 35 pulses 34 ticks 630 links 596 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 2000 agree 2000 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 1x35 pulses 68 ticks 1259
+chosen 1x35 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 0 agree 0 longer-than-640-ticks 1600 not-built-otherwise 0
+part 1x35 cases 135168 upper-sites-reset-and-lower-sites-as-they-were 135168
+part runtime-programs 3300 agree 3300 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x35 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 20 agree 20 longer-than-640-ticks 800 not-built-otherwise 0
+again 1x35 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 1x36 sites 36 pulses 35 ticks 666 links 631 starts 20000 drawn at-rest-nothing-refused-or-together 20000 every-site-but-the-far-end-at-0 20000
+reset runtime-programs 0 agree 0 longer-than-640-ticks 2000 not-built-otherwise 0
+farthest 1x36 pulses 70 ticks 1331
+chosen 1x36 targets 16 cases 65536 at-the-chosen-state 65536
+chosen runtime-programs 0 agree 0 longer-than-640-ticks 1600 not-built-otherwise 0
+part 1x36 cases 139264 upper-sites-reset-and-lower-sites-as-they-were 139264
+part runtime-programs 3400 agree 3400 longer-than-640-ticks 0 not-built-otherwise 0
+count 1x36 pulses-after 0..40 cases 167936 reads-as-a-bare-line-counts 167936
+count runtime-programs 0 agree 0 longer-than-640-ticks 820 not-built-otherwise 0
+again 1x36 reset-5-pulses-reset-then 0..8 cases 36864 reads-as-after-one-reset 36864
+again runtime-programs 0 agree 0 longer-than-640-ticks 180 not-built-otherwise 0
+reset 2x1 sites 2 pulses 1 ticks 3 links 2 starts 4 every at-rest-nothing-refused-or-together 4 every-site-but-the-far-end-at-1 4
+reset runtime-programs 4 agree 4 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 2x1 pulses 2 ticks 5
+chosen 2x1 targets 16 cases 64 at-the-chosen-state 64
+chosen runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+part 2x1 cases 0 upper-sites-reset-and-lower-sites-as-they-were 0
+part runtime-programs 0 agree 0 longer-than-640-ticks 0 not-built-otherwise 0
+count 2x1 pulses-after 0..4 cases 20 reads-as-a-bare-line-counts 20
+count runtime-programs 20 agree 20 longer-than-640-ticks 0 not-built-otherwise 0
+again 2x1 reset-5-pulses-reset-then 0..8 cases 36 reads-as-after-one-reset 36
+again runtime-programs 36 agree 36 longer-than-640-ticks 0 not-built-otherwise 0
+reset 3x1 sites 3 pulses 2 ticks 6 links 4 starts 8 every at-rest-nothing-refused-or-together 8 every-site-but-the-far-end-at-1 8
+reset runtime-programs 8 agree 8 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 3x1 pulses 4 ticks 11
+chosen 3x1 targets 16 cases 128 at-the-chosen-state 128
+chosen runtime-programs 128 agree 128 longer-than-640-ticks 0 not-built-otherwise 0
+part 3x1 cases 8 upper-sites-reset-and-lower-sites-as-they-were 8
+part runtime-programs 8 agree 8 longer-than-640-ticks 0 not-built-otherwise 0
+count 3x1 pulses-after 0..6 cases 56 reads-as-a-bare-line-counts 56
+count runtime-programs 56 agree 56 longer-than-640-ticks 0 not-built-otherwise 0
+again 3x1 reset-5-pulses-reset-then 0..8 cases 72 reads-as-after-one-reset 72
+again runtime-programs 72 agree 72 longer-than-640-ticks 0 not-built-otherwise 0
+reset 6x1 sites 6 pulses 5 ticks 21 links 16 starts 64 every at-rest-nothing-refused-or-together 64 every-site-but-the-far-end-at-1 64
+reset runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+farthest 6x1 pulses 10 ticks 41
+chosen 6x1 targets 16 cases 1024 at-the-chosen-state 1024
+chosen runtime-programs 1024 agree 1024 longer-than-640-ticks 0 not-built-otherwise 0
+part 6x1 cases 256 upper-sites-reset-and-lower-sites-as-they-were 256
+part runtime-programs 256 agree 256 longer-than-640-ticks 0 not-built-otherwise 0
+count 6x1 pulses-after 0..34 cases 2240 reads-as-a-bare-line-counts 2240
+count runtime-programs 700 agree 700 longer-than-640-ticks 0 not-built-otherwise 0
+again 6x1 reset-5-pulses-reset-then 0..8 cases 576 reads-as-after-one-reset 576
+again runtime-programs 180 agree 180 longer-than-640-ticks 0 not-built-otherwise 0

@@ -1,0 +1,801 @@
+same 1x1 port 0 states 2 pulses-least 1 most 1 total 2 ticks-least 1 most 1 total 2
+other 1x1 port 0 tried 2 every undone 0 not 2 reached-least 1 most 1 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x2 port 0 states 4 pulses-least 3 most 3 total 12 ticks-least 4 most 5 total 18
+other 1x2 port 0 tried 4 every undone 0 not 4 reached-least 2 most 2 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x2 port 1 states 4 pulses-least 1 most 1 total 4 ticks-least 1 most 1 total 4
+other 1x2 port 1 tried 4 every undone 4 not 0 shortest-least 2 most 2 total 8 ticks-least 3 most 3 total 12 said 2 as-said yes
+against 1x2 port 1 cases 4 other-fewer-pulses 0 equal 0 more 4 other-fewer-ticks 0 equal 0 more 4
+same 1x3 port 0 states 8 pulses-least 7 most 7 total 56 ticks-least 11 most 13 total 98
+other 1x3 port 0 tried 8 every undone 0 not 8 reached-least 4 most 4 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x3 port 1 states 8 pulses-least 3 most 3 total 24 ticks-least 4 most 5 total 36
+other 1x3 port 1 tried 8 every undone 8 not 0 shortest-least 3 most 3 total 24 ticks-least 4 most 5 total 36 said 3 as-said yes
+against 1x3 port 1 cases 8 other-fewer-pulses 0 equal 8 more 0 other-fewer-ticks 0 equal 8 more 0
+same 1x3 port 2 states 8 pulses-least 1 most 1 total 8 ticks-least 1 most 1 total 8
+other 1x3 port 2 tried 8 every undone 8 not 0 shortest-least 2 most 2 total 16 ticks-least 3 most 3 total 24 said 2 as-said yes
+against 1x3 port 2 cases 8 other-fewer-pulses 0 equal 0 more 8 other-fewer-ticks 0 equal 0 more 8
+same 1x4 port 0 states 16 pulses-least 15 most 15 total 240 ticks-least 26 most 29 total 450
+other 1x4 port 0 tried 16 every undone 0 not 16 reached-least 8 most 8 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x4 port 1 states 16 pulses-least 7 most 7 total 112 ticks-least 11 most 13 total 196
+other 1x4 port 1 tried 16 every undone 16 not 0 shortest-least 4 most 4 total 64 ticks-least 5 most 7 total 100 said 4 as-said yes
+against 1x4 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x4 port 2 states 16 pulses-least 3 most 3 total 48 ticks-least 4 most 5 total 72
+other 1x4 port 2 tried 16 every undone 16 not 0 shortest-least 3 most 3 total 48 ticks-least 4 most 5 total 72 said 3 as-said yes
+against 1x4 port 2 cases 16 other-fewer-pulses 0 equal 16 more 0 other-fewer-ticks 0 equal 16 more 0
+same 1x4 port 3 states 16 pulses-least 1 most 1 total 16 ticks-least 1 most 1 total 16
+other 1x4 port 3 tried 16 every undone 16 not 0 shortest-least 2 most 2 total 32 ticks-least 3 most 3 total 48 said 2 as-said yes
+against 1x4 port 3 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 1x5 port 0 states 32 pulses-least 31 most 31 total 992 ticks-least 57 most 61 total 1922
+other 1x5 port 0 tried 32 every undone 0 not 32 reached-least 16 most 16 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x5 port 1 states 32 pulses-least 15 most 15 total 480 ticks-least 26 most 29 total 900
+other 1x5 port 1 tried 32 every undone 32 not 0 shortest-least 5 most 5 total 160 ticks-least 6 most 9 total 260 said 5 as-said yes
+against 1x5 port 1 cases 32 other-fewer-pulses 32 equal 0 more 0 other-fewer-ticks 32 equal 0 more 0
+same 1x5 port 2 states 32 pulses-least 7 most 7 total 224 ticks-least 11 most 13 total 392
+other 1x5 port 2 tried 32 every undone 32 not 0 shortest-least 4 most 4 total 128 ticks-least 5 most 7 total 200 said 4 as-said yes
+against 1x5 port 2 cases 32 other-fewer-pulses 32 equal 0 more 0 other-fewer-ticks 32 equal 0 more 0
+same 1x5 port 3 states 32 pulses-least 3 most 3 total 96 ticks-least 4 most 5 total 144
+other 1x5 port 3 tried 32 every undone 32 not 0 shortest-least 3 most 3 total 96 ticks-least 4 most 5 total 144 said 3 as-said yes
+against 1x5 port 3 cases 32 other-fewer-pulses 0 equal 32 more 0 other-fewer-ticks 0 equal 32 more 0
+same 1x5 port 4 states 32 pulses-least 1 most 1 total 32 ticks-least 1 most 1 total 32
+other 1x5 port 4 tried 32 every undone 32 not 0 shortest-least 2 most 2 total 64 ticks-least 3 most 3 total 96 said 2 as-said yes
+against 1x5 port 4 cases 32 other-fewer-pulses 0 equal 0 more 32 other-fewer-ticks 0 equal 0 more 32
+same 1x6 port 0 states 64 pulses-least 63 most 63 total 4032 ticks-least 120 most 125 total 7938
+other 1x6 port 0 tried 64 every undone 0 not 64 reached-least 32 most 32 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x6 port 1 states 64 pulses-least 31 most 31 total 1984 ticks-least 57 most 61 total 3844
+other 1x6 port 1 tried 64 every undone 64 not 0 shortest-least 6 most 6 total 384 ticks-least 7 most 11 total 644 said 6 as-said yes
+against 1x6 port 1 cases 64 other-fewer-pulses 64 equal 0 more 0 other-fewer-ticks 64 equal 0 more 0
+same 1x6 port 2 states 64 pulses-least 15 most 15 total 960 ticks-least 26 most 29 total 1800
+other 1x6 port 2 tried 64 every undone 64 not 0 shortest-least 5 most 5 total 320 ticks-least 6 most 9 total 520 said 5 as-said yes
+against 1x6 port 2 cases 64 other-fewer-pulses 64 equal 0 more 0 other-fewer-ticks 64 equal 0 more 0
+same 1x6 port 3 states 64 pulses-least 7 most 7 total 448 ticks-least 11 most 13 total 784
+other 1x6 port 3 tried 64 every undone 64 not 0 shortest-least 4 most 4 total 256 ticks-least 5 most 7 total 400 said 4 as-said yes
+against 1x6 port 3 cases 64 other-fewer-pulses 64 equal 0 more 0 other-fewer-ticks 64 equal 0 more 0
+same 1x6 port 4 states 64 pulses-least 3 most 3 total 192 ticks-least 4 most 5 total 288
+other 1x6 port 4 tried 64 every undone 64 not 0 shortest-least 3 most 3 total 192 ticks-least 4 most 5 total 288 said 3 as-said yes
+against 1x6 port 4 cases 64 other-fewer-pulses 0 equal 64 more 0 other-fewer-ticks 0 equal 64 more 0
+same 1x6 port 5 states 64 pulses-least 1 most 1 total 64 ticks-least 1 most 1 total 64
+other 1x6 port 5 tried 64 every undone 64 not 0 shortest-least 2 most 2 total 128 ticks-least 3 most 3 total 192 said 2 as-said yes
+against 1x6 port 5 cases 64 other-fewer-pulses 0 equal 0 more 64 other-fewer-ticks 0 equal 0 more 64
+same 1x7 port 0 states 128 pulses-least 127 most 127 total 16256 ticks-least 247 most 253 total 32258
+other 1x7 port 0 tried 128 every undone 0 not 128 reached-least 64 most 64 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x7 port 1 states 128 pulses-least 63 most 63 total 8064 ticks-least 120 most 125 total 15876
+other 1x7 port 1 tried 128 every undone 128 not 0 shortest-least 7 most 7 total 896 ticks-least 8 most 13 total 1540 said 7 as-said yes
+against 1x7 port 1 cases 128 other-fewer-pulses 128 equal 0 more 0 other-fewer-ticks 128 equal 0 more 0
+same 1x7 port 2 states 128 pulses-least 31 most 31 total 3968 ticks-least 57 most 61 total 7688
+other 1x7 port 2 tried 128 every undone 128 not 0 shortest-least 6 most 6 total 768 ticks-least 7 most 11 total 1288 said 6 as-said yes
+against 1x7 port 2 cases 128 other-fewer-pulses 128 equal 0 more 0 other-fewer-ticks 128 equal 0 more 0
+same 1x7 port 3 states 128 pulses-least 15 most 15 total 1920 ticks-least 26 most 29 total 3600
+other 1x7 port 3 tried 128 every undone 128 not 0 shortest-least 5 most 5 total 640 ticks-least 6 most 9 total 1040 said 5 as-said yes
+against 1x7 port 3 cases 128 other-fewer-pulses 128 equal 0 more 0 other-fewer-ticks 128 equal 0 more 0
+same 1x7 port 4 states 128 pulses-least 7 most 7 total 896 ticks-least 11 most 13 total 1568
+other 1x7 port 4 tried 128 every undone 128 not 0 shortest-least 4 most 4 total 512 ticks-least 5 most 7 total 800 said 4 as-said yes
+against 1x7 port 4 cases 128 other-fewer-pulses 128 equal 0 more 0 other-fewer-ticks 128 equal 0 more 0
+same 1x7 port 5 states 128 pulses-least 3 most 3 total 384 ticks-least 4 most 5 total 576
+other 1x7 port 5 tried 128 every undone 128 not 0 shortest-least 3 most 3 total 384 ticks-least 4 most 5 total 576 said 3 as-said yes
+against 1x7 port 5 cases 128 other-fewer-pulses 0 equal 128 more 0 other-fewer-ticks 0 equal 128 more 0
+same 1x7 port 6 states 128 pulses-least 1 most 1 total 128 ticks-least 1 most 1 total 128
+other 1x7 port 6 tried 128 every undone 128 not 0 shortest-least 2 most 2 total 256 ticks-least 3 most 3 total 384 said 2 as-said yes
+against 1x7 port 6 cases 128 other-fewer-pulses 0 equal 0 more 128 other-fewer-ticks 0 equal 0 more 128
+same 1x8 port 0 states 256 pulses-least 255 most 255 total 65280 ticks-least 502 most 509 total 130050
+other 1x8 port 0 tried 256 every undone 0 not 256 reached-least 128 most 128 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x8 port 1 states 256 pulses-least 127 most 127 total 32512 ticks-least 247 most 253 total 64516
+other 1x8 port 1 tried 256 every undone 256 not 0 shortest-least 8 most 8 total 2048 ticks-least 9 most 15 total 3588 said 8 as-said yes
+against 1x8 port 1 cases 256 other-fewer-pulses 256 equal 0 more 0 other-fewer-ticks 256 equal 0 more 0
+same 1x8 port 2 states 256 pulses-least 63 most 63 total 16128 ticks-least 120 most 125 total 31752
+other 1x8 port 2 tried 256 every undone 256 not 0 shortest-least 7 most 7 total 1792 ticks-least 8 most 13 total 3080 said 7 as-said yes
+against 1x8 port 2 cases 256 other-fewer-pulses 256 equal 0 more 0 other-fewer-ticks 256 equal 0 more 0
+same 1x8 port 3 states 256 pulses-least 31 most 31 total 7936 ticks-least 57 most 61 total 15376
+other 1x8 port 3 tried 256 every undone 256 not 0 shortest-least 6 most 6 total 1536 ticks-least 7 most 11 total 2576 said 6 as-said yes
+against 1x8 port 3 cases 256 other-fewer-pulses 256 equal 0 more 0 other-fewer-ticks 256 equal 0 more 0
+same 1x8 port 4 states 256 pulses-least 15 most 15 total 3840 ticks-least 26 most 29 total 7200
+other 1x8 port 4 tried 256 every undone 256 not 0 shortest-least 5 most 5 total 1280 ticks-least 6 most 9 total 2080 said 5 as-said yes
+against 1x8 port 4 cases 256 other-fewer-pulses 256 equal 0 more 0 other-fewer-ticks 256 equal 0 more 0
+same 1x8 port 5 states 256 pulses-least 7 most 7 total 1792 ticks-least 11 most 13 total 3136
+other 1x8 port 5 tried 256 every undone 256 not 0 shortest-least 4 most 4 total 1024 ticks-least 5 most 7 total 1600 said 4 as-said yes
+against 1x8 port 5 cases 256 other-fewer-pulses 256 equal 0 more 0 other-fewer-ticks 256 equal 0 more 0
+same 1x8 port 6 states 256 pulses-least 3 most 3 total 768 ticks-least 4 most 5 total 1152
+other 1x8 port 6 tried 256 every undone 256 not 0 shortest-least 3 most 3 total 768 ticks-least 4 most 5 total 1152 said 3 as-said yes
+against 1x8 port 6 cases 256 other-fewer-pulses 0 equal 256 more 0 other-fewer-ticks 0 equal 256 more 0
+same 1x8 port 7 states 256 pulses-least 1 most 1 total 256 ticks-least 1 most 1 total 256
+other 1x8 port 7 tried 256 every undone 256 not 0 shortest-least 2 most 2 total 512 ticks-least 3 most 3 total 768 said 2 as-said yes
+against 1x8 port 7 cases 256 other-fewer-pulses 0 equal 0 more 256 other-fewer-ticks 0 equal 0 more 256
+same 1x9 port 0 states 512 pulses-least 511 most 511 total 261632 ticks-least 1013 most 1021 total 522242
+other 1x9 port 0 tried 512 every undone 0 not 512 reached-least 256 most 256 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x9 port 1 states 512 pulses-least 255 most 255 total 130560 ticks-least 502 most 509 total 260100
+other 1x9 port 1 tried 512 every undone 512 not 0 shortest-least 9 most 9 total 4608 ticks-least 10 most 17 total 8196 said 9 as-said yes
+against 1x9 port 1 cases 512 other-fewer-pulses 512 equal 0 more 0 other-fewer-ticks 512 equal 0 more 0
+same 1x9 port 2 states 512 pulses-least 127 most 127 total 65024 ticks-least 247 most 253 total 129032
+other 1x9 port 2 tried 512 every undone 512 not 0 shortest-least 8 most 8 total 4096 ticks-least 9 most 15 total 7176 said 8 as-said yes
+against 1x9 port 2 cases 512 other-fewer-pulses 512 equal 0 more 0 other-fewer-ticks 512 equal 0 more 0
+same 1x9 port 3 states 512 pulses-least 63 most 63 total 32256 ticks-least 120 most 125 total 63504
+other 1x9 port 3 tried 512 every undone 512 not 0 shortest-least 7 most 7 total 3584 ticks-least 8 most 13 total 6160 said 7 as-said yes
+against 1x9 port 3 cases 512 other-fewer-pulses 512 equal 0 more 0 other-fewer-ticks 512 equal 0 more 0
+same 1x9 port 4 states 512 pulses-least 31 most 31 total 15872 ticks-least 57 most 61 total 30752
+other 1x9 port 4 tried 512 every undone 512 not 0 shortest-least 6 most 6 total 3072 ticks-least 7 most 11 total 5152 said 6 as-said yes
+against 1x9 port 4 cases 512 other-fewer-pulses 512 equal 0 more 0 other-fewer-ticks 512 equal 0 more 0
+same 1x9 port 5 states 512 pulses-least 15 most 15 total 7680 ticks-least 26 most 29 total 14400
+other 1x9 port 5 tried 512 every undone 512 not 0 shortest-least 5 most 5 total 2560 ticks-least 6 most 9 total 4160 said 5 as-said yes
+against 1x9 port 5 cases 512 other-fewer-pulses 512 equal 0 more 0 other-fewer-ticks 512 equal 0 more 0
+same 1x9 port 6 states 512 pulses-least 7 most 7 total 3584 ticks-least 11 most 13 total 6272
+other 1x9 port 6 tried 512 every undone 512 not 0 shortest-least 4 most 4 total 2048 ticks-least 5 most 7 total 3200 said 4 as-said yes
+against 1x9 port 6 cases 512 other-fewer-pulses 512 equal 0 more 0 other-fewer-ticks 512 equal 0 more 0
+same 1x9 port 7 states 512 pulses-least 3 most 3 total 1536 ticks-least 4 most 5 total 2304
+other 1x9 port 7 tried 512 every undone 512 not 0 shortest-least 3 most 3 total 1536 ticks-least 4 most 5 total 2304 said 3 as-said yes
+against 1x9 port 7 cases 512 other-fewer-pulses 0 equal 512 more 0 other-fewer-ticks 0 equal 512 more 0
+same 1x9 port 8 states 512 pulses-least 1 most 1 total 512 ticks-least 1 most 1 total 512
+other 1x9 port 8 tried 512 every undone 512 not 0 shortest-least 2 most 2 total 1024 ticks-least 3 most 3 total 1536 said 2 as-said yes
+against 1x9 port 8 cases 512 other-fewer-pulses 0 equal 0 more 512 other-fewer-ticks 0 equal 0 more 512
+same 1x10 port 0 states 1024 pulses-least 1023 most 1023 total 1047552 ticks-least 2036 most 2045 total 2093058
+other 1x10 port 0 tried 1024 every undone 0 not 1024 reached-least 512 most 512 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x10 port 1 states 1024 pulses-least 511 most 511 total 523264 ticks-least 1013 most 1021 total 1044484
+other 1x10 port 1 tried 1024 every undone 1024 not 0 shortest-least 10 most 10 total 10240 ticks-least 11 most 19 total 18436 said 10 as-said yes
+against 1x10 port 1 cases 1024 other-fewer-pulses 1024 equal 0 more 0 other-fewer-ticks 1024 equal 0 more 0
+same 1x10 port 2 states 1024 pulses-least 255 most 255 total 261120 ticks-least 502 most 509 total 520200
+other 1x10 port 2 tried 1024 every undone 1024 not 0 shortest-least 9 most 9 total 9216 ticks-least 10 most 17 total 16392 said 9 as-said yes
+against 1x10 port 2 cases 1024 other-fewer-pulses 1024 equal 0 more 0 other-fewer-ticks 1024 equal 0 more 0
+same 1x10 port 3 states 1024 pulses-least 127 most 127 total 130048 ticks-least 247 most 253 total 258064
+other 1x10 port 3 tried 1024 every undone 1024 not 0 shortest-least 8 most 8 total 8192 ticks-least 9 most 15 total 14352 said 8 as-said yes
+against 1x10 port 3 cases 1024 other-fewer-pulses 1024 equal 0 more 0 other-fewer-ticks 1024 equal 0 more 0
+same 1x10 port 4 states 1024 pulses-least 63 most 63 total 64512 ticks-least 120 most 125 total 127008
+other 1x10 port 4 tried 1024 every undone 1024 not 0 shortest-least 7 most 7 total 7168 ticks-least 8 most 13 total 12320 said 7 as-said yes
+against 1x10 port 4 cases 1024 other-fewer-pulses 1024 equal 0 more 0 other-fewer-ticks 1024 equal 0 more 0
+same 1x10 port 5 states 1024 pulses-least 31 most 31 total 31744 ticks-least 57 most 61 total 61504
+other 1x10 port 5 tried 1024 every undone 1024 not 0 shortest-least 6 most 6 total 6144 ticks-least 7 most 11 total 10304 said 6 as-said yes
+against 1x10 port 5 cases 1024 other-fewer-pulses 1024 equal 0 more 0 other-fewer-ticks 1024 equal 0 more 0
+same 1x10 port 6 states 1024 pulses-least 15 most 15 total 15360 ticks-least 26 most 29 total 28800
+other 1x10 port 6 tried 1024 every undone 1024 not 0 shortest-least 5 most 5 total 5120 ticks-least 6 most 9 total 8320 said 5 as-said yes
+against 1x10 port 6 cases 1024 other-fewer-pulses 1024 equal 0 more 0 other-fewer-ticks 1024 equal 0 more 0
+same 1x10 port 7 states 1024 pulses-least 7 most 7 total 7168 ticks-least 11 most 13 total 12544
+other 1x10 port 7 tried 1024 every undone 1024 not 0 shortest-least 4 most 4 total 4096 ticks-least 5 most 7 total 6400 said 4 as-said yes
+against 1x10 port 7 cases 1024 other-fewer-pulses 1024 equal 0 more 0 other-fewer-ticks 1024 equal 0 more 0
+same 1x10 port 8 states 1024 pulses-least 3 most 3 total 3072 ticks-least 4 most 5 total 4608
+other 1x10 port 8 tried 1024 every undone 1024 not 0 shortest-least 3 most 3 total 3072 ticks-least 4 most 5 total 4608 said 3 as-said yes
+against 1x10 port 8 cases 1024 other-fewer-pulses 0 equal 1024 more 0 other-fewer-ticks 0 equal 1024 more 0
+same 1x10 port 9 states 1024 pulses-least 1 most 1 total 1024 ticks-least 1 most 1 total 1024
+other 1x10 port 9 tried 1024 every undone 1024 not 0 shortest-least 2 most 2 total 2048 ticks-least 3 most 3 total 3072 said 2 as-said yes
+against 1x10 port 9 cases 1024 other-fewer-pulses 0 equal 0 more 1024 other-fewer-ticks 0 equal 0 more 1024
+same 1x11 port 0 states 2048 pulses-least 2047 most 2047 total 4192256 ticks-least 4083 most 4093 total 8380418
+other 1x11 port 0 tried 2048 every undone 0 not 2048 reached-least 1024 most 1024 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x11 port 1 states 2048 pulses-least 1023 most 1023 total 2095104 ticks-least 2036 most 2045 total 4186116
+other 1x11 port 1 tried 2048 every undone 2048 not 0 shortest-least 11 most 11 total 22528 ticks-least 12 most 21 total 40964 said 11 as-said yes
+against 1x11 port 1 cases 2048 other-fewer-pulses 2048 equal 0 more 0 other-fewer-ticks 2048 equal 0 more 0
+same 1x11 port 2 states 2048 pulses-least 511 most 511 total 1046528 ticks-least 1013 most 1021 total 2088968
+other 1x11 port 2 tried 2048 every undone 2048 not 0 shortest-least 10 most 10 total 20480 ticks-least 11 most 19 total 36872 said 10 as-said yes
+against 1x11 port 2 cases 2048 other-fewer-pulses 2048 equal 0 more 0 other-fewer-ticks 2048 equal 0 more 0
+same 1x11 port 3 states 2048 pulses-least 255 most 255 total 522240 ticks-least 502 most 509 total 1040400
+other 1x11 port 3 tried 2048 every undone 2048 not 0 shortest-least 9 most 9 total 18432 ticks-least 10 most 17 total 32784 said 9 as-said yes
+against 1x11 port 3 cases 2048 other-fewer-pulses 2048 equal 0 more 0 other-fewer-ticks 2048 equal 0 more 0
+same 1x11 port 4 states 2048 pulses-least 127 most 127 total 260096 ticks-least 247 most 253 total 516128
+other 1x11 port 4 tried 2048 every undone 2048 not 0 shortest-least 8 most 8 total 16384 ticks-least 9 most 15 total 28704 said 8 as-said yes
+against 1x11 port 4 cases 2048 other-fewer-pulses 2048 equal 0 more 0 other-fewer-ticks 2048 equal 0 more 0
+same 1x11 port 5 states 2048 pulses-least 63 most 63 total 129024 ticks-least 120 most 125 total 254016
+other 1x11 port 5 tried 2048 every undone 2048 not 0 shortest-least 7 most 7 total 14336 ticks-least 8 most 13 total 24640 said 7 as-said yes
+against 1x11 port 5 cases 2048 other-fewer-pulses 2048 equal 0 more 0 other-fewer-ticks 2048 equal 0 more 0
+same 1x11 port 6 states 2048 pulses-least 31 most 31 total 63488 ticks-least 57 most 61 total 123008
+other 1x11 port 6 tried 2048 every undone 2048 not 0 shortest-least 6 most 6 total 12288 ticks-least 7 most 11 total 20608 said 6 as-said yes
+against 1x11 port 6 cases 2048 other-fewer-pulses 2048 equal 0 more 0 other-fewer-ticks 2048 equal 0 more 0
+same 1x11 port 7 states 2048 pulses-least 15 most 15 total 30720 ticks-least 26 most 29 total 57600
+other 1x11 port 7 tried 2048 every undone 2048 not 0 shortest-least 5 most 5 total 10240 ticks-least 6 most 9 total 16640 said 5 as-said yes
+against 1x11 port 7 cases 2048 other-fewer-pulses 2048 equal 0 more 0 other-fewer-ticks 2048 equal 0 more 0
+same 1x11 port 8 states 2048 pulses-least 7 most 7 total 14336 ticks-least 11 most 13 total 25088
+other 1x11 port 8 tried 2048 every undone 2048 not 0 shortest-least 4 most 4 total 8192 ticks-least 5 most 7 total 12800 said 4 as-said yes
+against 1x11 port 8 cases 2048 other-fewer-pulses 2048 equal 0 more 0 other-fewer-ticks 2048 equal 0 more 0
+same 1x11 port 9 states 2048 pulses-least 3 most 3 total 6144 ticks-least 4 most 5 total 9216
+other 1x11 port 9 tried 2048 every undone 2048 not 0 shortest-least 3 most 3 total 6144 ticks-least 4 most 5 total 9216 said 3 as-said yes
+against 1x11 port 9 cases 2048 other-fewer-pulses 0 equal 2048 more 0 other-fewer-ticks 0 equal 2048 more 0
+same 1x11 port 10 states 2048 pulses-least 1 most 1 total 2048 ticks-least 1 most 1 total 2048
+other 1x11 port 10 tried 2048 every undone 2048 not 0 shortest-least 2 most 2 total 4096 ticks-least 3 most 3 total 6144 said 2 as-said yes
+against 1x11 port 10 cases 2048 other-fewer-pulses 0 equal 0 more 2048 other-fewer-ticks 0 equal 0 more 2048
+same 1x12 port 0 states 4096 pulses-least 4095 most 4095 total 16773120 ticks-least 8178 most 8189 total 33538050
+other 1x12 port 0 tried 4096 every undone 0 not 4096 reached-least 2048 most 2048 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x12 port 1 states 4096 pulses-least 2047 most 2047 total 8384512 ticks-least 4083 most 4093 total 16760836
+other 1x12 port 1 tried 4096 every undone 4096 not 0 shortest-least 12 most 12 total 49152 ticks-least 13 most 23 total 90116 said 12 as-said yes
+against 1x12 port 1 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 1x12 port 2 states 4096 pulses-least 1023 most 1023 total 4190208 ticks-least 2036 most 2045 total 8372232
+other 1x12 port 2 tried 4096 every undone 4096 not 0 shortest-least 11 most 11 total 45056 ticks-least 12 most 21 total 81928 said 11 as-said yes
+against 1x12 port 2 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 1x12 port 3 states 4096 pulses-least 511 most 511 total 2093056 ticks-least 1013 most 1021 total 4177936
+other 1x12 port 3 tried 4096 every undone 4096 not 0 shortest-least 10 most 10 total 40960 ticks-least 11 most 19 total 73744 said 10 as-said yes
+against 1x12 port 3 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 1x12 port 4 states 4096 pulses-least 255 most 255 total 1044480 ticks-least 502 most 509 total 2080800
+other 1x12 port 4 tried 4096 every undone 4096 not 0 shortest-least 9 most 9 total 36864 ticks-least 10 most 17 total 65568 said 9 as-said yes
+against 1x12 port 4 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 1x12 port 5 states 4096 pulses-least 127 most 127 total 520192 ticks-least 247 most 253 total 1032256
+other 1x12 port 5 tried 4096 every undone 4096 not 0 shortest-least 8 most 8 total 32768 ticks-least 9 most 15 total 57408 said 8 as-said yes
+against 1x12 port 5 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 1x12 port 6 states 4096 pulses-least 63 most 63 total 258048 ticks-least 120 most 125 total 508032
+other 1x12 port 6 tried 4096 every undone 4096 not 0 shortest-least 7 most 7 total 28672 ticks-least 8 most 13 total 49280 said 7 as-said yes
+against 1x12 port 6 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 1x12 port 7 states 4096 pulses-least 31 most 31 total 126976 ticks-least 57 most 61 total 246016
+other 1x12 port 7 tried 4096 every undone 4096 not 0 shortest-least 6 most 6 total 24576 ticks-least 7 most 11 total 41216 said 6 as-said yes
+against 1x12 port 7 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 1x12 port 8 states 4096 pulses-least 15 most 15 total 61440 ticks-least 26 most 29 total 115200
+other 1x12 port 8 tried 4096 every undone 4096 not 0 shortest-least 5 most 5 total 20480 ticks-least 6 most 9 total 33280 said 5 as-said yes
+against 1x12 port 8 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 1x12 port 9 states 4096 pulses-least 7 most 7 total 28672 ticks-least 11 most 13 total 50176
+other 1x12 port 9 tried 4096 every undone 4096 not 0 shortest-least 4 most 4 total 16384 ticks-least 5 most 7 total 25600 said 4 as-said yes
+against 1x12 port 9 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 1x12 port 10 states 4096 pulses-least 3 most 3 total 12288 ticks-least 4 most 5 total 18432
+other 1x12 port 10 tried 4096 every undone 4096 not 0 shortest-least 3 most 3 total 12288 ticks-least 4 most 5 total 18432 said 3 as-said yes
+against 1x12 port 10 cases 4096 other-fewer-pulses 0 equal 4096 more 0 other-fewer-ticks 0 equal 4096 more 0
+same 1x12 port 11 states 4096 pulses-least 1 most 1 total 4096 ticks-least 1 most 1 total 4096
+other 1x12 port 11 tried 4096 every undone 4096 not 0 shortest-least 2 most 2 total 8192 ticks-least 3 most 3 total 12288 said 2 as-said yes
+against 1x12 port 11 cases 4096 other-fewer-pulses 0 equal 0 more 4096 other-fewer-ticks 0 equal 0 more 4096
+same 1x13 port 0 states 8192 pulses-least 8191 most 8191 total 67100672 ticks-least 16369 most 16381 total 134184962
+other 1x13 port 0 tried 16 drawn undone 0 not 16 reached-least 4096 most 4096 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x13 port 1 states 8192 pulses-least 4095 most 4095 total 33546240 ticks-least 8178 most 8189 total 67076100
+other 1x13 port 1 tried 16 drawn undone 16 not 0 shortest-least 13 most 13 total 208 ticks-least 19 most 25 total 374 said 13 as-said yes
+against 1x13 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x13 port 2 states 8192 pulses-least 2047 most 2047 total 16769024 ticks-least 4083 most 4093 total 33521672
+other 1x13 port 2 tried 16 drawn undone 16 not 0 shortest-least 12 most 12 total 192 ticks-least 22 most 23 total 360 said 12 as-said yes
+against 1x13 port 2 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x13 port 3 states 8192 pulses-least 1023 most 1023 total 8380416 ticks-least 2036 most 2045 total 16744464
+other 1x13 port 3 tried 16 drawn undone 16 not 0 shortest-least 11 most 11 total 176 ticks-least 17 most 21 total 315 said 11 as-said yes
+against 1x13 port 3 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x13 port 4 states 8192 pulses-least 511 most 511 total 4186112 ticks-least 1013 most 1021 total 8355872
+other 1x13 port 4 tried 16 drawn undone 16 not 0 shortest-least 10 most 10 total 160 ticks-least 17 most 19 total 293 said 10 as-said yes
+against 1x13 port 4 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x13 port 5 states 8192 pulses-least 255 most 255 total 2088960 ticks-least 502 most 509 total 4161600
+other 1x13 port 5 tried 16 drawn undone 16 not 0 shortest-least 9 most 9 total 144 ticks-least 10 most 17 total 253 said 9 as-said yes
+against 1x13 port 5 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x13 port 6 states 8192 pulses-least 127 most 127 total 1040384 ticks-least 247 most 253 total 2064512
+other 1x13 port 6 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 9 most 15 total 217 said 8 as-said yes
+against 1x13 port 6 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x13 port 7 states 8192 pulses-least 63 most 63 total 516096 ticks-least 120 most 125 total 1016064
+other 1x13 port 7 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 10 most 13 total 196 said 7 as-said yes
+against 1x13 port 7 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x13 port 8 states 8192 pulses-least 31 most 31 total 253952 ticks-least 57 most 61 total 492032
+other 1x13 port 8 tried 16 drawn undone 16 not 0 shortest-least 6 most 6 total 96 ticks-least 8 most 11 total 167 said 6 as-said yes
+against 1x13 port 8 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x13 port 9 states 8192 pulses-least 15 most 15 total 122880 ticks-least 26 most 29 total 230400
+other 1x13 port 9 tried 16 drawn undone 16 not 0 shortest-least 5 most 5 total 80 ticks-least 6 most 9 total 130 said 5 as-said yes
+against 1x13 port 9 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x13 port 10 states 8192 pulses-least 7 most 7 total 57344 ticks-least 11 most 13 total 100352
+other 1x13 port 10 tried 16 drawn undone 16 not 0 shortest-least 4 most 4 total 64 ticks-least 5 most 7 total 100 said 4 as-said yes
+against 1x13 port 10 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x13 port 11 states 8192 pulses-least 3 most 3 total 24576 ticks-least 4 most 5 total 36864
+other 1x13 port 11 tried 16 drawn undone 16 not 0 shortest-least 3 most 3 total 48 ticks-least 4 most 5 total 72 said 3 as-said yes
+against 1x13 port 11 cases 16 other-fewer-pulses 0 equal 16 more 0 other-fewer-ticks 0 equal 16 more 0
+same 1x13 port 12 states 8192 pulses-least 1 most 1 total 8192 ticks-least 1 most 1 total 8192
+other 1x13 port 12 tried 16 drawn undone 16 not 0 shortest-least 2 most 2 total 32 ticks-least 3 most 3 total 48 said 2 as-said yes
+against 1x13 port 12 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 1x14 port 0 states 16384 pulses-least 16383 most 16383 total 268419072 ticks-least 32752 most 32765 total 536805378
+other 1x14 port 0 tried 16 drawn undone 0 not 16 reached-least 8192 most 8192 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x14 port 1 states 16384 pulses-least 8191 most 8191 total 134201344 ticks-least 16369 most 16381 total 268369924
+other 1x14 port 1 tried 16 drawn undone 16 not 0 shortest-least 14 most 14 total 224 ticks-least 24 most 27 total 417 said 14 as-said yes
+against 1x14 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x14 port 2 states 16384 pulses-least 4095 most 4095 total 67092480 ticks-least 8178 most 8189 total 134152200
+other 1x14 port 2 tried 16 drawn undone 16 not 0 shortest-least 13 most 13 total 208 ticks-least 23 most 25 total 390 said 13 as-said yes
+against 1x14 port 2 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x14 port 3 states 16384 pulses-least 2047 most 2047 total 33538048 ticks-least 4083 most 4093 total 67043344
+other 1x14 port 3 tried 16 drawn undone 16 not 0 shortest-least 12 most 12 total 192 ticks-least 21 most 23 total 360 said 12 as-said yes
+against 1x14 port 3 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x14 port 4 states 16384 pulses-least 1023 most 1023 total 16760832 ticks-least 2036 most 2045 total 33488928
+other 1x14 port 4 tried 16 drawn undone 16 not 0 shortest-least 11 most 11 total 176 ticks-least 15 most 21 total 312 said 11 as-said yes
+against 1x14 port 4 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x14 port 5 states 16384 pulses-least 511 most 511 total 8372224 ticks-least 1013 most 1021 total 16711744
+other 1x14 port 5 tried 16 drawn undone 16 not 0 shortest-least 10 most 10 total 160 ticks-least 16 most 19 total 289 said 10 as-said yes
+against 1x14 port 5 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x14 port 6 states 16384 pulses-least 255 most 255 total 4177920 ticks-least 502 most 509 total 8323200
+other 1x14 port 6 tried 16 drawn undone 16 not 0 shortest-least 9 most 9 total 144 ticks-least 11 most 17 total 252 said 9 as-said yes
+against 1x14 port 6 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x14 port 7 states 16384 pulses-least 127 most 127 total 2080768 ticks-least 247 most 253 total 4129024
+other 1x14 port 7 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 11 most 15 total 228 said 8 as-said yes
+against 1x14 port 7 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x14 port 8 states 16384 pulses-least 63 most 63 total 1032192 ticks-least 120 most 125 total 2032128
+other 1x14 port 8 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 9 most 13 total 190 said 7 as-said yes
+against 1x14 port 8 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x14 port 9 states 16384 pulses-least 31 most 31 total 507904 ticks-least 57 most 61 total 984064
+other 1x14 port 9 tried 16 drawn undone 16 not 0 shortest-least 6 most 6 total 96 ticks-least 7 most 11 total 158 said 6 as-said yes
+against 1x14 port 9 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x14 port 10 states 16384 pulses-least 15 most 15 total 245760 ticks-least 26 most 29 total 460800
+other 1x14 port 10 tried 16 drawn undone 16 not 0 shortest-least 5 most 5 total 80 ticks-least 6 most 9 total 118 said 5 as-said yes
+against 1x14 port 10 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x14 port 11 states 16384 pulses-least 7 most 7 total 114688 ticks-least 11 most 13 total 200704
+other 1x14 port 11 tried 16 drawn undone 16 not 0 shortest-least 4 most 4 total 64 ticks-least 5 most 7 total 102 said 4 as-said yes
+against 1x14 port 11 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x14 port 12 states 16384 pulses-least 3 most 3 total 49152 ticks-least 4 most 5 total 73728
+other 1x14 port 12 tried 16 drawn undone 16 not 0 shortest-least 3 most 3 total 48 ticks-least 4 most 5 total 73 said 3 as-said yes
+against 1x14 port 12 cases 16 other-fewer-pulses 0 equal 16 more 0 other-fewer-ticks 0 equal 16 more 0
+same 1x14 port 13 states 16384 pulses-least 1 most 1 total 16384 ticks-least 1 most 1 total 16384
+other 1x14 port 13 tried 16 drawn undone 16 not 0 shortest-least 2 most 2 total 32 ticks-least 3 most 3 total 48 said 2 as-said yes
+against 1x14 port 13 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 1x15 port 0 states 32768 pulses-least 32767 most 32767 total 1073709056 ticks-least 65519 most 65533 total 2147352578
+other 1x15 port 0 tried 16 drawn undone 0 not 16 reached-least 16384 most 16384 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x15 port 1 states 32768 pulses-least 16383 most 16383 total 536838144 ticks-least 32752 most 32765 total 1073610756
+other 1x15 port 1 tried 16 drawn undone 16 not 0 shortest-least 15 most 15 total 240 ticks-least 25 most 29 total 451 said 15 as-said yes
+against 1x15 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x15 port 2 states 32768 pulses-least 8191 most 8191 total 268402688 ticks-least 16369 most 16381 total 536739848
+other 1x15 port 2 tried 16 drawn undone 16 not 0 shortest-least 14 most 14 total 224 ticks-least 19 most 27 total 407 said 14 as-said yes
+against 1x15 port 2 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x15 port 3 states 32768 pulses-least 4095 most 4095 total 134184960 ticks-least 8178 most 8189 total 268304400
+other 1x15 port 3 tried 16 drawn undone 16 not 0 shortest-least 13 most 13 total 208 ticks-least 17 most 25 total 378 said 13 as-said yes
+against 1x15 port 3 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x15 port 4 states 32768 pulses-least 2047 most 2047 total 67076096 ticks-least 4083 most 4093 total 134086688
+other 1x15 port 4 tried 16 drawn undone 16 not 0 shortest-least 12 most 12 total 192 ticks-least 18 most 23 total 353 said 12 as-said yes
+against 1x15 port 4 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x15 port 5 states 32768 pulses-least 1023 most 1023 total 33521664 ticks-least 2036 most 2045 total 66977856
+other 1x15 port 5 tried 16 drawn undone 16 not 0 shortest-least 11 most 11 total 176 ticks-least 15 most 21 total 311 said 11 as-said yes
+against 1x15 port 5 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x15 port 6 states 32768 pulses-least 511 most 511 total 16744448 ticks-least 1013 most 1021 total 33423488
+other 1x15 port 6 tried 16 drawn undone 16 not 0 shortest-least 10 most 10 total 160 ticks-least 16 most 19 total 290 said 10 as-said yes
+against 1x15 port 6 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x15 port 7 states 32768 pulses-least 255 most 255 total 8355840 ticks-least 502 most 509 total 16646400
+other 1x15 port 7 tried 16 drawn undone 16 not 0 shortest-least 9 most 9 total 144 ticks-least 12 most 17 total 251 said 9 as-said yes
+against 1x15 port 7 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x15 port 8 states 32768 pulses-least 127 most 127 total 4161536 ticks-least 247 most 253 total 8258048
+other 1x15 port 8 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 10 most 15 total 222 said 8 as-said yes
+against 1x15 port 8 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x15 port 9 states 32768 pulses-least 63 most 63 total 2064384 ticks-least 120 most 125 total 4064256
+other 1x15 port 9 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 8 most 13 total 185 said 7 as-said yes
+against 1x15 port 9 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x15 port 10 states 32768 pulses-least 31 most 31 total 1015808 ticks-least 57 most 61 total 1968128
+other 1x15 port 10 tried 16 drawn undone 16 not 0 shortest-least 6 most 6 total 96 ticks-least 9 most 11 total 167 said 6 as-said yes
+against 1x15 port 10 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x15 port 11 states 32768 pulses-least 15 most 15 total 491520 ticks-least 26 most 29 total 921600
+other 1x15 port 11 tried 16 drawn undone 16 not 0 shortest-least 5 most 5 total 80 ticks-least 6 most 9 total 124 said 5 as-said yes
+against 1x15 port 11 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x15 port 12 states 32768 pulses-least 7 most 7 total 229376 ticks-least 11 most 13 total 401408
+other 1x15 port 12 tried 16 drawn undone 16 not 0 shortest-least 4 most 4 total 64 ticks-least 5 most 7 total 105 said 4 as-said yes
+against 1x15 port 12 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x15 port 13 states 32768 pulses-least 3 most 3 total 98304 ticks-least 4 most 5 total 147456
+other 1x15 port 13 tried 16 drawn undone 16 not 0 shortest-least 3 most 3 total 48 ticks-least 4 most 5 total 70 said 3 as-said yes
+against 1x15 port 13 cases 16 other-fewer-pulses 0 equal 16 more 0 other-fewer-ticks 0 equal 16 more 0
+same 1x15 port 14 states 32768 pulses-least 1 most 1 total 32768 ticks-least 1 most 1 total 32768
+other 1x15 port 14 tried 16 drawn undone 16 not 0 shortest-least 2 most 2 total 32 ticks-least 3 most 3 total 48 said 2 as-said yes
+against 1x15 port 14 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 1x16 port 0 states 65536 pulses-least 65535 most 65535 total 4294901760 ticks-least 131054 most 131069 total 8589672450
+other 1x16 port 0 tried 16 drawn undone 0 not 16 reached-least 32768 most 32768 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x16 port 1 states 65536 pulses-least 32767 most 32767 total 2147418112 ticks-least 65519 most 65533 total 4294705156
+other 1x16 port 1 tried 16 drawn undone 16 not 0 shortest-least 16 most 16 total 256 ticks-least 28 most 31 total 483 said 16 as-said yes
+against 1x16 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 2 states 65536 pulses-least 16383 most 16383 total 1073676288 ticks-least 32752 most 32765 total 2147221512
+other 1x16 port 2 tried 16 drawn undone 16 not 0 shortest-least 15 most 15 total 240 ticks-least 21 most 29 total 443 said 15 as-said yes
+against 1x16 port 2 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 3 states 65536 pulses-least 8191 most 8191 total 536805376 ticks-least 16369 most 16381 total 1073479696
+other 1x16 port 3 tried 16 drawn undone 16 not 0 shortest-least 14 most 14 total 224 ticks-least 22 most 27 total 411 said 14 as-said yes
+against 1x16 port 3 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 4 states 65536 pulses-least 4095 most 4095 total 268369920 ticks-least 8178 most 8189 total 536608800
+other 1x16 port 4 tried 16 drawn undone 16 not 0 shortest-least 13 most 13 total 208 ticks-least 21 most 25 total 389 said 13 as-said yes
+against 1x16 port 4 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 5 states 65536 pulses-least 2047 most 2047 total 134152192 ticks-least 4083 most 4093 total 268173376
+other 1x16 port 5 tried 16 drawn undone 16 not 0 shortest-least 12 most 12 total 192 ticks-least 17 most 23 total 349 said 12 as-said yes
+against 1x16 port 5 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 6 states 65536 pulses-least 1023 most 1023 total 67043328 ticks-least 2036 most 2045 total 133955712
+other 1x16 port 6 tried 16 drawn undone 16 not 0 shortest-least 11 most 11 total 176 ticks-least 16 most 21 total 312 said 11 as-said yes
+against 1x16 port 6 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 7 states 65536 pulses-least 511 most 511 total 33488896 ticks-least 1013 most 1021 total 66846976
+other 1x16 port 7 tried 16 drawn undone 16 not 0 shortest-least 10 most 10 total 160 ticks-least 14 most 19 total 285 said 10 as-said yes
+against 1x16 port 7 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 8 states 65536 pulses-least 255 most 255 total 16711680 ticks-least 502 most 509 total 33292800
+other 1x16 port 8 tried 16 drawn undone 16 not 0 shortest-least 9 most 9 total 144 ticks-least 13 most 17 total 260 said 9 as-said yes
+against 1x16 port 8 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 9 states 65536 pulses-least 127 most 127 total 8323072 ticks-least 247 most 253 total 16516096
+other 1x16 port 9 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 9 most 15 total 210 said 8 as-said yes
+against 1x16 port 9 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 10 states 65536 pulses-least 63 most 63 total 4128768 ticks-least 120 most 125 total 8128512
+other 1x16 port 10 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 9 most 13 total 190 said 7 as-said yes
+against 1x16 port 10 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 11 states 65536 pulses-least 31 most 31 total 2031616 ticks-least 57 most 61 total 3936256
+other 1x16 port 11 tried 16 drawn undone 16 not 0 shortest-least 6 most 6 total 96 ticks-least 8 most 11 total 161 said 6 as-said yes
+against 1x16 port 11 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 12 states 65536 pulses-least 15 most 15 total 983040 ticks-least 26 most 29 total 1843200
+other 1x16 port 12 tried 16 drawn undone 16 not 0 shortest-least 5 most 5 total 80 ticks-least 6 most 9 total 126 said 5 as-said yes
+against 1x16 port 12 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 13 states 65536 pulses-least 7 most 7 total 458752 ticks-least 11 most 13 total 802816
+other 1x16 port 13 tried 16 drawn undone 16 not 0 shortest-least 4 most 4 total 64 ticks-least 5 most 7 total 95 said 4 as-said yes
+against 1x16 port 13 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x16 port 14 states 65536 pulses-least 3 most 3 total 196608 ticks-least 4 most 5 total 294912
+other 1x16 port 14 tried 16 drawn undone 16 not 0 shortest-least 3 most 3 total 48 ticks-least 4 most 5 total 73 said 3 as-said yes
+against 1x16 port 14 cases 16 other-fewer-pulses 0 equal 16 more 0 other-fewer-ticks 0 equal 16 more 0
+same 1x16 port 15 states 65536 pulses-least 1 most 1 total 65536 ticks-least 1 most 1 total 65536
+other 1x16 port 15 tried 16 drawn undone 16 not 0 shortest-least 2 most 2 total 32 ticks-least 3 most 3 total 48 said 2 as-said yes
+against 1x16 port 15 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 1x17 port 0 states 131072 pulses-least 131071 most 131071 total 17179738112 ticks-least 262125 most 262141 total 34359214082
+other 1x17 port 0 tried 16 drawn undone 0 not 16 reached-least 65536 most 65536 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x17 port 1 states 131072 pulses-least 65535 most 65535 total 8589803520 ticks-least 131054 most 131069 total 17179344900
+other 1x17 port 1 tried 16 drawn undone 16 not 0 shortest-least 17 most 17 total 272 ticks-least 30 most 33 total 511 said 17 as-said yes
+against 1x17 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 2 states 131072 pulses-least 32767 most 32767 total 4294836224 ticks-least 65519 most 65533 total 8589410312
+other 1x17 port 2 tried 16 drawn undone 16 not 0 shortest-least 16 most 16 total 256 ticks-least 28 most 31 total 484 said 16 as-said yes
+against 1x17 port 2 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 3 states 131072 pulses-least 16383 most 16383 total 2147352576 ticks-least 32752 most 32765 total 4294443024
+other 1x17 port 3 tried 16 drawn undone 16 not 0 shortest-least 15 most 15 total 240 ticks-least 25 most 29 total 442 said 15 as-said yes
+against 1x17 port 3 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 4 states 131072 pulses-least 8191 most 8191 total 1073610752 ticks-least 16369 most 16381 total 2146959392
+other 1x17 port 4 tried 16 drawn undone 16 not 0 shortest-least 14 most 14 total 224 ticks-least 24 most 27 total 427 said 14 as-said yes
+against 1x17 port 4 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 5 states 131072 pulses-least 4095 most 4095 total 536739840 ticks-least 8178 most 8189 total 1073217600
+other 1x17 port 5 tried 16 drawn undone 16 not 0 shortest-least 13 most 13 total 208 ticks-least 20 most 25 total 378 said 13 as-said yes
+against 1x17 port 5 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 6 states 131072 pulses-least 2047 most 2047 total 268304384 ticks-least 4083 most 4093 total 536346752
+other 1x17 port 6 tried 16 drawn undone 16 not 0 shortest-least 12 most 12 total 192 ticks-least 19 most 23 total 345 said 12 as-said yes
+against 1x17 port 6 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 7 states 131072 pulses-least 1023 most 1023 total 134086656 ticks-least 2036 most 2045 total 267911424
+other 1x17 port 7 tried 16 drawn undone 16 not 0 shortest-least 11 most 11 total 176 ticks-least 18 most 21 total 320 said 11 as-said yes
+against 1x17 port 7 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 8 states 131072 pulses-least 511 most 511 total 66977792 ticks-least 1013 most 1021 total 133693952
+other 1x17 port 8 tried 16 drawn undone 16 not 0 shortest-least 10 most 10 total 160 ticks-least 15 most 19 total 291 said 10 as-said yes
+against 1x17 port 8 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 9 states 131072 pulses-least 255 most 255 total 33423360 ticks-least 502 most 509 total 66585600
+other 1x17 port 9 tried 16 drawn undone 16 not 0 shortest-least 9 most 9 total 144 ticks-least 13 most 17 total 254 said 9 as-said yes
+against 1x17 port 9 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 10 states 131072 pulses-least 127 most 127 total 16646144 ticks-least 247 most 253 total 33032192
+other 1x17 port 10 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 12 most 15 total 228 said 8 as-said yes
+against 1x17 port 10 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 11 states 131072 pulses-least 63 most 63 total 8257536 ticks-least 120 most 125 total 16257024
+other 1x17 port 11 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 8 most 13 total 189 said 7 as-said yes
+against 1x17 port 11 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 12 states 131072 pulses-least 31 most 31 total 4063232 ticks-least 57 most 61 total 7872512
+other 1x17 port 12 tried 16 drawn undone 16 not 0 shortest-least 6 most 6 total 96 ticks-least 7 most 11 total 167 said 6 as-said yes
+against 1x17 port 12 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 13 states 131072 pulses-least 15 most 15 total 1966080 ticks-least 26 most 29 total 3686400
+other 1x17 port 13 tried 16 drawn undone 16 not 0 shortest-least 5 most 5 total 80 ticks-least 6 most 9 total 128 said 5 as-said yes
+against 1x17 port 13 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 14 states 131072 pulses-least 7 most 7 total 917504 ticks-least 11 most 13 total 1605632
+other 1x17 port 14 tried 16 drawn undone 16 not 0 shortest-least 4 most 4 total 64 ticks-least 5 most 7 total 94 said 4 as-said yes
+against 1x17 port 14 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x17 port 15 states 131072 pulses-least 3 most 3 total 393216 ticks-least 4 most 5 total 589824
+other 1x17 port 15 tried 16 drawn undone 16 not 0 shortest-least 3 most 3 total 48 ticks-least 4 most 5 total 75 said 3 as-said yes
+against 1x17 port 15 cases 16 other-fewer-pulses 0 equal 16 more 0 other-fewer-ticks 0 equal 16 more 0
+same 1x17 port 16 states 131072 pulses-least 1 most 1 total 131072 ticks-least 1 most 1 total 131072
+other 1x17 port 16 tried 16 drawn undone 16 not 0 shortest-least 2 most 2 total 32 ticks-least 3 most 3 total 48 said 2 as-said yes
+against 1x17 port 16 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 1x18 port 0 states 262144 pulses-least 262143 most 262143 total 68719214592 ticks-least 524268 most 524285 total 137437904898
+other 1x18 port 0 tried 16 drawn undone 0 not 16 reached-least 131072 most 131072 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 1x18 port 1 states 262144 pulses-least 131071 most 131071 total 34359476224 ticks-least 262125 most 262141 total 68718428164
+other 1x18 port 1 tried 16 drawn undone 16 not 0 shortest-least 18 most 18 total 288 ticks-least 31 most 35 total 550 said 18 as-said yes
+against 1x18 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 2 states 262144 pulses-least 65535 most 65535 total 17179607040 ticks-least 131054 most 131069 total 34358689800
+other 1x18 port 2 tried 16 drawn undone 16 not 0 shortest-least 17 most 17 total 272 ticks-least 28 most 33 total 515 said 17 as-said yes
+against 1x18 port 2 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 3 states 262144 pulses-least 32767 most 32767 total 8589672448 ticks-least 65519 most 65533 total 17178820624
+other 1x18 port 3 tried 16 drawn undone 16 not 0 shortest-least 16 most 16 total 256 ticks-least 22 most 31 total 466 said 16 as-said yes
+against 1x18 port 3 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 4 states 262144 pulses-least 16383 most 16383 total 4294705152 ticks-least 32752 most 32765 total 8588886048
+other 1x18 port 4 tried 16 drawn undone 16 not 0 shortest-least 15 most 15 total 240 ticks-least 26 most 29 total 455 said 15 as-said yes
+against 1x18 port 4 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 5 states 262144 pulses-least 8191 most 8191 total 2147221504 ticks-least 16369 most 16381 total 4293918784
+other 1x18 port 5 tried 16 drawn undone 16 not 0 shortest-least 14 most 14 total 224 ticks-least 23 most 27 total 422 said 14 as-said yes
+against 1x18 port 5 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 6 states 262144 pulses-least 4095 most 4095 total 1073479680 ticks-least 8178 most 8189 total 2146435200
+other 1x18 port 6 tried 16 drawn undone 16 not 0 shortest-least 13 most 13 total 208 ticks-least 21 most 25 total 379 said 13 as-said yes
+against 1x18 port 6 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 7 states 262144 pulses-least 2047 most 2047 total 536608768 ticks-least 4083 most 4093 total 1072693504
+other 1x18 port 7 tried 16 drawn undone 16 not 0 shortest-least 12 most 12 total 192 ticks-least 18 most 23 total 350 said 12 as-said yes
+against 1x18 port 7 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 8 states 262144 pulses-least 1023 most 1023 total 268173312 ticks-least 2036 most 2045 total 535822848
+other 1x18 port 8 tried 16 drawn undone 16 not 0 shortest-least 11 most 11 total 176 ticks-least 16 most 21 total 316 said 11 as-said yes
+against 1x18 port 8 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 9 states 262144 pulses-least 511 most 511 total 133955584 ticks-least 1013 most 1021 total 267387904
+other 1x18 port 9 tried 16 drawn undone 16 not 0 shortest-least 10 most 10 total 160 ticks-least 14 most 19 total 293 said 10 as-said yes
+against 1x18 port 9 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 10 states 262144 pulses-least 255 most 255 total 66846720 ticks-least 502 most 509 total 133171200
+other 1x18 port 10 tried 16 drawn undone 16 not 0 shortest-least 9 most 9 total 144 ticks-least 15 most 17 total 262 said 9 as-said yes
+against 1x18 port 10 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 11 states 262144 pulses-least 127 most 127 total 33292288 ticks-least 247 most 253 total 66064384
+other 1x18 port 11 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 11 most 15 total 225 said 8 as-said yes
+against 1x18 port 11 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 12 states 262144 pulses-least 63 most 63 total 16515072 ticks-least 120 most 125 total 32514048
+other 1x18 port 12 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 9 most 13 total 191 said 7 as-said yes
+against 1x18 port 12 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 13 states 262144 pulses-least 31 most 31 total 8126464 ticks-least 57 most 61 total 15745024
+other 1x18 port 13 tried 16 drawn undone 16 not 0 shortest-least 6 most 6 total 96 ticks-least 8 most 11 total 158 said 6 as-said yes
+against 1x18 port 13 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 14 states 262144 pulses-least 15 most 15 total 3932160 ticks-least 26 most 29 total 7372800
+other 1x18 port 14 tried 16 drawn undone 16 not 0 shortest-least 5 most 5 total 80 ticks-least 6 most 9 total 129 said 5 as-said yes
+against 1x18 port 14 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 15 states 262144 pulses-least 7 most 7 total 1835008 ticks-least 11 most 13 total 3211264
+other 1x18 port 15 tried 16 drawn undone 16 not 0 shortest-least 4 most 4 total 64 ticks-least 5 most 7 total 104 said 4 as-said yes
+against 1x18 port 15 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 1x18 port 16 states 262144 pulses-least 3 most 3 total 786432 ticks-least 4 most 5 total 1179648
+other 1x18 port 16 tried 16 drawn undone 16 not 0 shortest-least 3 most 3 total 48 ticks-least 4 most 5 total 71 said 3 as-said yes
+against 1x18 port 16 cases 16 other-fewer-pulses 0 equal 16 more 0 other-fewer-ticks 0 equal 16 more 0
+same 1x18 port 17 states 262144 pulses-least 1 most 1 total 262144 ticks-least 1 most 1 total 262144
+other 1x18 port 17 tried 16 drawn undone 16 not 0 shortest-least 2 most 2 total 32 ticks-least 3 most 3 total 48 said 2 as-said yes
+against 1x18 port 17 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 2x1 port 0 states 4 pulses-least 3 most 3 total 12 ticks-least 4 most 5 total 18
+other 2x1 port 0 tried 4 every undone 0 not 4 reached-least 2 most 2 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 2x1 port 1 states 4 pulses-least 1 most 1 total 4 ticks-least 1 most 1 total 4
+other 2x1 port 1 tried 4 every undone 4 not 0 shortest-least 2 most 2 total 8 ticks-least 3 most 3 total 12 said 2 as-said yes
+against 2x1 port 1 cases 4 other-fewer-pulses 0 equal 0 more 4 other-fewer-ticks 0 equal 0 more 4
+same 2x2 port 0 states 16 pulses-least 3 most 3 total 48 ticks-least 7 most 8 total 120
+other 2x2 port 0 tried 16 every undone 0 not 16 reached-least 8 most 8 sites-never-changed 1 the-port-among-them yes
+same 2x2 port 1 states 16 pulses-least 3 most 3 total 48 ticks-least 4 most 5 total 72
+other 2x2 port 1 tried 16 every undone 16 not 0 shortest-least 3 most 3 total 48 ticks-least 6 most 7 total 104
+against 2x2 port 1 cases 16 other-fewer-pulses 0 equal 16 more 0 other-fewer-ticks 0 equal 0 more 16
+same 2x2 port 2 states 16 pulses-least 3 most 3 total 48 ticks-least 4 most 5 total 72
+other 2x2 port 2 tried 16 every undone 16 not 0 shortest-least 3 most 3 total 48 ticks-least 6 most 7 total 104
+against 2x2 port 2 cases 16 other-fewer-pulses 0 equal 16 more 0 other-fewer-ticks 0 equal 0 more 16
+same 2x3 port 0 states 64 pulses-least 15 most 15 total 960 ticks-least 46 most 48 total 3000
+other 2x3 port 0 tried 64 every undone 0 not 64 reached-least 32 most 32 sites-never-changed 1 the-port-among-them yes
+same 2x3 port 1 states 64 pulses-least 7 most 7 total 448 ticks-least 11 most 13 total 784
+other 2x3 port 1 tried 64 every undone 64 not 0 shortest-least 4 most 4 total 256 ticks-least 9 most 11 total 656
+against 2x3 port 1 cases 64 other-fewer-pulses 64 equal 0 more 0 other-fewer-ticks 64 equal 0 more 0
+same 2x3 port 2 states 64 pulses-least 3 most 3 total 192 ticks-least 7 most 8 total 480
+other 2x3 port 2 tried 64 every undone 64 not 0 shortest-least 4 most 4 total 256 ticks-least 9 most 10 total 608
+against 2x3 port 2 cases 64 other-fewer-pulses 0 equal 0 more 64 other-fewer-ticks 0 equal 0 more 64
+same 2x3 port 4 states 64 pulses-least 3 most 3 total 192 ticks-least 4 most 5 total 288
+other 2x3 port 4 tried 64 every undone 64 not 0 shortest-least 4 most 4 total 256 ticks-least 8 most 9 total 544
+against 2x3 port 4 cases 64 other-fewer-pulses 0 equal 0 more 64 other-fewer-ticks 0 equal 0 more 64
+same 2x4 port 0 states 256 pulses-least 15 most 15 total 3840 ticks-least 51 most 54 total 13440
+other 2x4 port 0 tried 256 every undone 0 not 256 reached-least 128 most 128 sites-never-changed 1 the-port-among-them yes
+same 2x4 port 1 states 256 pulses-least 15 most 15 total 3840 ticks-least 26 most 29 total 7200
+other 2x4 port 1 tried 256 every undone 256 not 0 shortest-least 5 most 5 total 1280 ticks-least 12 most 15 total 3616
+against 2x4 port 1 cases 256 other-fewer-pulses 256 equal 0 more 0 other-fewer-ticks 256 equal 0 more 0
+same 2x4 port 2 states 256 pulses-least 15 most 15 total 3840 ticks-least 46 most 48 total 12000
+other 2x4 port 2 tried 256 every undone 256 not 0 shortest-least 5 most 5 total 1280 ticks-least 12 most 14 total 3296
+against 2x4 port 2 cases 256 other-fewer-pulses 256 equal 0 more 0 other-fewer-ticks 256 equal 0 more 0
+same 2x4 port 4 states 256 pulses-least 3 most 3 total 768 ticks-least 7 most 8 total 1920
+other 2x4 port 4 tried 256 every undone 256 not 0 shortest-least 5 most 5 total 1280 ticks-least 11 most 12 total 2944
+against 2x4 port 4 cases 256 other-fewer-pulses 0 equal 0 more 256 other-fewer-ticks 0 equal 0 more 256
+same 2x4 port 6 states 256 pulses-least 3 most 3 total 768 ticks-least 4 most 5 total 1152
+other 2x4 port 6 tried 256 every undone 256 not 0 shortest-least 4 most 4 total 1024 ticks-least 12 most 13 total 3200
+against 2x4 port 6 cases 256 other-fewer-pulses 0 equal 0 more 256 other-fewer-ticks 0 equal 0 more 256
+same 2x5 port 0 states 1024 pulses-least 63 most 63 total 64512 ticks-least 232 most 236 total 239904
+other 2x5 port 0 tried 1024 every undone 0 not 1024 reached-least 512 most 512 sites-never-changed 1 the-port-among-them yes
+same 2x5 port 1 states 1024 pulses-least 31 most 31 total 31744 ticks-least 57 most 61 total 61504
+other 2x5 port 1 tried 1024 every undone 1024 not 0 shortest-least 6 most 6 total 6144 ticks-least 15 most 19 total 18496
+against 2x5 port 1 cases 1024 other-fewer-pulses 1024 equal 0 more 0 other-fewer-ticks 1024 equal 0 more 0
+same 2x5 port 2 states 1024 pulses-least 15 most 15 total 15360 ticks-least 51 most 54 total 53760
+other 2x5 port 2 tried 1024 every undone 1024 not 0 shortest-least 6 most 6 total 6144 ticks-least 15 most 18 total 16896
+against 2x5 port 2 cases 1024 other-fewer-pulses 1024 equal 0 more 0 other-fewer-ticks 1024 equal 0 more 0
+same 2x5 port 4 states 1024 pulses-least 15 most 15 total 15360 ticks-least 46 most 48 total 48000
+other 2x5 port 4 tried 1024 every undone 1024 not 0 shortest-least 6 most 6 total 6144 ticks-least 14 most 16 total 15232
+against 2x5 port 4 cases 1024 other-fewer-pulses 1024 equal 0 more 0 other-fewer-ticks 1024 equal 0 more 0
+same 2x5 port 6 states 1024 pulses-least 3 most 3 total 3072 ticks-least 7 most 8 total 7680
+other 2x5 port 6 tried 1024 every undone 1024 not 0 shortest-least 5 most 5 total 5120 ticks-least 15 most 16 total 15872
+against 2x5 port 6 cases 1024 other-fewer-pulses 0 equal 0 more 1024 other-fewer-ticks 0 equal 0 more 1024
+same 2x5 port 8 states 1024 pulses-least 3 most 3 total 3072 ticks-least 4 most 5 total 4608
+other 2x5 port 8 tried 1024 every undone 1024 not 0 shortest-least 4 most 4 total 4096 ticks-least 12 most 13 total 12800
+against 2x5 port 8 cases 1024 other-fewer-pulses 0 equal 0 more 1024 other-fewer-ticks 0 equal 0 more 1024
+same 2x6 port 0 states 4096 pulses-least 63 most 63 total 258048 ticks-least 239 most 244 total 991872
+other 2x6 port 0 tried 4096 every undone 0 not 4096 reached-least 2048 most 2048 sites-never-changed 1 the-port-among-them yes
+same 2x6 port 1 states 4096 pulses-least 63 most 63 total 258048 ticks-least 120 most 125 total 508032
+other 2x6 port 1 tried 4096 every undone 4096 not 0 shortest-least 7 most 7 total 28672 ticks-least 18 most 23 total 90240
+against 2x6 port 1 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 2x6 port 2 states 4096 pulses-least 63 most 63 total 258048 ticks-least 232 most 236 total 959616
+other 2x6 port 2 tried 4096 every undone 4096 not 0 shortest-least 7 most 7 total 28672 ticks-least 18 most 22 total 83072
+against 2x6 port 2 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 2x6 port 4 states 4096 pulses-least 15 most 15 total 61440 ticks-least 51 most 54 total 215040
+other 2x6 port 4 tried 4096 every undone 4096 not 0 shortest-least 7 most 7 total 28672 ticks-least 17 most 20 total 75776
+against 2x6 port 4 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 2x6 port 6 states 4096 pulses-least 15 most 15 total 61440 ticks-least 46 most 48 total 192000
+other 2x6 port 6 tried 4096 every undone 4096 not 0 shortest-least 6 most 6 total 24576 ticks-least 18 most 20 total 77312
+against 2x6 port 6 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 2x6 port 8 states 4096 pulses-least 3 most 3 total 12288 ticks-least 7 most 8 total 30720
+other 2x6 port 8 tried 4096 every undone 4096 not 0 shortest-least 5 most 5 total 20480 ticks-least 15 most 16 total 63488
+against 2x6 port 8 cases 4096 other-fewer-pulses 0 equal 0 more 4096 other-fewer-ticks 0 equal 0 more 4096
+same 2x6 port 10 states 4096 pulses-least 3 most 3 total 12288 ticks-least 4 most 5 total 18432
+other 2x6 port 10 tried 4096 every undone 4096 not 0 shortest-least 4 most 4 total 16384 ticks-least 12 most 13 total 51200
+against 2x6 port 10 cases 4096 other-fewer-pulses 0 equal 0 more 4096 other-fewer-ticks 0 equal 0 more 4096
+same 2x7 port 0 states 16384 pulses-least 255 most 255 total 4177920 ticks-least 994 most 1000 total 16352640
+other 2x7 port 0 tried 16 drawn undone 0 not 16 reached-least 8192 most 8192 sites-never-changed 1 the-port-among-them yes
+same 2x7 port 1 states 16384 pulses-least 127 most 127 total 2080768 ticks-least 247 most 253 total 4129024
+other 2x7 port 1 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 22 most 27 total 407
+against 2x7 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x7 port 2 states 16384 pulses-least 63 most 63 total 1032192 ticks-least 239 most 244 total 3967488
+other 2x7 port 2 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 22 most 26 total 389
+against 2x7 port 2 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x7 port 4 states 16384 pulses-least 63 most 63 total 1032192 ticks-least 232 most 236 total 3838464
+other 2x7 port 4 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 20 most 24 total 363
+against 2x7 port 4 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x7 port 6 states 16384 pulses-least 15 most 15 total 245760 ticks-least 51 most 54 total 860160
+other 2x7 port 6 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 21 most 24 total 358
+against 2x7 port 6 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x7 port 8 states 16384 pulses-least 15 most 15 total 245760 ticks-least 46 most 48 total 768000
+other 2x7 port 8 tried 16 drawn undone 16 not 0 shortest-least 6 most 6 total 96 ticks-least 18 most 20 total 305
+against 2x7 port 8 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x7 port 10 states 16384 pulses-least 3 most 3 total 49152 ticks-least 7 most 8 total 122880
+other 2x7 port 10 tried 16 drawn undone 16 not 0 shortest-least 5 most 5 total 80 ticks-least 15 most 16 total 248
+against 2x7 port 10 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 2x7 port 12 states 16384 pulses-least 3 most 3 total 49152 ticks-least 4 most 5 total 73728
+other 2x7 port 12 tried 16 drawn undone 16 not 0 shortest-least 4 most 4 total 64 ticks-least 12 most 13 total 198
+against 2x7 port 12 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 2x8 port 0 states 65536 pulses-least 255 most 255 total 16711680 ticks-least 1003 most 1010 total 66063360
+other 2x8 port 0 tried 16 drawn undone 0 not 16 reached-least 32768 most 32768 sites-never-changed 1 the-port-among-them yes
+same 2x8 port 1 states 65536 pulses-least 255 most 255 total 16711680 ticks-least 502 most 509 total 33292800
+other 2x8 port 1 tried 16 drawn undone 16 not 0 shortest-least 9 most 9 total 144 ticks-least 26 most 31 total 475
+against 2x8 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x8 port 2 states 65536 pulses-least 255 most 255 total 16711680 ticks-least 994 most 1000 total 65410560
+other 2x8 port 2 tried 16 drawn undone 16 not 0 shortest-least 9 most 9 total 144 ticks-least 25 most 30 total 449
+against 2x8 port 2 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x8 port 4 states 65536 pulses-least 63 most 63 total 4128768 ticks-least 239 most 244 total 15869952
+other 2x8 port 4 tried 16 drawn undone 16 not 0 shortest-least 9 most 9 total 144 ticks-least 23 most 28 total 417
+against 2x8 port 4 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x8 port 6 states 65536 pulses-least 63 most 63 total 4128768 ticks-least 232 most 236 total 15353856
+other 2x8 port 6 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 24 most 28 total 421
+against 2x8 port 6 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x8 port 8 states 65536 pulses-least 15 most 15 total 983040 ticks-least 51 most 54 total 3440640
+other 2x8 port 8 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 21 most 24 total 351
+against 2x8 port 8 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x8 port 10 states 65536 pulses-least 15 most 15 total 983040 ticks-least 46 most 48 total 3072000
+other 2x8 port 10 tried 16 drawn undone 16 not 0 shortest-least 6 most 6 total 96 ticks-least 18 most 20 total 308
+against 2x8 port 10 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x8 port 12 states 65536 pulses-least 3 most 3 total 196608 ticks-least 7 most 8 total 491520
+other 2x8 port 12 tried 16 drawn undone 16 not 0 shortest-least 5 most 5 total 80 ticks-least 15 most 16 total 249
+against 2x8 port 12 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 2x8 port 14 states 65536 pulses-least 3 most 3 total 196608 ticks-least 4 most 5 total 294912
+other 2x8 port 14 tried 16 drawn undone 16 not 0 shortest-least 4 most 4 total 64 ticks-least 12 most 13 total 199
+against 2x8 port 14 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 2x9 port 0 states 262144 pulses-least 1023 most 1023 total 268173312 ticks-least 4060 most 4068 total 1065884160
+other 2x9 port 0 tried 16 drawn undone 0 not 16 reached-least 131072 most 131072 sites-never-changed 1 the-port-among-them yes
+same 2x9 port 1 states 262144 pulses-least 511 most 511 total 133955584 ticks-least 1013 most 1021 total 267387904
+other 2x9 port 1 tried 16 drawn undone 16 not 0 shortest-least 10 most 10 total 160 ticks-least 32 most 35 total 548
+against 2x9 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x9 port 2 states 262144 pulses-least 255 most 255 total 66846720 ticks-least 1003 most 1010 total 264253440
+other 2x9 port 2 tried 16 drawn undone 16 not 0 shortest-least 10 most 10 total 160 ticks-least 30 most 34 total 521
+against 2x9 port 2 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x9 port 4 states 262144 pulses-least 255 most 255 total 66846720 ticks-least 994 most 1000 total 261642240
+other 2x9 port 4 tried 16 drawn undone 16 not 0 shortest-least 10 most 10 total 160 ticks-least 26 most 32 total 474
+against 2x9 port 4 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x9 port 6 states 262144 pulses-least 63 most 63 total 16515072 ticks-least 239 most 244 total 63479808
+other 2x9 port 6 tried 16 drawn undone 16 not 0 shortest-least 9 most 9 total 144 ticks-least 27 most 32 total 475
+against 2x9 port 6 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x9 port 8 states 262144 pulses-least 63 most 63 total 16515072 ticks-least 232 most 236 total 61415424
+other 2x9 port 8 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 24 most 28 total 423
+against 2x9 port 8 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x9 port 10 states 262144 pulses-least 15 most 15 total 3932160 ticks-least 51 most 54 total 13762560
+other 2x9 port 10 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 21 most 24 total 362
+against 2x9 port 10 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x9 port 12 states 262144 pulses-least 15 most 15 total 3932160 ticks-least 46 most 48 total 12288000
+other 2x9 port 12 tried 16 drawn undone 16 not 0 shortest-least 6 most 6 total 96 ticks-least 18 most 20 total 305
+against 2x9 port 12 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 2x9 port 14 states 262144 pulses-least 3 most 3 total 786432 ticks-least 7 most 8 total 1966080
+other 2x9 port 14 tried 16 drawn undone 16 not 0 shortest-least 5 most 5 total 80 ticks-least 15 most 16 total 247
+against 2x9 port 14 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 2x9 port 16 states 262144 pulses-least 3 most 3 total 786432 ticks-least 4 most 5 total 1179648
+other 2x9 port 16 tried 16 drawn undone 16 not 0 shortest-least 4 most 4 total 64 ticks-least 12 most 13 total 203
+against 2x9 port 16 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 3x1 port 0 states 8 pulses-least 7 most 7 total 56 ticks-least 11 most 13 total 98
+other 3x1 port 0 tried 8 every undone 0 not 8 reached-least 4 most 4 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 3x1 port 1 states 8 pulses-least 3 most 3 total 24 ticks-least 4 most 5 total 36
+other 3x1 port 1 tried 8 every undone 8 not 0 shortest-least 3 most 3 total 24 ticks-least 4 most 5 total 36 said 3 as-said yes
+against 3x1 port 1 cases 8 other-fewer-pulses 0 equal 8 more 0 other-fewer-ticks 0 equal 8 more 0
+same 3x1 port 2 states 8 pulses-least 1 most 1 total 8 ticks-least 1 most 1 total 8
+other 3x1 port 2 tried 8 every undone 8 not 0 shortest-least 2 most 2 total 16 ticks-least 3 most 3 total 24 said 2 as-said yes
+against 3x1 port 2 cases 8 other-fewer-pulses 0 equal 0 more 8 other-fewer-ticks 0 equal 0 more 8
+same 3x2 port 0 states 64 pulses-least 15 most 15 total 960 ticks-least 46 most 48 total 3000
+other 3x2 port 0 tried 64 every undone 0 not 64 reached-least 32 most 32 sites-never-changed 1 the-port-among-them yes
+same 3x2 port 1 states 64 pulses-least 3 most 3 total 192 ticks-least 7 most 8 total 480
+other 3x2 port 1 tried 64 every undone 64 not 0 shortest-least 4 most 4 total 256 ticks-least 9 most 10 total 608
+against 3x2 port 1 cases 64 other-fewer-pulses 0 equal 0 more 64 other-fewer-ticks 0 equal 0 more 64
+same 3x2 port 2 states 64 pulses-least 3 most 3 total 192 ticks-least 4 most 5 total 288
+other 3x2 port 2 tried 64 every undone 64 not 0 shortest-least 4 most 4 total 256 ticks-least 8 most 9 total 544
+against 3x2 port 2 cases 64 other-fewer-pulses 0 equal 0 more 64 other-fewer-ticks 0 equal 0 more 64
+same 3x2 port 3 states 64 pulses-least 7 most 7 total 448 ticks-least 11 most 13 total 784
+other 3x2 port 3 tried 64 every undone 64 not 0 shortest-least 4 most 4 total 256 ticks-least 9 most 11 total 656
+against 3x2 port 3 cases 64 other-fewer-pulses 64 equal 0 more 0 other-fewer-ticks 64 equal 0 more 0
+same 3x3 port 0 states 512 pulses-least 15 most 15 total 7680 ticks-least 61 most 63 total 31680
+other 3x3 port 0 tried 512 every undone 0 not 512 reached-least 256 most 256 sites-never-changed 1 the-port-among-them yes
+same 3x3 port 1 states 512 pulses-least 15 most 15 total 7680 ticks-least 46 most 48 total 24000
+other 3x3 port 1 tried 512 every undone 512 not 0 shortest-least 5 most 5 total 2560 ticks-least 14 most 16 total 7616
+against 3x3 port 1 cases 512 other-fewer-pulses 512 equal 0 more 0 other-fewer-ticks 512 equal 0 more 0
+same 3x3 port 2 states 512 pulses-least 7 most 7 total 3584 ticks-least 11 most 13 total 6272
+other 3x3 port 2 tried 512 every undone 512 not 0 shortest-least 5 most 5 total 2560 ticks-least 13 most 15 total 7296
+against 3x3 port 2 cases 512 other-fewer-pulses 512 equal 0 more 0 other-fewer-ticks 0 equal 0 more 512
+same 3x3 port 3 states 512 pulses-least 15 most 15 total 7680 ticks-least 46 most 48 total 24000
+other 3x3 port 3 tried 512 every undone 512 not 0 shortest-least 5 most 5 total 2560 ticks-least 14 most 16 total 7616
+against 3x3 port 3 cases 512 other-fewer-pulses 512 equal 0 more 0 other-fewer-ticks 512 equal 0 more 0
+same 3x3 port 6 states 512 pulses-least 7 most 7 total 3584 ticks-least 11 most 13 total 6272
+other 3x3 port 6 tried 512 every undone 512 not 0 shortest-least 5 most 5 total 2560 ticks-least 13 most 15 total 7296
+against 3x3 port 6 cases 512 other-fewer-pulses 512 equal 0 more 0 other-fewer-ticks 0 equal 0 more 512
+same 3x4 port 0 states 4096 pulses-least 31 most 31 total 126976 ticks-least 148 most 151 total 611072
+other 3x4 port 0 tried 4096 every undone 0 not 4096 reached-least 2048 most 2048 sites-never-changed 1 the-port-among-them yes
+same 3x4 port 1 states 4096 pulses-least 15 most 15 total 61440 ticks-least 51 most 54 total 215040
+other 3x4 port 1 tried 4096 every undone 4096 not 0 shortest-least 6 most 6 total 24576 ticks-least 19 most 22 total 83968
+against 3x4 port 1 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 3x4 port 2 states 4096 pulses-least 15 most 15 total 61440 ticks-least 26 most 29 total 115200
+other 3x4 port 2 tried 4096 every undone 4096 not 0 shortest-least 6 most 6 total 24576 ticks-least 18 most 21 total 82432
+against 3x4 port 2 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 3x4 port 3 states 4096 pulses-least 15 most 15 total 61440 ticks-least 61 most 63 total 253440
+other 3x4 port 3 tried 4096 every undone 4096 not 0 shortest-least 6 most 6 total 24576 ticks-least 19 most 21 total 81408
+against 3x4 port 3 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 3x4 port 6 states 4096 pulses-least 15 most 15 total 61440 ticks-least 46 most 48 total 192000
+other 3x4 port 6 tried 4096 every undone 4096 not 0 shortest-least 6 most 6 total 24576 ticks-least 18 most 20 total 77312
+against 3x4 port 6 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 3x4 port 9 states 4096 pulses-least 7 most 7 total 28672 ticks-least 11 most 13 total 50176
+other 3x4 port 9 tried 4096 every undone 4096 not 0 shortest-least 6 most 6 total 24576 ticks-least 19 most 21 total 82944
+against 3x4 port 9 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 0 equal 0 more 4096
+same 3x5 port 0 states 32768 pulses-least 127 most 127 total 4161536 ticks-least 667 most 671 total 21913088
+other 3x5 port 0 tried 16 drawn undone 0 not 16 reached-least 16384 most 16384 sites-never-changed 1 the-port-among-them yes
+same 3x5 port 1 states 32768 pulses-least 63 most 63 total 2064384 ticks-least 232 most 236 total 7676928
+other 3x5 port 1 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 24 most 28 total 418
+against 3x5 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 3x5 port 2 states 32768 pulses-least 31 most 31 total 1015808 ticks-least 57 most 61 total 1968128
+other 3x5 port 2 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 24 most 27 total 423
+against 3x5 port 2 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 3x5 port 3 states 32768 pulses-least 31 most 31 total 1015808 ticks-least 148 most 151 total 4888576
+other 3x5 port 3 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 24 most 27 total 405
+against 3x5 port 3 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 3x5 port 6 states 32768 pulses-least 15 most 15 total 491520 ticks-least 61 most 63 total 2027520
+other 3x5 port 6 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 23 most 25 total 378
+against 3x5 port 6 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 3x5 port 9 states 32768 pulses-least 15 most 15 total 491520 ticks-least 46 most 48 total 1536000
+other 3x5 port 9 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 24 most 26 total 402
+against 3x5 port 9 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 3x5 port 12 states 32768 pulses-least 7 most 7 total 229376 ticks-least 11 most 13 total 401408
+other 3x5 port 12 tried 16 drawn undone 16 not 0 shortest-least 7 most 7 total 112 ticks-least 25 most 27 total 414
+against 3x5 port 12 cases 16 other-fewer-pulses 0 equal 16 more 0 other-fewer-ticks 0 equal 0 more 16
+same 3x6 port 0 states 262144 pulses-least 255 most 255 total 66846720 ticks-least 1414 most 1419 total 371312640
+other 3x6 port 0 tried 16 drawn undone 0 not 16 reached-least 131072 most 131072 sites-never-changed 1 the-port-among-them yes
+same 3x6 port 1 states 262144 pulses-least 63 most 63 total 16515072 ticks-least 239 most 244 total 63479808
+other 3x6 port 1 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 29 most 34 total 515
+against 3x6 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 3x6 port 2 states 262144 pulses-least 63 most 63 total 16515072 ticks-least 120 most 125 total 32514048
+other 3x6 port 2 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 28 most 33 total 510
+against 3x6 port 2 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 3x6 port 3 states 262144 pulses-least 127 most 127 total 33292288 ticks-least 667 most 671 total 175304704
+other 3x6 port 3 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 29 most 33 total 485
+against 3x6 port 3 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 3x6 port 6 states 262144 pulses-least 31 most 31 total 8126464 ticks-least 148 most 151 total 39108608
+other 3x6 port 6 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 28 most 31 total 467
+against 3x6 port 6 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 3x6 port 9 states 262144 pulses-least 15 most 15 total 3932160 ticks-least 61 most 63 total 16220160
+other 3x6 port 9 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 29 most 31 total 478
+against 3x6 port 9 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 3x6 port 12 states 262144 pulses-least 15 most 15 total 3932160 ticks-least 46 most 48 total 12288000
+other 3x6 port 12 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 30 most 32 total 491
+against 3x6 port 12 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 3x6 port 15 states 262144 pulses-least 7 most 7 total 1835008 ticks-least 11 most 13 total 3211264
+other 3x6 port 15 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 31 most 33 total 518
+against 3x6 port 15 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 6x1 port 0 states 64 pulses-least 63 most 63 total 4032 ticks-least 120 most 125 total 7938
+other 6x1 port 0 tried 64 every undone 0 not 64 reached-least 32 most 32 sites-never-changed 1 the-port-among-them yes said 0 as-said yes
+same 6x1 port 1 states 64 pulses-least 31 most 31 total 1984 ticks-least 57 most 61 total 3844
+other 6x1 port 1 tried 64 every undone 64 not 0 shortest-least 6 most 6 total 384 ticks-least 7 most 11 total 644 said 6 as-said yes
+against 6x1 port 1 cases 64 other-fewer-pulses 64 equal 0 more 0 other-fewer-ticks 64 equal 0 more 0
+same 6x1 port 2 states 64 pulses-least 15 most 15 total 960 ticks-least 26 most 29 total 1800
+other 6x1 port 2 tried 64 every undone 64 not 0 shortest-least 5 most 5 total 320 ticks-least 6 most 9 total 520 said 5 as-said yes
+against 6x1 port 2 cases 64 other-fewer-pulses 64 equal 0 more 0 other-fewer-ticks 64 equal 0 more 0
+same 6x1 port 3 states 64 pulses-least 7 most 7 total 448 ticks-least 11 most 13 total 784
+other 6x1 port 3 tried 64 every undone 64 not 0 shortest-least 4 most 4 total 256 ticks-least 5 most 7 total 400 said 4 as-said yes
+against 6x1 port 3 cases 64 other-fewer-pulses 64 equal 0 more 0 other-fewer-ticks 64 equal 0 more 0
+same 6x1 port 4 states 64 pulses-least 3 most 3 total 192 ticks-least 4 most 5 total 288
+other 6x1 port 4 tried 64 every undone 64 not 0 shortest-least 3 most 3 total 192 ticks-least 4 most 5 total 288 said 3 as-said yes
+against 6x1 port 4 cases 64 other-fewer-pulses 0 equal 64 more 0 other-fewer-ticks 0 equal 64 more 0
+same 6x1 port 5 states 64 pulses-least 1 most 1 total 64 ticks-least 1 most 1 total 64
+other 6x1 port 5 tried 64 every undone 64 not 0 shortest-least 2 most 2 total 128 ticks-least 3 most 3 total 192 said 2 as-said yes
+against 6x1 port 5 cases 64 other-fewer-pulses 0 equal 0 more 64 other-fewer-ticks 0 equal 0 more 64
+same 6x2 port 0 states 4096 pulses-least 63 most 63 total 258048 ticks-least 239 most 244 total 991872
+other 6x2 port 0 tried 4096 every undone 0 not 4096 reached-least 2048 most 2048 sites-never-changed 1 the-port-among-them yes
+same 6x2 port 1 states 4096 pulses-least 63 most 63 total 258048 ticks-least 232 most 236 total 959616
+other 6x2 port 1 tried 4096 every undone 4096 not 0 shortest-least 7 most 7 total 28672 ticks-least 18 most 22 total 83072
+against 6x2 port 1 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 6x2 port 2 states 4096 pulses-least 15 most 15 total 61440 ticks-least 51 most 54 total 215040
+other 6x2 port 2 tried 4096 every undone 4096 not 0 shortest-least 7 most 7 total 28672 ticks-least 17 most 20 total 75776
+against 6x2 port 2 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 6x2 port 3 states 4096 pulses-least 15 most 15 total 61440 ticks-least 46 most 48 total 192000
+other 6x2 port 3 tried 4096 every undone 4096 not 0 shortest-least 6 most 6 total 24576 ticks-least 18 most 20 total 77312
+against 6x2 port 3 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 6x2 port 4 states 4096 pulses-least 3 most 3 total 12288 ticks-least 7 most 8 total 30720
+other 6x2 port 4 tried 4096 every undone 4096 not 0 shortest-least 5 most 5 total 20480 ticks-least 15 most 16 total 63488
+against 6x2 port 4 cases 4096 other-fewer-pulses 0 equal 0 more 4096 other-fewer-ticks 0 equal 0 more 4096
+same 6x2 port 5 states 4096 pulses-least 3 most 3 total 12288 ticks-least 4 most 5 total 18432
+other 6x2 port 5 tried 4096 every undone 4096 not 0 shortest-least 4 most 4 total 16384 ticks-least 12 most 13 total 51200
+against 6x2 port 5 cases 4096 other-fewer-pulses 0 equal 0 more 4096 other-fewer-ticks 0 equal 0 more 4096
+same 6x2 port 6 states 4096 pulses-least 63 most 63 total 258048 ticks-least 120 most 125 total 508032
+other 6x2 port 6 tried 4096 every undone 4096 not 0 shortest-least 7 most 7 total 28672 ticks-least 18 most 23 total 90240
+against 6x2 port 6 cases 4096 other-fewer-pulses 4096 equal 0 more 0 other-fewer-ticks 4096 equal 0 more 0
+same 6x3 port 0 states 262144 pulses-least 255 most 255 total 66846720 ticks-least 1414 most 1419 total 371312640
+other 6x3 port 0 tried 16 drawn undone 0 not 16 reached-least 131072 most 131072 sites-never-changed 1 the-port-among-them yes
+same 6x3 port 1 states 262144 pulses-least 127 most 127 total 33292288 ticks-least 667 most 671 total 175304704
+other 6x3 port 1 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 29 most 33 total 493
+against 6x3 port 1 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 6x3 port 2 states 262144 pulses-least 31 most 31 total 8126464 ticks-least 148 most 151 total 39108608
+other 6x3 port 2 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 28 most 31 total 462
+against 6x3 port 2 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 6x3 port 3 states 262144 pulses-least 15 most 15 total 3932160 ticks-least 61 most 63 total 16220160
+other 6x3 port 3 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 29 most 31 total 474
+against 6x3 port 3 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 6x3 port 4 states 262144 pulses-least 15 most 15 total 3932160 ticks-least 46 most 48 total 12288000
+other 6x3 port 4 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 30 most 32 total 494
+against 6x3 port 4 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 6x3 port 5 states 262144 pulses-least 7 most 7 total 1835008 ticks-least 11 most 13 total 3211264
+other 6x3 port 5 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 31 most 33 total 522
+against 6x3 port 5 cases 16 other-fewer-pulses 0 equal 0 more 16 other-fewer-ticks 0 equal 0 more 16
+same 6x3 port 6 states 262144 pulses-least 63 most 63 total 16515072 ticks-least 239 most 244 total 63479808
+other 6x3 port 6 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 29 most 34 total 511
+against 6x3 port 6 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0
+same 6x3 port 12 states 262144 pulses-least 63 most 63 total 16515072 ticks-least 120 most 125 total 32514048
+other 6x3 port 12 tried 16 drawn undone 16 not 0 shortest-least 8 most 8 total 128 ticks-least 29 most 33 total 516
+against 6x3 port 12 cases 16 other-fewer-pulses 16 equal 0 more 0 other-fewer-ticks 16 equal 0 more 0

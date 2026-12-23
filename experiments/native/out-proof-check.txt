@@ -1,0 +1,3 @@
+lean experiments/native/ProofCorner.lean: exit 0, 0 bytes of output, 0 sorry, 0 axiom, 0 native_decide, 21 theorems, 462 lines
+lean experiments/native/ProofGrid.lean: exit 0, 0 bytes of output, 0 sorry, 0 axiom, 0 native_decide, 74 theorems, 1395 lines
+Lean (version 4.23.0, arm64-apple-darwin23.6.0, commit 50aaf682e9b74ab92880292a25c68baa1cc81c87, Release)

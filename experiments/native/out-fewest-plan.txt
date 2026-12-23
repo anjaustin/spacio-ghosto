@@ -1,0 +1,46 @@
+plan column 2 choices-of-wires 4 acts 8 far-end-matters 0
+plan column 2 at-most-at-once 0 fewest-pulses none: no sequence brings every state to one
+plan column 2 at-most-at-once 1 fewest-pulses 1 resets-from 4 of 4 states programs-run 4 example [port 0 1>0/1]
+plan column 2 places-for-a-wire 1 any-standing-at-once sets-of-places 2 that-reset 1 fewest-pulses 1 resets-from 4 of 4 states programs-run 4 example [port 0 1>0/1]
+plan column 2 places-for-a-wire 1 one-standing-at-a-time sets-of-places 2 that-reset 1 fewest-pulses 1 resets-from 4 of 4 states programs-run 4 example [port 0 1>0/1]
+plan column 2 fewest-wires-put-up any-wires 1 one-standing-at-a-time 1 one-place-only 1
+plan column 2 witness programs 12 ticks 36 links 24 rest 12 refused 0 pending 0 unbuilt 0 neon-agrees 12 scalar-agrees 12
+plan column 3 choices-of-wires 27 acts 81 far-end-matters 0
+plan column 3 at-most-at-once 0 fewest-pulses none: no sequence brings every state to one
+plan column 3 at-most-at-once 1 fewest-pulses 2 resets-from 8 of 8 states programs-run 8 example [port 0 1>0/1] [port 0 2>1/1]
+plan column 3 at-most-at-once 2 fewest-pulses 1 resets-from 8 of 8 states programs-run 8 example [port 0 2>0/1 0>1/2]
+plan column 3 places-for-a-wire 1 any-standing-at-once sets-of-places 6 that-reset 1 fewest-pulses 5 resets-from 8 of 8 states programs-run 8 example [port 0 2>0/1] [port 0] [port 1 2>0/1] [port 1] [port 0 2>0/1]
+plan column 3 places-for-a-wire 1 one-standing-at-a-time sets-of-places 6 that-reset 1 fewest-pulses 5 resets-from 8 of 8 states programs-run 8 example [port 0 2>0/1] [port 0] [port 1 2>0/1] [port 1] [port 0 2>0/1]
+plan column 3 places-for-a-wire 2 any-standing-at-once sets-of-places 15 that-reset 6 fewest-pulses 1 resets-from 8 of 8 states programs-run 8 example [port 0 2>0/1 0>1/2]
+plan column 3 places-for-a-wire 2 one-standing-at-a-time sets-of-places 15 that-reset 6 fewest-pulses 2 resets-from 8 of 8 states programs-run 8 example [port 0 1>0/1] [port 0 2>1/1]
+plan column 3 fewest-wires-put-up any-wires 2 one-standing-at-a-time 2 one-place-only 3
+plan column 3 witness programs 48 ticks 608 links 624 rest 48 refused 0 pending 0 unbuilt 0 neon-agrees 48 scalar-agrees 48
+plan column 4 choices-of-wires 256 acts 1024 far-end-matters 0
+plan column 4 at-most-at-once 0 fewest-pulses none: no sequence brings every state to one
+plan column 4 at-most-at-once 1 fewest-pulses 3 resets-from 16 of 16 states programs-run 16 example [port 0 1>0/1] [port 0 2>1/1] [port 1 3>2/1]
+plan column 4 at-most-at-once 2 fewest-pulses 2 resets-from 16 of 16 states programs-run 16 example [port 0 1>0/1] [port 0 3>1/1 1>2/2]
+plan column 4 at-most-at-once 3 fewest-pulses 1 resets-from 16 of 16 states programs-run 16 example [port 0 3>0/1 0>1/2 0>2/1]
+plan column 4 places-for-a-wire 1 any-standing-at-once sets-of-places 12 that-reset 1 fewest-pulses 13 resets-from 16 of 16 states programs-run 16 example [port 0 3>0/1] [port 2] [port 2 3>0/1] [port 2] [port 2 3>0/1] [port 0] [port 2 3>0/1] [port 2] [port 2 3>0/1] [port 2] [port 2 3>0/1] [port 2] [port 0 3>0/1]
+plan column 4 places-for-a-wire 1 one-standing-at-a-time sets-of-places 12 that-reset 1 fewest-pulses 13 resets-from 16 of 16 states programs-run 16 example [port 0 3>0/1] [port 2] [port 2 3>0/1] [port 2] [port 2 3>0/1] [port 0] [port 2 3>0/1] [port 2] [port 2 3>0/1] [port 2] [port 2 3>0/1] [port 2] [port 0 3>0/1]
+plan column 4 places-for-a-wire 2 any-standing-at-once sets-of-places 66 that-reset 14 fewest-pulses 4 resets-from 16 of 16 states programs-run 16 example [port 2 3>0/2 2>1/1] [port 0 3>0/1] [port 2] [port 2 3>0/1 2>1/1]
+plan column 4 places-for-a-wire 2 one-standing-at-a-time sets-of-places 66 that-reset 14 fewest-pulses 6 resets-from 16 of 16 states programs-run 16 example [port 1 2>1/1] [port 0] [port 2 3>0/1] [port 2 2>1/1] [port 1 3>0/1] [port 1 2>1/1]
+plan column 4 places-for-a-wire 3 any-standing-at-once sets-of-places 220 that-reset 81 fewest-pulses 1 resets-from 16 of 16 states programs-run 16 example [port 0 3>0/1 0>1/2 0>2/1]
+plan column 4 places-for-a-wire 3 one-standing-at-a-time sets-of-places 220 that-reset 81 fewest-pulses 3 resets-from 16 of 16 states programs-run 16 example [port 0 1>0/1] [port 0 2>1/1] [port 1 3>2/1]
+plan column 4 fewest-wires-put-up any-wires 3 one-standing-at-a-time 3 one-place-only 7
+plan column 4 witness programs 144 ticks 3952 links 5088 rest 144 refused 0 pending 0 unbuilt 0 neon-agrees 144 scalar-agrees 144
+plan column 5 choices-of-wires 3125 acts 15625 far-end-matters 0
+plan column 5 at-most-at-once 0 fewest-pulses none: no sequence brings every state to one
+plan column 5 at-most-at-once 1 fewest-pulses 4 resets-from 32 of 32 states programs-run 32 example [port 0 1>0/1] [port 0 2>1/1] [port 1 3>2/1] [port 2 4>3/1]
+plan column 5 at-most-at-once 2 fewest-pulses 2 resets-from 32 of 32 states programs-run 32 example [port 0 2>0/1 0>1/2] [port 0 4>2/1 2>3/2]
+plan column 5 at-most-at-once 3 fewest-pulses 2 resets-from 32 of 32 states programs-run 32 example [port 0 1>0/1] [port 3 4>0/2 3>1/2 1>2/2]
+plan column 5 at-most-at-once 4 fewest-pulses 1 resets-from 32 of 32 states programs-run 32 example [port 0 4>0/2 0>1/2 0>2/1 0>3/1]
+plan column 5 places-for-a-wire 1 any-standing-at-once sets-of-places 20 that-reset 1 fewest-pulses 29 resets-from 32 of 32 states programs-run 32 example [port 0 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 0] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 0 4>0/1]
+plan column 5 places-for-a-wire 1 one-standing-at-a-time sets-of-places 20 that-reset 1 fewest-pulses 29 resets-from 32 of 32 states programs-run 32 example [port 0 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 0] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 3 4>0/1] [port 3] [port 0 4>0/1]
+plan column 5 places-for-a-wire 2 any-standing-at-once sets-of-places 190 that-reset 25 fewest-pulses 7 resets-from 32 of 32 states programs-run 32 example [port 2 2>0/2 4>2/1] [port 0] [port 1 2>0/1] [port 1] [port 3 4>2/1] [port 2 2>0/1] [port 2 4>2/1]
+plan column 5 places-for-a-wire 2 one-standing-at-a-time sets-of-places 190 that-reset 25 fewest-pulses 8 resets-from 32 of 32 states programs-run 32 example [port 0 2>0/1] [port 2 4>2/1] [port 0] [port 1 2>0/1] [port 1] [port 3 4>2/1] [port 2 2>0/1] [port 2 4>2/1]
+plan column 5 places-for-a-wire 3 any-standing-at-once sets-of-places 1140 that-reset 270 fewest-pulses 2 resets-from 32 of 32 states programs-run 32 example [port 2 4>0/1 3>1/1] [port 3 4>0/2 3>1/2 1>2/2]
+plan column 5 places-for-a-wire 3 one-standing-at-a-time sets-of-places 1140 that-reset 270 fewest-pulses 6 resets-from 32 of 32 states programs-run 32 example [port 1 2>1/1] [port 2 4>2/1] [port 2 2>0/1] [port 3 4>2/1] [port 2 2>1/1] [port 0 4>2/1]
+plan column 5 places-for-a-wire 4 any-standing-at-once sets-of-places 4845 that-reset 1723 fewest-pulses 1 resets-from 32 of 32 states programs-run 32 example [port 0 4>0/2 0>1/2 0>2/1 0>3/1]
+plan column 5 places-for-a-wire 4 one-standing-at-a-time sets-of-places 4845 that-reset 1723 fewest-pulses 4 resets-from 32 of 32 states programs-run 32 example [port 0 1>0/1] [port 0 2>1/1] [port 1 3>2/1] [port 2 4>3/1]
+plan column 5 fewest-wires-put-up any-wires 3 one-standing-at-a-time 4 one-place-only 15
+plan column 5 witness programs 384 ticks 22720 links 42016 rest 384 refused 0 pending 0 unbuilt 0 neon-agrees 384 scalar-agrees 384

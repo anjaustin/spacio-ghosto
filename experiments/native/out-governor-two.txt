@@ -1,0 +1,27 @@
+two-wires cases 64 pulses-driven 0 refused-when-built 64
+witness two-wires runtime-rule programs 64 rest 0 pending 0 refused 0 unbuilt 64 neon-agree 64 scalar-agree 64
+wire-and-routed cases 128 on-one-tick 8 refused 8 refused-and-on-one-tick 8 not-refused-and-visited-twice 120
+witness two-routed runtime-rule programs 128 rest 120 pending 0 refused 8 unbuilt 0 neon-agree 128 scalar-agree 128
+meeting cases 272 refused 0 each-source-passed-every-other-pulse 272 cases-with-two-on-one-tick 8 visits-are-4-less-those 272
+witness two-meeting runtime-rule programs 272 rest 272 pending 0 refused 0 unbuilt 0 neon-agree 272 scalar-agree 272
+doubler moved-by -9 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by -8 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by -7 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by -6 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by -5 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by -4 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by -3 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by -2 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by -1 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by 0 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by 1 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by 2 refused visits-to-X 0 visits-to-Q 0
+doubler moved-by 3 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by 4 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by 5 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by 6 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by 7 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by 8 rest visits-to-X 16 visits-to-Q 16
+doubler moved-by 9 rest visits-to-X 16 visits-to-Q 16
+doubler cases 19 refused 1 not-refused-and-Q-visited-16-times 18 sites 7 standing-wires 5
+witness two-doubler runtime-rule programs 19 rest 18 pending 0 refused 1 unbuilt 0 neon-agree 19 scalar-agree 19

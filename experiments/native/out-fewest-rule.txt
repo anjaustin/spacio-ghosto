@@ -1,0 +1,1023 @@
+design rule 2 1 1 entry 0 start 0 carry north 0 wires 0
+design rule 3 1 3 entry 1 start 0 carry north 2 wires 1 2>0/1
+design rule 4 1 2 entry 0 start 0 carry north 1 wires 0
+design rule 5 1 5 entry 2 start 0 carry north 4 wires 2 3>0/1 0>1/2
+design rule 6 1 4 entry 1 start 0 carry north 3 wires 1 2>0/1
+design rule 7 1 4 entry 1 start 0 carry north 3 wires 1 3>0/1
+design rule 8 1 3 entry 0 start 0 carry north 2 wires 0
+design rule 9 1 6 entry 2 start 0 carry north 5 wires 2 2>0/1 5>3/1
+design rule 10 1 6 entry 2 start 0 carry north 5 wires 2 3>0/1 0>1/2
+design rule 11 1 5 entry 1 start 0 carry north 4 wires 2 4>0/1 0>2/1
+design rule 12 1 5 entry 1 start 0 carry north 4 wires 1 2>0/1
+design rule 13 1 6 entry 2 start 0 carry north 5 wires 2 4>0/1 0>1/2
+design rule 14 1 5 entry 1 start 0 carry north 4 wires 1 3>0/1
+design rule 15 1 5 entry 1 start 0 carry north 4 wires 1 4>0/1
+design rule 16 1 4 entry 0 start 0 carry north 3 wires 0
+design rule 17 1 9 entry 4 start 0 carry north 8 wires 4 5>0/1 0>1/2 0>2/1 0>3/1
+design rule 18 1 6 entry 1 start 0 carry north 5 wires 2 2>0/1 5>3/1
+design rule 19 1 6 entry 1 start 0 carry north 5 wires 3 5>0/1 0>2/1 0>3/1
+design rule 20 1 7 entry 2 start 0 carry north 6 wires 2 3>0/1 0>1/2
+design rule 21 1 7 entry 2 start 0 carry north 6 wires 2 3>0/1 6>4/1
+design rule 22 1 6 entry 1 start 0 carry north 5 wires 2 4>0/1 0>2/1
+design rule 23 1 6 entry 1 start 0 carry north 5 wires 2 5>0/1 0>3/1
+design rule 24 1 6 entry 1 start 0 carry north 5 wires 1 2>0/1
+design rule 25 1 8 entry 3 start 0 carry north 7 wires 3 5>0/1 0>1/2 0>2/1
+design rule 26 1 7 entry 2 start 0 carry north 6 wires 2 4>0/1 0>1/2
+design rule 27 1 6 entry 1 start 0 carry north 5 wires 2 5>0/1 0>2/1
+design rule 28 1 6 entry 1 start 0 carry north 5 wires 1 3>0/1
+design rule 29 1 7 entry 2 start 0 carry north 6 wires 2 5>0/1 0>1/2
+design rule 30 1 6 entry 1 start 0 carry north 5 wires 1 4>0/1
+design rule 31 1 6 entry 1 start 0 carry north 5 wires 1 5>0/1
+design rule 32 1 5 entry 0 start 0 carry north 4 wires 0
+design rule 33 1 9 entry 3 start 0 carry north 8 wires 3 4>0/1 0>2/1 7>5/1
+design rule 34 1 10 entry 4 start 0 carry north 9 wires 4 5>0/1 0>1/2 0>2/1 0>3/1
+design rule 35 1 8 entry 2 start 0 carry north 7 wires 3 3>0/1 7>4/1 7>5/1
+design rule 36 1 7 entry 1 start 0 carry north 6 wires 2 2>0/1 5>3/1
+design rule 37 1 8 entry 2 start 0 carry north 7 wires 4 6>0/1 0>1/2 0>3/1 0>4/1
+design rule 38 1 7 entry 1 start 0 carry north 6 wires 3 5>0/1 0>2/1 0>3/1
+design rule 39 1 7 entry 1 start 0 carry north 6 wires 3 6>0/1 0>3/1 0>4/1
+design rule 40 1 8 entry 2 start 0 carry north 7 wires 2 3>0/1 0>1/2
+design rule 41 1 9 entry 3 start 0 carry north 8 wires 4 6>0/1 0>1/2 0>2/1 0>4/1
+design rule 42 1 7 entry 1 start 0 carry north 6 wires 2 3>0/1 6>4/1
+design rule 43 1 7 entry 1 start 0 carry north 6 wires 3 6>0/1 0>2/1 0>4/1
+design rule 44 1 7 entry 1 start 0 carry north 6 wires 2 4>0/1 0>2/1
+design rule 45 1 8 entry 2 start 0 carry north 7 wires 2 4>0/1 7>5/1
+design rule 46 1 7 entry 1 start 0 carry north 6 wires 2 5>0/1 0>3/1
+design rule 47 1 7 entry 1 start 0 carry north 6 wires 2 6>0/1 0>4/1
+design rule 48 1 7 entry 1 start 0 carry north 6 wires 1 2>0/1
+design rule 49 1 8 entry 2 start 0 carry north 7 wires 2 3>0/1 7>4/1
+design rule 50 1 9 entry 3 start 0 carry north 8 wires 3 5>0/1 0>1/2 0>2/1
+design rule 51 1 7 entry 1 start 0 carry north 6 wires 3 6>0/1 0>2/1 0>3/1
+design rule 52 1 8 entry 2 start 0 carry north 7 wires 2 4>0/1 0>1/2
+design rule 53 1 8 entry 2 start 0 carry north 7 wires 3 6>0/1 0>1/2 0>3/1
+design rule 54 1 7 entry 1 start 0 carry north 6 wires 2 5>0/1 0>2/1
+design rule 55 1 7 entry 1 start 0 carry north 6 wires 2 6>0/1 0>3/1
+design rule 56 1 7 entry 1 start 0 carry north 6 wires 1 3>0/1
+design rule 57 1 9 entry 3 start 0 carry north 8 wires 3 6>0/1 0>1/2 0>2/1
+design rule 58 1 8 entry 2 start 0 carry north 7 wires 2 5>0/1 0>1/2
+design rule 59 1 7 entry 1 start 0 carry north 6 wires 2 6>0/1 0>2/1
+design rule 60 1 7 entry 1 start 0 carry north 6 wires 1 4>0/1
+design rule 61 1 8 entry 2 start 0 carry north 7 wires 2 6>0/1 0>1/2
+design rule 62 1 7 entry 1 start 0 carry north 6 wires 1 5>0/1
+design rule 63 1 7 entry 1 start 0 carry north 6 wires 1 6>0/1
+design rule 64 1 6 entry 0 start 0 carry north 5 wires 0
+design rule 65 1 9 entry 2 start 0 carry north 8 wires 4 4>0/1 0>1/2 8>5/1 8>6/1
+design rule 66 1 8 entry 1 start 0 carry north 7 wires 3 4>0/1 0>2/1 7>5/1
+design rule 67 1 8 entry 1 start 0 carry north 7 wires 5 7>0/1 0>2/1 0>3/1 0>4/1 0>5/1
+design rule 68 1 11 entry 4 start 0 carry north 10 wires 4 5>0/1 0>1/2 0>2/1 0>3/1
+design rule 69 1 9 entry 2 start 0 carry north 8 wires 3 5>0/1 0>3/1 8>6/1
+design rule 70 1 8 entry 1 start 0 carry north 7 wires 3 3>0/1 7>4/1 7>5/1
+design rule 71 1 8 entry 1 start 0 carry north 7 wires 4 7>0/1 0>3/1 0>4/1 0>5/1
+design rule 72 1 8 entry 1 start 0 carry north 7 wires 2 2>0/1 5>3/1
+design rule 73 1 10 entry 3 start 0 carry north 9 wires 5 7>0/1 0>1/2 0>2/1 0>4/1 0>5/1
+design rule 74 1 9 entry 2 start 0 carry north 8 wires 4 6>0/1 0>1/2 0>3/1 0>4/1
+design rule 75 1 9 entry 2 start 0 carry north 8 wires 3 4>0/1 8>5/1 8>6/1
+design rule 76 1 8 entry 1 start 0 carry north 7 wires 3 5>0/1 0>2/1 0>3/1
+design rule 77 1 10 entry 3 start 0 carry north 9 wires 3 4>0/1 0>2/1 8>5/1
+design rule 78 1 8 entry 1 start 0 carry north 7 wires 3 6>0/1 0>3/1 0>4/1
+design rule 79 1 8 entry 1 start 0 carry north 7 wires 3 7>0/1 0>4/1 0>5/1
+design rule 80 1 9 entry 2 start 0 carry north 8 wires 2 3>0/1 0>1/2
+design rule 81 1 10 entry 3 start 0 carry north 9 wires 3 5>0/1 0>2/1 8>6/1
+design rule 82 1 10 entry 3 start 0 carry north 9 wires 4 6>0/1 0>1/2 0>2/1 0>4/1
+design rule 83 1 8 entry 1 start 0 carry north 7 wires 4 7>0/1 0>2/1 0>3/1 0>5/1
+design rule 84 1 8 entry 1 start 0 carry north 7 wires 2 3>0/1 6>4/1
+design rule 85 1 9 entry 2 start 0 carry north 8 wires 4 7>0/1 0>1/2 0>3/1 0>5/1
+design rule 86 1 8 entry 1 start 0 carry north 7 wires 3 6>0/1 0>2/1 0>4/1
+design rule 87 1 8 entry 1 start 0 carry north 7 wires 3 7>0/1 0>3/1 0>5/1
+design rule 88 1 8 entry 1 start 0 carry north 7 wires 2 4>0/1 0>2/1
+design rule 89 1 10 entry 3 start 0 carry north 9 wires 4 7>0/1 0>1/2 0>2/1 0>5/1
+design rule 90 1 8 entry 1 start 0 carry north 7 wires 2 4>0/1 7>5/1
+design rule 91 1 8 entry 1 start 0 carry north 7 wires 3 7>0/1 0>2/1 0>5/1
+design rule 92 1 8 entry 1 start 0 carry north 7 wires 2 5>0/1 0>3/1
+design rule 93 1 9 entry 2 start 0 carry north 8 wires 2 5>0/1 8>6/1
+design rule 94 1 8 entry 1 start 0 carry north 7 wires 2 6>0/1 0>4/1
+design rule 95 1 8 entry 1 start 0 carry north 7 wires 2 7>0/1 0>5/1
+design rule 96 1 8 entry 1 start 0 carry north 7 wires 1 2>0/1
+design rule 97 1 12 entry 5 start 0 carry north 11 wires 5 7>0/1 0>1/2 0>2/1 0>3/1 0>4/1
+design rule 98 1 8 entry 1 start 0 carry north 7 wires 2 3>0/1 7>4/1
+design rule 99 1 8 entry 1 start 0 carry north 7 wires 4 7>0/1 0>2/1 0>3/1 0>4/1
+design rule 100 1 10 entry 3 start 0 carry north 9 wires 3 5>0/1 0>1/2 0>2/1
+design rule 101 1 9 entry 2 start 0 carry north 8 wires 4 7>0/1 0>1/2 0>3/1 0>4/1
+design rule 102 1 8 entry 1 start 0 carry north 7 wires 3 6>0/1 0>2/1 0>3/1
+design rule 103 1 8 entry 1 start 0 carry north 7 wires 3 7>0/1 0>3/1 0>4/1
+design rule 104 1 9 entry 2 start 0 carry north 8 wires 2 4>0/1 0>1/2
+design rule 105 1 9 entry 2 start 0 carry north 8 wires 2 4>0/1 8>5/1
+design rule 106 1 9 entry 2 start 0 carry north 8 wires 3 6>0/1 0>1/2 0>3/1
+design rule 107 1 8 entry 1 start 0 carry north 7 wires 3 7>0/1 0>2/1 0>4/1
+design rule 108 1 8 entry 1 start 0 carry north 7 wires 2 5>0/1 0>2/1
+design rule 109 1 9 entry 2 start 0 carry north 8 wires 3 7>0/1 0>1/2 0>4/1
+design rule 110 1 8 entry 1 start 0 carry north 7 wires 2 6>0/1 0>3/1
+design rule 111 1 8 entry 1 start 0 carry north 7 wires 2 7>0/1 0>4/1
+design rule 112 1 8 entry 1 start 0 carry north 7 wires 1 3>0/1
+design rule 113 1 11 entry 4 start 0 carry north 10 wires 4 7>0/1 0>1/2 0>2/1 0>3/1
+design rule 114 1 10 entry 3 start 0 carry north 9 wires 3 6>0/1 0>1/2 0>2/1
+design rule 115 1 8 entry 1 start 0 carry north 7 wires 3 7>0/1 0>2/1 0>3/1
+design rule 116 1 9 entry 2 start 0 carry north 8 wires 2 5>0/1 0>1/2
+design rule 117 1 9 entry 2 start 0 carry north 8 wires 3 7>0/1 0>1/2 0>3/1
+design rule 118 1 8 entry 1 start 0 carry north 7 wires 2 6>0/1 0>2/1
+design rule 119 1 8 entry 1 start 0 carry north 7 wires 2 7>0/1 0>3/1
+design rule 120 1 8 entry 1 start 0 carry north 7 wires 1 4>0/1
+design rule 121 1 10 entry 3 start 0 carry north 9 wires 3 7>0/1 0>1/2 0>2/1
+design rule 122 1 9 entry 2 start 0 carry north 8 wires 2 6>0/1 0>1/2
+design rule 123 1 8 entry 1 start 0 carry north 7 wires 2 7>0/1 0>2/1
+design rule 124 1 8 entry 1 start 0 carry north 7 wires 1 5>0/1
+design rule 125 1 9 entry 2 start 0 carry north 8 wires 2 7>0/1 0>1/2
+design rule 126 1 8 entry 1 start 0 carry north 7 wires 1 6>0/1
+design rule 127 1 8 entry 1 start 0 carry north 7 wires 1 7>0/1
+design rule 128 1 7 entry 0 start 0 carry north 6 wires 0
+design rule 129 1 11 entry 3 start 0 carry north 10 wires 4 6>0/1 0>2/1 0>4/1 9>7/1
+design rule 130 1 10 entry 2 start 0 carry north 9 wires 4 4>0/1 0>1/2 8>5/1 8>6/1
+design rule 131 1 9 entry 1 start 0 carry north 8 wires 6 8>0/1 0>2/1 0>3/1 0>4/1 0>5/1 0>6/1
+design rule 132 1 9 entry 1 start 0 carry north 8 wires 3 4>0/1 0>2/1 7>5/1
+design rule 133 1 12 entry 4 start 0 carry north 11 wires 4 5>0/1 0>2/1 0>3/1 9>6/1
+design rule 134 1 9 entry 1 start 0 carry north 8 wires 5 7>0/1 0>2/1 0>3/1 0>4/1 0>5/1
+design rule 135 1 11 entry 3 start 0 carry north 10 wires 3 4>0/1 7>5/1 10>8/1
+design rule 136 1 12 entry 4 start 0 carry north 11 wires 4 5>0/1 0>1/2 0>2/1 0>3/1
+design rule 137 1 11 entry 3 start 0 carry north 10 wires 6 8>0/1 0>1/2 0>2/1 0>4/1 0>5/1 0>6/1
+design rule 138 1 9 entry 1 start 0 carry north 8 wires 3 5>0/1 0>3/1 8>6/1
+design rule 139 1 9 entry 1 start 0 carry north 8 wires 5 8>0/1 0>2/1 0>4/1 0>5/1 0>6/1
+design rule 140 1 9 entry 1 start 0 carry north 8 wires 3 3>0/1 7>4/1 7>5/1
+design rule 141 1 10 entry 2 start 0 carry north 9 wires 3 6>0/1 0>4/1 9>7/1
+design rule 142 1 9 entry 1 start 0 carry north 8 wires 4 7>0/1 0>3/1 0>4/1 0>5/1
+design rule 143 1 9 entry 1 start 0 carry north 8 wires 4 8>0/1 0>4/1 0>5/1 0>6/1
+design rule 144 1 9 entry 1 start 0 carry north 8 wires 2 2>0/1 5>3/1
+design rule 145 1 10 entry 2 start 0 carry north 9 wires 4 5>0/1 0>1/2 9>6/1 9>7/1
+design rule 146 1 11 entry 3 start 0 carry north 10 wires 5 7>0/1 0>1/2 0>2/1 0>4/1 0>5/1
+design rule 147 1 11 entry 3 start 0 carry north 10 wires 3 3>0/1 7>4/1 10>8/1
+design rule 148 1 10 entry 2 start 0 carry north 9 wires 4 6>0/1 0>1/2 0>3/1 0>4/1
+design rule 149 1 10 entry 2 start 0 carry north 9 wires 5 8>0/1 0>1/2 0>3/1 0>5/1 0>6/1
+design rule 150 1 9 entry 1 start 0 carry north 8 wires 3 4>0/1 8>5/1 8>6/1
+design rule 151 1 9 entry 1 start 0 carry north 8 wires 4 8>0/1 0>3/1 0>5/1 0>6/1
+design rule 152 1 9 entry 1 start 0 carry north 8 wires 3 5>0/1 0>2/1 0>3/1
+design rule 153 1 12 entry 4 start 0 carry north 11 wires 4 6>0/1 0>2/1 0>3/1 9>7/1
+design rule 154 1 9 entry 1 start 0 carry north 8 wires 3 4>0/1 0>2/1 8>5/1
+design rule 155 1 10 entry 2 start 0 carry north 9 wires 3 5>0/1 9>6/1 9>7/1
+design rule 156 1 9 entry 1 start 0 carry north 8 wires 3 6>0/1 0>3/1 0>4/1
+design rule 157 1 10 entry 2 start 0 carry north 9 wires 4 8>0/1 0>1/2 0>5/1 0>6/1
+design rule 158 1 9 entry 1 start 0 carry north 8 wires 3 7>0/1 0>4/1 0>5/1
+design rule 159 1 9 entry 1 start 0 carry north 8 wires 3 8>0/1 0>5/1 0>6/1
+design rule 160 1 10 entry 2 start 0 carry north 9 wires 2 3>0/1 0>1/2
+design rule 161 1 10 entry 2 start 0 carry north 9 wires 3 5>0/1 0>3/1 9>6/1
+design rule 162 1 9 entry 1 start 0 carry north 8 wires 3 5>0/1 0>2/1 8>6/1
+design rule 163 1 9 entry 1 start 0 carry north 8 wires 5 8>0/1 0>2/1 0>3/1 0>4/1 0>6/1
+design rule 164 1 11 entry 3 start 0 carry north 10 wires 4 6>0/1 0>1/2 0>2/1 0>4/1
+design rule 165 1 10 entry 2 start 0 carry north 9 wires 3 6>0/1 0>3/1 9>7/1
+design rule 166 1 9 entry 1 start 0 carry north 8 wires 4 7>0/1 0>2/1 0>3/1 0>5/1
+design rule 167 1 9 entry 1 start 0 carry north 8 wires 4 8>0/1 0>3/1 0>4/1 0>6/1
+design rule 168 1 9 entry 1 start 0 carry north 8 wires 2 3>0/1 6>4/1
+design rule 169 1 10 entry 2 start 0 carry north 9 wires 4 4>0/1 0>1/2 9>5/1 9>6/1
+design rule 170 1 10 entry 2 start 0 carry north 9 wires 4 7>0/1 0>1/2 0>3/1 0>5/1
+design rule 171 1 9 entry 1 start 0 carry north 8 wires 4 8>0/1 0>2/1 0>4/1 0>6/1
+design rule 172 1 9 entry 1 start 0 carry north 8 wires 3 6>0/1 0>2/1 0>4/1
+design rule 173 1 10 entry 2 start 0 carry north 9 wires 4 8>0/1 0>1/2 0>4/1 0>6/1
+design rule 174 1 9 entry 1 start 0 carry north 8 wires 3 7>0/1 0>3/1 0>5/1
+design rule 175 1 9 entry 1 start 0 carry north 8 wires 3 8>0/1 0>4/1 0>6/1
+design rule 176 1 9 entry 1 start 0 carry north 8 wires 2 4>0/1 0>2/1
+design rule 177 1 11 entry 3 start 0 carry north 10 wires 3 6>0/1 0>2/1 9>7/1
+design rule 178 1 11 entry 3 start 0 carry north 10 wires 4 7>0/1 0>1/2 0>2/1 0>5/1
+design rule 179 1 9 entry 1 start 0 carry north 8 wires 4 8>0/1 0>2/1 0>3/1 0>6/1
+design rule 180 1 9 entry 1 start 0 carry north 8 wires 2 4>0/1 7>5/1
+design rule 181 1 10 entry 2 start 0 carry north 9 wires 4 8>0/1 0>1/2 0>3/1 0>6/1
+design rule 182 1 9 entry 1 start 0 carry north 8 wires 3 7>0/1 0>2/1 0>5/1
+design rule 183 1 9 entry 1 start 0 carry north 8 wires 3 8>0/1 0>3/1 0>6/1
+design rule 184 1 9 entry 1 start 0 carry north 8 wires 2 5>0/1 0>3/1
+design rule 185 1 11 entry 3 start 0 carry north 10 wires 4 8>0/1 0>1/2 0>2/1 0>6/1
+design rule 186 1 9 entry 1 start 0 carry north 8 wires 2 5>0/1 8>6/1
+design rule 187 1 9 entry 1 start 0 carry north 8 wires 3 8>0/1 0>2/1 0>6/1
+design rule 188 1 9 entry 1 start 0 carry north 8 wires 2 6>0/1 0>4/1
+design rule 189 1 10 entry 2 start 0 carry north 9 wires 2 6>0/1 9>7/1
+design rule 190 1 9 entry 1 start 0 carry north 8 wires 2 7>0/1 0>5/1
+design rule 191 1 9 entry 1 start 0 carry north 8 wires 2 8>0/1 0>6/1
+design rule 192 1 9 entry 1 start 0 carry north 8 wires 1 2>0/1
+design rule 193 1 14 entry 6 start 0 carry north 13 wires 6 8>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>5/1
+design rule 194 1 13 entry 5 start 0 carry north 12 wires 5 7>0/1 0>1/2 0>2/1 0>3/1 0>4/1
+design rule 195 1 10 entry 2 start 0 carry north 9 wires 3 4>0/1 9>5/1 9>6/1
+design rule 196 1 9 entry 1 start 0 carry north 8 wires 2 3>0/1 7>4/1
+design rule 197 1 10 entry 2 start 0 carry north 9 wires 5 8>0/1 0>1/2 0>3/1 0>4/1 0>5/1
+design rule 198 1 9 entry 1 start 0 carry north 8 wires 4 7>0/1 0>2/1 0>3/1 0>4/1
+design rule 199 1 9 entry 1 start 0 carry north 8 wires 4 8>0/1 0>3/1 0>4/1 0>5/1
+design rule 200 1 11 entry 3 start 0 carry north 10 wires 3 5>0/1 0>1/2 0>2/1
+design rule 201 1 11 entry 3 start 0 carry north 10 wires 5 8>0/1 0>1/2 0>2/1 0>4/1 0>5/1
+design rule 202 1 10 entry 2 start 0 carry north 9 wires 4 7>0/1 0>1/2 0>3/1 0>4/1
+design rule 203 1 10 entry 2 start 0 carry north 9 wires 3 5>0/1 0>1/2 9>6/1
+design rule 204 1 9 entry 1 start 0 carry north 8 wires 3 6>0/1 0>2/1 0>3/1
+design rule 205 1 10 entry 2 start 0 carry north 9 wires 4 8>0/1 0>1/2 0>4/1 0>5/1
+design rule 206 1 9 entry 1 start 0 carry north 8 wires 3 7>0/1 0>3/1 0>4/1
+design rule 207 1 9 entry 1 start 0 carry north 8 wires 3 8>0/1 0>4/1 0>5/1
+design rule 208 1 10 entry 2 start 0 carry north 9 wires 2 4>0/1 0>1/2
+design rule 209 1 12 entry 4 start 0 carry north 11 wires 5 8>0/1 0>1/2 0>2/1 0>3/1 0>5/1
+design rule 210 1 9 entry 1 start 0 carry north 8 wires 2 4>0/1 8>5/1
+design rule 211 1 9 entry 1 start 0 carry north 8 wires 4 8>0/1 0>2/1 0>3/1 0>5/1
+design rule 212 1 10 entry 2 start 0 carry north 9 wires 3 6>0/1 0>1/2 0>3/1
+design rule 213 1 10 entry 2 start 0 carry north 9 wires 4 8>0/1 0>1/2 0>3/1 0>5/1
+design rule 214 1 9 entry 1 start 0 carry north 8 wires 3 7>0/1 0>2/1 0>4/1
+design rule 215 1 9 entry 1 start 0 carry north 8 wires 3 8>0/1 0>3/1 0>5/1
+design rule 216 1 9 entry 1 start 0 carry north 8 wires 2 5>0/1 0>2/1
+design rule 217 1 10 entry 2 start 0 carry north 9 wires 2 5>0/1 9>6/1
+design rule 218 1 10 entry 2 start 0 carry north 9 wires 3 7>0/1 0>1/2 0>4/1
+design rule 219 1 9 entry 1 start 0 carry north 8 wires 3 8>0/1 0>2/1 0>5/1
+design rule 220 1 9 entry 1 start 0 carry north 8 wires 2 6>0/1 0>3/1
+design rule 221 1 10 entry 2 start 0 carry north 9 wires 3 8>0/1 0>1/2 0>5/1
+design rule 222 1 9 entry 1 start 0 carry north 8 wires 2 7>0/1 0>4/1
+design rule 223 1 9 entry 1 start 0 carry north 8 wires 2 8>0/1 0>5/1
+design rule 224 1 9 entry 1 start 0 carry north 8 wires 1 3>0/1
+design rule 225 1 10 entry 2 start 0 carry north 9 wires 2 4>0/1 9>5/1
+design rule 226 1 12 entry 4 start 0 carry north 11 wires 4 7>0/1 0>1/2 0>2/1 0>3/1
+design rule 227 1 9 entry 1 start 0 carry north 8 wires 4 8>0/1 0>2/1 0>3/1 0>4/1
+design rule 228 1 11 entry 3 start 0 carry north 10 wires 3 6>0/1 0>1/2 0>2/1
+design rule 229 1 10 entry 2 start 0 carry north 9 wires 4 8>0/1 0>1/2 0>3/1 0>4/1
+design rule 230 1 9 entry 1 start 0 carry north 8 wires 3 7>0/1 0>2/1 0>3/1
+design rule 231 1 9 entry 1 start 0 carry north 8 wires 3 8>0/1 0>3/1 0>4/1
+design rule 232 1 10 entry 2 start 0 carry north 9 wires 2 5>0/1 0>1/2
+design rule 233 1 11 entry 3 start 0 carry north 10 wires 4 8>0/1 0>1/2 0>2/1 0>4/1
+design rule 234 1 10 entry 2 start 0 carry north 9 wires 3 7>0/1 0>1/2 0>3/1
+design rule 235 1 9 entry 1 start 0 carry north 8 wires 3 8>0/1 0>2/1 0>4/1
+design rule 236 1 9 entry 1 start 0 carry north 8 wires 2 6>0/1 0>2/1
+design rule 237 1 10 entry 2 start 0 carry north 9 wires 3 8>0/1 0>1/2 0>4/1
+design rule 238 1 9 entry 1 start 0 carry north 8 wires 2 7>0/1 0>3/1
+design rule 239 1 9 entry 1 start 0 carry north 8 wires 2 8>0/1 0>4/1
+design rule 240 1 9 entry 1 start 0 carry north 8 wires 1 4>0/1
+design rule 241 1 12 entry 4 start 0 carry north 11 wires 4 8>0/1 0>1/2 0>2/1 0>3/1
+design rule 242 1 11 entry 3 start 0 carry north 10 wires 3 7>0/1 0>1/2 0>2/1
+design rule 243 1 9 entry 1 start 0 carry north 8 wires 3 8>0/1 0>2/1 0>3/1
+design rule 244 1 10 entry 2 start 0 carry north 9 wires 2 6>0/1 0>1/2
+design rule 245 1 10 entry 2 start 0 carry north 9 wires 3 8>0/1 0>1/2 0>3/1
+design rule 246 1 9 entry 1 start 0 carry north 8 wires 2 7>0/1 0>2/1
+design rule 247 1 9 entry 1 start 0 carry north 8 wires 2 8>0/1 0>3/1
+design rule 248 1 9 entry 1 start 0 carry north 8 wires 1 5>0/1
+design rule 249 1 11 entry 3 start 0 carry north 10 wires 3 8>0/1 0>1/2 0>2/1
+design rule 250 1 10 entry 2 start 0 carry north 9 wires 2 7>0/1 0>1/2
+design rule 251 1 9 entry 1 start 0 carry north 8 wires 2 8>0/1 0>2/1
+design rule 252 1 9 entry 1 start 0 carry north 8 wires 1 6>0/1
+design rule 253 1 10 entry 2 start 0 carry north 9 wires 2 8>0/1 0>1/2
+design rule 254 1 9 entry 1 start 0 carry north 8 wires 1 7>0/1
+design rule 255 1 9 entry 1 start 0 carry north 8 wires 1 8>0/1
+design rule 256 1 8 entry 0 start 0 carry north 7 wires 0
+design rule 257 1 17 entry 8 start 0 carry north 16 wires 8 9>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 258 1 10 entry 1 start 0 carry north 9 wires 4 6>0/1 0>2/1 0>4/1 9>7/1
+design rule 259 1 11 entry 2 start 0 carry north 10 wires 5 6>0/1 0>1/2 0>3/1 0>4/1 10>7/1
+design rule 260 1 11 entry 2 start 0 carry north 10 wires 4 4>0/1 0>1/2 8>5/1 8>6/1
+design rule 261 1 11 entry 2 start 0 carry north 10 wires 4 7>0/1 0>3/1 0>5/1 10>8/1
+design rule 262 1 10 entry 1 start 0 carry north 9 wires 6 8>0/1 0>2/1 0>3/1 0>4/1 0>5/1 0>6/1
+design rule 263 1 10 entry 1 start 0 carry north 9 wires 6 9>0/1 0>3/1 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 264 1 10 entry 1 start 0 carry north 9 wires 3 4>0/1 0>2/1 7>5/1
+design rule 265 1 11 entry 2 start 0 carry north 10 wires 5 6>0/1 0>1/2 0>3/1 10>7/1 10>8/1
+design rule 266 1 10 entry 1 start 0 carry north 9 wires 4 5>0/1 0>2/1 0>3/1 9>6/1
+design rule 267 1 12 entry 3 start 0 carry north 11 wires 5 7>0/1 0>1/2 0>2/1 0>5/1 10>8/1
+design rule 268 1 10 entry 1 start 0 carry north 9 wires 5 7>0/1 0>2/1 0>3/1 0>4/1 0>5/1
+design rule 269 1 11 entry 2 start 0 carry north 10 wires 6 9>0/1 0>1/2 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 270 1 11 entry 2 start 0 carry north 10 wires 3 4>0/1 7>5/1 10>8/1
+design rule 271 1 10 entry 1 start 0 carry north 9 wires 5 9>0/1 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 272 1 13 entry 4 start 0 carry north 12 wires 4 5>0/1 0>1/2 0>2/1 0>3/1
+design rule 273 1 12 entry 3 start 0 carry north 11 wires 4 7>0/1 0>2/1 0>5/1 10>8/1
+design rule 274 1 12 entry 3 start 0 carry north 11 wires 6 8>0/1 0>1/2 0>2/1 0>4/1 0>5/1 0>6/1
+design rule 275 1 11 entry 2 start 0 carry north 10 wires 4 6>0/1 0>3/1 10>7/1 10>8/1
+design rule 276 1 10 entry 1 start 0 carry north 9 wires 3 5>0/1 0>3/1 8>6/1
+design rule 277 1 11 entry 2 start 0 carry north 10 wires 6 9>0/1 0>1/2 0>3/1 0>5/1 0>6/1 0>7/1
+design rule 278 1 10 entry 1 start 0 carry north 9 wires 5 8>0/1 0>2/1 0>4/1 0>5/1 0>6/1
+design rule 279 1 12 entry 3 start 0 carry north 11 wires 3 5>0/1 8>6/1 11>9/1
+design rule 280 1 10 entry 1 start 0 carry north 9 wires 3 3>0/1 7>4/1 7>5/1
+design rule 281 1 12 entry 3 start 0 carry north 11 wires 6 9>0/1 0>1/2 0>2/1 0>5/1 0>6/1 0>7/1
+design rule 282 1 10 entry 1 start 0 carry north 9 wires 3 6>0/1 0>4/1 9>7/1
+design rule 283 1 10 entry 1 start 0 carry north 9 wires 5 9>0/1 0>2/1 0>5/1 0>6/1 0>7/1
+design rule 284 1 10 entry 1 start 0 carry north 9 wires 4 7>0/1 0>3/1 0>4/1 0>5/1
+design rule 285 1 11 entry 2 start 0 carry north 10 wires 3 7>0/1 0>5/1 10>8/1
+design rule 286 1 10 entry 1 start 0 carry north 9 wires 4 8>0/1 0>4/1 0>5/1 0>6/1
+design rule 287 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>5/1 0>6/1 0>7/1
+design rule 288 1 10 entry 1 start 0 carry north 9 wires 2 2>0/1 5>3/1
+design rule 289 1 14 entry 5 start 0 carry north 13 wires 7 9>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>6/1 0>7/1
+design rule 290 1 11 entry 2 start 0 carry north 10 wires 4 5>0/1 0>1/2 9>6/1 9>7/1
+design rule 291 1 10 entry 1 start 0 carry north 9 wires 6 9>0/1 0>2/1 0>3/1 0>4/1 0>6/1 0>7/1
+design rule 292 1 12 entry 3 start 0 carry north 11 wires 5 7>0/1 0>1/2 0>2/1 0>4/1 0>5/1
+design rule 293 1 11 entry 2 start 0 carry north 10 wires 6 9>0/1 0>1/2 0>3/1 0>4/1 0>6/1 0>7/1
+design rule 294 1 11 entry 2 start 0 carry north 10 wires 3 3>0/1 7>4/1 10>8/1
+design rule 295 1 12 entry 3 start 0 carry north 11 wires 4 6>0/1 0>2/1 10>7/1 10>8/1
+design rule 296 1 11 entry 2 start 0 carry north 10 wires 4 6>0/1 0>1/2 0>3/1 0>4/1
+design rule 297 1 12 entry 3 start 0 carry north 11 wires 4 5>0/1 0>2/1 10>6/1 10>8/1
+design rule 298 1 11 entry 2 start 0 carry north 10 wires 5 8>0/1 0>1/2 0>3/1 0>5/1 0>6/1
+design rule 299 1 11 entry 2 start 0 carry north 10 wires 4 5>0/1 0>3/1 10>6/1 10>7/1
+design rule 300 1 10 entry 1 start 0 carry north 9 wires 3 4>0/1 8>5/1 8>6/1
+design rule 301 1 12 entry 3 start 0 carry north 11 wires 4 6>0/1 0>2/1 0>4/1 10>7/1
+design rule 302 1 10 entry 1 start 0 carry north 9 wires 4 8>0/1 0>3/1 0>5/1 0>6/1
+design rule 303 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>4/1 0>6/1 0>7/1
+design rule 304 1 10 entry 1 start 0 carry north 9 wires 3 5>0/1 0>2/1 0>3/1
+design rule 305 1 11 entry 2 start 0 carry north 10 wires 4 6>0/1 0>1/2 10>7/1 10>8/1
+design rule 306 1 10 entry 1 start 0 carry north 9 wires 4 6>0/1 0>2/1 0>3/1 9>7/1
+design rule 307 1 10 entry 1 start 0 carry north 9 wires 5 9>0/1 0>2/1 0>3/1 0>6/1 0>7/1
+design rule 308 1 10 entry 1 start 0 carry north 9 wires 3 4>0/1 0>2/1 8>5/1
+design rule 309 1 11 entry 2 start 0 carry north 10 wires 4 7>0/1 0>3/1 0>4/1 10>8/1
+design rule 310 1 10 entry 1 start 0 carry north 9 wires 3 5>0/1 9>6/1 9>7/1
+design rule 311 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>3/1 0>6/1 0>7/1
+design rule 312 1 10 entry 1 start 0 carry north 9 wires 3 6>0/1 0>3/1 0>4/1
+design rule 313 1 12 entry 3 start 0 carry north 11 wires 5 9>0/1 0>1/2 0>2/1 0>6/1 0>7/1
+design rule 314 1 11 entry 2 start 0 carry north 10 wires 4 8>0/1 0>1/2 0>5/1 0>6/1
+design rule 315 1 12 entry 3 start 0 carry north 11 wires 3 4>0/1 8>5/1 11>9/1
+design rule 316 1 10 entry 1 start 0 carry north 9 wires 3 7>0/1 0>4/1 0>5/1
+design rule 317 1 11 entry 2 start 0 carry north 10 wires 4 9>0/1 0>1/2 0>6/1 0>7/1
+design rule 318 1 10 entry 1 start 0 carry north 9 wires 3 8>0/1 0>5/1 0>6/1
+design rule 319 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>6/1 0>7/1
+design rule 320 1 11 entry 2 start 0 carry north 10 wires 2 3>0/1 0>1/2
+design rule 321 1 12 entry 3 start 0 carry north 11 wires 4 7>0/1 0>2/1 0>4/1 10>8/1
+design rule 322 1 10 entry 1 start 0 carry north 9 wires 3 5>0/1 0>3/1 9>6/1
+design rule 323 1 10 entry 1 start 0 carry north 9 wires 6 9>0/1 0>2/1 0>3/1 0>4/1 0>5/1 0>7/1
+design rule 324 1 10 entry 1 start 0 carry north 9 wires 3 5>0/1 0>2/1 8>6/1
+design rule 325 1 12 entry 3 start 0 carry north 11 wires 5 5>0/1 0>1/2 0>2/1 10>6/1 10>7/1
+design rule 326 1 10 entry 1 start 0 carry north 9 wires 5 8>0/1 0>2/1 0>3/1 0>4/1 0>6/1
+design rule 327 1 11 entry 2 start 0 carry north 10 wires 4 7>0/1 0>1/2 0>4/1 10>8/1
+design rule 328 1 12 entry 3 start 0 carry north 11 wires 4 6>0/1 0>1/2 0>2/1 0>4/1
+design rule 329 1 11 entry 2 start 0 carry north 10 wires 3 6>0/1 0>4/1 10>7/1
+design rule 330 1 10 entry 1 start 0 carry north 9 wires 3 6>0/1 0>3/1 9>7/1
+design rule 331 1 10 entry 1 start 0 carry north 9 wires 5 9>0/1 0>2/1 0>4/1 0>5/1 0>7/1
+design rule 332 1 10 entry 1 start 0 carry north 9 wires 4 7>0/1 0>2/1 0>3/1 0>5/1
+design rule 333 1 11 entry 2 start 0 carry north 10 wires 3 7>0/1 0>4/1 10>8/1
+design rule 334 1 10 entry 1 start 0 carry north 9 wires 4 8>0/1 0>3/1 0>4/1 0>6/1
+design rule 335 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>4/1 0>5/1 0>7/1
+design rule 336 1 10 entry 1 start 0 carry north 9 wires 2 3>0/1 6>4/1
+design rule 337 1 13 entry 4 start 0 carry north 12 wires 6 9>0/1 0>1/2 0>2/1 0>3/1 0>5/1 0>7/1
+design rule 338 1 11 entry 2 start 0 carry north 10 wires 4 4>0/1 0>1/2 9>5/1 9>6/1
+design rule 339 1 10 entry 1 start 0 carry north 9 wires 5 9>0/1 0>2/1 0>3/1 0>5/1 0>7/1
+design rule 340 1 11 entry 2 start 0 carry north 10 wires 4 7>0/1 0>1/2 0>3/1 0>5/1
+design rule 341 1 11 entry 2 start 0 carry north 10 wires 3 5>0/1 10>6/1 10>8/1
+design rule 342 1 10 entry 1 start 0 carry north 9 wires 4 8>0/1 0>2/1 0>4/1 0>6/1
+design rule 343 1 12 entry 3 start 0 carry north 11 wires 3 3>0/1 7>4/1 11>8/1
+design rule 344 1 10 entry 1 start 0 carry north 9 wires 3 6>0/1 0>2/1 0>4/1
+design rule 345 1 11 entry 2 start 0 carry north 10 wires 3 5>0/1 0>3/1 10>6/1
+design rule 346 1 11 entry 2 start 0 carry north 10 wires 4 8>0/1 0>1/2 0>4/1 0>6/1
+design rule 347 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>2/1 0>5/1 0>7/1
+design rule 348 1 10 entry 1 start 0 carry north 9 wires 3 7>0/1 0>3/1 0>5/1
+design rule 349 1 11 entry 2 start 0 carry north 10 wires 4 9>0/1 0>1/2 0>5/1 0>7/1
+design rule 350 1 10 entry 1 start 0 carry north 9 wires 3 8>0/1 0>4/1 0>6/1
+design rule 351 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>5/1 0>7/1
+design rule 352 1 10 entry 1 start 0 carry north 9 wires 2 4>0/1 0>2/1
+design rule 353 1 14 entry 5 start 0 carry north 13 wires 6 9>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>7/1
+design rule 354 1 10 entry 1 start 0 carry north 9 wires 3 6>0/1 0>2/1 9>7/1
+design rule 355 1 10 entry 1 start 0 carry north 9 wires 5 9>0/1 0>2/1 0>3/1 0>4/1 0>7/1
+design rule 356 1 12 entry 3 start 0 carry north 11 wires 4 7>0/1 0>1/2 0>2/1 0>5/1
+design rule 357 1 11 entry 2 start 0 carry north 10 wires 3 7>0/1 0>3/1 10>8/1
+design rule 358 1 10 entry 1 start 0 carry north 9 wires 4 8>0/1 0>2/1 0>3/1 0>6/1
+design rule 359 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>3/1 0>4/1 0>7/1
+design rule 360 1 10 entry 1 start 0 carry north 9 wires 2 4>0/1 7>5/1
+design rule 361 1 12 entry 3 start 0 carry north 11 wires 5 9>0/1 0>1/2 0>2/1 0>4/1 0>7/1
+design rule 362 1 11 entry 2 start 0 carry north 10 wires 4 8>0/1 0>1/2 0>3/1 0>6/1
+design rule 363 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>2/1 0>4/1 0>7/1
+design rule 364 1 10 entry 1 start 0 carry north 9 wires 3 7>0/1 0>2/1 0>5/1
+design rule 365 1 11 entry 2 start 0 carry north 10 wires 4 9>0/1 0>1/2 0>4/1 0>7/1
+design rule 366 1 10 entry 1 start 0 carry north 9 wires 3 8>0/1 0>3/1 0>6/1
+design rule 367 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>4/1 0>7/1
+design rule 368 1 10 entry 1 start 0 carry north 9 wires 2 5>0/1 0>3/1
+design rule 369 1 12 entry 3 start 0 carry north 11 wires 3 7>0/1 0>2/1 10>8/1
+design rule 370 1 12 entry 3 start 0 carry north 11 wires 4 8>0/1 0>1/2 0>2/1 0>6/1
+design rule 371 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>2/1 0>3/1 0>7/1
+design rule 372 1 10 entry 1 start 0 carry north 9 wires 2 5>0/1 8>6/1
+design rule 373 1 11 entry 2 start 0 carry north 10 wires 4 9>0/1 0>1/2 0>3/1 0>7/1
+design rule 374 1 10 entry 1 start 0 carry north 9 wires 3 8>0/1 0>2/1 0>6/1
+design rule 375 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>3/1 0>7/1
+design rule 376 1 10 entry 1 start 0 carry north 9 wires 2 6>0/1 0>4/1
+design rule 377 1 12 entry 3 start 0 carry north 11 wires 4 9>0/1 0>1/2 0>2/1 0>7/1
+design rule 378 1 10 entry 1 start 0 carry north 9 wires 2 6>0/1 9>7/1
+design rule 379 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>2/1 0>7/1
+design rule 380 1 10 entry 1 start 0 carry north 9 wires 2 7>0/1 0>5/1
+design rule 381 1 11 entry 2 start 0 carry north 10 wires 2 7>0/1 10>8/1
+design rule 382 1 10 entry 1 start 0 carry north 9 wires 2 8>0/1 0>6/1
+design rule 383 1 10 entry 1 start 0 carry north 9 wires 2 9>0/1 0>7/1
+design rule 384 1 10 entry 1 start 0 carry north 9 wires 1 2>0/1
+design rule 385 1 11 entry 2 start 0 carry north 10 wires 3 6>0/1 0>3/1 10>7/1
+design rule 386 1 15 entry 6 start 0 carry north 14 wires 6 8>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>5/1
+design rule 387 1 13 entry 3 start 0 carry north 12 wires 5 6>0/1 0>2/1 0>4/1 9>7/1 12>10/1
+design rule 388 1 14 entry 5 start 0 carry north 13 wires 5 7>0/1 0>1/2 0>2/1 0>3/1 0>4/1
+design rule 389 1 11 entry 2 start 0 carry north 10 wires 6 9>0/1 0>1/2 0>3/1 0>4/1 0>5/1 0>6/1
+design rule 390 1 10 entry 1 start 0 carry north 9 wires 3 4>0/1 9>5/1 9>6/1
+design rule 391 1 10 entry 1 start 0 carry north 9 wires 5 9>0/1 0>3/1 0>4/1 0>5/1 0>6/1
+design rule 392 1 10 entry 1 start 0 carry north 9 wires 2 3>0/1 7>4/1
+design rule 393 1 12 entry 3 start 0 carry north 11 wires 6 9>0/1 0>1/2 0>2/1 0>4/1 0>5/1 0>6/1
+design rule 394 1 11 entry 2 start 0 carry north 10 wires 5 8>0/1 0>1/2 0>3/1 0>4/1 0>5/1
+design rule 395 1 10 entry 1 start 0 carry north 9 wires 5 9>0/1 0>2/1 0>4/1 0>5/1 0>6/1
+design rule 396 1 10 entry 1 start 0 carry north 9 wires 4 7>0/1 0>2/1 0>3/1 0>4/1
+design rule 397 1 11 entry 2 start 0 carry north 10 wires 5 9>0/1 0>1/2 0>4/1 0>5/1 0>6/1
+design rule 398 1 10 entry 1 start 0 carry north 9 wires 4 8>0/1 0>3/1 0>4/1 0>5/1
+design rule 399 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>4/1 0>5/1 0>6/1
+design rule 400 1 12 entry 3 start 0 carry north 11 wires 3 5>0/1 0>1/2 0>2/1
+design rule 401 1 13 entry 4 start 0 carry north 12 wires 6 9>0/1 0>1/2 0>2/1 0>3/1 0>5/1 0>6/1
+design rule 402 1 12 entry 3 start 0 carry north 11 wires 5 8>0/1 0>1/2 0>2/1 0>4/1 0>5/1
+design rule 403 1 11 entry 2 start 0 carry north 10 wires 3 5>0/1 10>6/1 10>7/1
+design rule 404 1 11 entry 2 start 0 carry north 10 wires 4 7>0/1 0>1/2 0>3/1 0>4/1
+design rule 405 1 12 entry 3 start 0 carry north 11 wires 3 5>0/1 0>2/1 10>6/1
+design rule 406 1 11 entry 2 start 0 carry north 10 wires 3 5>0/1 0>1/2 9>6/1
+design rule 407 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>3/1 0>5/1 0>6/1
+design rule 408 1 10 entry 1 start 0 carry north 9 wires 3 6>0/1 0>2/1 0>3/1
+design rule 409 1 12 entry 3 start 0 carry north 11 wires 5 9>0/1 0>1/2 0>2/1 0>5/1 0>6/1
+design rule 410 1 11 entry 2 start 0 carry north 10 wires 4 8>0/1 0>1/2 0>4/1 0>5/1
+design rule 411 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>2/1 0>5/1 0>6/1
+design rule 412 1 10 entry 1 start 0 carry north 9 wires 3 7>0/1 0>3/1 0>4/1
+design rule 413 1 12 entry 3 start 0 carry north 11 wires 3 6>0/1 0>2/1 10>7/1
+design rule 414 1 10 entry 1 start 0 carry north 9 wires 3 8>0/1 0>4/1 0>5/1
+design rule 415 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>5/1 0>6/1
+design rule 416 1 11 entry 2 start 0 carry north 10 wires 2 4>0/1 0>1/2
+design rule 417 1 14 entry 5 start 0 carry north 13 wires 6 9>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>6/1
+design rule 418 1 13 entry 4 start 0 carry north 12 wires 5 8>0/1 0>1/2 0>2/1 0>3/1 0>5/1
+design rule 419 1 10 entry 1 start 0 carry north 9 wires 5 9>0/1 0>2/1 0>3/1 0>4/1 0>6/1
+design rule 420 1 10 entry 1 start 0 carry north 9 wires 2 4>0/1 8>5/1
+design rule 421 1 11 entry 2 start 0 carry north 10 wires 5 9>0/1 0>1/2 0>3/1 0>4/1 0>6/1
+design rule 422 1 10 entry 1 start 0 carry north 9 wires 4 8>0/1 0>2/1 0>3/1 0>5/1
+design rule 423 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>3/1 0>4/1 0>6/1
+design rule 424 1 11 entry 2 start 0 carry north 10 wires 3 6>0/1 0>1/2 0>3/1
+design rule 425 1 12 entry 3 start 0 carry north 11 wires 5 9>0/1 0>1/2 0>2/1 0>4/1 0>6/1
+design rule 426 1 11 entry 2 start 0 carry north 10 wires 4 8>0/1 0>1/2 0>3/1 0>5/1
+design rule 427 1 11 entry 2 start 0 carry north 10 wires 3 6>0/1 0>1/2 10>7/1
+design rule 428 1 10 entry 1 start 0 carry north 9 wires 3 7>0/1 0>2/1 0>4/1
+design rule 429 1 11 entry 2 start 0 carry north 10 wires 4 9>0/1 0>1/2 0>4/1 0>6/1
+design rule 430 1 10 entry 1 start 0 carry north 9 wires 3 8>0/1 0>3/1 0>5/1
+design rule 431 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>4/1 0>6/1
+design rule 432 1 10 entry 1 start 0 carry north 9 wires 2 5>0/1 0>2/1
+design rule 433 1 13 entry 4 start 0 carry north 12 wires 5 9>0/1 0>1/2 0>2/1 0>3/1 0>6/1
+design rule 434 1 10 entry 1 start 0 carry north 9 wires 2 5>0/1 9>6/1
+design rule 435 1 11 entry 2 start 0 carry north 10 wires 3 5>0/1 0>1/2 10>6/1
+design rule 436 1 11 entry 2 start 0 carry north 10 wires 3 7>0/1 0>1/2 0>4/1
+design rule 437 1 11 entry 2 start 0 carry north 10 wires 4 9>0/1 0>1/2 0>3/1 0>6/1
+design rule 438 1 10 entry 1 start 0 carry north 9 wires 3 8>0/1 0>2/1 0>5/1
+design rule 439 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>3/1 0>6/1
+design rule 440 1 10 entry 1 start 0 carry north 9 wires 2 6>0/1 0>3/1
+design rule 441 1 11 entry 2 start 0 carry north 10 wires 2 6>0/1 10>7/1
+design rule 442 1 11 entry 2 start 0 carry north 10 wires 3 8>0/1 0>1/2 0>5/1
+design rule 443 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>2/1 0>6/1
+design rule 444 1 10 entry 1 start 0 carry north 9 wires 2 7>0/1 0>4/1
+design rule 445 1 11 entry 2 start 0 carry north 10 wires 3 9>0/1 0>1/2 0>6/1
+design rule 446 1 10 entry 1 start 0 carry north 9 wires 2 8>0/1 0>5/1
+design rule 447 1 10 entry 1 start 0 carry north 9 wires 2 9>0/1 0>6/1
+design rule 448 1 10 entry 1 start 0 carry north 9 wires 1 3>0/1
+design rule 449 1 15 entry 6 start 0 carry north 14 wires 6 9>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>5/1
+design rule 450 1 10 entry 1 start 0 carry north 9 wires 2 4>0/1 9>5/1
+design rule 451 1 10 entry 1 start 0 carry north 9 wires 5 9>0/1 0>2/1 0>3/1 0>4/1 0>5/1
+design rule 452 1 13 entry 4 start 0 carry north 12 wires 4 7>0/1 0>1/2 0>2/1 0>3/1
+design rule 453 1 11 entry 2 start 0 carry north 10 wires 5 9>0/1 0>1/2 0>3/1 0>4/1 0>5/1
+design rule 454 1 10 entry 1 start 0 carry north 9 wires 4 8>0/1 0>2/1 0>3/1 0>4/1
+design rule 455 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>3/1 0>4/1 0>5/1
+design rule 456 1 12 entry 3 start 0 carry north 11 wires 3 6>0/1 0>1/2 0>2/1
+design rule 457 1 12 entry 3 start 0 carry north 11 wires 5 9>0/1 0>1/2 0>2/1 0>4/1 0>5/1
+design rule 458 1 11 entry 2 start 0 carry north 10 wires 4 8>0/1 0>1/2 0>3/1 0>4/1
+design rule 459 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>2/1 0>4/1 0>5/1
+design rule 460 1 10 entry 1 start 0 carry north 9 wires 3 7>0/1 0>2/1 0>3/1
+design rule 461 1 11 entry 2 start 0 carry north 10 wires 4 9>0/1 0>1/2 0>4/1 0>5/1
+design rule 462 1 10 entry 1 start 0 carry north 9 wires 3 8>0/1 0>3/1 0>4/1
+design rule 463 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>4/1 0>5/1
+design rule 464 1 11 entry 2 start 0 carry north 10 wires 2 5>0/1 0>1/2
+design rule 465 1 11 entry 2 start 0 carry north 10 wires 2 5>0/1 10>6/1
+design rule 466 1 12 entry 3 start 0 carry north 11 wires 4 8>0/1 0>1/2 0>2/1 0>4/1
+design rule 467 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>2/1 0>3/1 0>5/1
+design rule 468 1 11 entry 2 start 0 carry north 10 wires 3 7>0/1 0>1/2 0>3/1
+design rule 469 1 11 entry 2 start 0 carry north 10 wires 4 9>0/1 0>1/2 0>3/1 0>5/1
+design rule 470 1 10 entry 1 start 0 carry north 9 wires 3 8>0/1 0>2/1 0>4/1
+design rule 471 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>3/1 0>5/1
+design rule 472 1 10 entry 1 start 0 carry north 9 wires 2 6>0/1 0>2/1
+design rule 473 1 12 entry 3 start 0 carry north 11 wires 4 9>0/1 0>1/2 0>2/1 0>5/1
+design rule 474 1 11 entry 2 start 0 carry north 10 wires 3 8>0/1 0>1/2 0>4/1
+design rule 475 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>2/1 0>5/1
+design rule 476 1 10 entry 1 start 0 carry north 9 wires 2 7>0/1 0>3/1
+design rule 477 1 11 entry 2 start 0 carry north 10 wires 3 9>0/1 0>1/2 0>5/1
+design rule 478 1 10 entry 1 start 0 carry north 9 wires 2 8>0/1 0>4/1
+design rule 479 1 10 entry 1 start 0 carry north 9 wires 2 9>0/1 0>5/1
+design rule 480 1 10 entry 1 start 0 carry north 9 wires 1 4>0/1
+design rule 481 1 14 entry 5 start 0 carry north 13 wires 5 9>0/1 0>1/2 0>2/1 0>3/1 0>4/1
+design rule 482 1 13 entry 4 start 0 carry north 12 wires 4 8>0/1 0>1/2 0>2/1 0>3/1
+design rule 483 1 10 entry 1 start 0 carry north 9 wires 4 9>0/1 0>2/1 0>3/1 0>4/1
+design rule 484 1 12 entry 3 start 0 carry north 11 wires 3 7>0/1 0>1/2 0>2/1
+design rule 485 1 11 entry 2 start 0 carry north 10 wires 4 9>0/1 0>1/2 0>3/1 0>4/1
+design rule 486 1 10 entry 1 start 0 carry north 9 wires 3 8>0/1 0>2/1 0>3/1
+design rule 487 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>3/1 0>4/1
+design rule 488 1 11 entry 2 start 0 carry north 10 wires 2 6>0/1 0>1/2
+design rule 489 1 12 entry 3 start 0 carry north 11 wires 4 9>0/1 0>1/2 0>2/1 0>4/1
+design rule 490 1 11 entry 2 start 0 carry north 10 wires 3 8>0/1 0>1/2 0>3/1
+design rule 491 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>2/1 0>4/1
+design rule 492 1 10 entry 1 start 0 carry north 9 wires 2 7>0/1 0>2/1
+design rule 493 1 11 entry 2 start 0 carry north 10 wires 3 9>0/1 0>1/2 0>4/1
+design rule 494 1 10 entry 1 start 0 carry north 9 wires 2 8>0/1 0>3/1
+design rule 495 1 10 entry 1 start 0 carry north 9 wires 2 9>0/1 0>4/1
+design rule 496 1 10 entry 1 start 0 carry north 9 wires 1 5>0/1
+design rule 497 1 13 entry 4 start 0 carry north 12 wires 4 9>0/1 0>1/2 0>2/1 0>3/1
+design rule 498 1 12 entry 3 start 0 carry north 11 wires 3 8>0/1 0>1/2 0>2/1
+design rule 499 1 10 entry 1 start 0 carry north 9 wires 3 9>0/1 0>2/1 0>3/1
+design rule 500 1 11 entry 2 start 0 carry north 10 wires 2 7>0/1 0>1/2
+design rule 501 1 11 entry 2 start 0 carry north 10 wires 3 9>0/1 0>1/2 0>3/1
+design rule 502 1 10 entry 1 start 0 carry north 9 wires 2 8>0/1 0>2/1
+design rule 503 1 10 entry 1 start 0 carry north 9 wires 2 9>0/1 0>3/1
+design rule 504 1 10 entry 1 start 0 carry north 9 wires 1 6>0/1
+design rule 505 1 12 entry 3 start 0 carry north 11 wires 3 9>0/1 0>1/2 0>2/1
+design rule 506 1 11 entry 2 start 0 carry north 10 wires 2 8>0/1 0>1/2
+design rule 507 1 10 entry 1 start 0 carry north 9 wires 2 9>0/1 0>2/1
+design rule 508 1 10 entry 1 start 0 carry north 9 wires 1 7>0/1
+design rule 509 1 11 entry 2 start 0 carry north 10 wires 2 9>0/1 0>1/2
+design rule 510 1 10 entry 1 start 0 carry north 9 wires 1 8>0/1
+design rule 511 1 10 entry 1 start 0 carry north 9 wires 1 9>0/1
+design rule 512 1 9 entry 0 start 0 carry north 8 wires 0
+design rule 513 1 13 entry 3 start 0 carry north 12 wires 5 8>0/1 0>2/1 0>4/1 0>6/1 11>9/1
+design rule 514 1 18 entry 8 start 0 carry north 17 wires 8 9>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 515 1 12 entry 2 start 0 carry north 11 wires 5 7>0/1 0>3/1 0>4/1 11>8/1 11>9/1
+design rule 516 1 11 entry 1 start 0 carry north 10 wires 4 6>0/1 0>2/1 0>4/1 9>7/1
+design rule 517 1 12 entry 2 start 0 carry north 11 wires 4 6>0/1 0>4/1 11>7/1 11>9/1
+design rule 518 1 12 entry 2 start 0 carry north 11 wires 5 6>0/1 0>1/2 0>3/1 0>4/1 10>7/1
+design rule 519 1 12 entry 2 start 0 carry north 11 wires 5 8>0/1 0>1/2 0>4/1 0>6/1 11>9/1
+design rule 520 1 12 entry 2 start 0 carry north 11 wires 4 4>0/1 0>1/2 8>5/1 8>6/1
+design rule 521 1 13 entry 3 start 0 carry north 12 wires 8 10>0/1 0>1/2 0>2/1 0>4/1 0>5/1 0>6/1 0>7/1 0>8/1
+design rule 522 1 11 entry 1 start 0 carry north 10 wires 4 7>0/1 0>3/1 0>5/1 10>8/1
+design rule 523 1 11 entry 1 start 0 carry north 10 wires 7 10>0/1 0>2/1 0>4/1 0>5/1 0>6/1 0>7/1 0>8/1
+design rule 524 1 11 entry 1 start 0 carry north 10 wires 6 8>0/1 0>2/1 0>3/1 0>4/1 0>5/1 0>6/1
+design rule 525 1 12 entry 2 start 0 carry north 11 wires 4 8>0/1 0>4/1 0>6/1 11>9/1
+design rule 526 1 11 entry 1 start 0 carry north 10 wires 6 9>0/1 0>3/1 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 527 1 12 entry 2 start 0 carry north 11 wires 5 5>0/1 11>6/1 11>7/1 11>8/1 11>9/1
+design rule 528 1 11 entry 1 start 0 carry north 10 wires 3 4>0/1 0>2/1 7>5/1
+design rule 529 1 12 entry 2 start 0 carry north 11 wires 4 5>0/1 0>3/1 11>6/1 11>9/1
+design rule 530 1 12 entry 2 start 0 carry north 11 wires 5 6>0/1 0>1/2 0>3/1 10>7/1 10>8/1
+design rule 531 1 13 entry 3 start 0 carry north 12 wires 4 6>0/1 0>2/1 9>7/1 12>10/1
+design rule 532 1 11 entry 1 start 0 carry north 10 wires 4 5>0/1 0>2/1 0>3/1 9>6/1
+design rule 533 1 13 entry 3 start 0 carry north 12 wires 6 6>0/1 0>1/2 0>2/1 0>4/1 11>7/1 11>8/1
+design rule 534 1 13 entry 3 start 0 carry north 12 wires 5 7>0/1 0>1/2 0>2/1 0>5/1 10>8/1
+design rule 535 1 13 entry 3 start 0 carry north 12 wires 5 7>0/1 0>2/1 0>4/1 11>8/1 11>9/1
+design rule 536 1 11 entry 1 start 0 carry north 10 wires 5 7>0/1 0>2/1 0>3/1 0>4/1 0>5/1
+design rule 537 1 14 entry 4 start 0 carry north 13 wires 5 8>0/1 0>2/1 0>3/1 0>6/1 11>9/1
+design rule 538 1 12 entry 2 start 0 carry north 11 wires 6 9>0/1 0>1/2 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 539 1 13 entry 3 start 0 carry north 12 wires 4 4>0/1 0>2/1 8>5/1 12>9/1
+design rule 540 1 11 entry 1 start 0 carry north 10 wires 3 4>0/1 7>5/1 10>8/1
+design rule 541 1 12 entry 2 start 0 carry north 11 wires 6 10>0/1 0>1/2 0>5/1 0>6/1 0>7/1 0>8/1
+design rule 542 1 11 entry 1 start 0 carry north 10 wires 5 9>0/1 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 543 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>5/1 0>6/1 0>7/1 0>8/1
+design rule 544 1 14 entry 4 start 0 carry north 13 wires 4 5>0/1 0>1/2 0>2/1 0>3/1
+design rule 545 1 12 entry 2 start 0 carry north 11 wires 5 7>0/1 0>1/2 0>4/1 11>8/1 11>9/1
+design rule 546 1 11 entry 1 start 0 carry north 10 wires 4 7>0/1 0>2/1 0>5/1 10>8/1
+design rule 547 1 11 entry 1 start 0 carry north 10 wires 7 10>0/1 0>2/1 0>3/1 0>4/1 0>6/1 0>7/1 0>8/1
+design rule 548 1 13 entry 3 start 0 carry north 12 wires 6 8>0/1 0>1/2 0>2/1 0>4/1 0>5/1 0>6/1
+design rule 549 1 12 entry 2 start 0 carry north 11 wires 4 8>0/1 0>3/1 0>6/1 11>9/1
+design rule 550 1 11 entry 1 start 0 carry north 10 wires 4 6>0/1 0>3/1 10>7/1 10>8/1
+design rule 551 1 12 entry 2 start 0 carry north 11 wires 5 5>0/1 0>1/2 11>6/1 11>8/1 11>9/1
+design rule 552 1 11 entry 1 start 0 carry north 10 wires 3 5>0/1 0>3/1 8>6/1
+design rule 553 1 12 entry 2 start 0 carry north 11 wires 4 7>0/1 0>4/1 0>5/1 11>8/1
+design rule 554 1 12 entry 2 start 0 carry north 11 wires 6 9>0/1 0>1/2 0>3/1 0>5/1 0>6/1 0>7/1
+design rule 555 1 12 entry 2 start 0 carry north 11 wires 4 7>0/1 0>4/1 11>8/1 11>9/1
+design rule 556 1 11 entry 1 start 0 carry north 10 wires 5 8>0/1 0>2/1 0>4/1 0>5/1 0>6/1
+design rule 557 1 12 entry 2 start 0 carry north 11 wires 6 10>0/1 0>1/2 0>4/1 0>6/1 0>7/1 0>8/1
+design rule 558 1 12 entry 2 start 0 carry north 11 wires 3 5>0/1 8>6/1 11>9/1
+design rule 559 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>4/1 0>6/1 0>7/1 0>8/1
+design rule 560 1 11 entry 1 start 0 carry north 10 wires 3 3>0/1 7>4/1 7>5/1
+design rule 561 1 13 entry 3 start 0 carry north 12 wires 4 8>0/1 0>2/1 0>6/1 11>9/1
+design rule 562 1 13 entry 3 start 0 carry north 12 wires 6 9>0/1 0>1/2 0>2/1 0>5/1 0>6/1 0>7/1
+design rule 563 1 11 entry 1 start 0 carry north 10 wires 6 10>0/1 0>2/1 0>3/1 0>6/1 0>7/1 0>8/1
+design rule 564 1 11 entry 1 start 0 carry north 10 wires 3 6>0/1 0>4/1 9>7/1
+design rule 565 1 12 entry 2 start 0 carry north 11 wires 6 10>0/1 0>1/2 0>3/1 0>6/1 0>7/1 0>8/1
+design rule 566 1 11 entry 1 start 0 carry north 10 wires 5 9>0/1 0>2/1 0>5/1 0>6/1 0>7/1
+design rule 567 1 13 entry 3 start 0 carry north 12 wires 3 6>0/1 9>7/1 12>10/1
+design rule 568 1 11 entry 1 start 0 carry north 10 wires 4 7>0/1 0>3/1 0>4/1 0>5/1
+design rule 569 1 13 entry 3 start 0 carry north 12 wires 6 10>0/1 0>1/2 0>2/1 0>6/1 0>7/1 0>8/1
+design rule 570 1 11 entry 1 start 0 carry north 10 wires 3 7>0/1 0>5/1 10>8/1
+design rule 571 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>6/1 0>7/1 0>8/1
+design rule 572 1 11 entry 1 start 0 carry north 10 wires 4 8>0/1 0>4/1 0>5/1 0>6/1
+design rule 573 1 12 entry 2 start 0 carry north 11 wires 3 8>0/1 0>6/1 11>9/1
+design rule 574 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>5/1 0>6/1 0>7/1
+design rule 575 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>6/1 0>7/1 0>8/1
+design rule 576 1 11 entry 1 start 0 carry north 10 wires 2 2>0/1 5>3/1
+design rule 577 1 16 entry 6 start 0 carry north 15 wires 8 10>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>5/1 0>7/1 0>8/1
+design rule 578 1 15 entry 5 start 0 carry north 14 wires 7 9>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>6/1 0>7/1
+design rule 579 1 11 entry 1 start 0 carry north 10 wires 7 10>0/1 0>2/1 0>3/1 0>4/1 0>5/1 0>7/1 0>8/1
+design rule 580 1 12 entry 2 start 0 carry north 11 wires 4 5>0/1 0>1/2 9>6/1 9>7/1
+design rule 581 1 14 entry 4 start 0 carry north 13 wires 5 7>0/1 0>2/1 0>3/1 0>5/1 11>8/1
+design rule 582 1 11 entry 1 start 0 carry north 10 wires 6 9>0/1 0>2/1 0>3/1 0>4/1 0>6/1 0>7/1
+design rule 583 1 12 entry 2 start 0 carry north 11 wires 5 6>0/1 0>1/2 0>3/1 11>7/1 11>9/1
+design rule 584 1 13 entry 3 start 0 carry north 12 wires 5 7>0/1 0>1/2 0>2/1 0>4/1 0>5/1
+design rule 585 1 13 entry 3 start 0 carry north 12 wires 4 4>0/1 9>5/1 9>6/1 12>10/1
+design rule 586 1 12 entry 2 start 0 carry north 11 wires 6 9>0/1 0>1/2 0>3/1 0>4/1 0>6/1 0>7/1
+design rule 587 1 11 entry 1 start 0 carry north 10 wires 6 10>0/1 0>2/1 0>4/1 0>5/1 0>7/1 0>8/1
+design rule 588 1 11 entry 1 start 0 carry north 10 wires 3 3>0/1 7>4/1 10>8/1
+design rule 589 1 12 entry 2 start 0 carry north 11 wires 4 5>0/1 11>6/1 11>8/1 11>9/1
+design rule 590 1 11 entry 1 start 0 carry north 10 wires 4 6>0/1 0>2/1 10>7/1 10>8/1
+design rule 591 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>4/1 0>5/1 0>7/1 0>8/1
+design rule 592 1 12 entry 2 start 0 carry north 11 wires 4 6>0/1 0>1/2 0>3/1 0>4/1
+design rule 593 1 14 entry 4 start 0 carry north 13 wires 7 10>0/1 0>1/2 0>2/1 0>3/1 0>5/1 0>7/1 0>8/1
+design rule 594 1 11 entry 1 start 0 carry north 10 wires 4 5>0/1 0>2/1 10>6/1 10>8/1
+design rule 595 1 12 entry 2 start 0 carry north 11 wires 4 7>0/1 0>3/1 11>8/1 11>9/1
+design rule 596 1 12 entry 2 start 0 carry north 11 wires 5 8>0/1 0>1/2 0>3/1 0>5/1 0>6/1
+design rule 597 1 12 entry 2 start 0 carry north 11 wires 5 8>0/1 0>3/1 0>4/1 0>5/1 11>9/1
+design rule 598 1 11 entry 1 start 0 carry north 10 wires 4 5>0/1 0>3/1 10>6/1 10>7/1
+design rule 599 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>3/1 0>5/1 0>7/1 0>8/1
+design rule 600 1 11 entry 1 start 0 carry north 10 wires 3 4>0/1 8>5/1 8>6/1
+design rule 601 1 13 entry 3 start 0 carry north 12 wires 6 10>0/1 0>1/2 0>2/1 0>5/1 0>7/1 0>8/1
+design rule 602 1 11 entry 1 start 0 carry north 10 wires 4 6>0/1 0>2/1 0>4/1 10>7/1
+design rule 603 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>5/1 0>7/1 0>8/1
+design rule 604 1 11 entry 1 start 0 carry north 10 wires 4 8>0/1 0>3/1 0>5/1 0>6/1
+design rule 605 1 12 entry 2 start 0 carry north 11 wires 4 6>0/1 0>3/1 11>7/1 11>9/1
+design rule 606 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>4/1 0>6/1 0>7/1
+design rule 607 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>5/1 0>7/1 0>8/1
+design rule 608 1 11 entry 1 start 0 carry north 10 wires 3 5>0/1 0>2/1 0>3/1
+design rule 609 1 13 entry 3 start 0 carry north 12 wires 4 5>0/1 0>1/2 9>6/1 12>10/1
+design rule 610 1 12 entry 2 start 0 carry north 11 wires 4 6>0/1 0>1/2 10>7/1 10>8/1
+design rule 611 1 12 entry 2 start 0 carry north 11 wires 4 6>0/1 0>4/1 11>7/1 11>8/1
+design rule 612 1 11 entry 1 start 0 carry north 10 wires 4 6>0/1 0>2/1 0>3/1 9>7/1
+design rule 613 1 12 entry 2 start 0 carry north 11 wires 6 10>0/1 0>1/2 0>3/1 0>4/1 0>7/1 0>8/1
+design rule 614 1 11 entry 1 start 0 carry north 10 wires 5 9>0/1 0>2/1 0>3/1 0>6/1 0>7/1
+design rule 615 1 13 entry 3 start 0 carry north 12 wires 4 7>0/1 0>2/1 11>8/1 11>9/1
+design rule 616 1 11 entry 1 start 0 carry north 10 wires 3 4>0/1 0>2/1 8>5/1
+design rule 617 1 13 entry 3 start 0 carry north 12 wires 6 10>0/1 0>1/2 0>2/1 0>4/1 0>7/1 0>8/1
+design rule 618 1 11 entry 1 start 0 carry north 10 wires 4 7>0/1 0>3/1 0>4/1 10>8/1
+design rule 619 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>4/1 0>7/1 0>8/1
+design rule 620 1 11 entry 1 start 0 carry north 10 wires 3 5>0/1 9>6/1 9>7/1
+design rule 621 1 12 entry 2 start 0 carry north 11 wires 4 8>0/1 0>4/1 0>5/1 11>9/1
+design rule 622 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>3/1 0>6/1 0>7/1
+design rule 623 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>4/1 0>7/1 0>8/1
+design rule 624 1 11 entry 1 start 0 carry north 10 wires 3 6>0/1 0>3/1 0>4/1
+design rule 625 1 12 entry 2 start 0 carry north 11 wires 4 7>0/1 0>1/2 11>8/1 11>9/1
+design rule 626 1 13 entry 3 start 0 carry north 12 wires 5 9>0/1 0>1/2 0>2/1 0>6/1 0>7/1
+design rule 627 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>3/1 0>7/1 0>8/1
+design rule 628 1 12 entry 2 start 0 carry north 11 wires 4 8>0/1 0>1/2 0>5/1 0>6/1
+design rule 629 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>3/1 0>7/1 0>8/1
+design rule 630 1 12 entry 2 start 0 carry north 11 wires 3 4>0/1 8>5/1 11>9/1
+design rule 631 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>3/1 0>7/1 0>8/1
+design rule 632 1 11 entry 1 start 0 carry north 10 wires 3 7>0/1 0>4/1 0>5/1
+design rule 633 1 13 entry 3 start 0 carry north 12 wires 5 10>0/1 0>1/2 0>2/1 0>7/1 0>8/1
+design rule 634 1 12 entry 2 start 0 carry north 11 wires 4 9>0/1 0>1/2 0>6/1 0>7/1
+design rule 635 1 12 entry 2 start 0 carry north 11 wires 3 7>0/1 11>8/1 11>9/1
+design rule 636 1 11 entry 1 start 0 carry north 10 wires 3 8>0/1 0>5/1 0>6/1
+design rule 637 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>7/1 0>8/1
+design rule 638 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>6/1 0>7/1
+design rule 639 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>7/1 0>8/1
+design rule 640 1 12 entry 2 start 0 carry north 11 wires 2 3>0/1 0>1/2
+design rule 641 1 17 entry 7 start 0 carry north 16 wires 8 10>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>5/1 0>6/1 0>8/1
+design rule 642 1 11 entry 1 start 0 carry north 10 wires 4 7>0/1 0>2/1 0>4/1 10>8/1
+design rule 643 1 11 entry 1 start 0 carry north 10 wires 7 10>0/1 0>2/1 0>3/1 0>4/1 0>5/1 0>6/1 0>8/1
+design rule 644 1 11 entry 1 start 0 carry north 10 wires 3 5>0/1 0>3/1 9>6/1
+design rule 645 1 12 entry 2 start 0 carry north 11 wires 4 8>0/1 0>3/1 0>5/1 11>9/1
+design rule 646 1 11 entry 1 start 0 carry north 10 wires 6 9>0/1 0>2/1 0>3/1 0>4/1 0>5/1 0>7/1
+design rule 647 1 11 entry 1 start 0 carry north 10 wires 6 10>0/1 0>3/1 0>4/1 0>5/1 0>6/1 0>8/1
+design rule 648 1 11 entry 1 start 0 carry north 10 wires 3 5>0/1 0>2/1 8>6/1
+design rule 649 1 13 entry 3 start 0 carry north 12 wires 4 6>0/1 0>2/1 11>7/1 11>9/1
+design rule 650 1 13 entry 3 start 0 carry north 12 wires 5 5>0/1 0>1/2 0>2/1 10>6/1 10>7/1
+design rule 651 1 13 entry 3 start 0 carry north 12 wires 3 5>0/1 9>6/1 12>10/1
+design rule 652 1 11 entry 1 start 0 carry north 10 wires 5 8>0/1 0>2/1 0>3/1 0>4/1 0>6/1
+design rule 653 1 12 entry 2 start 0 carry north 11 wires 6 10>0/1 0>1/2 0>4/1 0>5/1 0>6/1 0>8/1
+design rule 654 1 12 entry 2 start 0 carry north 11 wires 4 7>0/1 0>1/2 0>4/1 10>8/1
+design rule 655 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>4/1 0>5/1 0>6/1 0>8/1
+design rule 656 1 13 entry 3 start 0 carry north 12 wires 4 6>0/1 0>1/2 0>2/1 0>4/1
+design rule 657 1 13 entry 3 start 0 carry north 12 wires 4 8>0/1 0>2/1 0>5/1 11>9/1
+design rule 658 1 11 entry 1 start 0 carry north 10 wires 3 6>0/1 0>4/1 10>7/1
+design rule 659 1 11 entry 1 start 0 carry north 10 wires 6 10>0/1 0>2/1 0>3/1 0>5/1 0>6/1 0>8/1
+design rule 660 1 11 entry 1 start 0 carry north 10 wires 3 6>0/1 0>3/1 9>7/1
+design rule 661 1 12 entry 2 start 0 carry north 11 wires 6 10>0/1 0>1/2 0>3/1 0>5/1 0>6/1 0>8/1
+design rule 662 1 11 entry 1 start 0 carry north 10 wires 5 9>0/1 0>2/1 0>4/1 0>5/1 0>7/1
+design rule 663 1 12 entry 2 start 0 carry north 11 wires 4 8>0/1 0>1/2 0>5/1 11>9/1
+design rule 664 1 11 entry 1 start 0 carry north 10 wires 4 7>0/1 0>2/1 0>3/1 0>5/1
+design rule 665 1 12 entry 2 start 0 carry north 11 wires 3 7>0/1 0>5/1 11>8/1
+design rule 666 1 11 entry 1 start 0 carry north 10 wires 3 7>0/1 0>4/1 10>8/1
+design rule 667 1 12 entry 2 start 0 carry north 11 wires 4 5>0/1 0>1/2 11>6/1 11>9/1
+design rule 668 1 11 entry 1 start 0 carry north 10 wires 4 8>0/1 0>3/1 0>4/1 0>6/1
+design rule 669 1 12 entry 2 start 0 carry north 11 wires 3 8>0/1 0>5/1 11>9/1
+design rule 670 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>4/1 0>5/1 0>7/1
+design rule 671 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>5/1 0>6/1 0>8/1
+design rule 672 1 11 entry 1 start 0 carry north 10 wires 2 3>0/1 6>4/1
+design rule 673 1 15 entry 5 start 0 carry north 14 wires 7 10>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>6/1 0>8/1
+design rule 674 1 14 entry 4 start 0 carry north 13 wires 6 9>0/1 0>1/2 0>2/1 0>3/1 0>5/1 0>7/1
+design rule 675 1 13 entry 3 start 0 carry north 12 wires 3 4>0/1 9>5/1 12>10/1
+design rule 676 1 12 entry 2 start 0 carry north 11 wires 4 4>0/1 0>1/2 9>5/1 9>6/1
+design rule 677 1 12 entry 2 start 0 carry north 11 wires 6 10>0/1 0>1/2 0>3/1 0>4/1 0>6/1 0>8/1
+design rule 678 1 11 entry 1 start 0 carry north 10 wires 5 9>0/1 0>2/1 0>3/1 0>5/1 0>7/1
+design rule 679 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>3/1 0>4/1 0>6/1 0>8/1
+design rule 680 1 12 entry 2 start 0 carry north 11 wires 4 7>0/1 0>1/2 0>3/1 0>5/1
+design rule 681 1 15 entry 5 start 0 carry north 14 wires 5 8>0/1 0>2/1 0>3/1 0>4/1 11>9/1
+design rule 682 1 11 entry 1 start 0 carry north 10 wires 3 5>0/1 10>6/1 10>8/1
+design rule 683 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>4/1 0>6/1 0>8/1
+design rule 684 1 11 entry 1 start 0 carry north 10 wires 4 8>0/1 0>2/1 0>4/1 0>6/1
+design rule 685 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>4/1 0>6/1 0>8/1
+design rule 686 1 12 entry 2 start 0 carry north 11 wires 3 3>0/1 7>4/1 11>8/1
+design rule 687 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>4/1 0>6/1 0>8/1
+design rule 688 1 11 entry 1 start 0 carry north 10 wires 3 6>0/1 0>2/1 0>4/1
+design rule 689 1 12 entry 2 start 0 carry north 11 wires 5 6>0/1 0>1/2 0>3/1 11>7/1 11>8/1
+design rule 690 1 11 entry 1 start 0 carry north 10 wires 3 5>0/1 0>3/1 10>6/1
+design rule 691 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>3/1 0>6/1 0>8/1
+design rule 692 1 12 entry 2 start 0 carry north 11 wires 4 8>0/1 0>1/2 0>4/1 0>6/1
+design rule 693 1 12 entry 2 start 0 carry north 11 wires 3 6>0/1 11>7/1 11>9/1
+design rule 694 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>2/1 0>5/1 0>7/1
+design rule 695 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>3/1 0>6/1 0>8/1
+design rule 696 1 11 entry 1 start 0 carry north 10 wires 3 7>0/1 0>3/1 0>5/1
+design rule 697 1 13 entry 3 start 0 carry north 12 wires 5 10>0/1 0>1/2 0>2/1 0>6/1 0>8/1
+design rule 698 1 12 entry 2 start 0 carry north 11 wires 4 9>0/1 0>1/2 0>5/1 0>7/1
+design rule 699 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>6/1 0>8/1
+design rule 700 1 11 entry 1 start 0 carry north 10 wires 3 8>0/1 0>4/1 0>6/1
+design rule 701 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>6/1 0>8/1
+design rule 702 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>5/1 0>7/1
+design rule 703 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>6/1 0>8/1
+design rule 704 1 11 entry 1 start 0 carry north 10 wires 2 4>0/1 0>2/1
+design rule 705 1 12 entry 2 start 0 carry north 11 wires 3 6>0/1 0>4/1 11>7/1
+design rule 706 1 15 entry 5 start 0 carry north 14 wires 6 9>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>7/1
+design rule 707 1 12 entry 2 start 0 carry north 11 wires 5 7>0/1 0>1/2 0>3/1 0>4/1 11>8/1
+design rule 708 1 11 entry 1 start 0 carry north 10 wires 3 6>0/1 0>2/1 9>7/1
+design rule 709 1 12 entry 2 start 0 carry north 11 wires 6 10>0/1 0>1/2 0>3/1 0>4/1 0>5/1 0>8/1
+design rule 710 1 11 entry 1 start 0 carry north 10 wires 5 9>0/1 0>2/1 0>3/1 0>4/1 0>7/1
+design rule 711 1 12 entry 2 start 0 carry north 11 wires 4 8>0/1 0>1/2 0>4/1 11>9/1
+design rule 712 1 13 entry 3 start 0 carry north 12 wires 4 7>0/1 0>1/2 0>2/1 0>5/1
+design rule 713 1 12 entry 2 start 0 carry north 11 wires 3 5>0/1 11>6/1 11>9/1
+design rule 714 1 11 entry 1 start 0 carry north 10 wires 3 7>0/1 0>3/1 10>8/1
+design rule 715 1 12 entry 2 start 0 carry north 11 wires 4 6>0/1 0>3/1 11>7/1 11>8/1
+design rule 716 1 11 entry 1 start 0 carry north 10 wires 4 8>0/1 0>2/1 0>3/1 0>6/1
+design rule 717 1 12 entry 2 start 0 carry north 11 wires 3 8>0/1 0>4/1 11>9/1
+design rule 718 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>3/1 0>4/1 0>7/1
+design rule 719 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>4/1 0>5/1 0>8/1
+design rule 720 1 11 entry 1 start 0 carry north 10 wires 2 4>0/1 7>5/1
+design rule 721 1 12 entry 2 start 0 carry north 11 wires 4 7>0/1 0>3/1 0>4/1 11>8/1
+design rule 722 1 13 entry 3 start 0 carry north 12 wires 5 9>0/1 0>1/2 0>2/1 0>4/1 0>7/1
+design rule 723 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>3/1 0>5/1 0>8/1
+design rule 724 1 12 entry 2 start 0 carry north 11 wires 4 8>0/1 0>1/2 0>3/1 0>6/1
+design rule 725 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>3/1 0>5/1 0>8/1
+design rule 726 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>2/1 0>4/1 0>7/1
+design rule 727 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>3/1 0>5/1 0>8/1
+design rule 728 1 11 entry 1 start 0 carry north 10 wires 3 7>0/1 0>2/1 0>5/1
+design rule 729 1 14 entry 4 start 0 carry north 13 wires 4 8>0/1 0>2/1 0>3/1 11>9/1
+design rule 730 1 12 entry 2 start 0 carry north 11 wires 4 9>0/1 0>1/2 0>4/1 0>7/1
+design rule 731 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>5/1 0>8/1
+design rule 732 1 11 entry 1 start 0 carry north 10 wires 3 8>0/1 0>3/1 0>6/1
+design rule 733 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>5/1 0>8/1
+design rule 734 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>4/1 0>7/1
+design rule 735 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>5/1 0>8/1
+design rule 736 1 11 entry 1 start 0 carry north 10 wires 2 5>0/1 0>3/1
+design rule 737 1 15 entry 5 start 0 carry north 14 wires 6 10>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>8/1
+design rule 738 1 11 entry 1 start 0 carry north 10 wires 3 7>0/1 0>2/1 10>8/1
+design rule 739 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>3/1 0>4/1 0>8/1
+design rule 740 1 13 entry 3 start 0 carry north 12 wires 4 8>0/1 0>1/2 0>2/1 0>6/1
+design rule 741 1 12 entry 2 start 0 carry north 11 wires 3 8>0/1 0>3/1 11>9/1
+design rule 742 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>2/1 0>3/1 0>7/1
+design rule 743 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>3/1 0>4/1 0>8/1
+design rule 744 1 11 entry 1 start 0 carry north 10 wires 2 5>0/1 8>6/1
+design rule 745 1 13 entry 3 start 0 carry north 12 wires 5 10>0/1 0>1/2 0>2/1 0>4/1 0>8/1
+design rule 746 1 12 entry 2 start 0 carry north 11 wires 4 9>0/1 0>1/2 0>3/1 0>7/1
+design rule 747 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>4/1 0>8/1
+design rule 748 1 11 entry 1 start 0 carry north 10 wires 3 8>0/1 0>2/1 0>6/1
+design rule 749 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>4/1 0>8/1
+design rule 750 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>3/1 0>7/1
+design rule 751 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>4/1 0>8/1
+design rule 752 1 11 entry 1 start 0 carry north 10 wires 2 6>0/1 0>4/1
+design rule 753 1 13 entry 3 start 0 carry north 12 wires 3 8>0/1 0>2/1 11>9/1
+design rule 754 1 13 entry 3 start 0 carry north 12 wires 4 9>0/1 0>1/2 0>2/1 0>7/1
+design rule 755 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>3/1 0>8/1
+design rule 756 1 11 entry 1 start 0 carry north 10 wires 2 6>0/1 9>7/1
+design rule 757 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>3/1 0>8/1
+design rule 758 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>2/1 0>7/1
+design rule 759 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>3/1 0>8/1
+design rule 760 1 11 entry 1 start 0 carry north 10 wires 2 7>0/1 0>5/1
+design rule 761 1 13 entry 3 start 0 carry north 12 wires 4 10>0/1 0>1/2 0>2/1 0>8/1
+design rule 762 1 11 entry 1 start 0 carry north 10 wires 2 7>0/1 10>8/1
+design rule 763 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>2/1 0>8/1
+design rule 764 1 11 entry 1 start 0 carry north 10 wires 2 8>0/1 0>6/1
+design rule 765 1 12 entry 2 start 0 carry north 11 wires 2 8>0/1 11>9/1
+design rule 766 1 11 entry 1 start 0 carry north 10 wires 2 9>0/1 0>7/1
+design rule 767 1 11 entry 1 start 0 carry north 10 wires 2 10>0/1 0>8/1
+design rule 768 1 11 entry 1 start 0 carry north 10 wires 1 2>0/1
+design rule 769 1 18 entry 8 start 0 carry north 17 wires 8 10>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 770 1 11 entry 1 start 0 carry north 10 wires 3 6>0/1 0>3/1 10>7/1
+design rule 771 1 11 entry 1 start 0 carry north 10 wires 7 10>0/1 0>2/1 0>3/1 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 772 1 16 entry 6 start 0 carry north 15 wires 6 8>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>5/1
+design rule 773 1 12 entry 2 start 0 carry north 11 wires 7 10>0/1 0>1/2 0>3/1 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 774 1 14 entry 3 start 0 carry north 13 wires 5 6>0/1 0>2/1 0>4/1 9>7/1 12>10/1
+design rule 775 1 12 entry 2 start 0 carry north 11 wires 4 5>0/1 11>6/1 11>7/1 11>8/1
+design rule 776 1 15 entry 5 start 0 carry north 14 wires 5 7>0/1 0>1/2 0>2/1 0>3/1 0>4/1
+design rule 777 1 12 entry 2 start 0 carry north 11 wires 3 7>0/1 0>4/1 11>8/1
+design rule 778 1 12 entry 2 start 0 carry north 11 wires 6 9>0/1 0>1/2 0>3/1 0>4/1 0>5/1 0>6/1
+design rule 779 1 11 entry 1 start 0 carry north 10 wires 6 10>0/1 0>2/1 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 780 1 11 entry 1 start 0 carry north 10 wires 3 4>0/1 9>5/1 9>6/1
+design rule 781 1 12 entry 2 start 0 carry north 11 wires 6 10>0/1 0>1/2 0>4/1 0>5/1 0>6/1 0>7/1
+design rule 782 1 11 entry 1 start 0 carry north 10 wires 5 9>0/1 0>3/1 0>4/1 0>5/1 0>6/1
+design rule 783 1 12 entry 2 start 0 carry north 11 wires 4 5>0/1 0>1/2 11>6/1 11>8/1
+design rule 784 1 11 entry 1 start 0 carry north 10 wires 2 3>0/1 7>4/1
+design rule 785 1 13 entry 2 start 0 carry north 12 wires 6 8>0/1 0>1/2 0>5/1 0>6/1 12>9/1 12>10/1
+design rule 786 1 13 entry 3 start 0 carry north 12 wires 6 9>0/1 0>1/2 0>2/1 0>4/1 0>5/1 0>6/1
+design rule 787 1 11 entry 1 start 0 carry north 10 wires 6 10>0/1 0>2/1 0>3/1 0>5/1 0>6/1 0>7/1
+design rule 788 1 12 entry 2 start 0 carry north 11 wires 5 8>0/1 0>1/2 0>3/1 0>4/1 0>5/1
+design rule 789 1 12 entry 2 start 0 carry north 11 wires 6 10>0/1 0>1/2 0>3/1 0>5/1 0>6/1 0>7/1
+design rule 790 1 11 entry 1 start 0 carry north 10 wires 5 9>0/1 0>2/1 0>4/1 0>5/1 0>6/1
+design rule 791 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>3/1 0>5/1 0>6/1 0>7/1
+design rule 792 1 11 entry 1 start 0 carry north 10 wires 4 7>0/1 0>2/1 0>3/1 0>4/1
+design rule 793 1 12 entry 2 start 0 carry north 11 wires 4 6>0/1 0>1/2 11>7/1 11>8/1
+design rule 794 1 12 entry 2 start 0 carry north 11 wires 5 9>0/1 0>1/2 0>4/1 0>5/1 0>6/1
+design rule 795 1 12 entry 2 start 0 carry north 11 wires 4 6>0/1 0>1/2 0>3/1 11>7/1
+design rule 796 1 11 entry 1 start 0 carry north 10 wires 4 8>0/1 0>3/1 0>4/1 0>5/1
+design rule 797 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>5/1 0>6/1 0>7/1
+design rule 798 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>4/1 0>5/1 0>6/1
+design rule 799 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>5/1 0>6/1 0>7/1
+design rule 800 1 13 entry 3 start 0 carry north 12 wires 3 5>0/1 0>1/2 0>2/1
+design rule 801 1 14 entry 3 start 0 carry north 13 wires 6 7>0/1 0>1/2 0>2/1 0>5/1 10>8/1 13>11/1
+design rule 802 1 14 entry 4 start 0 carry north 13 wires 6 9>0/1 0>1/2 0>2/1 0>3/1 0>5/1 0>6/1
+design rule 803 1 11 entry 1 start 0 carry north 10 wires 6 10>0/1 0>2/1 0>3/1 0>4/1 0>6/1 0>7/1
+design rule 804 1 13 entry 3 start 0 carry north 12 wires 5 8>0/1 0>1/2 0>2/1 0>4/1 0>5/1
+design rule 805 1 14 entry 4 start 0 carry north 13 wires 4 7>0/1 0>2/1 0>3/1 11>8/1
+design rule 806 1 11 entry 1 start 0 carry north 10 wires 3 5>0/1 10>6/1 10>7/1
+design rule 807 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>3/1 0>4/1 0>6/1 0>7/1
+design rule 808 1 12 entry 2 start 0 carry north 11 wires 4 7>0/1 0>1/2 0>3/1 0>4/1
+design rule 809 1 13 entry 3 start 0 carry north 12 wires 6 10>0/1 0>1/2 0>2/1 0>4/1 0>6/1 0>7/1
+design rule 810 1 11 entry 1 start 0 carry north 10 wires 3 5>0/1 0>2/1 10>6/1
+design rule 811 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>4/1 0>6/1 0>7/1
+design rule 812 1 12 entry 2 start 0 carry north 11 wires 3 5>0/1 0>1/2 9>6/1
+design rule 813 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>4/1 0>6/1 0>7/1
+design rule 814 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>3/1 0>5/1 0>6/1
+design rule 815 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>4/1 0>6/1 0>7/1
+design rule 816 1 11 entry 1 start 0 carry north 10 wires 3 6>0/1 0>2/1 0>3/1
+design rule 817 1 14 entry 4 start 0 carry north 13 wires 6 10>0/1 0>1/2 0>2/1 0>3/1 0>6/1 0>7/1
+design rule 818 1 13 entry 3 start 0 carry north 12 wires 5 9>0/1 0>1/2 0>2/1 0>5/1 0>6/1
+design rule 819 1 12 entry 2 start 0 carry north 11 wires 3 6>0/1 11>7/1 11>8/1
+design rule 820 1 12 entry 2 start 0 carry north 11 wires 4 8>0/1 0>1/2 0>4/1 0>5/1
+design rule 821 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>3/1 0>6/1 0>7/1
+design rule 822 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>2/1 0>5/1 0>6/1
+design rule 823 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>3/1 0>6/1 0>7/1
+design rule 824 1 11 entry 1 start 0 carry north 10 wires 3 7>0/1 0>3/1 0>4/1
+design rule 825 1 12 entry 2 start 0 carry north 11 wires 3 6>0/1 0>3/1 11>7/1
+design rule 826 1 11 entry 1 start 0 carry north 10 wires 3 6>0/1 0>2/1 10>7/1
+design rule 827 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>6/1 0>7/1
+design rule 828 1 11 entry 1 start 0 carry north 10 wires 3 8>0/1 0>4/1 0>5/1
+design rule 829 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>6/1 0>7/1
+design rule 830 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>5/1 0>6/1
+design rule 831 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>6/1 0>7/1
+design rule 832 1 12 entry 2 start 0 carry north 11 wires 2 4>0/1 0>1/2
+design rule 833 1 12 entry 2 start 0 carry north 11 wires 3 7>0/1 0>3/1 11>8/1
+design rule 834 1 15 entry 5 start 0 carry north 14 wires 6 9>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>6/1
+design rule 835 1 11 entry 1 start 0 carry north 10 wires 6 10>0/1 0>2/1 0>3/1 0>4/1 0>5/1 0>7/1
+design rule 836 1 14 entry 4 start 0 carry north 13 wires 5 8>0/1 0>1/2 0>2/1 0>3/1 0>5/1
+design rule 837 1 12 entry 2 start 0 carry north 11 wires 3 5>0/1 11>6/1 11>8/1
+design rule 838 1 11 entry 1 start 0 carry north 10 wires 5 9>0/1 0>2/1 0>3/1 0>4/1 0>6/1
+design rule 839 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>3/1 0>4/1 0>5/1 0>7/1
+design rule 840 1 11 entry 1 start 0 carry north 10 wires 2 4>0/1 8>5/1
+design rule 841 1 12 entry 2 start 0 carry north 11 wires 4 5>0/1 0>1/2 11>6/1 11>7/1
+design rule 842 1 12 entry 2 start 0 carry north 11 wires 5 9>0/1 0>1/2 0>3/1 0>4/1 0>6/1
+design rule 843 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>4/1 0>5/1 0>7/1
+design rule 844 1 11 entry 1 start 0 carry north 10 wires 4 8>0/1 0>2/1 0>3/1 0>5/1
+design rule 845 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>4/1 0>5/1 0>7/1
+design rule 846 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>3/1 0>4/1 0>6/1
+design rule 847 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>4/1 0>5/1 0>7/1
+design rule 848 1 12 entry 2 start 0 carry north 11 wires 3 6>0/1 0>1/2 0>3/1
+design rule 849 1 14 entry 4 start 0 carry north 13 wires 6 10>0/1 0>1/2 0>2/1 0>3/1 0>5/1 0>7/1
+design rule 850 1 13 entry 3 start 0 carry north 12 wires 5 9>0/1 0>1/2 0>2/1 0>4/1 0>6/1
+design rule 851 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>3/1 0>5/1 0>7/1
+design rule 852 1 12 entry 2 start 0 carry north 11 wires 4 8>0/1 0>1/2 0>3/1 0>5/1
+design rule 853 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>3/1 0>5/1 0>7/1
+design rule 854 1 12 entry 2 start 0 carry north 11 wires 3 6>0/1 0>1/2 10>7/1
+design rule 855 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>3/1 0>5/1 0>7/1
+design rule 856 1 11 entry 1 start 0 carry north 10 wires 3 7>0/1 0>2/1 0>4/1
+design rule 857 1 13 entry 3 start 0 carry north 12 wires 5 10>0/1 0>1/2 0>2/1 0>5/1 0>7/1
+design rule 858 1 12 entry 2 start 0 carry north 11 wires 4 9>0/1 0>1/2 0>4/1 0>6/1
+design rule 859 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>5/1 0>7/1
+design rule 860 1 11 entry 1 start 0 carry north 10 wires 3 8>0/1 0>3/1 0>5/1
+design rule 861 1 13 entry 3 start 0 carry north 12 wires 3 7>0/1 0>2/1 11>8/1
+design rule 862 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>4/1 0>6/1
+design rule 863 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>5/1 0>7/1
+design rule 864 1 11 entry 1 start 0 carry north 10 wires 2 5>0/1 0>2/1
+design rule 865 1 15 entry 5 start 0 carry north 14 wires 6 10>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>7/1
+design rule 866 1 14 entry 4 start 0 carry north 13 wires 5 9>0/1 0>1/2 0>2/1 0>3/1 0>6/1
+design rule 867 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>3/1 0>4/1 0>7/1
+design rule 868 1 11 entry 1 start 0 carry north 10 wires 2 5>0/1 9>6/1
+design rule 869 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>3/1 0>4/1 0>7/1
+design rule 870 1 12 entry 2 start 0 carry north 11 wires 3 5>0/1 0>1/2 10>6/1
+design rule 871 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>3/1 0>4/1 0>7/1
+design rule 872 1 12 entry 2 start 0 carry north 11 wires 3 7>0/1 0>1/2 0>4/1
+design rule 873 1 13 entry 3 start 0 carry north 12 wires 5 10>0/1 0>1/2 0>2/1 0>4/1 0>7/1
+design rule 874 1 12 entry 2 start 0 carry north 11 wires 4 9>0/1 0>1/2 0>3/1 0>6/1
+design rule 875 1 12 entry 2 start 0 carry north 11 wires 3 7>0/1 0>1/2 11>8/1
+design rule 876 1 11 entry 1 start 0 carry north 10 wires 3 8>0/1 0>2/1 0>5/1
+design rule 877 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>4/1 0>7/1
+design rule 878 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>3/1 0>6/1
+design rule 879 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>4/1 0>7/1
+design rule 880 1 11 entry 1 start 0 carry north 10 wires 2 6>0/1 0>3/1
+design rule 881 1 14 entry 4 start 0 carry north 13 wires 5 10>0/1 0>1/2 0>2/1 0>3/1 0>7/1
+design rule 882 1 11 entry 1 start 0 carry north 10 wires 2 6>0/1 10>7/1
+design rule 883 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>3/1 0>7/1
+design rule 884 1 12 entry 2 start 0 carry north 11 wires 3 8>0/1 0>1/2 0>5/1
+design rule 885 1 13 entry 3 start 0 carry north 12 wires 3 6>0/1 0>2/1 11>7/1
+design rule 886 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>2/1 0>6/1
+design rule 887 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>3/1 0>7/1
+design rule 888 1 11 entry 1 start 0 carry north 10 wires 2 7>0/1 0>4/1
+design rule 889 1 12 entry 2 start 0 carry north 11 wires 2 7>0/1 11>8/1
+design rule 890 1 12 entry 2 start 0 carry north 11 wires 3 9>0/1 0>1/2 0>6/1
+design rule 891 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>2/1 0>7/1
+design rule 892 1 11 entry 1 start 0 carry north 10 wires 2 8>0/1 0>5/1
+design rule 893 1 12 entry 2 start 0 carry north 11 wires 3 10>0/1 0>1/2 0>7/1
+design rule 894 1 11 entry 1 start 0 carry north 10 wires 2 9>0/1 0>6/1
+design rule 895 1 11 entry 1 start 0 carry north 10 wires 2 10>0/1 0>7/1
+design rule 896 1 11 entry 1 start 0 carry north 10 wires 1 3>0/1
+design rule 897 1 15 entry 4 start 0 carry north 14 wires 5 5>0/1 0>3/1 10>6/1 10>7/1 13>11/1
+design rule 898 1 16 entry 6 start 0 carry north 15 wires 6 9>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>5/1
+design rule 899 1 12 entry 2 start 0 carry north 11 wires 3 5>0/1 11>6/1 11>7/1
+design rule 900 1 11 entry 1 start 0 carry north 10 wires 2 4>0/1 9>5/1
+design rule 901 1 12 entry 2 start 0 carry north 11 wires 6 10>0/1 0>1/2 0>3/1 0>4/1 0>5/1 0>6/1
+design rule 902 1 11 entry 1 start 0 carry north 10 wires 5 9>0/1 0>2/1 0>3/1 0>4/1 0>5/1
+design rule 903 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>3/1 0>4/1 0>5/1 0>6/1
+design rule 904 1 14 entry 4 start 0 carry north 13 wires 4 7>0/1 0>1/2 0>2/1 0>3/1
+design rule 905 1 13 entry 3 start 0 carry north 12 wires 6 10>0/1 0>1/2 0>2/1 0>4/1 0>5/1 0>6/1
+design rule 906 1 12 entry 2 start 0 carry north 11 wires 5 9>0/1 0>1/2 0>3/1 0>4/1 0>5/1
+design rule 907 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>4/1 0>5/1 0>6/1
+design rule 908 1 11 entry 1 start 0 carry north 10 wires 4 8>0/1 0>2/1 0>3/1 0>4/1
+design rule 909 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>4/1 0>5/1 0>6/1
+design rule 910 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>3/1 0>4/1 0>5/1
+design rule 911 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>4/1 0>5/1 0>6/1
+design rule 912 1 13 entry 3 start 0 carry north 12 wires 3 6>0/1 0>1/2 0>2/1
+design rule 913 1 14 entry 4 start 0 carry north 13 wires 6 10>0/1 0>1/2 0>2/1 0>3/1 0>5/1 0>6/1
+design rule 914 1 13 entry 3 start 0 carry north 12 wires 5 9>0/1 0>1/2 0>2/1 0>4/1 0>5/1
+design rule 915 1 12 entry 2 start 0 carry north 11 wires 3 6>0/1 0>1/2 11>7/1
+design rule 916 1 12 entry 2 start 0 carry north 11 wires 4 8>0/1 0>1/2 0>3/1 0>4/1
+design rule 917 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>3/1 0>5/1 0>6/1
+design rule 918 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>2/1 0>4/1 0>5/1
+design rule 919 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>3/1 0>5/1 0>6/1
+design rule 920 1 11 entry 1 start 0 carry north 10 wires 3 7>0/1 0>2/1 0>3/1
+design rule 921 1 13 entry 3 start 0 carry north 12 wires 5 10>0/1 0>1/2 0>2/1 0>5/1 0>6/1
+design rule 922 1 12 entry 2 start 0 carry north 11 wires 4 9>0/1 0>1/2 0>4/1 0>5/1
+design rule 923 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>5/1 0>6/1
+design rule 924 1 11 entry 1 start 0 carry north 10 wires 3 8>0/1 0>3/1 0>4/1
+design rule 925 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>5/1 0>6/1
+design rule 926 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>4/1 0>5/1
+design rule 927 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>5/1 0>6/1
+design rule 928 1 12 entry 2 start 0 carry north 11 wires 2 5>0/1 0>1/2
+design rule 929 1 15 entry 5 start 0 carry north 14 wires 6 10>0/1 0>1/2 0>2/1 0>3/1 0>4/1 0>6/1
+design rule 930 1 11 entry 1 start 0 carry north 10 wires 2 5>0/1 10>6/1
+design rule 931 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>3/1 0>4/1 0>6/1
+design rule 932 1 13 entry 3 start 0 carry north 12 wires 4 8>0/1 0>1/2 0>2/1 0>4/1
+design rule 933 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>3/1 0>4/1 0>6/1
+design rule 934 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>2/1 0>3/1 0>5/1
+design rule 935 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>3/1 0>4/1 0>6/1
+design rule 936 1 12 entry 2 start 0 carry north 11 wires 3 7>0/1 0>1/2 0>3/1
+design rule 937 1 13 entry 3 start 0 carry north 12 wires 5 10>0/1 0>1/2 0>2/1 0>4/1 0>6/1
+design rule 938 1 12 entry 2 start 0 carry north 11 wires 4 9>0/1 0>1/2 0>3/1 0>5/1
+design rule 939 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>4/1 0>6/1
+design rule 940 1 11 entry 1 start 0 carry north 10 wires 3 8>0/1 0>2/1 0>4/1
+design rule 941 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>4/1 0>6/1
+design rule 942 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>3/1 0>5/1
+design rule 943 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>4/1 0>6/1
+design rule 944 1 11 entry 1 start 0 carry north 10 wires 2 6>0/1 0>2/1
+design rule 945 1 12 entry 2 start 0 carry north 11 wires 2 6>0/1 11>7/1
+design rule 946 1 13 entry 3 start 0 carry north 12 wires 4 9>0/1 0>1/2 0>2/1 0>5/1
+design rule 947 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>3/1 0>6/1
+design rule 948 1 12 entry 2 start 0 carry north 11 wires 3 8>0/1 0>1/2 0>4/1
+design rule 949 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>3/1 0>6/1
+design rule 950 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>2/1 0>5/1
+design rule 951 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>3/1 0>6/1
+design rule 952 1 11 entry 1 start 0 carry north 10 wires 2 7>0/1 0>3/1
+design rule 953 1 13 entry 3 start 0 carry north 12 wires 4 10>0/1 0>1/2 0>2/1 0>6/1
+design rule 954 1 12 entry 2 start 0 carry north 11 wires 3 9>0/1 0>1/2 0>5/1
+design rule 955 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>2/1 0>6/1
+design rule 956 1 11 entry 1 start 0 carry north 10 wires 2 8>0/1 0>4/1
+design rule 957 1 12 entry 2 start 0 carry north 11 wires 3 10>0/1 0>1/2 0>6/1
+design rule 958 1 11 entry 1 start 0 carry north 10 wires 2 9>0/1 0>5/1
+design rule 959 1 11 entry 1 start 0 carry north 10 wires 2 10>0/1 0>6/1
+design rule 960 1 11 entry 1 start 0 carry north 10 wires 1 4>0/1
+design rule 961 1 12 entry 2 start 0 carry north 11 wires 2 5>0/1 11>6/1
+design rule 962 1 15 entry 5 start 0 carry north 14 wires 5 9>0/1 0>1/2 0>2/1 0>3/1 0>4/1
+design rule 963 1 11 entry 1 start 0 carry north 10 wires 5 10>0/1 0>2/1 0>3/1 0>4/1 0>5/1
+design rule 964 1 14 entry 4 start 0 carry north 13 wires 4 8>0/1 0>1/2 0>2/1 0>3/1
+design rule 965 1 12 entry 2 start 0 carry north 11 wires 5 10>0/1 0>1/2 0>3/1 0>4/1 0>5/1
+design rule 966 1 11 entry 1 start 0 carry north 10 wires 4 9>0/1 0>2/1 0>3/1 0>4/1
+design rule 967 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>3/1 0>4/1 0>5/1
+design rule 968 1 13 entry 3 start 0 carry north 12 wires 3 7>0/1 0>1/2 0>2/1
+design rule 969 1 13 entry 3 start 0 carry north 12 wires 5 10>0/1 0>1/2 0>2/1 0>4/1 0>5/1
+design rule 970 1 12 entry 2 start 0 carry north 11 wires 4 9>0/1 0>1/2 0>3/1 0>4/1
+design rule 971 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>4/1 0>5/1
+design rule 972 1 11 entry 1 start 0 carry north 10 wires 3 8>0/1 0>2/1 0>3/1
+design rule 973 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>4/1 0>5/1
+design rule 974 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>3/1 0>4/1
+design rule 975 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>4/1 0>5/1
+design rule 976 1 12 entry 2 start 0 carry north 11 wires 2 6>0/1 0>1/2
+design rule 977 1 14 entry 4 start 0 carry north 13 wires 5 10>0/1 0>1/2 0>2/1 0>3/1 0>5/1
+design rule 978 1 13 entry 3 start 0 carry north 12 wires 4 9>0/1 0>1/2 0>2/1 0>4/1
+design rule 979 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>3/1 0>5/1
+design rule 980 1 12 entry 2 start 0 carry north 11 wires 3 8>0/1 0>1/2 0>3/1
+design rule 981 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>3/1 0>5/1
+design rule 982 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>2/1 0>4/1
+design rule 983 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>3/1 0>5/1
+design rule 984 1 11 entry 1 start 0 carry north 10 wires 2 7>0/1 0>2/1
+design rule 985 1 13 entry 3 start 0 carry north 12 wires 4 10>0/1 0>1/2 0>2/1 0>5/1
+design rule 986 1 12 entry 2 start 0 carry north 11 wires 3 9>0/1 0>1/2 0>4/1
+design rule 987 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>2/1 0>5/1
+design rule 988 1 11 entry 1 start 0 carry north 10 wires 2 8>0/1 0>3/1
+design rule 989 1 12 entry 2 start 0 carry north 11 wires 3 10>0/1 0>1/2 0>5/1
+design rule 990 1 11 entry 1 start 0 carry north 10 wires 2 9>0/1 0>4/1
+design rule 991 1 11 entry 1 start 0 carry north 10 wires 2 10>0/1 0>5/1
+design rule 992 1 11 entry 1 start 0 carry north 10 wires 1 5>0/1
+design rule 993 1 15 entry 5 start 0 carry north 14 wires 5 10>0/1 0>1/2 0>2/1 0>3/1 0>4/1
+design rule 994 1 14 entry 4 start 0 carry north 13 wires 4 9>0/1 0>1/2 0>2/1 0>3/1
+design rule 995 1 11 entry 1 start 0 carry north 10 wires 4 10>0/1 0>2/1 0>3/1 0>4/1
+design rule 996 1 13 entry 3 start 0 carry north 12 wires 3 8>0/1 0>1/2 0>2/1
+design rule 997 1 12 entry 2 start 0 carry north 11 wires 4 10>0/1 0>1/2 0>3/1 0>4/1
+design rule 998 1 11 entry 1 start 0 carry north 10 wires 3 9>0/1 0>2/1 0>3/1
+design rule 999 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>3/1 0>4/1
+design rule 1000 1 12 entry 2 start 0 carry north 11 wires 2 7>0/1 0>1/2
+design rule 1001 1 13 entry 3 start 0 carry north 12 wires 4 10>0/1 0>1/2 0>2/1 0>4/1
+design rule 1002 1 12 entry 2 start 0 carry north 11 wires 3 9>0/1 0>1/2 0>3/1
+design rule 1003 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>2/1 0>4/1
+design rule 1004 1 11 entry 1 start 0 carry north 10 wires 2 8>0/1 0>2/1
+design rule 1005 1 12 entry 2 start 0 carry north 11 wires 3 10>0/1 0>1/2 0>4/1
+design rule 1006 1 11 entry 1 start 0 carry north 10 wires 2 9>0/1 0>3/1
+design rule 1007 1 11 entry 1 start 0 carry north 10 wires 2 10>0/1 0>4/1
+design rule 1008 1 11 entry 1 start 0 carry north 10 wires 1 6>0/1
+design rule 1009 1 14 entry 4 start 0 carry north 13 wires 4 10>0/1 0>1/2 0>2/1 0>3/1
+design rule 1010 1 13 entry 3 start 0 carry north 12 wires 3 9>0/1 0>1/2 0>2/1
+design rule 1011 1 11 entry 1 start 0 carry north 10 wires 3 10>0/1 0>2/1 0>3/1
+design rule 1012 1 12 entry 2 start 0 carry north 11 wires 2 8>0/1 0>1/2
+design rule 1013 1 12 entry 2 start 0 carry north 11 wires 3 10>0/1 0>1/2 0>3/1
+design rule 1014 1 11 entry 1 start 0 carry north 10 wires 2 9>0/1 0>2/1
+design rule 1015 1 11 entry 1 start 0 carry north 10 wires 2 10>0/1 0>3/1
+design rule 1016 1 11 entry 1 start 0 carry north 10 wires 1 7>0/1
+design rule 1017 1 13 entry 3 start 0 carry north 12 wires 3 10>0/1 0>1/2 0>2/1
+design rule 1018 1 12 entry 2 start 0 carry north 11 wires 2 9>0/1 0>1/2
+design rule 1019 1 11 entry 1 start 0 carry north 10 wires 2 10>0/1 0>2/1
+design rule 1020 1 11 entry 1 start 0 carry north 10 wires 1 8>0/1
+design rule 1021 1 12 entry 2 start 0 carry north 11 wires 2 10>0/1 0>1/2
+design rule 1022 1 11 entry 1 start 0 carry north 10 wires 1 9>0/1
+design rule 1023 1 11 entry 1 start 0 carry north 10 wires 1 10>0/1
+design rule 1024 1 10 entry 0 start 0 carry north 9 wires 0

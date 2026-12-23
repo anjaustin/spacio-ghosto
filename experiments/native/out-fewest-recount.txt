@@ -1,0 +1,42 @@
+table designs, 300 drawn programs:
+recount programs 300 rest 300 refused 0 pending 0 unbuilt 0 ticks 129809 same 300
+factor rule designs, 300 drawn programs:
+recount programs 300 rest 300 refused 0 pending 0 unbuilt 0 ticks 115744 same 300
+links 7 reset, 20 drawn programs:
+recount programs 20 rest 20 refused 0 pending 0 unbuilt 0 ticks 260 same 20
+links 7 chosen, 20 drawn programs:
+recount programs 20 rest 20 refused 0 pending 0 unbuilt 0 ticks 455 same 20
+links 7 close, 20 drawn programs:
+recount programs 20 rest 0 refused 20 pending 0 unbuilt 0 ticks 280 same 20
+links 7 sequencer, 20 drawn programs:
+recount programs 20 rest 20 refused 0 pending 0 unbuilt 0 ticks 280 same 20
+links 7 carry, 20 drawn programs:
+recount programs 20 rest 20 refused 0 pending 0 unbuilt 0 ticks 700 same 20
+links 7 late, 20 drawn programs:
+recount programs 80 rest 40 refused 40 pending 0 unbuilt 0 ticks 2800 same 80
+links 7 standing, 20 drawn programs:
+recount programs 20 rest 0 refused 0 pending 0 unbuilt 20 ticks 700 same 20
+links 40 reset, 20 drawn programs:
+recount programs 20 rest 20 refused 0 pending 0 unbuilt 0 ticks 1580 same 20
+links 40 chosen, 20 drawn programs:
+recount programs 20 rest 20 refused 0 pending 0 unbuilt 0 ticks 2757 same 20
+links 40 close, 20 drawn programs:
+recount programs 20 rest 0 refused 20 pending 0 unbuilt 0 ticks 1600 same 20
+links 40 sequencer, 20 drawn programs:
+recount programs 20 rest 20 refused 0 pending 0 unbuilt 0 ticks 1600 same 20
+links 40 carry, 20 drawn programs:
+recount programs 20 rest 20 refused 0 pending 0 unbuilt 0 ticks 2020 same 20
+links 40 late, 20 drawn programs:
+recount programs 80 rest 40 refused 40 pending 0 unbuilt 0 ticks 8080 same 80
+links 150 reset, 20 drawn programs:
+recount programs 20 rest 20 refused 0 pending 0 unbuilt 0 ticks 5980 same 20
+links 150 chosen, 20 drawn programs:
+recount programs 20 rest 20 refused 0 pending 0 unbuilt 0 ticks 10431 same 20
+links 150 close, 20 drawn programs:
+recount programs 20 rest 0 refused 20 pending 0 unbuilt 0 ticks 6000 same 20
+links 150 sequencer, 20 drawn programs:
+recount programs 20 rest 20 refused 0 pending 0 unbuilt 0 ticks 6000 same 20
+links 150 carry, 20 drawn programs:
+recount programs 0 rest 0 refused 0 pending 0 unbuilt 0 ticks 0 same 0
+links 150 late, 20 drawn programs:
+recount programs 0 rest 0 refused 0 pending 0 unbuilt 0 ticks 0 same 0

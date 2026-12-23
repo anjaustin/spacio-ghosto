@@ -1,0 +1,174 @@
+The Lean definitions, run by Lean (#eval), against research/ca_routing learn.simulate. A sanity check of the models; it is not a proof and earns none.
+
+one pulse: cases 98514 simulator-would-not-run 0 same-state-and-exit 98514
+all together: cases 71344 refused-by-lean-model 1652 refused-by-simulator 1652 both 1652 ran-in-both 69692 same-final-state 69692
+wired columns of 2 to 8 sites, every wire from a site down to a lower one, delays 1 2 3: wires 252 with-a-refusal 0 at-rest-from-both-states 252 both-states-end-as-one 252 end-as-the-count-says 252
+
+One pulse: pulse and exit of ProofGrid.lean, every state and every port of 1x1 to 1x8, 2x1 to 2x5, 3x1 to 3x4, 6x1, 6x2, 4x3, 5x2.
+All together: run of ProofCorner.lean on grid w h, two pulses at ports p and q, the second d ticks later; every state, pair of ports and d from 0 to w + h for 1x4, 1x5, 2x2, 2x3, 3x2, and d from 0 to 3 for 3x3. Refused by the model: a pulse put on a site a routed pulse arrives at, on any tick.
+Wired columns: run of ProofCorner.lean on a column with one standing wire, one pulse into the wire's destination, from the two states of wire_forgets_column. Lean only.
+
+Made by appending each piece below to the proved file and running lean on the result:
+  cat experiments/native/ProofGrid.lean grid_tail.lean > G.lean;   lean G.lean | python3 -B -S check.py REPO
+  cat experiments/native/ProofCorner.lean corner_tail.lean > C.lean; lean C.lean | python3 -B -S check.py REPO
+  cat experiments/native/ProofCorner.lean wire_tail.lean > W.lean;   lean W.lean
+
+==============================================================================
+grid_tail.lean
+==============================================================================
+
+namespace NativeGrid
+def ofMask (w h m : Nat) : Bits := fun x y => decide (x < w ∧ y < h) && ((m >>> (y * w + x)) % 2 == 1)
+def toMask (w h : Nat) (b : Bits) : Nat :=
+  (List.range (w * h)).foldl (fun acc s => if b (s % w) (s / w) then acc ||| (1 <<< s) else acc) 0
+end NativeGrid
+open NativeGrid in
+#eval show IO Unit from do
+  for (w, h) in [(1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),(2,1),(2,2),(2,3),(2,4),(2,5),(3,1),(3,2),(3,3),(3,4),(6,1),(6,2),(4,3),(5,2)] do
+    for m in List.range (2 ^ (w * h)) do
+      for s in List.range (w * h) do
+        let x := s % w
+        let y := s / w
+        if x == 0 || y == 0 then
+          let b := ofMask w h m
+          let e := exit w h b x y
+          IO.println s!"P {w} {h} {m} {s} {toMask w h (pulse w h b x y)} {e.1} {e.2}"
+
+==============================================================================
+corner_tail.lean
+==============================================================================
+
+namespace NativeCorner
+def sites (w h : Nat) : List (Nat × Nat) :=
+  (List.range (w * h)).map fun s => (s % w, s / w)
+def ofMask (w h m : Nat) : Plane (Nat × Nat) :=
+  fun s => decide (s.1 < w ∧ s.2 < h) && ((m >>> (s.2 * w + s.1)) % 2 == 1)
+def toMask (w h : Nat) (p : Plane (Nat × Nat)) : Nat :=
+  (sites w h).foldl (fun acc s => if p s then acc ||| (1 <<< (s.2 * w + s.1)) else acc) 0
+end NativeCorner
+open NativeCorner in
+#eval show IO Unit from do
+  for (w, h) in [(1,4),(1,5),(2,2),(2,3),(3,2),(3,3)] do
+    let ports := (sites w h).filter fun s => s.1 == 0 || s.2 == 0
+    let dmax := if w * h > 6 then 3 else w + h
+    for m in List.range (2 ^ (w * h)) do
+      for p in ports do
+        for q in ports do
+          for d in List.range (dmax + 1) do
+            let inj : Inject (Nat × Nat) := fun hist s =>
+              (hist.length == 0 && s == p) || (hist.length == d && s == q)
+            let mut z : State (Nat × Nat) := start inj (ofMask w h m)
+            let mut bad := false
+            for _ in List.range (d + w + h + 1) do
+              if (sites w h).any (fun s => routed (grid w h) z.bits z.active s && inj z.hist s) then
+                bad := true
+              let z' := step (grid w h) inj z
+              let mb := toMask w h z'.bits
+              let ma := toMask w h z'.active
+              z := ⟨ofMask w h mb, ofMask w h ma, z'.hist⟩
+            IO.println s!"S {w} {h} {m} {p.2 * w + p.1} {q.2 * w + q.1} {d} {if bad then 1 else 0} {toMask w h z.bits} {toMask w h z.active}"
+
+==============================================================================
+wire_tail.lean
+==============================================================================
+
+namespace NativeCorner
+def sites (w h : Nat) : List (Nat × Nat) :=
+  (List.range (w * h)).map fun s => (s % w, s / w)
+def ofMask (w h m : Nat) : Plane (Nat × Nat) :=
+  fun s => decide (s.1 < w ∧ s.2 < h) && ((m >>> (s.2 * w + s.1)) % 2 == 1)
+def toMask (w h : Nat) (p : Plane (Nat × Nat)) : Nat :=
+  (sites w h).foldl (fun acc s => if p s then acc ||| (1 <<< (s.2 * w + s.1)) else acc) 0
+end NativeCorner
+open NativeCorner in
+#eval show IO Unit from do
+  let mut cases := 0
+  let mut refusedAny := 0
+  let mut atRest := 0
+  let mut together := 0
+  let mut asSaid := 0
+  for n in [2,3,4,5,6,7,8] do
+    for s in List.range n do
+      for d in List.range s do
+        for L in [1,2,3] do
+          cases := cases + 1
+          let inj : Inject (Nat × Nat) := fun hist x =>
+            (hist.length == 0 && x == (0, d)) ||
+            (x == (0, d) && decide (L ≤ hist.length) && (hist.getD (L - 1) (fun _ => false)) (0, s))
+          let setFrom := (2 ^ n - 1) - (2 ^ d - 1)
+          let mut ends : List Nat := []
+          let mut bad := false
+          let mut rest := true
+          for m in [setFrom, 0] do
+            let mut z : State (Nat × Nat) := start inj (ofMask 1 n m)
+            let mut hist : List (Plane (Nat × Nat)) := z.hist
+            for _ in List.range (3 * n + 2 * L + 4) do
+              let zz : State (Nat × Nat) := ⟨z.bits, z.active, hist⟩
+              if (sites 1 n).any (fun x => routed (grid 1 n) zz.bits zz.active x && inj zz.hist x) then
+                bad := true
+              let z' := step (grid 1 n) inj zz
+              let mb := toMask 1 n z'.bits
+              let ma := toMask 1 n z'.active
+              hist := ofMask 1 n ma :: hist
+              z := ⟨ofMask 1 n mb, ofMask 1 n ma, hist⟩
+            if toMask 1 n z.active != 0 then rest := false
+            ends := toMask 1 n z.bits :: ends
+          if bad then refusedAny := refusedAny + 1
+          if rest then atRest := atRest + 1
+          if ends.length == 2 && ends.head! == ends.getLast! then together := together + 1
+          if ends.all (fun e => e == setFrom - 2 ^ d) then asSaid := asSaid + 1
+  IO.println s!"wired columns of 2 to 8 sites, every wire from a site down to a lower one, delays 1 2 3: wires {cases} with-a-refusal {refusedAny} at-rest-from-both-states {atRest} both-states-end-as-one {together} end-as-the-count-says {asSaid}"
+
+==============================================================================
+check.py
+==============================================================================
+"""Scratch check for journal/native_proof.md: the Lean definitions, run by Lean, against learn.simulate.
+Usage: python3 -B -S check.py REPO < lines
+"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(sys.argv[1]) / "research" / "ca_routing"))
+from fabric import Grid
+from learn import Program, simulate
+
+pc = ps = 0; pok = sok = 0; srefL = srefP = srefBoth = 0; sran = 0; pwould = 0
+for line in sys.stdin:
+    f = line.split()
+    if not f: continue
+    if f[0] == "P":
+        w, h, m, s, fin, ex, ey = map(int, f[1:])
+        ev = [0] * (w + h + 2); ev[0] = 1 << s
+        pc += 1
+        try:
+            trace = simulate(Program((Grid(w, h),), tuple(ev), ()).check(), m)
+        except Exception:
+            pwould += 1; continue
+        before = m; out = None
+        for step in trace:
+            for t in range(w * h):
+                if step.active >> t & 1:
+                    x, y = t % w, t // w
+                    if before >> t & 1:
+                        if x + 1 == w: out = (w, y)
+                    else:
+                        if y + 1 == h: out = (x, h)
+            before = step.bits
+        pok += (before == fin and out == (ex, ey))
+    elif f[0] == "S":
+        w, h, m, p, q, d, bad, fin, act = map(int, f[1:])
+        n = d + w + h + 2
+        ev = [0] * n; ev[0] |= 1 << p; ev[d] |= 1 << q
+        ps += 1
+        try:
+            trace = simulate(Program((Grid(w, h),), tuple(ev), ()).check(), m)
+            ran = True
+        except Exception:
+            ran = False
+        srefL += bad; srefP += (not ran); srefBoth += (bad and not ran)
+        if ran and not bad:
+            sran += 1
+            last = None
+            for step in trace: last = step
+            sok += (last.bits == fin and act == 0)
+print(f"one pulse: cases {pc} simulator-would-not-run {pwould} same-state-and-exit {pok}")
+print(f"all together: cases {ps} refused-by-lean-model {srefL} refused-by-simulator {srefP} both {srefBoth} ran-in-both {sran} same-final-state {sok}")

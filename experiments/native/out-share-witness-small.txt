@@ -1,0 +1,27 @@
+witness q 2 neon family bare states 3 pulses 12 agree 12 fractions 1 exact-by-the-runtime's-own-exits 1
+witness q 3 neon family one-wire states 3 pulses 21 agree 21 fractions 2 exact-by-the-runtime's-own-exits 2
+witness q 4 neon family bare states 3 pulses 24 agree 24 fractions 3 exact-by-the-runtime's-own-exits 3
+witness q 5 neon family two-wire-minus-3 states 3 pulses 33 agree 33 fractions 4 exact-by-the-runtime's-own-exits 4
+witness q 6 neon family one-wire states 3 pulses 39 agree 39 fractions 5 exact-by-the-runtime's-own-exits 5
+witness q 7 neon family one-wire states 3 pulses 45 agree 45 fractions 6 exact-by-the-runtime's-own-exits 6
+witness q 8 neon family bare states 3 pulses 48 agree 48 fractions 7 exact-by-the-runtime's-own-exits 7
+witness q 9 neon family two-wire-product states 3 pulses 66 agree 66 fractions 8 exact-by-the-runtime's-own-exits 8
+witness q 10 neon family two-wire-minus-3 states 3 pulses 63 agree 63 fractions 9 exact-by-the-runtime's-own-exits 9
+witness q 11 neon family two-wire-minus-power states 3 pulses 75 agree 75 fractions 10 exact-by-the-runtime's-own-exits 10
+witness q 12 neon family one-wire states 3 pulses 75 agree 75 fractions 11 exact-by-the-runtime's-own-exits 11
+witness q 13 neon family two-wire-minus-3 states 3 pulses 81 agree 81 fractions 12 exact-by-the-runtime's-own-exits 12
+witness q 14 neon family one-wire states 3 pulses 87 agree 87 fractions 13 exact-by-the-runtime's-own-exits 13
+witness q 15 neon family one-wire states 3 pulses 93 agree 93 fractions 14 exact-by-the-runtime's-own-exits 14
+witness q 16 neon family bare states 3 pulses 96 agree 96 fractions 15 exact-by-the-runtime's-own-exits 15
+witness q 18 neon family two-wire-product states 3 pulses 120 agree 120 fractions 17 exact-by-the-runtime's-own-exits 17
+witness q 20 neon family two-wire-minus-3 states 3 pulses 123 agree 123 fractions 19 exact-by-the-runtime's-own-exits 19
+witness q 21 neon family two-wire-product states 3 pulses 138 agree 138 fractions 20 exact-by-the-runtime's-own-exits 20
+witness q 22 neon family two-wire-minus-power states 3 pulses 141 agree 141 fractions 21 exact-by-the-runtime's-own-exits 21
+witness q 23 neon family two-wire-minus-power states 3 pulses 153 agree 153 fractions 22 exact-by-the-runtime's-own-exits 22
+witness q 24 neon family one-wire states 3 pulses 147 agree 147 fractions 23 exact-by-the-runtime's-own-exits 23
+witness q 20 scalar family two-wire-minus-3 states 3 pulses 123 agree 123 fractions 19 exact-by-the-runtime's-own-exits 19
+witness q 21 scalar family two-wire-product states 3 pulses 138 agree 138 fractions 20 exact-by-the-runtime's-own-exits 20
+witness q 22 scalar family two-wire-minus-power states 3 pulses 141 agree 141 fractions 21 exact-by-the-runtime's-own-exits 21
+witness q 23 scalar family two-wire-minus-power states 3 pulses 153 agree 153 fractions 22 exact-by-the-runtime's-own-exits 22
+witness q 24 scalar family one-wire states 3 pulses 147 agree 147 fractions 23 exact-by-the-runtime's-own-exits 23
+recount cases 240 same 240

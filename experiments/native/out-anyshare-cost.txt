@@ -1,0 +1,46 @@
+cost column T 1 q 2 to 2 nets 1 most-sites 1 most-wires 0 most-program-ticks 6 most-links 0 at 0 in 0
+cost column T 2 q 3 to 4 nets 2 most-sites 3 most-wires 1 most-program-ticks 10 most-links 9 at 1 in 3
+cost column T 3 q 5 to 8 nets 4 most-sites 5 most-wires 2 most-program-ticks 14 most-links 25 at 1 in 5
+cost column T 4 q 9 to 16 nets 8 most-sites 7 most-wires 3 most-program-ticks 18 most-links 50 at 1 in 9
+cost column T 5 q 17 to 32 nets 16 most-sites 9 most-wires 4 most-program-ticks 22 most-links 83 at 1 in 17
+cost column T 6 q 33 to 64 nets 32 most-sites 11 most-wires 5 most-program-ticks 26 most-links 124 at 1 in 33
+cost column T 7 q 65 to 128 nets 64 most-sites 13 most-wires 6 most-program-ticks 30 most-links 173 at 1 in 65
+cost column T 8 q 129 to 256 nets 128 most-sites 15 most-wires 7 most-program-ticks 34 most-links 230 at 1 in 129
+cost column T 9 q 257 to 512 nets 256 most-sites 17 most-wires 8 most-program-ticks 38 most-links 295 at 1 in 257
+cost column T 10 q 513 to 1024 nets 512 most-sites 19 most-wires 9 most-program-ticks 42 most-links 368 at 1 in 513
+cost column T 11 q 1025 to 2048 nets 1024 most-sites 21 most-wires 10 most-program-ticks 46 most-links 449 at 1 in 1025
+cost column T 12 q 2049 to 4096 nets 2048 most-sites 23 most-wires 11 most-program-ticks 50 most-links 538 at 1 in 2049
+cost column T 13 q 4097 to 8192 nets 4096 most-sites 25 most-wires 12 most-program-ticks 54 most-links 635 at 1 in 4097
+cost column T 14 q 8193 to 16384 nets 8192 most-sites 27 most-wires 13 most-program-ticks 58 most-links 740 at 1 in 8193
+cost column T 15 q 16385 to 32768 nets 16384 most-sites 29 most-wires 14 most-program-ticks 62 most-links 853 at 1 in 16385
+cost column T 16 q 32769 to 65536 nets 32768 most-sites 31 most-wires 15 most-program-ticks 66 most-links 974 at 1 in 32769
+cost column T 17 q 65537 to 131072 nets 65536 most-sites 33 most-wires 16 most-program-ticks 70 most-links 1103 at 1 in 65537
+cost column T 18 q 131073 to 262144 nets 131072 most-sites 35 most-wires 17 most-program-ticks 74 most-links 1240 at 1 in 131073
+cost column T 19 q 262145 to 524288 nets 262144 most-sites 37 most-wires 18 most-program-ticks 78 most-links 1385 at 1 in 262145
+cost column T 20 q 524289 to 1048576 nets 524288 most-sites 39 most-wires 19 most-program-ticks 82 most-links 1538 at 1 in 524289
+cost column T 21 q 1048577 to 2097152 nets 1048576 most-sites 41 most-wires 20 most-program-ticks 86 most-links 1699 at 1 in 1048577
+cost column T 22 q 2097153 to 4194304 nets 2097152 most-sites 43 most-wires 21 most-program-ticks 90 most-links 1868 at 1 in 2097153
+cost column T 23 q 4194305 to 8388608 nets 4194304 most-sites 45 most-wires 22 most-program-ticks 94 most-links 2045 at 1 in 4194305
+cost column T 24 q 8388609 to 16777216 nets 8388608 most-sites 47 most-wires 23 most-program-ticks 98 most-links 2230 at 1 in 8388609
+cost column T 25 q 16777217 to 33554432 nets 16777216 most-sites 49 most-wires 24 most-program-ticks 102 most-links 2423 at 1 in 16777217
+cost even T 1 q 2 to 2 nets 1 most-sites 3 most-wires 1 most-program-ticks 10 most-links 8 at 1 in 2
+cost even T 2 q 3 to 4 nets 5 most-sites 7 most-wires 4 most-program-ticks 14 most-links 51 at 1 in 3
+cost even T 3 q 5 to 8 nets 22 most-sites 8 most-wires 5 most-program-ticks 18 most-links 82 at 3 in 5
+cost even T 4 q 9 to 16 nets 92 most-sites 9 most-wires 6 most-program-ticks 22 most-links 121 at 7 in 9
+cost even T 5 q 17 to 32 nets 376 most-sites 10 most-wires 7 most-program-ticks 26 most-links 168 at 15 in 17
+cost even T 6 q 33 to 64 nets 1520 most-sites 11 most-wires 8 most-program-ticks 30 most-links 223 at 31 in 33
+cost even T 7 q 65 to 128 nets 6112 most-sites 12 most-wires 9 most-program-ticks 34 most-links 286 at 63 in 65
+cost even T 8 q 129 to 256 nets 24512 most-sites 13 most-wires 10 most-program-ticks 38 most-links 357 at 127 in 129
+cost even T 9 q 257 to 512 nets 98176 most-sites 14 most-wires 11 most-program-ticks 42 most-links 436 at 255 in 257
+cost even T 10 q 513 to 1024 nets 392960 most-sites 15 most-wires 12 most-program-ticks 46 most-links 523 at 511 in 513
+cost even T 11 q 1025 to 2048 nets 1572352 most-sites 16 most-wires 13 most-program-ticks 50 most-links 618 at 1023 in 1025
+cost even T 12 q 2049 to 4096 nets 6290432 most-sites 17 most-wires 14 most-program-ticks 54 most-links 721 at 2047 in 2049
+cost even T 13 q 4097 to 8192 nets 25163776 most-sites 18 most-wires 15 most-program-ticks 58 most-links 832 at 4095 in 4097
+witness-one even 1048575 in 1048577 neon grids 1x1 1x22 1x3 sites 26 port 0 wires 23 0>25+1 22>24+40 24>23+1 25>1+1 25>2+1 25>3+1 25>4+1 25>5+1 25>6+1 25>7+1 25>8+1 25>9+1 25>10+1 25>11+1 25>12+1 25>13+1 25>14+1 25>15+1 25>16+1 25>17+1 25>18+1 25>19+1 25>20+1 program-ticks 90 links 2008 pulses 300 agree 300 signals 300
+witness-one even 2097151 in 2097153 neon grids 1x1 1x23 1x3 sites 27 port 0 wires 24 0>26+1 23>25+42 25>24+1 26>1+1 26>2+1 26>3+1 26>4+1 26>5+1 26>6+1 26>7+1 26>8+1 26>9+1 26>10+1 26>11+1 26>12+1 26>13+1 26>14+1 26>15+1 26>16+1 26>17+1 26>18+1 26>19+1 26>20+1 26>21+1 program-ticks 94 links 2191 pulses 300 agree 0 signals 0
+witness-one column 1 in 4194305 neon grids 1x45 sites 45 port 22 wires 22 23>0+1 0>1+2 0>2+1 0>3+1 0>4+1 0>5+1 0>6+1 0>7+1 0>8+1 0>9+1 0>10+1 0>11+1 0>12+1 0>13+1 0>14+1 0>15+1 0>16+1 0>17+1 0>18+1 0>19+1 0>20+1 0>21+1 program-ticks 94 links 2045 pulses 300 agree 300 signals 0
+witness-one column 1 in 8388609 neon grids 1x47 sites 47 port 23 wires 23 24>0+1 0>1+2 0>2+1 0>3+1 0>4+1 0>5+1 0>6+1 0>7+1 0>8+1 0>9+1 0>10+1 0>11+1 0>12+1 0>13+1 0>14+1 0>15+1 0>16+1 0>17+1 0>18+1 0>19+1 0>20+1 0>21+1 0>22+1 program-ticks 98 links 2230 pulses 300 agree 0 signals 0
+witness-one even 1048575 in 1048577 scalar grids 1x1 1x22 1x3 sites 26 port 0 wires 23 0>25+1 22>24+40 24>23+1 25>1+1 25>2+1 25>3+1 25>4+1 25>5+1 25>6+1 25>7+1 25>8+1 25>9+1 25>10+1 25>11+1 25>12+1 25>13+1 25>14+1 25>15+1 25>16+1 25>17+1 25>18+1 25>19+1 25>20+1 program-ticks 90 links 2008 pulses 300 agree 300 signals 300
+witness-one even 2097151 in 2097153 scalar grids 1x1 1x23 1x3 sites 27 port 0 wires 24 0>26+1 23>25+42 25>24+1 26>1+1 26>2+1 26>3+1 26>4+1 26>5+1 26>6+1 26>7+1 26>8+1 26>9+1 26>10+1 26>11+1 26>12+1 26>13+1 26>14+1 26>15+1 26>16+1 26>17+1 26>18+1 26>19+1 26>20+1 26>21+1 program-ticks 94 links 2191 pulses 300 agree 0 signals 0
+witness-one column 1 in 4194305 scalar grids 1x45 sites 45 port 22 wires 22 23>0+1 0>1+2 0>2+1 0>3+1 0>4+1 0>5+1 0>6+1 0>7+1 0>8+1 0>9+1 0>10+1 0>11+1 0>12+1 0>13+1 0>14+1 0>15+1 0>16+1 0>17+1 0>18+1 0>19+1 0>20+1 0>21+1 program-ticks 94 links 2045 pulses 300 agree 300 signals 0
+witness-one column 1 in 8388609 scalar grids 1x47 sites 47 port 23 wires 23 24>0+1 0>1+2 0>2+1 0>3+1 0>4+1 0>5+1 0>6+1 0>7+1 0>8+1 0>9+1 0>10+1 0>11+1 0>12+1 0>13+1 0>14+1 0>15+1 0>16+1 0>17+1 0>18+1 0>19+1 0>20+1 0>21+1 0>22+1 program-ticks 98 links 2230 pulses 300 agree 0 signals 0

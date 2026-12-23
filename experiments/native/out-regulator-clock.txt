@@ -1,0 +1,44 @@
+line 1x1 cases 10 rest 10 beats-every-delay 10 counter-rule-every-tick 10 long-enough-to-show-twice 10 period-as-said 10 too-long-to-show 0
+line 1x1 from-the-tick-the-first-pulse-reaches-the-far-end: long-enough-to-show-twice 10 period-as-said 10
+line 1x2 cases 40 rest 40 beats-every-delay 40 counter-rule-every-tick 40 long-enough-to-show-twice 40 period-as-said 38 too-long-to-show 0
+line 1x2 from-the-tick-the-first-pulse-reaches-the-far-end: long-enough-to-show-twice 40 period-as-said 40
+line 1x3 cases 120 rest 120 beats-every-delay 120 counter-rule-every-tick 120 long-enough-to-show-twice 120 period-as-said 108 too-long-to-show 0
+line 1x3 from-the-tick-the-first-pulse-reaches-the-far-end: long-enough-to-show-twice 120 period-as-said 120
+line 1x4 cases 320 rest 320 beats-every-delay 320 counter-rule-every-tick 320 long-enough-to-show-twice 320 period-as-said 278 too-long-to-show 0
+line 1x4 from-the-tick-the-first-pulse-reaches-the-far-end: long-enough-to-show-twice 320 period-as-said 320
+line 1x5 cases 800 rest 800 beats-every-delay 800 counter-rule-every-tick 800 long-enough-to-show-twice 800 period-as-said 676 too-long-to-show 0
+line 1x5 from-the-tick-the-first-pulse-reaches-the-far-end: long-enough-to-show-twice 800 period-as-said 800
+line 1x6 cases 1920 rest 1920 beats-every-delay 1920 counter-rule-every-tick 1920 long-enough-to-show-twice 1792 period-as-said 1464 too-long-to-show 128
+line 1x6 from-the-tick-the-first-pulse-reaches-the-far-end: long-enough-to-show-twice 1792 period-as-said 1792
+line 2x1 cases 40 rest 40 beats-every-delay 40 counter-rule-every-tick 40 long-enough-to-show-twice 40 period-as-said 38 too-long-to-show 0
+line 2x1 from-the-tick-the-first-pulse-reaches-the-far-end: long-enough-to-show-twice 40 period-as-said 40
+line 3x1 cases 120 rest 120 beats-every-delay 120 counter-rule-every-tick 120 long-enough-to-show-twice 120 period-as-said 108 too-long-to-show 0
+line 3x1 from-the-tick-the-first-pulse-reaches-the-far-end: long-enough-to-show-twice 120 period-as-said 120
+line 6x1 cases 1920 rest 1920 beats-every-delay 1920 counter-rule-every-tick 1920 long-enough-to-show-twice 1792 period-as-said 1464 too-long-to-show 128
+line 6x1 from-the-tick-the-first-pulse-reaches-the-far-end: long-enough-to-show-twice 1792 period-as-said 1792
+witness clock-line programs 5290 rest 5290 pending 0 refused 0 unbuilt 0 neon-agree 5290 scalar-agree 5290
+rect 2x2 cases 240 rest 240 beats-every-delay 240 period-in-delays 4:200 not-shown-twice 40
+rect 2x2 from-the-tick-the-first-pulse-can-reach-the-far-corner: period-in-delays 4:240 not-shown-twice 0
+rect 2x3 cases 1280 rest 1280 beats-every-delay 1280 period-in-delays 4:512 8:256 16:184 not-shown-twice 328
+rect 2x3 from-the-tick-the-first-pulse-can-reach-the-far-corner: period-in-delays 4:640 8:320 16:320 not-shown-twice 0
+rect 3x2 cases 1280 rest 1280 beats-every-delay 1280 period-in-delays 4:512 8:256 16:184 not-shown-twice 328
+rect 3x2 from-the-tick-the-first-pulse-can-reach-the-far-corner: period-in-delays 4:640 8:320 16:320 not-shown-twice 0
+witness clock-rect programs 2800 rest 2800 pending 0 refused 0 unbuilt 0 neon-agree 2800 scalar-agree 2800
+rule period 1 rest beats 640 north-then-east-in-turn 1 holds
+rule period 2 rest beats 320 north-then-east-in-turn 1 holds
+rule period 3 rest beats 214 north-then-east-in-turn 1 holds
+rule period 7 rest beats 92 north-then-east-in-turn 1 holds
+rule period 13 rest beats 50 north-then-east-in-turn 1 holds
+rule period 31 rest beats 21 north-then-east-in-turn 1 holds
+rule period 64 rest beats 10 north-then-east-in-turn 1 holds
+rule period 100 rest beats 7 north-then-east-in-turn 1 holds
+rule period 211 rest beats 4 north-then-east-in-turn 1 holds
+rule period 320 rest beats 2 north-then-east-in-turn 1 holds
+rule period 639 rest beats 2 north-then-east-in-turn 1 holds
+rule held-out-periods 11 hold 11
+rule period 640 links-that-fit 0 runtime-says "invalid input or wiring"
+rule held-out-columns cases 252 counter-rule-every-tick 252 long-enough-to-show-twice 168 period-as-said 168
+witness clock-rule programs 263 rest 263 pending 0 refused 0 unbuilt 0 neon-agree 263 scalar-agree 263
+start delay 4 driven-before-first-delivery 4 starts-from-that-tick 4 driven-later 4 refused-at-build 4 routed-in 12 starts-one-tick-later 12
+start delay 9 driven-before-first-delivery 9 starts-from-that-tick 9 driven-later 9 refused-at-build 9 routed-in 27 starts-one-tick-later 27
+witness clock-start programs 65 rest 52 pending 0 refused 0 unbuilt 13 neon-agree 65 scalar-agree 65

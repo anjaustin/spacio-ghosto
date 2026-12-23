@@ -1,0 +1,117 @@
+four h 4 P 32 spacing 2 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 2 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 2 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 3 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 3 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 3 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 4 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 4 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 4 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 5 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 5 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 5 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 6 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 6 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 6 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 7 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 7 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 7 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 8 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 8 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 4 P 32 spacing 8 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+factor-of-four h 4 P 32 runs 21 refused 0 same-as-the-model 21 pulses-in 252 pulses-out 252
+factor-of-four h 4 P 32 runs-exactly-constant 21 of 21
+irregular h 4 P 32 runs 200 refused 0 same-as-the-model 200 pulses-in 1644 pulses-out 1644
+slow h 4 P 32 spacing 33 start 0 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 4 P 32 spacing 33 start 7 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 4 P 32 spacing 48 start 0 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 4 P 32 spacing 48 start 7 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 4 P 32 spacing 67 start 0 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 4 P 32 spacing 67 start 7 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 4 P 32 spacing 96 start 0 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 4 P 32 spacing 96 start 7 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slower-than-the-clock h 4 P 32 runs 8 refused 0 same-as-the-model 8 pulses-in 40 pulses-out 40
+slower-than-the-clock h 4 P 32 runs-one-out-for-each-in 8 of 8
+filling h 4 P 32 runs 1 refused 0 same-as-the-model 1 pulses-in 19 pulses-out 3
+filling h 4 P 32 in 19 out 3 never-came-out 16 two-to-the-h 16
+output-phase h 4 P 32 10:337 11:628 12:519 13:455
+program h 4 P 32 sites 8 links 1188 closed-ticks-per-period 12
+witness regulate programs 230 rest 230 pending 0 refused 0 unbuilt 0 neon-agree 230 scalar-agree 230
+four h 2 P 16 spacing 2 start 0 in 3 out 3 first-output-period 0 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 2 start 9 in 3 out 3 first-output-period 1 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 2 start 21 in 3 out 3 first-output-period 2 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 3 start 0 in 3 out 3 first-output-period 0 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 3 start 9 in 3 out 3 first-output-period 1 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 3 start 21 in 3 out 3 first-output-period 2 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 4 start 0 in 3 out 3 first-output-period 0 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 4 start 9 in 3 out 3 first-output-period 1 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 4 start 21 in 3 out 3 first-output-period 2 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 5 start 0 in 3 out 3 first-output-period 0 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 5 start 9 in 3 out 3 first-output-period 1 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 5 start 21 in 3 out 3 first-output-period 2 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 6 start 0 in 3 out 3 first-output-period 0 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 6 start 9 in 3 out 3 first-output-period 1 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 6 start 21 in 3 out 3 first-output-period 2 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 7 start 0 in 3 out 3 first-output-period 0 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 7 start 9 in 3 out 3 first-output-period 1 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 7 start 21 in 3 out 3 first-output-period 2 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 8 start 0 in 3 out 3 first-output-period 0 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 8 start 9 in 3 out 3 first-output-period 1 one-in-each-of-3-periods-in-a-row 1
+four h 2 P 16 spacing 8 start 21 in 3 out 3 first-output-period 2 one-in-each-of-3-periods-in-a-row 1
+factor-of-four h 2 P 16 runs 21 refused 0 same-as-the-model 21 pulses-in 63 pulses-out 63
+factor-of-four h 2 P 16 runs-exactly-constant 21 of 21
+irregular h 2 P 16 runs 200 refused 0 same-as-the-model 200 pulses-in 400 pulses-out 400
+slow h 2 P 16 spacing 17 start 0 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 2 P 16 spacing 17 start 7 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 2 P 16 spacing 24 start 0 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 2 P 16 spacing 24 start 7 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 2 P 16 spacing 35 start 0 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 2 P 16 spacing 35 start 7 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 2 P 16 spacing 48 start 0 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 2 P 16 spacing 48 start 7 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slower-than-the-clock h 2 P 16 runs 8 refused 0 same-as-the-model 8 pulses-in 40 pulses-out 40
+slower-than-the-clock h 2 P 16 runs-one-out-for-each-in 8 of 8
+filling h 2 P 16 runs 1 refused 0 same-as-the-model 1 pulses-in 7 pulses-out 3
+filling h 2 P 16 in 7 out 3 never-came-out 4 two-to-the-h 4
+output-phase h 2 P 16 8:150 9:356
+program h 2 P 16 sites 6 links 1064 closed-ticks-per-period 6
+witness regulate programs 230 rest 230 pending 0 refused 0 unbuilt 0 neon-agree 230 scalar-agree 230
+four h 5 P 40 spacing 2 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 2 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 2 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 3 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 3 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 3 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 4 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 4 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 4 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 5 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 5 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 5 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 6 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 6 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 6 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 7 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 7 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 7 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 8 start 0 in 12 out 12 first-output-period 0 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 8 start 9 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+four h 5 P 40 spacing 8 start 21 in 12 out 12 first-output-period 1 one-in-each-of-12-periods-in-a-row 1
+factor-of-four h 5 P 40 runs 21 refused 0 same-as-the-model 21 pulses-in 252 pulses-out 252
+factor-of-four h 5 P 40 runs-exactly-constant 21 of 21
+irregular h 5 P 40 runs 200 refused 0 same-as-the-model 200 pulses-in 3023 pulses-out 2325
+slow h 5 P 40 spacing 41 start 0 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 5 P 40 spacing 41 start 7 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 5 P 40 spacing 60 start 0 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 5 P 40 spacing 60 start 7 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 5 P 40 spacing 83 start 0 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 5 P 40 spacing 83 start 7 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 5 P 40 spacing 120 start 0 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slow h 5 P 40 spacing 120 start 7 in 5 out 5 each-in-the-first-period-after-its-pulse 1
+slower-than-the-clock h 5 P 40 runs 8 refused 0 same-as-the-model 8 pulses-in 40 pulses-out 40
+slower-than-the-clock h 5 P 40 runs-one-out-for-each-in 8 of 8
+filling h 5 P 40 runs 1 refused 0 same-as-the-model 1 pulses-in 35 pulses-out 3
+filling h 5 P 40 in 35 out 3 never-came-out 32 two-to-the-h 32
+output-phase h 5 P 40 11:419 12:748 13:693 14:501 15:259
+program h 5 P 40 sites 9 links 1256 closed-ticks-per-period 15
+witness regulate programs 230 rest 230 pending 0 refused 0 unbuilt 0 neon-agree 230 scalar-agree 230

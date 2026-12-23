@@ -1,0 +1,194 @@
+test q 65 no-design
+test q 66 no-design
+test q 67 no-design
+test q 68 no-design
+test q 69 no-design
+test q 70 no-design
+test q 71 no-design
+test q 72 family two-wire-product shape 1x8 port 1 wires 2 2>0 5>3 states 256 clean yes longest-pulse-ticks 7 longest-transient 4 warm-up 4 most-needed 4 fractions 71 worked 71 worst-discrepancy 234/72 = 3.250 at-p 45
+test q 73 no-design
+test q 74 no-design
+test q 75 no-design
+test q 76 no-design
+test q 77 no-design
+test q 78 no-design
+test q 79 no-design
+test q 80 family two-wire-minus-3 shape 1x9 port 2 wires 2 3>0 3>1 states 512 clean yes longest-pulse-ticks 7 longest-transient 1 warm-up 1 most-needed 1 fractions 79 worked 79 worst-discrepancy 212/80 = 2.650 at-p 59
+test q 81 no-design
+test q 82 no-design
+test q 83 no-design
+test q 84 family two-wire-product shape 1x8 port 1 wires 2 2>0 6>3 states 256 clean yes longest-pulse-ticks 7 longest-transient 4 warm-up 4 most-needed 4 fractions 83 worked 83 worst-discrepancy 274/84 = 3.262 at-p 47
+test q 85 no-design
+test q 86 no-design
+test q 87 no-design
+test q 88 family two-wire-minus-power shape 1x8 port 1 wires 2 4>0 4>2 states 256 clean yes longest-pulse-ticks 7 longest-transient 3 warm-up 3 most-needed 3 fractions 87 worked 87 worst-discrepancy 285/88 = 3.239 at-p 45
+test q 89 no-design
+test q 90 family two-wire-product shape 1x8 port 1 wires 2 2>0 7>3 states 256 clean yes longest-pulse-ticks 8 longest-transient 4 warm-up 4 most-needed 4 fractions 89 worked 89 worst-discrepancy 290/90 = 3.222 at-p 55
+test q 91 no-design
+test q 92 family two-wire-minus-power shape 1x8 port 1 wires 2 5>0 5>3 states 256 clean yes longest-pulse-ticks 7 longest-transient 5 warm-up 5 most-needed 5 fractions 91 worked 91 worst-discrepancy 299/92 = 3.250 at-p 23
+test q 93 family two-wire-product shape 1x9 port 1 wires 2 2>0 8>3 states 512 clean yes longest-pulse-ticks 9 longest-transient 4 warm-up 4 most-needed 1 fractions 92 worked 92 worst-discrepancy 258/93 = 2.774 at-p 57
+test q 94 family two-wire-minus-power shape 1x8 port 1 wires 2 6>0 6>4 states 256 clean yes longest-pulse-ticks 8 longest-transient 9 warm-up 9 most-needed 9 fractions 93 worked 93 worst-discrepancy 297/94 = 3.160 at-p 35
+test q 95 family two-wire-minus-power shape 1x8 port 1 wires 2 7>0 7>5 states 256 clean yes longest-pulse-ticks 9 longest-transient 17 warm-up 17 most-needed 17 fractions 94 worked 94 worst-discrepancy 246/95 = 2.589 at-p 29
+test q 96 family one-wire shape 1x8 port 1 wires 1 2>0 states 256 clean yes longest-pulse-ticks 7 longest-transient 1 warm-up 1 most-needed 1 fractions 95 worked 95 worst-discrepancy 277/96 = 2.885 at-p 53
+test q 97 no-design
+test q 98 family two-wire-product shape 1x8 port 1 wires 2 3>0 7>4 states 256 clean yes longest-pulse-ticks 8 longest-transient 8 warm-up 8 most-needed 8 fractions 97 worked 97 worst-discrepancy 306/98 = 3.122 at-p 23
+test q 99 no-design
+test q 100 no-design
+test q 101 no-design
+test q 102 no-design
+test q 103 no-design
+test q 104 family two-wire-minus-3 shape 1x9 port 2 wires 2 4>0 4>1 states 512 clean yes longest-pulse-ticks 7 longest-transient 1 warm-up 1 most-needed 1 fractions 103 worked 103 worst-discrepancy 324/104 = 3.115 at-p 85
+test q 105 family two-wire-product shape 1x9 port 1 wires 2 3>0 8>4 states 512 clean yes longest-pulse-ticks 9 longest-transient 8 warm-up 8 most-needed 1 fractions 104 worked 104 worst-discrepancy 290/105 = 2.762 at-p 25
+test q 106 no-design
+test q 107 no-design
+test q 108 family two-wire-minus-power shape 1x8 port 1 wires 2 5>0 5>2 states 256 clean yes longest-pulse-ticks 7 longest-transient 3 warm-up 3 most-needed 3 fractions 107 worked 107 worst-discrepancy 369/108 = 3.417 at-p 39
+test q 109 no-design
+test q 110 family two-wire-minus-power shape 1x8 port 1 wires 2 6>0 6>3 states 256 clean yes longest-pulse-ticks 8 longest-transient 5 warm-up 5 most-needed 5 fractions 109 worked 109 worst-discrepancy 355/110 = 3.227 at-p 75
+test q 111 family two-wire-minus-power shape 1x8 port 1 wires 2 7>0 7>4 states 256 clean yes longest-pulse-ticks 9 longest-transient 9 warm-up 9 most-needed 9 fractions 110 worked 110 worst-discrepancy 296/111 = 2.667 at-p 37
+test q 112 family one-wire shape 1x8 port 1 wires 1 3>0 states 256 clean yes longest-pulse-ticks 7 longest-transient 1 warm-up 1 most-needed 1 fractions 111 worked 111 worst-discrepancy 323/112 = 2.884 at-p 27
+test q 113 no-design
+test q 114 no-design
+test q 115 no-design
+test q 116 family two-wire-minus-3 shape 1x9 port 2 wires 2 5>0 5>1 states 512 clean yes longest-pulse-ticks 7 longest-transient 1 warm-up 1 most-needed 1 fractions 115 worked 115 worst-discrepancy 372/116 = 3.207 at-p 75
+test q 117 no-design
+test q 118 family two-wire-minus-power shape 1x8 port 1 wires 2 6>0 6>2 states 256 clean yes longest-pulse-ticks 8 longest-transient 3 warm-up 3 most-needed 3 fractions 117 worked 117 worst-discrepancy 383/118 = 3.246 at-p 51
+test q 119 family two-wire-minus-power shape 1x8 port 1 wires 2 7>0 7>3 states 256 clean yes longest-pulse-ticks 9 longest-transient 5 warm-up 5 most-needed 5 fractions 118 worked 118 worst-discrepancy 308/119 = 2.588 at-p 25
+test q 120 family one-wire shape 1x8 port 1 wires 1 4>0 states 256 clean yes longest-pulse-ticks 7 longest-transient 1 warm-up 1 most-needed 1 fractions 119 worked 119 worst-discrepancy 345/120 = 2.875 at-p 45
+test q 121 no-design
+test q 122 family two-wire-minus-3 shape 1x9 port 2 wires 2 6>0 6>1 states 512 clean yes longest-pulse-ticks 8 longest-transient 1 warm-up 1 most-needed 1 fractions 121 worked 121 worst-discrepancy 370/122 = 3.033 at-p 85
+test q 123 family two-wire-minus-power shape 1x8 port 1 wires 2 7>0 7>2 states 256 clean yes longest-pulse-ticks 9 longest-transient 3 warm-up 3 most-needed 3 fractions 122 worked 122 worst-discrepancy 328/123 = 2.667 at-p 41
+test q 124 family one-wire shape 1x8 port 1 wires 1 5>0 states 256 clean yes longest-pulse-ticks 7 longest-transient 1 warm-up 1 most-needed 1 fractions 123 worked 123 worst-discrepancy 363/124 = 2.927 at-p 39
+test q 125 family two-wire-minus-3 shape 1x9 port 2 wires 2 7>0 7>1 states 512 clean yes longest-pulse-ticks 9 longest-transient 1 warm-up 1 most-needed 1 fractions 124 worked 124 worst-discrepancy 316/125 = 2.528 at-p 83
+test q 126 family one-wire shape 1x8 port 1 wires 1 6>0 states 256 clean yes longest-pulse-ticks 8 longest-transient 1 warm-up 1 most-needed 1 fractions 125 worked 125 worst-discrepancy 357/126 = 2.833 at-p 43
+test q 127 family one-wire shape 1x8 port 1 wires 1 7>0 states 256 clean yes longest-pulse-ticks 9 longest-transient 1 warm-up 1 most-needed 0 fractions 126 worked 126 worst-discrepancy 282/127 = 2.220 at-p 21
+test q 128 family bare shape 1x7 port 0 wires 0 states 128 clean yes longest-pulse-ticks 7 longest-transient 0 warm-up 0 most-needed 0 fractions 127 worked 127 worst-discrepancy 313/128 = 2.445 at-p 43
+test q 129 no-design
+test q 130 no-design
+test q 131 no-design
+test q 132 no-design
+test q 133 no-design
+test q 134 no-design
+test q 135 no-design
+test q 136 no-design
+test q 137 no-design
+test q 138 no-design
+test q 139 no-design
+test q 140 no-design
+test q 141 no-design
+test q 142 no-design
+test q 143 no-design
+test q 144 family two-wire-product shape 1x9 port 1 wires 2 2>0 5>3 states 512 clean yes longest-pulse-ticks 8 longest-transient 4 warm-up 4 most-needed 4 fractions 143 worked 143 worst-discrepancy 518/144 = 3.597 at-p 91
+test q 145 no-design
+test q 146 no-design
+test q 147 no-design
+test q 148 no-design
+test q 149 no-design
+test q 150 no-design
+test q 151 no-design
+test q 152 no-design
+test q 153 no-design
+test q 154 no-design
+test q 155 no-design
+test q 156 no-design
+test q 157 no-design
+test q 158 no-design
+test q 159 no-design
+test q 160 family two-wire-minus-3 shape 1x10 port 2 wires 2 3>0 3>1 states 1024 clean yes longest-pulse-ticks 8 longest-transient 1 warm-up 1 most-needed 1 fractions 159 worked 159 worst-discrepancy 476/160 = 2.975 at-p 117
+test q 161 no-design
+test q 162 no-design
+test q 163 no-design
+test q 164 no-design
+test q 165 no-design
+test q 166 no-design
+test q 167 no-design
+test q 168 family two-wire-product shape 1x9 port 1 wires 2 2>0 6>3 states 512 clean yes longest-pulse-ticks 8 longest-transient 4 warm-up 4 most-needed 4 fractions 167 worked 167 worst-discrepancy 594/168 = 3.536 at-p 93
+test q 169 no-design
+test q 170 no-design
+test q 171 no-design
+test q 172 no-design
+test q 173 no-design
+test q 174 no-design
+test q 175 no-design
+test q 176 family two-wire-minus-power shape 1x9 port 1 wires 2 4>0 4>2 states 512 clean yes longest-pulse-ticks 8 longest-transient 3 warm-up 3 most-needed 3 fractions 175 worked 175 worst-discrepancy 635/176 = 3.608 at-p 91
+test q 177 no-design
+test q 178 no-design
+test q 179 no-design
+test q 180 family two-wire-product shape 1x9 port 1 wires 2 2>0 7>3 states 512 clean yes longest-pulse-ticks 8 longest-transient 4 warm-up 4 most-needed 4 fractions 179 worked 179 worst-discrepancy 654/180 = 3.633 at-p 111
+test q 181 no-design
+test q 182 no-design
+test q 183 no-design
+test q 184 family two-wire-minus-power shape 1x9 port 1 wires 2 5>0 5>3 states 512 clean yes longest-pulse-ticks 8 longest-transient 5 warm-up 5 most-needed 5 fractions 183 worked 183 worst-discrepancy 649/184 = 3.527 at-p 45
+test q 185 no-design
+test q 186 family two-wire-product shape 1x9 port 1 wires 2 2>0 8>3 states 512 clean yes longest-pulse-ticks 9 longest-transient 4 warm-up 4 most-needed 4 fractions 185 worked 185 worst-discrepancy 650/186 = 3.495 at-p 103
+test q 187 no-design
+test q 188 family two-wire-minus-power shape 1x9 port 1 wires 2 6>0 6>4 states 512 clean yes longest-pulse-ticks 8 longest-transient 9 warm-up 9 most-needed 9 fractions 187 worked 187 worst-discrepancy 679/188 = 3.612 at-p 71
+test q 189 family two-wire-product shape 1x10 port 1 wires 2 2>0 9>3 states 1024 clean yes longest-pulse-ticks 10 longest-transient 4 warm-up 4 most-needed 1 fractions 188 worked 188 worst-discrepancy 588/189 = 3.111 at-p 105
+test q 190 family two-wire-minus-power shape 1x9 port 1 wires 2 7>0 7>5 states 512 clean yes longest-pulse-ticks 9 longest-transient 17 warm-up 17 most-needed 17 fractions 189 worked 189 worst-discrepancy 661/190 = 3.479 at-p 59
+test q 191 family two-wire-minus-power shape 1x9 port 1 wires 2 8>0 8>6 states 512 clean yes longest-pulse-ticks 10 longest-transient 33 warm-up 33 most-needed 33 fractions 190 worked 190 worst-discrepancy 566/191 = 2.963 at-p 65
+test q 192 family one-wire shape 1x9 port 1 wires 1 2>0 states 512 clean yes longest-pulse-ticks 8 longest-transient 1 warm-up 1 most-needed 1 fractions 191 worked 191 worst-discrepancy 619/192 = 3.224 at-p 107
+test q 193 no-design
+test q 194 no-design
+test q 195 no-design
+test q 196 family two-wire-product shape 1x9 port 1 wires 2 3>0 7>4 states 512 clean yes longest-pulse-ticks 8 longest-transient 8 warm-up 8 most-needed 8 fractions 195 worked 195 worst-discrepancy 702/196 = 3.582 at-p 47
+test q 197 no-design
+test q 198 no-design
+test q 199 no-design
+test q 200 no-design
+test q 201 no-design
+test q 202 no-design
+test q 203 no-design
+test q 204 no-design
+test q 205 no-design
+test q 206 no-design
+test q 207 no-design
+test q 208 family two-wire-minus-3 shape 1x10 port 2 wires 2 4>0 4>1 states 1024 clean yes longest-pulse-ticks 8 longest-transient 1 warm-up 1 most-needed 1 fractions 207 worked 207 worst-discrepancy 724/208 = 3.481 at-p 171
+test q 209 no-design
+test q 210 family two-wire-product shape 1x9 port 1 wires 2 3>0 8>4 states 512 clean yes longest-pulse-ticks 9 longest-transient 8 warm-up 8 most-needed 8 fractions 209 worked 209 worst-discrepancy 750/210 = 3.571 at-p 55
+test q 211 no-design
+test q 212 no-design
+test q 213 no-design
+test q 214 no-design
+test q 215 no-design
+test q 216 family two-wire-minus-power shape 1x9 port 1 wires 2 5>0 5>2 states 512 clean yes longest-pulse-ticks 8 longest-transient 3 warm-up 3 most-needed 3 fractions 215 worked 215 worst-discrepancy 795/216 = 3.681 at-p 77
+test q 217 family two-wire-product shape 1x10 port 1 wires 2 3>0 9>4 states 1024 clean yes longest-pulse-ticks 10 longest-transient 8 warm-up 8 most-needed 1 fractions 216 worked 216 worst-discrepancy 678/217 = 3.124 at-p 57
+test q 218 no-design
+test q 219 no-design
+test q 220 family two-wire-minus-power shape 1x9 port 1 wires 2 6>0 6>3 states 512 clean yes longest-pulse-ticks 8 longest-transient 5 warm-up 5 most-needed 5 fractions 219 worked 219 worst-discrepancy 813/220 = 3.695 at-p 151
+test q 221 no-design
+test q 222 family two-wire-minus-power shape 1x9 port 1 wires 2 7>0 7>4 states 512 clean yes longest-pulse-ticks 9 longest-transient 9 warm-up 9 most-needed 9 fractions 221 worked 221 worst-discrepancy 801/222 = 3.608 at-p 75
+test q 223 family two-wire-minus-power shape 1x9 port 1 wires 2 8>0 8>5 states 512 clean yes longest-pulse-ticks 10 longest-transient 17 warm-up 17 most-needed 17 fractions 222 worked 222 worst-discrepancy 660/223 = 2.960 at-p 149
+test q 224 family one-wire shape 1x9 port 1 wires 1 3>0 states 512 clean yes longest-pulse-ticks 8 longest-transient 1 warm-up 1 most-needed 1 fractions 223 worked 223 worst-discrepancy 717/224 = 3.201 at-p 53
+test q 225 family two-wire-product shape 1x10 port 1 wires 2 4>0 9>5 states 1024 clean yes longest-pulse-ticks 10 longest-transient 16 warm-up 16 most-needed 1 fractions 224 worked 224 worst-discrepancy 700/225 = 3.111 at-p 85
+test q 226 no-design
+test q 227 no-design
+test q 228 no-design
+test q 229 no-design
+test q 230 no-design
+test q 231 no-design
+test q 232 family two-wire-minus-3 shape 1x10 port 2 wires 2 5>0 5>1 states 1024 clean yes longest-pulse-ticks 8 longest-transient 1 warm-up 1 most-needed 1 fractions 231 worked 231 worst-discrepancy 804/232 = 3.466 at-p 149
+test q 233 no-design
+test q 234 no-design
+test q 235 no-design
+test q 236 family two-wire-minus-power shape 1x9 port 1 wires 2 6>0 6>2 states 512 clean yes longest-pulse-ticks 8 longest-transient 3 warm-up 3 most-needed 3 fractions 235 worked 235 worst-discrepancy 873/236 = 3.699 at-p 103
+test q 237 no-design
+test q 238 family two-wire-minus-power shape 1x9 port 1 wires 2 7>0 7>3 states 512 clean yes longest-pulse-ticks 9 longest-transient 5 warm-up 5 most-needed 5 fractions 237 worked 237 worst-discrepancy 833/238 = 3.500 at-p 51
+test q 239 family two-wire-minus-power shape 1x9 port 1 wires 2 8>0 8>4 states 512 clean yes longest-pulse-ticks 10 longest-transient 9 warm-up 9 most-needed 9 fractions 238 worked 238 worst-discrepancy 716/239 = 2.996 at-p 85
+test q 240 family one-wire shape 1x9 port 1 wires 1 4>0 states 512 clean yes longest-pulse-ticks 8 longest-transient 1 warm-up 1 most-needed 1 fractions 239 worked 239 worst-discrepancy 775/240 = 3.229 at-p 91
+test q 241 no-design
+test q 242 no-design
+test q 243 no-design
+test q 244 family two-wire-minus-3 shape 1x10 port 2 wires 2 6>0 6>1 states 1024 clean yes longest-pulse-ticks 8 longest-transient 1 warm-up 1 most-needed 1 fractions 243 worked 243 worst-discrepancy 856/244 = 3.508 at-p 203
+test q 245 no-design
+test q 246 family two-wire-minus-power shape 1x9 port 1 wires 2 7>0 7>2 states 512 clean yes longest-pulse-ticks 9 longest-transient 3 warm-up 3 most-needed 3 fractions 245 worked 245 worst-discrepancy 883/246 = 3.589 at-p 83
+test q 247 family two-wire-minus-power shape 1x9 port 1 wires 2 8>0 8>3 states 512 clean yes longest-pulse-ticks 10 longest-transient 5 warm-up 5 most-needed 5 fractions 246 worked 246 worst-discrepancy 728/247 = 2.947 at-p 165
+test q 248 family one-wire shape 1x9 port 1 wires 1 5>0 states 512 clean yes longest-pulse-ticks 8 longest-transient 1 warm-up 1 most-needed 1 fractions 247 worked 247 worst-discrepancy 793/248 = 3.198 at-p 77
+test q 249 no-design
+test q 250 family two-wire-minus-3 shape 1x10 port 2 wires 2 7>0 7>1 states 1024 clean yes longest-pulse-ticks 9 longest-transient 1 warm-up 1 most-needed 1 fractions 249 worked 249 worst-discrepancy 850/250 = 3.400 at-p 165
+test q 251 family two-wire-minus-power shape 1x9 port 1 wires 2 8>0 8>2 states 512 clean yes longest-pulse-ticks 10 longest-transient 3 warm-up 3 most-needed 3 fractions 250 worked 250 worst-discrepancy 756/251 = 3.012 at-p 105
+test q 252 family one-wire shape 1x9 port 1 wires 1 6>0 states 512 clean yes longest-pulse-ticks 8 longest-transient 1 warm-up 1 most-needed 1 fractions 251 worked 251 worst-discrepancy 819/252 = 3.250 at-p 87
+test q 253 family two-wire-minus-3 shape 1x10 port 2 wires 2 8>0 8>1 states 1024 clean yes longest-pulse-ticks 10 longest-transient 1 warm-up 1 most-needed 1 fractions 252 worked 252 worst-discrepancy 745/253 = 2.945 at-p 169
+test q 254 family one-wire shape 1x9 port 1 wires 1 7>0 states 512 clean yes longest-pulse-ticks 9 longest-transient 1 warm-up 1 most-needed 1 fractions 253 worked 253 worst-discrepancy 797/254 = 3.138 at-p 83
+test q 255 family one-wire shape 1x9 port 1 wires 1 8>0 states 512 clean yes longest-pulse-ticks 10 longest-transient 1 warm-up 1 most-needed 0 fractions 254 worked 254 worst-discrepancy 680/255 = 2.667 at-p 85
+test q 256 family bare shape 1x8 port 0 wires 0 states 256 clean yes longest-pulse-ticks 8 longest-transient 0 warm-up 0 most-needed 0 fractions 255 worked 255 worst-discrepancy 711/256 = 2.777 at-p 85
+test q 512 family bare shape 1x9 port 0 wires 0 states 512 clean yes longest-pulse-ticks 9 longest-transient 0 warm-up 0 most-needed 0 fractions 511 worked 511 worst-discrepancy 1593/512 = 3.111 at-p 171
+test q 1000 family two-wire-minus-3 shape 1x12 port 2 wires 2 7>0 7>1 states 4096 clean yes longest-pulse-ticks 10 longest-transient 1 warm-up 1 most-needed 1 fractions 999 worked 999 worst-discrepancy 4140/1000 = 4.140 at-p 661

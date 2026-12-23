@@ -1,0 +1,77 @@
+made 64: 62 by E0 E1 E2 E3 E4, 1 by E5, 1 by N
+made 64: 61 by E0 E1 E2 E3 E5, 2 by E4, 1 by N
+made 64: 60 by E0 E1 E2 E3, 3 by E4 E5, 1 by N
+not-made 64: 59 3 2
+not-made 64: 58 3 3
+not-made 64: 55 7 2
+lists q 64 outputs 3 shape 1x6 port 0 wires 0 lists 341 rule-makes 153 of-them-work 153 worst-discrepancy 135/64 rule-does-not-make 188 searched-for-any-other-exits 188 none-exists 188
+not-made 64: 61 1 1 1
+made 64: 60 by E0 E1 E2 E3, 2 by E4, 1 by E5, 1 by N
+not-made 64: 59 3 1 1
+not-made 64: 59 2 2 1
+made 64: 58 by E0 E1 E2 E4, 4 by E3, 1 by E5, 1 by N
+made 64: 57 by E0 E1 E2 E5, 4 by E3, 2 by E4, 1 by N
+lists q 64 outputs 4 shape 1x6 port 0 wires 0 lists 1906 rule-makes 188 of-them-work 188 worst-discrepancy 135/64 rule-does-not-make 1718 searched-for-any-other-exits 1718 none-exists 1718
+made 128: 126 by E0 E1 E2 E3 E4 E5, 1 by E6, 1 by N
+made 128: 125 by E0 E1 E2 E3 E4 E6, 2 by E5, 1 by N
+made 128: 124 by E0 E1 E2 E3 E4, 3 by E5 E6, 1 by N
+not-made 128: 123 3 2
+not-made 128: 122 3 3
+not-made 128: 119 7 2
+lists q 128 outputs 3 shape 1x7 port 0 wires 0 lists 1365 rule-makes 486 of-them-work 486 worst-discrepancy 313/128 rule-does-not-make 879 searched-for-any-other-exits 879 none-exists 879
+not-made 128: 125 1 1 1
+made 128: 124 by E0 E1 E2 E3 E4, 2 by E5, 1 by E6, 1 by N
+not-made 128: 123 3 1 1
+not-made 128: 123 2 2 1
+made 128: 122 by E0 E1 E2 E3 E5, 4 by E4, 1 by E6, 1 by N
+made 128: 121 by E0 E1 E2 E3 E6, 4 by E4, 2 by E5, 1 by N
+lists q 128 outputs 4 shape 1x7 port 0 wires 0 lists 14905 rule-makes 879 of-them-work 879 worst-discrepancy 313/128 rule-does-not-make 14026 searched-for-any-other-exits 14026 none-exists 14026
+made 256: 254 by E0 E1 E2 E3 E4 E5 E6, 1 by E7, 1 by N
+made 256: 253 by E0 E1 E2 E3 E4 E5 E7, 2 by E6, 1 by N
+made 256: 252 by E0 E1 E2 E3 E4 E5, 3 by E6 E7, 1 by N
+not-made 256: 251 3 2
+not-made 256: 250 3 3
+not-made 256: 247 7 2
+lists q 256 outputs 3 shape 1x8 port 0 wires 0 lists 5461 rule-makes 1516 of-them-work 1516 worst-discrepancy 711/256 rule-does-not-make 3945 searched-for-any-other-exits 3945 none-exists 3945
+made 31: 29 by E0 E1 E2 E3, 1 by E5, 1 by N
+made 31: 28 by E1 E2 E3, 2 by E4, 1 by E0
+not-made 31: 27 3 1
+not-made 31: 27 2 2
+made 31: 26 by E1 E2 E4, 4 by E3, 1 by E0
+not-made 31: 26 3 2
+lists q 31 outputs 3 shape 1x6 port 1 wires 1 5>0 lists 80 rule-makes 30 of-them-work 30 worst-discrepancy 61/31 rule-does-not-make 50 searched-for-any-other-exits 50 none-exists 50
+made 31: 28 by E1 E2 E3, 1 by E0, 1 by E5, 1 by N
+not-made 31: 27 2 1 1
+not-made 31: 26 3 1 1
+not-made 31: 26 2 2 1
+made 31: 25 by E0 E1 E2, 4 by E3, 1 by E5, 1 by N
+made 31: 24 by E1 E2, 5 by E0 E3, 1 by E5, 1 by N
+lists q 31 outputs 4 shape 1x6 port 1 wires 1 5>0 lists 225 rule-makes 20 of-them-work 20 worst-discrepancy 57/31 rule-does-not-make 205 searched-for-any-other-exits 205 none-exists 205
+made 63: 61 by E0 E1 E2 E3 E4, 1 by E6, 1 by N
+made 63: 60 by E1 E2 E3 E4, 2 by E5, 1 by E0
+not-made 63: 59 3 1
+not-made 63: 59 2 2
+made 63: 58 by E1 E2 E3 E5, 4 by E4, 1 by E0
+not-made 63: 58 3 2
+lists q 63 outputs 3 shape 1x7 port 1 wires 1 6>0 lists 331 rule-makes 104 of-them-work 104 worst-discrepancy 147/63 rule-does-not-make 227 searched-for-any-other-exits 227 none-exists 227
+made 63: 60 by E1 E2 E3 E4, 1 by E0, 1 by E6, 1 by N
+not-made 63: 59 2 1 1
+not-made 63: 58 3 1 1
+not-made 63: 58 2 2 1
+made 63: 57 by E0 E1 E2 E3, 4 by E4, 1 by E6, 1 by N
+made 63: 56 by E1 E2 E3, 5 by E0 E4, 1 by E6, 1 by N
+lists q 63 outputs 4 shape 1x7 port 1 wires 1 6>0 lists 1815 rule-makes 102 of-them-work 102 worst-discrepancy 147/63 rule-does-not-make 1713 searched-for-any-other-exits 1713 none-exists 1713
+made 127: 125 by E0 E1 E2 E3 E4 E5, 1 by E7, 1 by N
+made 127: 124 by E1 E2 E3 E4 E5, 2 by E6, 1 by E0
+not-made 127: 123 3 1
+not-made 127: 123 2 2
+made 127: 122 by E1 E2 E3 E4 E6, 4 by E5, 1 by E0
+not-made 127: 122 3 2
+lists q 127 outputs 3 shape 1x8 port 1 wires 1 7>0 lists 1344 rule-makes 342 of-them-work 342 worst-discrepancy 335/127 rule-does-not-make 1002 searched-for-any-other-exits 1002 none-exists 1002
+made 127: 124 by E1 E2 E3 E4 E5, 1 by E0, 1 by E7, 1 by N
+not-made 127: 123 2 1 1
+not-made 127: 122 3 1 1
+not-made 127: 122 2 2 1
+made 127: 121 by E0 E1 E2 E3 E4, 4 by E5, 1 by E7, 1 by N
+made 127: 120 by E1 E2 E3 E4, 5 by E0 E5, 1 by E7, 1 by N
+lists q 127 outputs 4 shape 1x8 port 1 wires 1 7>0 lists 14553 rule-makes 496 of-them-work 496 worst-discrepancy 335/127 rule-does-not-make 14057 searched-for-any-other-exits 14057 none-exists 14057

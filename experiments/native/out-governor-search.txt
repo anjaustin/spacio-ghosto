@@ -1,0 +1,220 @@
+search P 16 grids 2x2 dmax 3 max-wires 9 slice 0/1 designs 12288 refused-at-the-first-stream 8468 refused-at-a-later-stream 20 pass-a 960 pass-b 0 pass-c 0 pass-d 0 runs 17068 runs-through-the-runtime 17068 same-as-the-fast-rule 17068
+witness search runtime-rule programs 17068 rest 8580 pending 0 refused 8488 unbuilt 0 neon-agree 17068 scalar-agree 17068
+search P 16 grids 2x3 dmax 3 max-wires 9 slice 0/8 designs 340736 refused-at-the-first-stream 284386 refused-at-a-later-stream 420 pass-a 6986 pass-b 0 pass-c 0 pass-d 0 runs 404072 runs-through-the-runtime 404072 same-as-the-fast-rule 404072
+witness search runtime-rule programs 404072 rest 119266 pending 0 refused 284806 unbuilt 0 neon-agree 404072 scalar-agree 404072
+search P 16 grids 2x3 dmax 3 max-wires 9 slice 1/8 designs 340736 refused-at-the-first-stream 283304 refused-at-a-later-stream 1084 pass-a 13252 pass-b 76 pass-c 0 pass-d 0 runs 411496 runs-through-the-runtime 411496 same-as-the-fast-rule 411496
+witness search runtime-rule programs 411496 rest 127108 pending 0 refused 284388 unbuilt 0 neon-agree 411496 scalar-agree 411496
+search P 16 grids 2x3 dmax 3 max-wires 9 slice 2/8 designs 340736 refused-at-the-first-stream 284460 refused-at-a-later-stream 308 pass-a 9392 pass-b 8 pass-c 0 pass-d 0 runs 406412 runs-through-the-runtime 406412 same-as-the-fast-rule 406412
+witness search runtime-rule programs 406412 rest 121644 pending 0 refused 284768 unbuilt 0 neon-agree 406412 scalar-agree 406412
+search P 16 grids 2x3 dmax 3 max-wires 9 slice 3/8 designs 340736 refused-at-the-first-stream 284566 refused-at-a-later-stream 958 pass-a 12788 pass-b 0 pass-c 0 pass-d 0 runs 409694 runs-through-the-runtime 409694 same-as-the-fast-rule 409694
+witness search runtime-rule programs 409694 rest 124170 pending 0 refused 285524 unbuilt 0 neon-agree 409694 scalar-agree 409694
+search P 16 grids 2x3 dmax 3 max-wires 9 slice 4/8 designs 340736 refused-at-the-first-stream 284892 refused-at-a-later-stream 292 pass-a 6572 pass-b 0 pass-c 0 pass-d 0 runs 403152 runs-through-the-runtime 403152 same-as-the-fast-rule 403152
+witness search runtime-rule programs 403152 rest 117968 pending 0 refused 285184 unbuilt 0 neon-agree 403152 scalar-agree 403152
+search P 16 grids 2x3 dmax 3 max-wires 9 slice 5/8 designs 340736 refused-at-the-first-stream 283140 refused-at-a-later-stream 994 pass-a 13434 pass-b 132 pass-c 0 pass-d 0 runs 411898 runs-through-the-runtime 411898 same-as-the-fast-rule 411898
+witness search runtime-rule programs 411898 rest 127764 pending 0 refused 284134 unbuilt 0 neon-agree 411898 scalar-agree 411898
+search P 16 grids 2x3 dmax 3 max-wires 9 slice 6/8 designs 340736 refused-at-the-first-stream 285064 refused-at-a-later-stream 310 pass-a 8758 pass-b 28 pass-c 0 pass-d 0 runs 405194 runs-through-the-runtime 405194 same-as-the-fast-rule 405194
+witness search runtime-rule programs 405194 rest 119820 pending 0 refused 285374 unbuilt 0 neon-agree 405194 scalar-agree 405194
+search P 16 grids 2x3 dmax 3 max-wires 9 slice 7/8 designs 340736 refused-at-the-first-stream 284146 refused-at-a-later-stream 1054 pass-a 13290 pass-b 0 pass-c 0 pass-d 0 runs 410616 runs-through-the-runtime 410616 same-as-the-fast-rule 410616
+witness search runtime-rule programs 410616 rest 125416 pending 0 refused 285200 unbuilt 0 neon-agree 410616 scalar-agree 410616
+search P 16 grids 3x2 dmax 3 max-wires 9 slice 0/8 designs 340736 refused-at-the-first-stream 280362 refused-at-a-later-stream 942 pass-a 9446 pass-b 24 pass-c 0 pass-d 0 runs 410580 runs-through-the-runtime 410580 same-as-the-fast-rule 410580
+witness search runtime-rule programs 410580 rest 129276 pending 0 refused 281304 unbuilt 0 neon-agree 410580 scalar-agree 410580
+search P 16 grids 3x2 dmax 3 max-wires 9 slice 1/8 designs 340736 refused-at-the-first-stream 286860 refused-at-a-later-stream 520 pass-a 11048 pass-b 48 pass-c 0 pass-d 0 runs 405708 runs-through-the-runtime 405708 same-as-the-fast-rule 405708
+witness search runtime-rule programs 405708 rest 118328 pending 0 refused 287380 unbuilt 0 neon-agree 405708 scalar-agree 405708
+search P 16 grids 3x2 dmax 3 max-wires 9 slice 2/8 designs 340736 refused-at-the-first-stream 282488 refused-at-a-later-stream 652 pass-a 10032 pass-b 16 pass-c 0 pass-d 0 runs 409032 runs-through-the-runtime 409032 same-as-the-fast-rule 409032
+witness search runtime-rule programs 409032 rest 125892 pending 0 refused 283140 unbuilt 0 neon-agree 409032 scalar-agree 409032
+search P 16 grids 3x2 dmax 3 max-wires 9 slice 3/8 designs 340736 refused-at-the-first-stream 286922 refused-at-a-later-stream 824 pass-a 11480 pass-b 24 pass-c 0 pass-d 0 runs 406054 runs-through-the-runtime 406054 same-as-the-fast-rule 406054
+witness search runtime-rule programs 406054 rest 118308 pending 0 refused 287746 unbuilt 0 neon-agree 406054 scalar-agree 406054
+search P 16 grids 3x2 dmax 3 max-wires 9 slice 4/8 designs 340736 refused-at-the-first-stream 279804 refused-at-a-later-stream 606 pass-a 9880 pass-b 8 pass-c 0 pass-d 0 runs 411556 runs-through-the-runtime 411556 same-as-the-fast-rule 411556
+witness search runtime-rule programs 411556 rest 131146 pending 0 refused 280410 unbuilt 0 neon-agree 411556 scalar-agree 411556
+search P 16 grids 3x2 dmax 3 max-wires 9 slice 5/8 designs 340736 refused-at-the-first-stream 286430 refused-at-a-later-stream 482 pass-a 11246 pass-b 16 pass-c 0 pass-d 0 runs 406304 runs-through-the-runtime 406304 same-as-the-fast-rule 406304
+witness search runtime-rule programs 406304 rest 119392 pending 0 refused 286912 unbuilt 0 neon-agree 406304 scalar-agree 406304
+search P 16 grids 3x2 dmax 3 max-wires 9 slice 6/8 designs 340736 refused-at-the-first-stream 283280 refused-at-a-later-stream 834 pass-a 9654 pass-b 36 pass-c 0 pass-d 0 runs 407882 runs-through-the-runtime 407882 same-as-the-fast-rule 407882
+witness search runtime-rule programs 407882 rest 123768 pending 0 refused 284114 unbuilt 0 neon-agree 407882 scalar-agree 407882
+search P 16 grids 3x2 dmax 3 max-wires 9 slice 7/8 designs 340736 refused-at-the-first-stream 287812 refused-at-a-later-stream 560 pass-a 11686 pass-b 72 pass-c 0 pass-d 0 runs 405418 runs-through-the-runtime 405418 same-as-the-fast-rule 405418
+witness search runtime-rule programs 405418 rest 117046 pending 0 refused 288372 unbuilt 0 neon-agree 405418 scalar-agree 405418
+search P 16 grids 2x2 1x1 dmax 3 max-wires 9 slice 0/4 designs 219488 refused-at-the-first-stream 133700 refused-at-a-later-stream 272 pass-a 26932 pass-b 0 pass-c 0 pass-d 0 runs 332208 runs-through-the-runtime 332208 same-as-the-fast-rule 332208
+witness search runtime-rule programs 332208 rest 198236 pending 0 refused 133972 unbuilt 0 neon-agree 332208 scalar-agree 332208
+search P 16 grids 2x2 1x1 dmax 3 max-wires 9 slice 1/4 designs 219488 refused-at-the-first-stream 133384 refused-at-a-later-stream 260 pass-a 26604 pass-b 0 pass-c 0 pass-d 0 runs 332196 runs-through-the-runtime 332196 same-as-the-fast-rule 332196
+witness search runtime-rule programs 332196 rest 198552 pending 0 refused 133644 unbuilt 0 neon-agree 332196 scalar-agree 332196
+search P 16 grids 2x2 1x1 dmax 3 max-wires 9 slice 2/4 designs 219488 refused-at-the-first-stream 133420 refused-at-a-later-stream 264 pass-a 27044 pass-b 0 pass-c 0 pass-d 0 runs 332600 runs-through-the-runtime 332600 same-as-the-fast-rule 332600
+witness search runtime-rule programs 332600 rest 198916 pending 0 refused 133684 unbuilt 0 neon-agree 332600 scalar-agree 332600
+search P 16 grids 2x2 1x1 dmax 3 max-wires 9 slice 3/4 designs 219488 refused-at-the-first-stream 133176 refused-at-a-later-stream 260 pass-a 26732 pass-b 0 pass-c 0 pass-d 0 runs 332532 runs-through-the-runtime 332532 same-as-the-fast-rule 332532
+witness search runtime-rule programs 332532 rest 199096 pending 0 refused 133436 unbuilt 0 neon-agree 332532 scalar-agree 332532
+search P 16 grids 1x2 1x2 dmax 3 max-wires 9 slice 0/1 designs 262144 refused-at-the-first-stream 155224 refused-at-a-later-stream 80 pass-a 36008 pass-b 0 pass-c 0 pass-d 0 runs 405072 runs-through-the-runtime 405072 same-as-the-fast-rule 405072
+witness search runtime-rule programs 405072 rest 249768 pending 0 refused 155304 unbuilt 0 neon-agree 405072 scalar-agree 405072
+search P 16 grids 1x3 1x1 dmax 3 max-wires 9 slice 0/1 designs 262144 refused-at-the-first-stream 175624 refused-at-a-later-stream 236 pass-a 24812 pass-b 0 pass-c 0 pass-d 0 runs 373476 runs-through-the-runtime 373476 same-as-the-fast-rule 373476
+witness search runtime-rule programs 373476 rest 197616 pending 0 refused 175860 unbuilt 0 neon-agree 373476 scalar-agree 373476
+search P 16 grids 2x1 2x1 dmax 3 max-wires 9 slice 0/1 designs 262144 refused-at-the-first-stream 155224 refused-at-a-later-stream 80 pass-a 36008 pass-b 0 pass-c 0 pass-d 0 runs 405072 runs-through-the-runtime 405072 same-as-the-fast-rule 405072
+witness search runtime-rule programs 405072 rest 249768 pending 0 refused 155304 unbuilt 0 neon-agree 405072 scalar-agree 405072
+search P 16 grids 3x1 1x1 dmax 3 max-wires 9 slice 0/1 designs 262144 refused-at-the-first-stream 175624 refused-at-a-later-stream 236 pass-a 24812 pass-b 0 pass-c 0 pass-d 0 runs 373476 runs-through-the-runtime 373476 same-as-the-fast-rule 373476
+witness search runtime-rule programs 373476 rest 197616 pending 0 refused 175860 unbuilt 0 neon-agree 373476 scalar-agree 373476
+search P 16 grids 1x2 2x1 dmax 3 max-wires 9 slice 0/1 designs 262144 refused-at-the-first-stream 155224 refused-at-a-later-stream 80 pass-a 36008 pass-b 0 pass-c 0 pass-d 0 runs 405072 runs-through-the-runtime 405072 same-as-the-fast-rule 405072
+witness search runtime-rule programs 405072 rest 249768 pending 0 refused 155304 unbuilt 0 neon-agree 405072 scalar-agree 405072
+search P 16 grids 1x1 1x1 1x1 dmax 3 max-wires 9 slice 0/1 designs 4056 refused-at-the-first-stream 0 refused-at-a-later-stream 0 pass-a 1656 pass-b 0 pass-c 0 pass-d 0 runs 9768 runs-through-the-runtime 9768 same-as-the-fast-rule 9768
+witness search runtime-rule programs 9768 rest 9768 pending 0 refused 0 unbuilt 0 neon-agree 9768 scalar-agree 9768
+search P 12 grids 2x2 dmax 3 max-wires 9 slice 0/1 designs 12288 refused-at-the-first-stream 8456 refused-at-a-later-stream 156 pass-a 964 pass-b 0 pass-c 0 pass-d 0 runs 17084 runs-through-the-runtime 17084 same-as-the-fast-rule 17084
+witness search runtime-rule programs 17084 rest 8472 pending 0 refused 8612 unbuilt 0 neon-agree 17084 scalar-agree 17084
+search P 12 grids 2x3 dmax 3 max-wires 9 slice 0/8 designs 340736 refused-at-the-first-stream 284050 refused-at-a-later-stream 2264 pass-a 6750 pass-b 0 pass-c 0 pass-d 0 runs 404172 runs-through-the-runtime 404172 same-as-the-fast-rule 404172
+witness search runtime-rule programs 404172 rest 117858 pending 0 refused 286314 unbuilt 0 neon-agree 404172 scalar-agree 404172
+search P 12 grids 2x3 dmax 3 max-wires 9 slice 1/8 designs 340736 refused-at-the-first-stream 282740 refused-at-a-later-stream 2302 pass-a 13038 pass-b 76 pass-c 0 pass-d 0 runs 411846 runs-through-the-runtime 411846 same-as-the-fast-rule 411846
+witness search runtime-rule programs 411846 rest 126804 pending 0 refused 285042 unbuilt 0 neon-agree 411846 scalar-agree 411846
+search P 12 grids 2x3 dmax 3 max-wires 9 slice 2/8 designs 340736 refused-at-the-first-stream 283768 refused-at-a-later-stream 2278 pass-a 9284 pass-b 8 pass-c 0 pass-d 0 runs 406996 runs-through-the-runtime 406996 same-as-the-fast-rule 406996
+witness search runtime-rule programs 406996 rest 120950 pending 0 refused 286046 unbuilt 0 neon-agree 406996 scalar-agree 406996
+search P 12 grids 2x3 dmax 3 max-wires 9 slice 3/8 designs 340736 refused-at-the-first-stream 284360 refused-at-a-later-stream 1764 pass-a 12576 pass-b 0 pass-c 0 pass-d 0 runs 409688 runs-through-the-runtime 409688 same-as-the-fast-rule 409688
+witness search runtime-rule programs 409688 rest 123564 pending 0 refused 286124 unbuilt 0 neon-agree 409688 scalar-agree 409688
+search P 12 grids 2x3 dmax 3 max-wires 9 slice 4/8 designs 340736 refused-at-the-first-stream 284782 refused-at-a-later-stream 2034 pass-a 6242 pass-b 0 pass-c 0 pass-d 0 runs 402932 runs-through-the-runtime 402932 same-as-the-fast-rule 402932
+witness search runtime-rule programs 402932 rest 116116 pending 0 refused 286816 unbuilt 0 neon-agree 402932 scalar-agree 402932
+search P 12 grids 2x3 dmax 3 max-wires 9 slice 5/8 designs 340736 refused-at-the-first-stream 282686 refused-at-a-later-stream 2494 pass-a 13140 pass-b 132 pass-c 0 pass-d 0 runs 412058 runs-through-the-runtime 412058 same-as-the-fast-rule 412058
+witness search runtime-rule programs 412058 rest 126878 pending 0 refused 285180 unbuilt 0 neon-agree 412058 scalar-agree 412058
+search P 12 grids 2x3 dmax 3 max-wires 9 slice 6/8 designs 340736 refused-at-the-first-stream 284552 refused-at-a-later-stream 2276 pass-a 8472 pass-b 28 pass-c 0 pass-d 0 runs 405420 runs-through-the-runtime 405420 same-as-the-fast-rule 405420
+witness search runtime-rule programs 405420 rest 118592 pending 0 refused 286828 unbuilt 0 neon-agree 405420 scalar-agree 405420
+search P 12 grids 2x3 dmax 3 max-wires 9 slice 7/8 designs 340736 refused-at-the-first-stream 284024 refused-at-a-later-stream 1872 pass-a 13066 pass-b 0 pass-c 0 pass-d 0 runs 410514 runs-through-the-runtime 410514 same-as-the-fast-rule 410514
+witness search runtime-rule programs 410514 rest 124618 pending 0 refused 285896 unbuilt 0 neon-agree 410514 scalar-agree 410514
+search P 12 grids 3x2 dmax 3 max-wires 9 slice 0/8 designs 340736 refused-at-the-first-stream 280244 refused-at-a-later-stream 2054 pass-a 9190 pass-b 24 pass-c 0 pass-d 0 runs 410442 runs-through-the-runtime 410442 same-as-the-fast-rule 410442
+witness search runtime-rule programs 410442 rest 128144 pending 0 refused 282298 unbuilt 0 neon-agree 410442 scalar-agree 410442
+search P 12 grids 3x2 dmax 3 max-wires 9 slice 1/8 designs 340736 refused-at-the-first-stream 286212 refused-at-a-later-stream 2496 pass-a 10904 pass-b 48 pass-c 0 pass-d 0 runs 406212 runs-through-the-runtime 406212 same-as-the-fast-rule 406212
+witness search runtime-rule programs 406212 rest 117504 pending 0 refused 288708 unbuilt 0 neon-agree 406212 scalar-agree 406212
+search P 12 grids 3x2 dmax 3 max-wires 9 slice 2/8 designs 340736 refused-at-the-first-stream 282284 refused-at-a-later-stream 1710 pass-a 9938 pass-b 16 pass-c 0 pass-d 0 runs 409142 runs-through-the-runtime 409142 same-as-the-fast-rule 409142
+witness search runtime-rule programs 409142 rest 125148 pending 0 refused 283994 unbuilt 0 neon-agree 409142 scalar-agree 409142
+search P 12 grids 3x2 dmax 3 max-wires 9 slice 3/8 designs 340736 refused-at-the-first-stream 286472 refused-at-a-later-stream 2458 pass-a 11128 pass-b 24 pass-c 0 pass-d 0 runs 406152 runs-through-the-runtime 406152 same-as-the-fast-rule 406152
+witness search runtime-rule programs 406152 rest 117222 pending 0 refused 288930 unbuilt 0 neon-agree 406152 scalar-agree 406152
+search P 12 grids 3x2 dmax 3 max-wires 9 slice 4/8 designs 340736 refused-at-the-first-stream 279484 refused-at-a-later-stream 1888 pass-a 9814 pass-b 8 pass-c 0 pass-d 0 runs 411810 runs-through-the-runtime 411810 same-as-the-fast-rule 411810
+witness search runtime-rule programs 411810 rest 130438 pending 0 refused 281372 unbuilt 0 neon-agree 411810 scalar-agree 411810
+search P 12 grids 3x2 dmax 3 max-wires 9 slice 5/8 designs 340736 refused-at-the-first-stream 285784 refused-at-a-later-stream 2262 pass-a 10928 pass-b 16 pass-c 0 pass-d 0 runs 406632 runs-through-the-runtime 406632 same-as-the-fast-rule 406632
+witness search runtime-rule programs 406632 rest 118586 pending 0 refused 288046 unbuilt 0 neon-agree 406632 scalar-agree 406632
+search P 12 grids 3x2 dmax 3 max-wires 9 slice 6/8 designs 340736 refused-at-the-first-stream 283322 refused-at-a-later-stream 2180 pass-a 9262 pass-b 36 pass-c 0 pass-d 0 runs 407448 runs-through-the-runtime 407448 same-as-the-fast-rule 407448
+witness search runtime-rule programs 407448 rest 121946 pending 0 refused 285502 unbuilt 0 neon-agree 407448 scalar-agree 407448
+search P 12 grids 3x2 dmax 3 max-wires 9 slice 7/8 designs 340736 refused-at-the-first-stream 287160 refused-at-a-later-stream 2236 pass-a 11404 pass-b 72 pass-c 0 pass-d 0 runs 405788 runs-through-the-runtime 405788 same-as-the-fast-rule 405788
+witness search runtime-rule programs 405788 rest 116392 pending 0 refused 289396 unbuilt 0 neon-agree 405788 scalar-agree 405788
+search P 12 grids 2x2 1x1 dmax 3 max-wires 9 slice 0/4 designs 219488 refused-at-the-first-stream 133568 refused-at-a-later-stream 2304 pass-a 26420 pass-b 0 pass-c 0 pass-d 0 runs 331828 runs-through-the-runtime 331828 same-as-the-fast-rule 331828
+witness search runtime-rule programs 331828 rest 195956 pending 0 refused 135872 unbuilt 0 neon-agree 331828 scalar-agree 331828
+search P 12 grids 2x2 1x1 dmax 3 max-wires 9 slice 1/4 designs 219488 refused-at-the-first-stream 133136 refused-at-a-later-stream 2128 pass-a 26264 pass-b 0 pass-c 0 pass-d 0 runs 332104 runs-through-the-runtime 332104 same-as-the-fast-rule 332104
+witness search runtime-rule programs 332104 rest 196840 pending 0 refused 135264 unbuilt 0 neon-agree 332104 scalar-agree 332104
+search P 12 grids 2x2 1x1 dmax 3 max-wires 9 slice 2/4 designs 219488 refused-at-the-first-stream 133244 refused-at-a-later-stream 2308 pass-a 26660 pass-b 0 pass-c 0 pass-d 0 runs 332392 runs-through-the-runtime 332392 same-as-the-fast-rule 332392
+witness search runtime-rule programs 332392 rest 196840 pending 0 refused 135552 unbuilt 0 neon-agree 332392 scalar-agree 332392
+search P 12 grids 2x2 1x1 dmax 3 max-wires 9 slice 3/4 designs 219488 refused-at-the-first-stream 133020 refused-at-a-later-stream 2092 pass-a 26432 pass-b 0 pass-c 0 pass-d 0 runs 332388 runs-through-the-runtime 332388 same-as-the-fast-rule 332388
+witness search runtime-rule programs 332388 rest 197276 pending 0 refused 135112 unbuilt 0 neon-agree 332388 scalar-agree 332388
+search P 12 grids 1x2 1x2 dmax 3 max-wires 9 slice 0/1 designs 262144 refused-at-the-first-stream 154896 refused-at-a-later-stream 4472 pass-a 34448 pass-b 0 pass-c 0 pass-d 0 runs 403840 runs-through-the-runtime 403840 same-as-the-fast-rule 403840
+witness search runtime-rule programs 403840 rest 244472 pending 0 refused 159368 unbuilt 0 neon-agree 403840 scalar-agree 403840
+search P 12 grids 1x3 1x1 dmax 3 max-wires 9 slice 0/1 designs 262144 refused-at-the-first-stream 174844 refused-at-a-later-stream 4120 pass-a 23864 pass-b 0 pass-c 0 pass-d 0 runs 373308 runs-through-the-runtime 373308 same-as-the-fast-rule 373308
+witness search runtime-rule programs 373308 rest 194344 pending 0 refused 178964 unbuilt 0 neon-agree 373308 scalar-agree 373308
+search P 12 grids 2x1 2x1 dmax 3 max-wires 9 slice 0/1 designs 262144 refused-at-the-first-stream 154896 refused-at-a-later-stream 4472 pass-a 34448 pass-b 0 pass-c 0 pass-d 0 runs 403840 runs-through-the-runtime 403840 same-as-the-fast-rule 403840
+witness search runtime-rule programs 403840 rest 244472 pending 0 refused 159368 unbuilt 0 neon-agree 403840 scalar-agree 403840
+search P 12 grids 3x1 1x1 dmax 3 max-wires 9 slice 0/1 designs 262144 refused-at-the-first-stream 174844 refused-at-a-later-stream 4120 pass-a 23864 pass-b 0 pass-c 0 pass-d 0 runs 373308 runs-through-the-runtime 373308 same-as-the-fast-rule 373308
+witness search runtime-rule programs 373308 rest 194344 pending 0 refused 178964 unbuilt 0 neon-agree 373308 scalar-agree 373308
+search P 12 grids 1x2 2x1 dmax 3 max-wires 9 slice 0/1 designs 262144 refused-at-the-first-stream 154896 refused-at-a-later-stream 4472 pass-a 34448 pass-b 0 pass-c 0 pass-d 0 runs 403840 runs-through-the-runtime 403840 same-as-the-fast-rule 403840
+witness search runtime-rule programs 403840 rest 244472 pending 0 refused 159368 unbuilt 0 neon-agree 403840 scalar-agree 403840
+search P 12 grids 1x1 1x1 1x1 dmax 3 max-wires 9 slice 0/1 designs 4056 refused-at-the-first-stream 0 refused-at-a-later-stream 0 pass-a 1656 pass-b 0 pass-c 0 pass-d 0 runs 9768 runs-through-the-runtime 9768 same-as-the-fast-rule 9768
+witness search runtime-rule programs 9768 rest 9768 pending 0 refused 0 unbuilt 0 neon-agree 9768 scalar-agree 9768
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 0/16 designs 31117312 refused-at-the-first-stream 27818634 refused-at-a-later-stream 30562 pass-a 383578 pass-b 496 pass-c 160 pass-d 0 runs 34800384 runs-through-the-runtime 136036 same-as-the-fast-rule 136036
+witness search runtime-rule programs 136036 rest 27344 pending 0 refused 108692 unbuilt 0 neon-agree 136036 scalar-agree 136036
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 1/16 designs 31117312 refused-at-the-first-stream 27813196 refused-at-a-later-stream 33036 pass-a 392212 pass-b 466 pass-c 0 pass-d 0 runs 34814106 runs-through-the-runtime 136076 same-as-the-fast-rule 136076
+witness search runtime-rule programs 136076 rest 27412 pending 0 refused 108664 unbuilt 0 neon-agree 136076 scalar-agree 136076
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 2/16 designs 31117312 refused-at-the-first-stream 27829674 refused-at-a-later-stream 32370 pass-a 382472 pass-b 372 pass-c 128 pass-d 0 runs 34788050 runs-through-the-runtime 136090 same-as-the-fast-rule 136090
+witness search runtime-rule programs 136090 rest 27404 pending 0 refused 108686 unbuilt 0 neon-agree 136090 scalar-agree 136090
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 3/16 designs 31117312 refused-at-the-first-stream 27810102 refused-at-a-later-stream 30780 pass-a 388042 pass-b 372 pass-c 64 pass-d 0 runs 34813064 runs-through-the-runtime 136092 same-as-the-fast-rule 136092
+witness search runtime-rule programs 136092 rest 27448 pending 0 refused 108644 unbuilt 0 neon-agree 136092 scalar-agree 136092
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 4/16 designs 31117312 refused-at-the-first-stream 27818844 refused-at-a-later-stream 33702 pass-a 388324 pass-b 512 pass-c 68 pass-d 0 runs 34804752 runs-through-the-runtime 136028 same-as-the-fast-rule 136028
+witness search runtime-rule programs 136028 rest 27310 pending 0 refused 108718 unbuilt 0 neon-agree 136028 scalar-agree 136028
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 5/16 designs 31116800 refused-at-the-first-stream 27816058 refused-at-a-later-stream 32160 pass-a 383522 pass-b 716 pass-c 128 pass-d 0 runs 34802036 runs-through-the-runtime 136052 same-as-the-fast-rule 136052
+witness search runtime-rule programs 136052 rest 27368 pending 0 refused 108684 unbuilt 0 neon-agree 136052 scalar-agree 136052
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 6/16 designs 31116800 refused-at-the-first-stream 27820252 refused-at-a-later-stream 31122 pass-a 386532 pass-b 312 pass-c 64 pass-d 0 runs 34800320 runs-through-the-runtime 136060 same-as-the-fast-rule 136060
+witness search runtime-rule programs 136060 rest 27388 pending 0 refused 108672 unbuilt 0 neon-agree 136060 scalar-agree 136060
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 7/16 designs 31116800 refused-at-the-first-stream 27812742 refused-at-a-later-stream 30848 pass-a 387128 pass-b 664 pass-c 64 pass-d 0 runs 34808778 runs-through-the-runtime 136070 same-as-the-fast-rule 136070
+witness search runtime-rule programs 136070 rest 27404 pending 0 refused 108666 unbuilt 0 neon-agree 136070 scalar-agree 136070
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 8/16 designs 31116800 refused-at-the-first-stream 27826004 refused-at-a-later-stream 30598 pass-a 383052 pass-b 498 pass-c 0 pass-d 0 runs 34791146 runs-through-the-runtime 135968 same-as-the-fast-rule 135968
+witness search runtime-rule programs 135968 rest 27232 pending 0 refused 108736 unbuilt 0 neon-agree 135968 scalar-agree 135968
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 9/16 designs 31116800 refused-at-the-first-stream 27812262 refused-at-a-later-stream 29086 pass-a 383328 pass-b 426 pass-c 128 pass-d 0 runs 34805348 runs-through-the-runtime 136072 same-as-the-fast-rule 136072
+witness search runtime-rule programs 136072 rest 27418 pending 0 refused 108654 unbuilt 0 neon-agree 136072 scalar-agree 136072
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 10/16 designs 31116800 refused-at-the-first-stream 27815600 refused-at-a-later-stream 31934 pass-a 388852 pass-b 628 pass-c 20 pass-d 0 runs 34807520 runs-through-the-runtime 136064 same-as-the-fast-rule 136064
+witness search runtime-rule programs 136064 rest 27392 pending 0 refused 108672 unbuilt 0 neon-agree 136064 scalar-agree 136064
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 11/16 designs 31116800 refused-at-the-first-stream 27821934 refused-at-a-later-stream 28880 pass-a 388470 pass-b 576 pass-c 64 pass-d 0 runs 34800840 runs-through-the-runtime 136046 same-as-the-fast-rule 136046
+witness search runtime-rule programs 136046 rest 27346 pending 0 refused 108700 unbuilt 0 neon-agree 136046 scalar-agree 136046
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 12/16 designs 31116800 refused-at-the-first-stream 27801780 refused-at-a-later-stream 30636 pass-a 393470 pass-b 434 pass-c 96 pass-d 0 runs 34825916 runs-through-the-runtime 136090 same-as-the-fast-rule 136090
+witness search runtime-rule programs 136090 rest 27430 pending 0 refused 108660 unbuilt 0 neon-agree 136090 scalar-agree 136090
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 13/16 designs 31116800 refused-at-the-first-stream 27819660 refused-at-a-later-stream 33458 pass-a 393234 pass-b 376 pass-c 64 pass-d 0 runs 34807678 runs-through-the-runtime 136030 same-as-the-fast-rule 136030
+witness search runtime-rule programs 136030 rest 27300 pending 0 refused 108730 unbuilt 0 neon-agree 136030 scalar-agree 136030
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 14/16 designs 31116800 refused-at-the-first-stream 27808536 refused-at-a-later-stream 30188 pass-a 390300 pass-b 368 pass-c 64 pass-d 0 runs 34815860 runs-through-the-runtime 136130 same-as-the-fast-rule 136130
+witness search runtime-rule programs 136130 rest 27502 pending 0 refused 108628 unbuilt 0 neon-agree 136130 scalar-agree 136130
+search P 16 grids 3x3 dmax 2 max-wires 9 slice 15/16 designs 31116800 refused-at-the-first-stream 27817790 refused-at-a-later-stream 33332 pass-a 388628 pass-b 344 pass-c 128 pass-d 0 runs 34805038 runs-through-the-runtime 136060 same-as-the-fast-rule 136060
+witness search runtime-rule programs 136060 rest 27354 pending 0 refused 108706 unbuilt 0 neon-agree 136060 scalar-agree 136060
+search P 16 grids 2x2 1x2 dmax 2 max-wires 4 slice 0/8 designs 2025024 refused-at-the-first-stream 1399660 refused-at-a-later-stream 1464 pass-a 164688 pass-b 336 pass-c 0 pass-d 0 runs 2815412 runs-through-the-runtime 10973 same-as-the-fast-rule 10973
+witness search runtime-rule programs 10973 rest 5489 pending 0 refused 5484 unbuilt 0 neon-agree 10973 scalar-agree 10973
+search P 16 grids 2x2 1x2 dmax 2 max-wires 4 slice 1/8 designs 2025024 refused-at-the-first-stream 1395228 refused-at-a-later-stream 1356 pass-a 166692 pass-b 208 pass-c 0 pass-d 0 runs 2821720 runs-through-the-runtime 10982 same-as-the-fast-rule 10982
+witness search runtime-rule programs 10982 rest 5513 pending 0 refused 5469 unbuilt 0 neon-agree 10982 scalar-agree 10982
+search P 16 grids 2x2 1x2 dmax 2 max-wires 4 slice 2/8 designs 2025024 refused-at-the-first-stream 1392884 refused-at-a-later-stream 1140 pass-a 165080 pass-b 112 pass-c 0 pass-d 0 runs 2822356 runs-through-the-runtime 10979 same-as-the-fast-rule 10979
+witness search runtime-rule programs 10979 rest 5524 pending 0 refused 5455 unbuilt 0 neon-agree 10979 scalar-agree 10979
+search P 16 grids 2x2 1x2 dmax 2 max-wires 4 slice 3/8 designs 2025024 refused-at-the-first-stream 1395388 refused-at-a-later-stream 1344 pass-a 164268 pass-b 176 pass-c 0 pass-d 0 runs 2819104 runs-through-the-runtime 10962 same-as-the-fast-rule 10962
+witness search runtime-rule programs 10962 rest 5481 pending 0 refused 5481 unbuilt 0 neon-agree 10962 scalar-agree 10962
+search P 16 grids 2x2 1x2 dmax 2 max-wires 4 slice 4/8 designs 2025024 refused-at-the-first-stream 1400220 refused-at-a-later-stream 1392 pass-a 164248 pass-b 160 pass-c 0 pass-d 0 runs 2814236 runs-through-the-runtime 10969 same-as-the-fast-rule 10969
+witness search runtime-rule programs 10969 rest 5486 pending 0 refused 5483 unbuilt 0 neon-agree 10969 scalar-agree 10969
+search P 16 grids 2x2 1x2 dmax 2 max-wires 4 slice 5/8 designs 2024960 refused-at-the-first-stream 1401524 refused-at-a-later-stream 1544 pass-a 166848 pass-b 144 pass-c 0 pass-d 0 runs 2815388 runs-through-the-runtime 10952 same-as-the-fast-rule 10952
+witness search runtime-rule programs 10952 rest 5449 pending 0 refused 5503 unbuilt 0 neon-agree 10952 scalar-agree 10952
+search P 16 grids 2x2 1x2 dmax 2 max-wires 4 slice 6/8 designs 2024960 refused-at-the-first-stream 1396392 refused-at-a-later-stream 1228 pass-a 171420 pass-b 208 pass-c 0 pass-d 0 runs 2825156 runs-through-the-runtime 11029 same-as-the-fast-rule 11029
+witness search runtime-rule programs 11029 rest 5560 pending 0 refused 5469 unbuilt 0 neon-agree 11029 scalar-agree 11029
+search P 16 grids 2x2 1x2 dmax 2 max-wires 4 slice 7/8 designs 2024960 refused-at-the-first-stream 1394064 refused-at-a-later-stream 1412 pass-a 169196 pass-b 288 pass-c 0 pass-d 0 runs 2825340 runs-through-the-runtime 11034 same-as-the-fast-rule 11034
+witness search runtime-rule programs 11034 rest 5589 pending 0 refused 5445 unbuilt 0 neon-agree 11034 scalar-agree 11034
+search P 16 grids 2x2 2x1 dmax 2 max-wires 4 slice 0/8 designs 2025024 refused-at-the-first-stream 1399660 refused-at-a-later-stream 1464 pass-a 164688 pass-b 336 pass-c 0 pass-d 0 runs 2815412 runs-through-the-runtime 11010 same-as-the-fast-rule 11010
+witness search runtime-rule programs 11010 rest 5558 pending 0 refused 5452 unbuilt 0 neon-agree 11010 scalar-agree 11010
+search P 16 grids 2x2 2x1 dmax 2 max-wires 4 slice 1/8 designs 2025024 refused-at-the-first-stream 1395228 refused-at-a-later-stream 1356 pass-a 166692 pass-b 208 pass-c 0 pass-d 0 runs 2821720 runs-through-the-runtime 11042 same-as-the-fast-rule 11042
+witness search runtime-rule programs 11042 rest 5613 pending 0 refused 5429 unbuilt 0 neon-agree 11042 scalar-agree 11042
+search P 16 grids 2x2 2x1 dmax 2 max-wires 4 slice 2/8 designs 2025024 refused-at-the-first-stream 1392884 refused-at-a-later-stream 1140 pass-a 165080 pass-b 112 pass-c 0 pass-d 0 runs 2822356 runs-through-the-runtime 10993 same-as-the-fast-rule 10993
+witness search runtime-rule programs 10993 rest 5553 pending 0 refused 5440 unbuilt 0 neon-agree 10993 scalar-agree 10993
+search P 16 grids 2x2 2x1 dmax 2 max-wires 4 slice 3/8 designs 2025024 refused-at-the-first-stream 1395388 refused-at-a-later-stream 1344 pass-a 164268 pass-b 176 pass-c 0 pass-d 0 runs 2819104 runs-through-the-runtime 11012 same-as-the-fast-rule 11012
+witness search runtime-rule programs 11012 rest 5566 pending 0 refused 5446 unbuilt 0 neon-agree 11012 scalar-agree 11012
+search P 16 grids 2x2 2x1 dmax 2 max-wires 4 slice 4/8 designs 2025024 refused-at-the-first-stream 1400220 refused-at-a-later-stream 1392 pass-a 164248 pass-b 160 pass-c 0 pass-d 0 runs 2814236 runs-through-the-runtime 10983 same-as-the-fast-rule 10983
+witness search runtime-rule programs 10983 rest 5515 pending 0 refused 5468 unbuilt 0 neon-agree 10983 scalar-agree 10983
+search P 16 grids 2x2 2x1 dmax 2 max-wires 4 slice 5/8 designs 2024960 refused-at-the-first-stream 1401524 refused-at-a-later-stream 1544 pass-a 166848 pass-b 144 pass-c 0 pass-d 0 runs 2815388 runs-through-the-runtime 10992 same-as-the-fast-rule 10992
+witness search runtime-rule programs 10992 rest 5519 pending 0 refused 5473 unbuilt 0 neon-agree 10992 scalar-agree 10992
+search P 16 grids 2x2 2x1 dmax 2 max-wires 4 slice 6/8 designs 2024960 refused-at-the-first-stream 1396392 refused-at-a-later-stream 1228 pass-a 171420 pass-b 208 pass-c 0 pass-d 0 runs 2825156 runs-through-the-runtime 11055 same-as-the-fast-rule 11055
+witness search runtime-rule programs 11055 rest 5615 pending 0 refused 5440 unbuilt 0 neon-agree 11055 scalar-agree 11055
+search P 16 grids 2x2 2x1 dmax 2 max-wires 4 slice 7/8 designs 2024960 refused-at-the-first-stream 1394064 refused-at-a-later-stream 1412 pass-a 169196 pass-b 288 pass-c 0 pass-d 0 runs 2825340 runs-through-the-runtime 11097 same-as-the-fast-rule 11097
+witness search runtime-rule programs 11097 rest 5692 pending 0 refused 5405 unbuilt 0 neon-agree 11097 scalar-agree 11097
+search P 16 grids 2x3 1x1 dmax 2 max-wires 4 slice 0/8 designs 6681728 refused-at-the-first-stream 5011752 refused-at-a-later-stream 7880 pass-a 363220 pass-b 56 pass-c 0 pass-d 0 runs 8714980 runs-through-the-runtime 34001 same-as-the-fast-rule 34001
+witness search runtime-rule programs 34001 rest 14411 pending 0 refused 19590 unbuilt 0 neon-agree 34001 scalar-agree 34001
+search P 16 grids 2x3 1x1 dmax 2 max-wires 4 slice 1/8 designs 6681728 refused-at-the-first-stream 5031904 refused-at-a-later-stream 8860 pass-a 368200 pass-b 136 pass-c 0 pass-d 0 runs 8699888 runs-through-the-runtime 33917 same-as-the-fast-rule 33917
+witness search runtime-rule programs 33917 rest 14228 pending 0 refused 19689 unbuilt 0 neon-agree 33917 scalar-agree 33917
+search P 16 grids 2x3 1x1 dmax 2 max-wires 4 slice 2/8 designs 6681728 refused-at-the-first-stream 5021332 refused-at-a-later-stream 8312 pass-a 364100 pass-b 176 pass-c 0 pass-d 0 runs 8706400 runs-through-the-runtime 33895 same-as-the-fast-rule 33895
+witness search runtime-rule programs 33895 rest 14205 pending 0 refused 19690 unbuilt 0 neon-agree 33895 scalar-agree 33895
+search P 16 grids 2x3 1x1 dmax 2 max-wires 4 slice 3/8 designs 6681728 refused-at-the-first-stream 4998732 refused-at-a-later-stream 8464 pass-a 363200 pass-b 168 pass-c 0 pass-d 0 runs 8728092 runs-through-the-runtime 33993 same-as-the-fast-rule 33993
+witness search runtime-rule programs 33993 rest 14390 pending 0 refused 19603 unbuilt 0 neon-agree 33993 scalar-agree 33993
+search P 16 grids 2x3 1x1 dmax 2 max-wires 4 slice 4/8 designs 6681728 refused-at-the-first-stream 5006896 refused-at-a-later-stream 8584 pass-a 370732 pass-b 136 pass-c 0 pass-d 0 runs 8727428 runs-through-the-runtime 34027 same-as-the-fast-rule 34027
+witness search runtime-rule programs 34027 rest 14422 pending 0 refused 19605 unbuilt 0 neon-agree 34027 scalar-agree 34027
+search P 16 grids 2x3 1x1 dmax 2 max-wires 4 slice 5/8 designs 6681600 refused-at-the-first-stream 5031000 refused-at-a-later-stream 8524 pass-a 367060 pass-b 80 pass-c 0 pass-d 0 runs 8699340 runs-through-the-runtime 33972 same-as-the-fast-rule 33972
+witness search runtime-rule programs 33972 rest 14310 pending 0 refused 19662 unbuilt 0 neon-agree 33972 scalar-agree 33972
+search P 16 grids 2x3 1x1 dmax 2 max-wires 4 slice 6/8 designs 6681600 refused-at-the-first-stream 5012412 refused-at-a-later-stream 8048 pass-a 367656 pass-b 64 pass-c 0 pass-d 0 runs 8718508 runs-through-the-runtime 34100 same-as-the-fast-rule 34100
+witness search runtime-rule programs 34100 rest 14530 pending 0 refused 19570 unbuilt 0 neon-agree 34100 scalar-agree 34100
+search P 16 grids 2x3 1x1 dmax 2 max-wires 4 slice 7/8 designs 6681600 refused-at-the-first-stream 5001152 refused-at-a-later-stream 8452 pass-a 360080 pass-b 120 pass-c 0 pass-d 0 runs 8722248 runs-through-the-runtime 34127 same-as-the-fast-rule 34127
+witness search runtime-rule programs 34127 rest 14588 pending 0 refused 19539 unbuilt 0 neon-agree 34127 scalar-agree 34127
+search P 16 grids 3x2 1x1 dmax 2 max-wires 4 slice 0/8 designs 6681728 refused-at-the-first-stream 5011988 refused-at-a-later-stream 7816 pass-a 366436 pass-b 64 pass-c 0 pass-d 0 runs 8717968 runs-through-the-runtime 34029 same-as-the-fast-rule 34029
+witness search runtime-rule programs 34029 rest 14470 pending 0 refused 19559 unbuilt 0 neon-agree 34029 scalar-agree 34029
+search P 16 grids 3x2 1x1 dmax 2 max-wires 4 slice 1/8 designs 6681728 refused-at-the-first-stream 5020728 refused-at-a-later-stream 8160 pass-a 360172 pass-b 88 pass-c 0 pass-d 0 runs 8702988 runs-through-the-runtime 34016 same-as-the-fast-rule 34016
+witness search runtime-rule programs 34016 rest 14457 pending 0 refused 19559 unbuilt 0 neon-agree 34016 scalar-agree 34016
+search P 16 grids 3x2 1x1 dmax 2 max-wires 4 slice 2/8 designs 6681728 refused-at-the-first-stream 5019316 refused-at-a-later-stream 8844 pass-a 360540 pass-b 152 pass-c 0 pass-d 0 runs 8704832 runs-through-the-runtime 34029 same-as-the-fast-rule 34029
+witness search runtime-rule programs 34029 rest 14461 pending 0 refused 19568 unbuilt 0 neon-agree 34029 scalar-agree 34029
+search P 16 grids 3x2 1x1 dmax 2 max-wires 4 slice 3/8 designs 6681728 refused-at-the-first-stream 5021008 refused-at-a-later-stream 8916 pass-a 363708 pass-b 176 pass-c 0 pass-d 0 runs 8706332 runs-through-the-runtime 34072 same-as-the-fast-rule 34072
+witness search runtime-rule programs 34072 rest 14514 pending 0 refused 19558 unbuilt 0 neon-agree 34072 scalar-agree 34072
+search P 16 grids 3x2 1x1 dmax 2 max-wires 4 slice 4/8 designs 6681728 refused-at-the-first-stream 5018484 refused-at-a-later-stream 7532 pass-a 365120 pass-b 48 pass-c 0 pass-d 0 runs 8710140 runs-through-the-runtime 34079 same-as-the-fast-rule 34079
+witness search runtime-rule programs 34079 rest 14527 pending 0 refused 19552 unbuilt 0 neon-agree 34079 scalar-agree 34079
+search P 16 grids 3x2 1x1 dmax 2 max-wires 4 slice 5/8 designs 6681600 refused-at-the-first-stream 5009444 refused-at-a-later-stream 8256 pass-a 366568 pass-b 24 pass-c 0 pass-d 0 runs 8720348 runs-through-the-runtime 34127 same-as-the-fast-rule 34127
+witness search runtime-rule programs 34127 rest 14602 pending 0 refused 19525 unbuilt 0 neon-agree 34127 scalar-agree 34127
+search P 16 grids 3x2 1x1 dmax 2 max-wires 4 slice 6/8 designs 6681600 refused-at-the-first-stream 5008692 refused-at-a-later-stream 9152 pass-a 369316 pass-b 168 pass-c 0 pass-d 0 runs 8723992 runs-through-the-runtime 34234 same-as-the-fast-rule 34234
+witness search runtime-rule programs 34234 rest 14748 pending 0 refused 19486 unbuilt 0 neon-agree 34234 scalar-agree 34234
+search P 16 grids 3x2 1x1 dmax 2 max-wires 4 slice 7/8 designs 6681600 refused-at-the-first-stream 5005520 refused-at-a-later-stream 8448 pass-a 372388 pass-b 216 pass-c 0 pass-d 0 runs 8730284 runs-through-the-runtime 34228 same-as-the-fast-rule 34228
+witness search runtime-rule programs 34228 rest 14722 pending 0 refused 19506 unbuilt 0 neon-agree 34228 scalar-agree 34228
+search P 16 grids 2x2 2x2 dmax 2 max-wires 3 slice 0/8 designs 11837184 refused-at-the-first-stream 5038448 refused-at-a-later-stream 17724 pass-a 1566164 pass-b 1200 pass-c 48 pass-d 0 runs 20203380 runs-through-the-runtime 79073 same-as-the-fast-rule 79073
+witness search runtime-rule programs 79073 rest 59475 pending 0 refused 19598 unbuilt 0 neon-agree 79073 scalar-agree 79073
+search P 16 grids 2x2 2x2 dmax 2 max-wires 3 slice 1/8 designs 11837184 refused-at-the-first-stream 5051184 refused-at-a-later-stream 15524 pass-a 1552520 pass-b 1168 pass-c 144 pass-d 0 runs 20177160 runs-through-the-runtime 78983 same-as-the-fast-rule 78983
+witness search runtime-rule programs 78983 rest 59347 pending 0 refused 19636 unbuilt 0 neon-agree 78983 scalar-agree 78983
+search P 16 grids 2x2 2x2 dmax 2 max-wires 3 slice 2/8 designs 11836928 refused-at-the-first-stream 5038488 refused-at-a-later-stream 20588 pass-a 1553436 pass-b 1248 pass-c 96 pass-d 0 runs 20190244 runs-through-the-runtime 79071 same-as-the-fast-rule 79071
+witness search runtime-rule programs 79071 rest 59491 pending 0 refused 19580 unbuilt 0 neon-agree 79071 scalar-agree 79071
+search P 16 grids 2x2 2x2 dmax 2 max-wires 3 slice 3/8 designs 11836928 refused-at-the-first-stream 5027496 refused-at-a-later-stream 18216 pass-a 1564064 pass-b 1472 pass-c 0 pass-d 0 runs 20211896 runs-through-the-runtime 79102 same-as-the-fast-rule 79102
+witness search runtime-rule programs 79102 rest 59545 pending 0 refused 19557 unbuilt 0 neon-agree 79102 scalar-agree 79102
+search P 16 grids 2x2 2x2 dmax 2 max-wires 3 slice 4/8 designs 11836928 refused-at-the-first-stream 5044160 refused-at-a-later-stream 16380 pass-a 1555844 pass-b 1264 pass-c 48 pass-d 0 runs 20186900 runs-through-the-runtime 78993 same-as-the-fast-rule 78993
+witness search runtime-rule programs 78993 rest 59373 pending 0 refused 19620 unbuilt 0 neon-agree 78993 scalar-agree 78993
+search P 16 grids 2x2 2x2 dmax 2 max-wires 3 slice 5/8 designs 11836928 refused-at-the-first-stream 5036720 refused-at-a-later-stream 20052 pass-a 1558208 pass-b 1136 pass-c 48 pass-d 0 runs 20196576 runs-through-the-runtime 79065 same-as-the-fast-rule 79065
+witness search runtime-rule programs 79065 rest 59473 pending 0 refused 19592 unbuilt 0 neon-agree 79065 scalar-agree 79065
+search P 16 grids 2x2 2x2 dmax 2 max-wires 3 slice 6/8 designs 11836928 refused-at-the-first-stream 5043288 refused-at-a-later-stream 17996 pass-a 1552876 pass-b 832 pass-c 0 pass-d 0 runs 20184276 runs-through-the-runtime 79041 same-as-the-fast-rule 79041
+witness search runtime-rule programs 79041 rest 59446 pending 0 refused 19595 unbuilt 0 neon-agree 79041 scalar-agree 79041
+search P 16 grids 2x2 2x2 dmax 2 max-wires 3 slice 7/8 designs 11836928 refused-at-the-first-stream 5048984 refused-at-a-later-stream 18896 pass-a 1553528 pass-b 768 pass-c 0 pass-d 0 runs 20179168 runs-through-the-runtime 79028 same-as-the-fast-rule 79028
+witness search runtime-rule programs 79028 rest 59420 pending 0 refused 19608 unbuilt 0 neon-agree 79028 scalar-agree 79028

@@ -1,0 +1,24 @@
+sample: governor dump 3 govern 2 12
+recount cases 1479 runtime-rule 892 wait-rule 306 merge-rule 281 same 1479
+sample: governor dump 3 govern 4 18
+recount cases 1479 runtime-rule 892 wait-rule 306 merge-rule 281 same 1479
+sample: governor dump 3 govern 5 22
+recount cases 1479 runtime-rule 892 wait-rule 306 merge-rule 281 same 1479
+sample: governor dump 1 two wires
+recount cases 64 runtime-rule 64 wait-rule 0 merge-rule 0 same 64
+sample: governor dump 1 two routed
+recount cases 128 runtime-rule 128 wait-rule 0 merge-rule 0 same 128
+sample: governor dump 1 two meeting
+recount cases 272 runtime-rule 272 wait-rule 0 merge-rule 0 same 272
+sample: governor dump 1 two doubler
+recount cases 19 runtime-rule 19 wait-rule 0 merge-rule 0 same 19
+sample: governor dump 20 both 2 2 4
+recount cases 1001 runtime-rule 1001 wait-rule 0 merge-rule 0 same 1001
+sample: governor dump 40 search 16 3 9 1 0 1 2 2
+recount cases 419 runtime-rule 419 wait-rule 0 merge-rule 0 same 419
+sample: governor dump 300 search 16 3 9 1 0 4 2 2 1 1
+recount cases 1055 runtime-rule 1055 wait-rule 0 merge-rule 0 same 1055
+sample: governor dump 2000 search 12 3 9 1 0 8 2 3
+recount cases 192 runtime-rule 192 wait-rule 0 merge-rule 0 same 192
+sample: governor dump 100 search 16 2 3 256 0 8 2 2 2 2
+recount cases 751 runtime-rule 751 wait-rule 0 merge-rule 0 same 751

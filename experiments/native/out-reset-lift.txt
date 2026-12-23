@@ -1,0 +1,44 @@
+lift 1x1 wires-or-pairs 2 tame 0 every-two-pulses-commute 0 corner-never-matters 0 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 every-pair-joins 0
+shortest 1x1 lift
+rerun 1x1 lift sequences 0 as-programs-leave-the-same-number 0 nothing-refused-or-together 0 runtime-programs 0 agree 0 longer-than-640-ticks 0 not-built-otherwise 0
+lifted 1x2 wire 1>0 delay 1 by 1 pulses, the shortest: 0[1>0]
+lift 1x2 wires-or-pairs 12 tame 5 every-two-pulses-commute 2 corner-never-matters 5 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 3 every-pair-joins 3
+shortest 1x2 lift 1:3
+rerun 1x2 lift sequences 3 as-programs-leave-the-same-number 3 nothing-refused-or-together 3 runtime-programs 6 agree 6 longer-than-640-ticks 0 not-built-otherwise 0
+lifted 1x3 wire 2>0 delay 1 by 5 pulses, the shortest: 0[2>0] 0 1[2>0] 1 0[2>0]
+lift 1x3 wires-or-pairs 36 tame 21 every-two-pulses-commute 6 corner-never-matters 21 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 4 every-pair-joins 4
+shortest 1x3 lift 5:4
+rerun 1x3 lift sequences 4 as-programs-leave-the-same-number 4 nothing-refused-or-together 4 runtime-programs 8 agree 8 longer-than-640-ticks 0 not-built-otherwise 0
+lifted 1x4 wire 3>0 delay 1 by 13 pulses, the shortest: 0[3>0] 2 2[3>0] 2 2[3>0] 0 2[3>0] 2 2[3>0] 2 2[3>0] 2 0[3>0]
+lift 1x4 wires-or-pairs 80 tame 54 every-two-pulses-commute 12 corner-never-matters 54 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 5 every-pair-joins 5
+shortest 1x4 lift 13:5
+rerun 1x4 lift sequences 5 as-programs-leave-the-same-number 5 nothing-refused-or-together 5 runtime-programs 10 agree 10 longer-than-640-ticks 0 not-built-otherwise 0
+lifted 1x5 wire 4>0 delay 1 by 29 pulses, the shortest: 0[4>0] 3 3[4>0] 3 3[4>0] 3 3[4>0] 3 3[4>0] 3 3[4>0] 3 3[4>0] 0 3[4>0] 3 3[4>0] 3 3[4>0] 3 3[4>0] 3 3[4>0] 3 3[4>0] 3 3[4>0] 3 0[4>0]
+lift 1x5 wires-or-pairs 150 tame 110 every-two-pulses-commute 20 corner-never-matters 110 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 6 every-pair-joins 6
+shortest 1x5 lift 29:6
+rerun 1x5 lift sequences 6 as-programs-leave-the-same-number 6 nothing-refused-or-together 6 runtime-programs 12 agree 12 longer-than-640-ticks 0 not-built-otherwise 0
+lifted 1x6 wire 5>0 delay 1 by 177 pulses, built and not the shortest: 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 0[5>0] 0 4[5>0] 4 0[5>0] 1 4[5>0] 4 0[5>0] 1 4[5>0] 4 0[5>0] 1 4[5>0] 4 0[5>0] ...
+lift 1x6 wires-or-pairs 252 tame 195 every-two-pulses-commute 30 corner-never-matters 195 not-searched-to-the-end 7 resets 0 resets-up-to-the-corner 7 every-pair-joins 7
+shortest 1x6 lift
+rerun 1x6 lift sequences 7 as-programs-leave-the-same-number 7 nothing-refused-or-together 7 runtime-programs 0 agree 0 longer-than-640-ticks 14 not-built-otherwise 0
+lifted 2x1 wire 1>0 delay 1 by 1 pulses, the shortest: 0[1>0]
+lift 2x1 wires-or-pairs 12 tame 5 every-two-pulses-commute 2 corner-never-matters 5 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 3 every-pair-joins 3
+shortest 2x1 lift 1:3
+rerun 2x1 lift sequences 3 as-programs-leave-the-same-number 3 nothing-refused-or-together 3 runtime-programs 6 agree 6 longer-than-640-ticks 0 not-built-otherwise 0
+lift 2x2 wires-or-pairs 48 tame 34 every-two-pulses-commute 6 corner-never-matters 34 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 every-pair-joins 0
+shortest 2x2 lift
+rerun 2x2 lift sequences 0 as-programs-leave-the-same-number 0 nothing-refused-or-together 0 runtime-programs 0 agree 0 longer-than-640-ticks 0 not-built-otherwise 0
+lift 2x3 wires-or-pairs 120 tame 95 every-two-pulses-commute 12 corner-never-matters 95 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 every-pair-joins 0
+shortest 2x3 lift
+rerun 2x3 lift sequences 0 as-programs-leave-the-same-number 0 nothing-refused-or-together 0 runtime-programs 0 agree 0 longer-than-640-ticks 0 not-built-otherwise 0
+lifted 3x1 wire 2>0 delay 1 by 5 pulses, the shortest: 0[2>0] 0 1[2>0] 1 0[2>0]
+lift 3x1 wires-or-pairs 36 tame 21 every-two-pulses-commute 6 corner-never-matters 21 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 4 every-pair-joins 4
+shortest 3x1 lift 5:4
+rerun 3x1 lift sequences 4 as-programs-leave-the-same-number 4 nothing-refused-or-together 4 runtime-programs 8 agree 8 longer-than-640-ticks 0 not-built-otherwise 0
+lift 3x2 wires-or-pairs 120 tame 95 every-two-pulses-commute 12 corner-never-matters 95 not-searched-to-the-end 0 resets 0 resets-up-to-the-corner 0 every-pair-joins 0
+shortest 3x2 lift
+rerun 3x2 lift sequences 0 as-programs-leave-the-same-number 0 nothing-refused-or-together 0 runtime-programs 0 agree 0 longer-than-640-ticks 0 not-built-otherwise 0
+lifted 6x1 wire 5>0 delay 1 by 113 pulses, built and not the shortest: 0[5>0] 1[5>0] 2[5>0] 3[5>0] 4 0[5>0] 1[5>0] 2[5>0] 3[5>0] 4 0[5>0] 1[5>0] 2[5>0] 3[5>0] 4 0[5>0] 1[5>0] 2[5>0] 3[5>0] 4 0[5>0] 1[5>0] 2[5>0] 3[5>0] 4 0[5>0] 1[5>0] 2[5>0] 3[5>0] 4 0[5>0] 1[5>0] 2[5>0] 3[5>0] 4 0[5>0] 1[5>0] 2[5>0] 3[5>0] 4 0[5>0] 1[5>0] 2[5>0] 3[5>0] 4 0[5>0] 1[5>0] 2[5>0] ...
+lift 6x1 wires-or-pairs 252 tame 195 every-two-pulses-commute 30 corner-never-matters 195 not-searched-to-the-end 7 resets 0 resets-up-to-the-corner 7 every-pair-joins 7
+shortest 6x1 lift
+rerun 6x1 lift sequences 7 as-programs-leave-the-same-number 7 nothing-refused-or-together 7 runtime-programs 0 agree 0 longer-than-640-ticks 14 not-built-otherwise 0

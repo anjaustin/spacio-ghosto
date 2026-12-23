@@ -1,0 +1,46 @@
+group 2x3 counters 2^4 2^2
+group 2x3 port 0 adds 1 0 comes-round-in 2^4
+group 2x3 port 1 adds 6 1 comes-round-in 2^3
+group 2x3 port 2 adds 12 3 comes-round-in 2^2
+group 2x3 port 4 adds 12 0 comes-round-in 2^2
+group 2x3 site 0 weighs 5 1
+group 2x3 site 1 weighs 10 3
+group 2x3 site 2 weighs 0 3
+group 2x3 site 3 weighs 4 2
+group 2x3 site 4 weighs 12 0
+group 2x3 site 5 weighs 8 0
+group 3x3 counters 2^4 2^4 2^1
+group 3x3 port 0 adds 0 1 0 comes-round-in 2^4
+group 3x3 port 1 adds 1 1 0 comes-round-in 2^4
+group 3x3 port 2 adds 2 6 1 comes-round-in 2^3
+group 3x3 port 3 adds 15 1 0 comes-round-in 2^4
+group 3x3 port 6 adds 14 6 1 comes-round-in 2^3
+group 3x3 site 0 weighs 1 0 0
+group 3x3 site 1 weighs 1 5 1
+group 3x3 site 2 weighs 14 10 1
+group 3x3 site 3 weighs 1 11 1
+group 3x3 site 4 weighs 4 0 1
+group 3x3 site 5 weighs 12 4 0
+group 3x3 site 6 weighs 14 6 1
+group 3x3 site 7 weighs 12 12 0
+group 3x3 site 8 weighs 8 8 0
+group 2x6 counters 2^6 2^6
+group 2x6 port 0 adds 1 3 comes-round-in 2^6
+group 2x6 port 1 adds 0 1 comes-round-in 2^6
+group 2x6 port 2 adds 2 5 comes-round-in 2^6
+group 2x6 port 4 adds 4 8 comes-round-in 2^4
+group 2x6 port 6 adds 8 12 comes-round-in 2^4
+group 2x6 port 8 adds 16 16 comes-round-in 2^2
+group 2x6 port 10 adds 32 16 comes-round-in 2^2
+group 2x6 site 0 weighs 63 62
+group 2x6 site 1 weighs 0 63
+group 2x6 site 2 weighs 62 61
+group 2x6 site 3 weighs 0 62
+group 2x6 site 4 weighs 60 60
+group 2x6 site 5 weighs 0 60
+group 2x6 site 6 weighs 56 60
+group 2x6 site 7 weighs 0 56
+group 2x6 site 8 weighs 48 0
+group 2x6 site 9 weighs 0 48
+group 2x6 site 10 weighs 32 16
+group 2x6 site 11 weighs 0 32

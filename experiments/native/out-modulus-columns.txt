@@ -1,0 +1,466 @@
+column 10 N 2 designs-with-a-carry 2434 rule claims | entry 9 start 0 carry north-exit-of-site 9
+column 10 N 3 designs-with-a-carry 162 rule claims | entry 8 8>6/1 start 0 carry east-exit-of-site 7
+column 10 N 4 designs-with-a-carry 1987 rule claims | entry 8 start 0 carry north-exit-of-site 9
+column 10 N 5 designs-with-a-carry 9 rule claims | entry 7 4>5/2 7>4/1 start 0 carry north-exit-of-site 9
+column 10 N 6 designs-with-a-carry 99 rule claims | entry 7 7>5/1 start 0 carry north-exit-of-site 9
+column 10 N 7 designs-with-a-carry 290 rule claims | entry 7 7>4/1 start 0 carry east-exit-of-site 6
+column 10 N 8 designs-with-a-carry 1588 rule claims | entry 7 start 0 carry north-exit-of-site 9
+column 10 N 9 designs-with-a-carry 1 rule claims | entry 6 6>4/1 9>7/1 start 0 carry north-exit-of-site 9
+column 10 N 10 designs-with-a-carry 9 rule claims | entry 6 3>4/2 6>3/1 start 0 carry north-exit-of-site 9
+column 10 N 11 designs-with-a-carry 26 rule claims | entry 6 2>4/1 6>2/1 start 0 carry north-exit-of-site 9
+column 10 N 12 designs-with-a-carry 134 rule claims | entry 6 6>4/1 start 0 carry north-exit-of-site 9
+column 10 N 13 designs-with-a-carry 18 rule claims | entry 6 2>3/2 6>2/1 start 0 carry north-exit-of-site 9
+column 10 N 14 designs-with-a-carry 124 rule claims | entry 6 6>3/1 start 0 carry north-exit-of-site 9
+column 10 N 15 designs-with-a-carry 432 rule claims | entry 6 6>2/1 start 0 carry east-exit-of-site 5
+column 10 N 16 designs-with-a-carry 1234 rule claims | entry 6 start 0 carry north-exit-of-site 9
+column 10 N 18 designs-with-a-carry 3 rule claims | entry 5 5>3/1 8>6/1 start 0 carry north-exit-of-site 9
+column 10 N 20 designs-with-a-carry 12 rule claims | entry 5 2>3/2 5>2/1 start 0 carry north-exit-of-site 9
+column 10 N 21 designs-with-a-carry 4 rule claims | entry 5 5>2/1 8>6/1 start 0 carry north-exit-of-site 9
+column 10 N 22 designs-with-a-carry 17 rule claims | entry 5 1>3/1 5>1/1 start 0 carry north-exit-of-site 9
+column 10 N 23 designs-with-a-carry 56 rule claims | entry 5 0>3/1 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 24 designs-with-a-carry 161 rule claims | entry 5 5>3/1 start 0 carry north-exit-of-site 9
+column 10 N 26 designs-with-a-carry 18 rule claims | entry 5 1>2/2 5>1/1 start 0 carry north-exit-of-site 9
+column 10 N 27 designs-with-a-carry 43 rule claims | entry 5 0>2/1 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 28 designs-with-a-carry 147 rule claims | entry 5 5>2/1 start 0 carry north-exit-of-site 9
+column 10 N 29 designs-with-a-carry 30 rule claims | entry 5 0>1/2 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 30 designs-with-a-carry 130 rule claims | entry 5 5>1/1 start 0 carry north-exit-of-site 9
+column 10 N 31 designs-with-a-carry 556 rule claims | entry 5 5>0/1 start 0 carry east-exit-of-site 4
+column 10 N 32 designs-with-a-carry 926 rule claims | entry 5 start 0 carry north-exit-of-site 9
+column 10 N 36 designs-with-a-carry 5 rule claims | entry 4 4>2/1 7>5/1 start 0 carry north-exit-of-site 9
+column 10 N 40 designs-with-a-carry 16 rule claims | entry 3 3>4/2 9>5/1 start 0 carry north-exit-of-site 9
+column 10 N 42 designs-with-a-carry 9 rule claims | entry 4 4>1/1 7>5/1 start 0 carry north-exit-of-site 9
+column 10 N 44 designs-with-a-carry 21 rule claims | entry 4 0>2/1 4>0/1 start 0 carry north-exit-of-site 9
+column 10 N 45 designs-with-a-carry 7 rule claims | entry 4 4>0/1 7>5/1 start 0 carry north-exit-of-site 9
+column 10 N 46 designs-with-a-carry 22 rule claims | entry 4 0>3/1 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 47 designs-with-a-carry 89 rule claims | entry 4 1>5/1 6>0/1 start 0 carry east-exit-of-site 3
+column 10 N 48 designs-with-a-carry 177 rule claims | entry 4 4>2/1 start 0 carry north-exit-of-site 9
+column 10 N 49 designs-with-a-carry 3 rule claims | entry 4 4>1/1 8>5/1 start 0 carry north-exit-of-site 9
+column 10 N 52 designs-with-a-carry 23 rule claims | entry 4 0>1/2 4>0/1 start 0 carry north-exit-of-site 9
+column 10 N 54 designs-with-a-carry 23 rule claims | entry 4 0>2/1 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 55 designs-with-a-carry 67 rule claims | entry 4 0>3/1 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 56 designs-with-a-carry 161 rule claims | entry 4 4>1/1 start 0 carry north-exit-of-site 9
+column 10 N 58 designs-with-a-carry 22 rule claims | entry 4 0>1/2 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 59 designs-with-a-carry 43 rule claims | entry 4 0>2/1 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 60 designs-with-a-carry 122 rule claims | entry 4 4>0/1 start 0 carry north-exit-of-site 9
+column 10 N 61 designs-with-a-carry 21 rule claims | entry 4 0>1/2 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 62 designs-with-a-carry 87 rule claims | entry 4 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 63 designs-with-a-carry 548 rule claims | entry 4 6>0/1 start 0 carry east-exit-of-site 3
+column 10 N 64 designs-with-a-carry 663 rule claims | entry 4 start 0 carry north-exit-of-site 9
+column 10 N 72 designs-with-a-carry 8 rule claims | entry 3 3>1/1 6>4/1 start 0 carry north-exit-of-site 9
+column 10 N 80 designs-with-a-carry 23 rule claims | entry 2 2>3/2 8>4/1 start 0 carry north-exit-of-site 9
+column 10 N 84 designs-with-a-carry 14 rule claims | entry 3 3>0/1 6>4/1 start 0 carry north-exit-of-site 9
+column 10 N 88 designs-with-a-carry 21 rule claims | entry 3 0>2/1 4>0/1 start 0 carry north-exit-of-site 9
+column 10 N 90 designs-with-a-carry 9 rule claims | entry 3 3>1/1 8>4/1 start 0 carry north-exit-of-site 9
+column 10 N 92 designs-with-a-carry 22 rule claims | entry 3 1>4/1 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 93 designs-with-a-carry 4 rule claims | entry 3 3>1/1 9>4/1 start 0 carry north-exit-of-site 9
+column 10 N 94 designs-with-a-carry 21 rule claims | entry 3 0>4/1 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 95 designs-with-a-carry 109 rule claims | entry 3 0>5/1 7>0/1 start 0 carry east-exit-of-site 2
+column 10 N 96 designs-with-a-carry 179 rule claims | entry 3 3>1/1 start 0 carry north-exit-of-site 9
+column 10 N 98 designs-with-a-carry 6 rule claims | entry 3 3>0/1 7>4/1 start 0 carry north-exit-of-site 9
+column 10 N 104 designs-with-a-carry 22 rule claims | entry 3 0>1/2 4>0/1 start 0 carry north-exit-of-site 9
+column 10 N 105 designs-with-a-carry 6 rule claims | entry 3 3>0/1 8>4/1 start 0 carry north-exit-of-site 9
+column 10 N 108 designs-with-a-carry 22 rule claims | entry 3 0>2/1 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 110 designs-with-a-carry 20 rule claims | entry 3 1>4/1 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 111 designs-with-a-carry 84 rule claims | entry 3 0>4/1 7>0/1 start 0 carry east-exit-of-site 2
+column 10 N 112 designs-with-a-carry 149 rule claims | entry 3 3>0/1 start 0 carry north-exit-of-site 9
+column 10 N 116 designs-with-a-carry 19 rule claims | entry 3 0>1/2 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 118 designs-with-a-carry 16 rule claims | entry 3 0>2/1 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 119 designs-with-a-carry 57 rule claims | entry 3 1>4/1 7>0/1 start 0 carry east-exit-of-site 2
+column 10 N 120 designs-with-a-carry 111 rule claims | entry 3 4>0/1 start 0 carry north-exit-of-site 9
+column 10 N 122 designs-with-a-carry 12 rule claims | entry 3 0>1/2 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 123 designs-with-a-carry 32 rule claims | entry 3 0>2/1 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 124 designs-with-a-carry 78 rule claims | entry 3 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 125 designs-with-a-carry 11 rule claims | entry 3 0>1/2 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 126 designs-with-a-carry 50 rule claims | entry 3 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 127 designs-with-a-carry 414 rule claims | entry 3 7>0/1 start 0 carry east-exit-of-site 2
+column 10 N 128 designs-with-a-carry 442 rule claims | entry 3 start 0 carry north-exit-of-site 9
+column 10 N 144 designs-with-a-carry 12 rule claims | entry 2 2>0/1 5>3/1 start 0 carry north-exit-of-site 9
+column 10 N 160 designs-with-a-carry 27 rule claims | entry 1 1>2/2 7>3/1 start 0 carry north-exit-of-site 9
+column 10 N 168 designs-with-a-carry 17 rule claims | entry 1 1>2/2 9>3/1 start 0 carry north-exit-of-site 9
+column 10 N 176 designs-with-a-carry 22 rule claims | entry 2 1>3/1 4>0/1 start 0 carry north-exit-of-site 9
+column 10 N 180 designs-with-a-carry 10 rule claims | entry 2 2>0/1 7>3/1 start 0 carry north-exit-of-site 9
+column 10 N 184 designs-with-a-carry 21 rule claims | entry 2 0>3/1 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 186 designs-with-a-carry 6 rule claims | entry 2 2>0/1 8>3/1 start 0 carry north-exit-of-site 9
+column 10 N 188 designs-with-a-carry 19 rule claims | entry 2 0>4/1 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 189 designs-with-a-carry 2 rule claims | entry 2 2>0/1 9>3/1 start 0 carry north-exit-of-site 9
+column 10 N 190 designs-with-a-carry 15 rule claims | entry 2 0>5/1 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 191 designs-with-a-carry 97 rule claims | entry 2 0>6/1 8>0/1 start 0 carry east-exit-of-site 1
+column 10 N 192 designs-with-a-carry 159 rule claims | entry 2 2>0/1 start 0 carry north-exit-of-site 9
+column 10 N 196 designs-with-a-carry 5 rule claims | entry 2 3>0/1 7>4/1 start 0 carry north-exit-of-site 9
+column 10 N 204 designs-with-a-carry 1 rule does-not-claim | entry 0 0>2/1 9>1/1 start 0 carry north-exit-of-site 9
+column 10 N 208 designs-with-a-carry 20 rule claims | entry 2 0>1/2 4>0/1 start 0 carry north-exit-of-site 9
+column 10 N 210 designs-with-a-carry 6 rule claims | entry 2 3>0/1 8>4/1 start 0 carry north-exit-of-site 9
+column 10 N 216 designs-with-a-carry 20 rule claims | entry 2 1>3/1 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 217 designs-with-a-carry 2 rule claims | entry 2 3>0/1 9>4/1 start 0 carry north-exit-of-site 9
+column 10 N 220 designs-with-a-carry 18 rule claims | entry 2 0>3/1 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 222 designs-with-a-carry 13 rule claims | entry 2 0>4/1 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 223 designs-with-a-carry 78 rule claims | entry 2 0>5/1 8>0/1 start 0 carry east-exit-of-site 1
+column 10 N 224 designs-with-a-carry 123 rule claims | entry 2 3>0/1 start 0 carry north-exit-of-site 9
+column 10 N 225 designs-with-a-carry 1 rule claims | entry 2 4>0/1 9>5/1 start 0 carry north-exit-of-site 9
+column 10 N 232 designs-with-a-carry 17 rule claims | entry 2 0>1/2 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 236 designs-with-a-carry 14 rule claims | entry 2 1>3/1 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 238 designs-with-a-carry 11 rule claims | entry 2 0>3/1 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 239 designs-with-a-carry 59 rule claims | entry 2 0>4/1 8>0/1 start 0 carry east-exit-of-site 1
+column 10 N 240 designs-with-a-carry 96 rule claims | entry 2 4>0/1 start 0 carry north-exit-of-site 9
+column 10 N 244 designs-with-a-carry 10 rule claims | entry 2 0>1/2 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 246 designs-with-a-carry 8 rule claims | entry 2 1>3/1 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 247 designs-with-a-carry 40 rule claims | entry 2 0>3/1 8>0/1 start 0 carry east-exit-of-site 1
+column 10 N 248 designs-with-a-carry 69 rule claims | entry 2 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 250 designs-with-a-carry 5 rule claims | entry 2 0>1/2 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 251 designs-with-a-carry 21 rule claims | entry 2 1>3/1 8>0/1 start 0 carry east-exit-of-site 1
+column 10 N 252 designs-with-a-carry 43 rule claims | entry 2 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 253 designs-with-a-carry 4 rule claims | entry 2 0>1/2 8>0/1 start 0 carry north-exit-of-site 9
+column 10 N 254 designs-with-a-carry 21 rule claims | entry 2 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 255 designs-with-a-carry 204 rule claims | entry 2 8>0/1 start 0 carry east-exit-of-site 1
+column 10 N 256 designs-with-a-carry 258 rule claims | entry 2 start 0 carry north-exit-of-site 9
+column 10 N 288 designs-with-a-carry 11 rule claims | entry 1 2>0/1 5>3/1 start 0 carry north-exit-of-site 9
+column 10 N 320 designs-with-a-carry 32 rule claims | entry 0 0>1/2 6>2/1 start 0 carry north-exit-of-site 9
+column 10 N 336 designs-with-a-carry 17 rule claims | entry 0 0>1/2 8>2/1 start 0 carry north-exit-of-site 9
+column 10 N 352 designs-with-a-carry 23 rule claims | entry 1 0>2/1 4>0/1 start 0 carry north-exit-of-site 9
+column 10 N 360 designs-with-a-carry 8 rule claims | entry 1 2>0/1 7>3/1 start 0 carry north-exit-of-site 9
+column 10 N 368 designs-with-a-carry 21 rule claims | entry 1 0>3/1 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 372 designs-with-a-carry 4 rule claims | entry 1 2>0/1 8>3/1 start 0 carry north-exit-of-site 9
+column 10 N 376 designs-with-a-carry 17 rule claims | entry 1 0>4/1 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 378 designs-with-a-carry 2 rule claims | entry 1 2>0/1 9>3/1 start 0 carry north-exit-of-site 9
+column 10 N 380 designs-with-a-carry 13 rule claims | entry 1 0>5/1 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 382 designs-with-a-carry 7 rule claims | entry 1 0>6/1 8>0/1 start 0 carry north-exit-of-site 9
+column 10 N 383 designs-with-a-carry 60 rule claims | entry 1 0>7/1 9>0/1 start 0 carry east-exit-of-site 0
+column 10 N 384 designs-with-a-carry 112 rule claims | entry 1 2>0/1 start 0 carry north-exit-of-site 9
+column 10 N 392 designs-with-a-carry 4 rule claims | entry 1 3>0/1 7>4/1 start 0 carry north-exit-of-site 9
+column 10 N 416 designs-with-a-carry 21 rule claims | entry 1 3>0/1 6>2/1 start 0 carry north-exit-of-site 9
+column 10 N 420 designs-with-a-carry 4 rule claims | entry 1 3>0/1 8>4/1 start 0 carry north-exit-of-site 9
+column 10 N 432 designs-with-a-carry 19 rule claims | entry 1 0>2/1 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 434 designs-with-a-carry 2 rule claims | entry 1 3>0/1 9>4/1 start 0 carry north-exit-of-site 9
+column 10 N 440 designs-with-a-carry 16 rule claims | entry 1 0>3/1 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 444 designs-with-a-carry 11 rule claims | entry 1 0>4/1 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 446 designs-with-a-carry 6 rule claims | entry 1 0>5/1 8>0/1 start 0 carry north-exit-of-site 9
+column 10 N 447 designs-with-a-carry 50 rule claims | entry 1 0>6/1 9>0/1 start 0 carry east-exit-of-site 0
+column 10 N 448 designs-with-a-carry 93 rule claims | entry 1 3>0/1 start 0 carry north-exit-of-site 9
+column 10 N 450 designs-with-a-carry 1 rule claims | entry 1 4>0/1 9>5/1 start 0 carry north-exit-of-site 9
+column 10 N 464 designs-with-a-carry 16 rule claims | entry 1 4>0/1 7>2/1 start 0 carry north-exit-of-site 9
+column 10 N 472 designs-with-a-carry 13 rule claims | entry 1 0>2/1 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 476 designs-with-a-carry 9 rule claims | entry 1 0>3/1 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 478 designs-with-a-carry 5 rule claims | entry 1 0>4/1 8>0/1 start 0 carry north-exit-of-site 9
+column 10 N 479 designs-with-a-carry 40 rule claims | entry 1 0>5/1 9>0/1 start 0 carry east-exit-of-site 0
+column 10 N 480 designs-with-a-carry 73 rule claims | entry 1 4>0/1 start 0 carry north-exit-of-site 9
+column 10 N 488 designs-with-a-carry 9 rule claims | entry 1 5>0/1 8>2/1 start 0 carry north-exit-of-site 9
+column 10 N 492 designs-with-a-carry 7 rule claims | entry 1 0>2/1 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 494 designs-with-a-carry 4 rule claims | entry 1 0>3/1 8>0/1 start 0 carry north-exit-of-site 9
+column 10 N 495 designs-with-a-carry 30 rule claims | entry 1 0>4/1 9>0/1 start 0 carry east-exit-of-site 0
+column 10 N 496 designs-with-a-carry 53 rule claims | entry 1 5>0/1 start 0 carry north-exit-of-site 9
+column 10 N 500 designs-with-a-carry 4 rule claims | entry 1 6>0/1 9>2/1 start 0 carry north-exit-of-site 9
+column 10 N 502 designs-with-a-carry 3 rule claims | entry 1 0>2/1 8>0/1 start 0 carry north-exit-of-site 9
+column 10 N 503 designs-with-a-carry 20 rule claims | entry 1 0>3/1 9>0/1 start 0 carry east-exit-of-site 0
+column 10 N 504 designs-with-a-carry 34 rule claims | entry 1 6>0/1 start 0 carry north-exit-of-site 9
+column 10 N 506 designs-with-a-carry 1 rule claims | entry 1 8>0/1 9>2/1 start 0 carry north-exit-of-site 9
+column 10 N 507 designs-with-a-carry 10 rule claims | entry 1 0>2/1 9>0/1 start 0 carry east-exit-of-site 0
+column 10 N 508 designs-with-a-carry 16 rule claims | entry 1 7>0/1 start 0 carry north-exit-of-site 9
+column 10 N 510 designs-with-a-carry 1 rule claims | entry 1 8>0/1 start 0 carry north-exit-of-site 9
+column 10 N 511 designs-with-a-carry 9 rule claims | entry 1 9>0/1 start 0 carry east-exit-of-site 0
+column 10 N 512 designs-with-a-carry 56 rule claims | entry 1 start 0 carry north-exit-of-site 9
+column 10 N 576 designs-with-a-carry 10 rule claims | entry 0 3>1/1 6>4/1 start 0 carry north-exit-of-site 9
+column 10 N 640 designs-with-a-carry 24 rule claims | entry 0 3>1/1 5>2/1 start 0 carry north-exit-of-site 9
+column 10 N 672 designs-with-a-carry 12 rule claims | entry 0 3>1/1 7>4/1 start 0 carry north-exit-of-site 9
+column 10 N 704 designs-with-a-carry 24 rule claims | entry 0 3>1/1 6>2/1 start 0 carry north-exit-of-site 9
+column 10 N 720 designs-with-a-carry 6 rule claims | entry 0 3>1/1 8>4/1 start 0 carry north-exit-of-site 9
+column 10 N 736 designs-with-a-carry 22 rule claims | entry 0 3>1/1 7>2/1 start 0 carry north-exit-of-site 9
+column 10 N 744 designs-with-a-carry 2 rule claims | entry 0 3>1/1 9>4/1 start 0 carry north-exit-of-site 9
+column 10 N 752 designs-with-a-carry 18 rule claims | entry 0 3>1/1 8>2/1 start 0 carry north-exit-of-site 9
+column 10 N 760 designs-with-a-carry 12 rule claims | entry 0 3>1/1 9>2/1 start 0 carry north-exit-of-site 9
+column 10 N 764 designs-with-a-carry 6 rule claims | entry 0 4>2/1 9>1/1 start 0 carry north-exit-of-site 9
+column 10 N 768 designs-with-a-carry 19 rule claims | entry 0 3>1/1 start 0 carry north-exit-of-site 9
+column 10 N 784 designs-with-a-carry 3 rule claims | entry 0 4>1/1 8>5/1 start 0 carry north-exit-of-site 9
+column 10 N 832 designs-with-a-carry 23 rule claims | entry 0 4>1/1 6>2/1 start 0 carry north-exit-of-site 9
+column 10 N 840 designs-with-a-carry 2 rule claims | entry 0 4>1/1 9>5/1 start 0 carry north-exit-of-site 9
+column 10 N 864 designs-with-a-carry 20 rule claims | entry 0 4>1/1 7>2/1 start 0 carry north-exit-of-site 9
+column 10 N 880 designs-with-a-carry 15 rule claims | entry 0 4>1/1 8>2/1 start 0 carry north-exit-of-site 9
+column 10 N 888 designs-with-a-carry 10 rule claims | entry 0 4>1/1 9>2/1 start 0 carry north-exit-of-site 9
+column 10 N 892 designs-with-a-carry 5 rule claims | entry 0 5>2/1 9>1/1 start 0 carry north-exit-of-site 9
+column 10 N 896 designs-with-a-carry 16 rule claims | entry 0 4>1/1 start 0 carry north-exit-of-site 9
+column 10 N 928 designs-with-a-carry 16 rule claims | entry 0 5>1/1 7>2/1 start 0 carry north-exit-of-site 9
+column 10 N 944 designs-with-a-carry 12 rule claims | entry 0 5>1/1 8>2/1 start 0 carry north-exit-of-site 9
+column 10 N 952 designs-with-a-carry 8 rule claims | entry 0 5>1/1 9>2/1 start 0 carry north-exit-of-site 9
+column 10 N 956 designs-with-a-carry 4 rule claims | entry 0 6>2/1 9>1/1 start 0 carry north-exit-of-site 9
+column 10 N 960 designs-with-a-carry 11 rule claims | entry 0 5>1/1 start 0 carry north-exit-of-site 9
+column 10 N 976 designs-with-a-carry 9 rule claims | entry 0 6>1/1 8>2/1 start 0 carry north-exit-of-site 9
+column 10 N 984 designs-with-a-carry 6 rule claims | entry 0 6>1/1 9>2/1 start 0 carry north-exit-of-site 9
+column 10 N 988 designs-with-a-carry 3 rule claims | entry 0 7>2/1 9>1/1 start 0 carry north-exit-of-site 9
+column 10 N 992 designs-with-a-carry 7 rule claims | entry 0 6>1/1 start 0 carry north-exit-of-site 9
+column 10 N 1000 designs-with-a-carry 4 rule claims | entry 0 7>1/1 9>2/1 start 0 carry north-exit-of-site 9
+column 10 N 1004 designs-with-a-carry 2 rule claims | entry 0 8>2/1 9>1/1 start 0 carry north-exit-of-site 9
+column 10 N 1008 designs-with-a-carry 4 rule claims | entry 0 7>1/1 start 0 carry north-exit-of-site 9
+column 10 N 1012 designs-with-a-carry 1 rule claims | entry 0 9>1/1 9>2/1 start 0 carry north-exit-of-site 9
+column 10 N 1016 designs-with-a-carry 2 rule claims | entry 0 8>1/1 start 0 carry north-exit-of-site 9
+column 10 N 1020 designs-with-a-carry 1 rule claims | entry 0 9>1/1 start 0 carry north-exit-of-site 9
+column 10 N 1024 designs-with-a-carry 1 rule claims | entry 0 start 0 carry north-exit-of-site 9
+summary column 10 designs 29980 numbers-counted-with-a-carry 195 the-rule-claims 194 does-not 1 rule-designs-that-fit 145 of-them-found 145
+column 11 N 2 designs-with-a-carry 3808 rule claims | entry 10 start 0 carry north-exit-of-site 10
+column 11 N 3 designs-with-a-carry 206 rule claims | entry 9 9>7/1 start 0 carry east-exit-of-site 8
+column 11 N 4 designs-with-a-carry 3165 rule claims | entry 9 start 0 carry north-exit-of-site 10
+column 11 N 5 designs-with-a-carry 9 rule claims | entry 8 5>6/2 8>5/1 start 0 carry north-exit-of-site 10
+column 11 N 6 designs-with-a-carry 126 rule claims | entry 8 8>6/1 start 0 carry north-exit-of-site 10
+column 11 N 7 designs-with-a-carry 370 rule claims | entry 8 8>5/1 start 0 carry east-exit-of-site 7
+column 11 N 8 designs-with-a-carry 2584 rule claims | entry 8 start 0 carry north-exit-of-site 10
+column 11 N 9 designs-with-a-carry 1 rule claims | entry 7 7>5/1 10>8/1 start 0 carry north-exit-of-site 10
+column 11 N 10 designs-with-a-carry 9 rule claims | entry 7 4>5/2 7>4/1 start 0 carry north-exit-of-site 10
+column 11 N 11 designs-with-a-carry 26 rule claims | entry 7 3>5/1 7>3/1 start 0 carry north-exit-of-site 10
+column 11 N 12 designs-with-a-carry 173 rule claims | entry 7 7>5/1 start 0 carry north-exit-of-site 10
+column 11 N 13 designs-with-a-carry 18 rule claims | entry 7 3>4/2 7>3/1 start 0 carry north-exit-of-site 10
+column 11 N 14 designs-with-a-carry 160 rule claims | entry 7 7>4/1 start 0 carry north-exit-of-site 10
+column 11 N 15 designs-with-a-carry 552 rule claims | entry 7 7>3/1 start 0 carry east-exit-of-site 6
+column 11 N 16 designs-with-a-carry 2062 rule claims | entry 7 start 0 carry north-exit-of-site 10
+column 11 N 18 designs-with-a-carry 3 rule claims | entry 6 6>4/1 9>7/1 start 0 carry north-exit-of-site 10
+column 11 N 20 designs-with-a-carry 12 rule claims | entry 6 3>4/2 6>3/1 start 0 carry north-exit-of-site 10
+column 11 N 21 designs-with-a-carry 4 rule claims | entry 6 6>3/1 9>7/1 start 0 carry north-exit-of-site 10
+column 11 N 22 designs-with-a-carry 17 rule claims | entry 6 2>4/1 6>2/1 start 0 carry north-exit-of-site 10
+column 11 N 23 designs-with-a-carry 56 rule claims | entry 6 1>4/1 6>1/1 start 0 carry north-exit-of-site 10
+column 11 N 24 designs-with-a-carry 210 rule claims | entry 6 6>4/1 start 0 carry north-exit-of-site 10
+column 11 N 26 designs-with-a-carry 18 rule claims | entry 6 2>3/2 6>2/1 start 0 carry north-exit-of-site 10
+column 11 N 27 designs-with-a-carry 43 rule claims | entry 6 1>3/1 6>1/1 start 0 carry north-exit-of-site 10
+column 11 N 28 designs-with-a-carry 193 rule claims | entry 6 6>3/1 start 0 carry north-exit-of-site 10
+column 11 N 29 designs-with-a-carry 30 rule claims | entry 6 1>2/2 6>1/1 start 0 carry north-exit-of-site 10
+column 11 N 30 designs-with-a-carry 175 rule claims | entry 6 6>2/1 start 0 carry north-exit-of-site 10
+column 11 N 31 designs-with-a-carry 737 rule claims | entry 6 6>1/1 start 0 carry east-exit-of-site 5
+column 11 N 32 designs-with-a-carry 1600 rule claims | entry 6 start 0 carry north-exit-of-site 10
+column 11 N 36 designs-with-a-carry 5 rule claims | entry 5 5>3/1 8>6/1 start 0 carry north-exit-of-site 10
+column 11 N 40 designs-with-a-carry 16 rule claims | entry 4 4>5/2 10>6/1 start 0 carry north-exit-of-site 10
+column 11 N 42 designs-with-a-carry 9 rule claims | entry 5 5>2/1 8>6/1 start 0 carry north-exit-of-site 10
+column 11 N 44 designs-with-a-carry 21 rule claims | entry 5 1>3/1 5>1/1 start 0 carry north-exit-of-site 10
+column 11 N 45 designs-with-a-carry 7 rule claims | entry 5 5>1/1 8>6/1 start 0 carry north-exit-of-site 10
+column 11 N 46 designs-with-a-carry 26 rule claims | entry 5 0>3/1 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 47 designs-with-a-carry 97 rule claims | entry 5 0>4/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 48 designs-with-a-carry 234 rule claims | entry 5 5>3/1 start 0 carry north-exit-of-site 10
+column 11 N 49 designs-with-a-carry 3 rule claims | entry 5 5>2/1 9>6/1 start 0 carry north-exit-of-site 10
+column 11 N 52 designs-with-a-carry 23 rule claims | entry 5 1>2/2 5>1/1 start 0 carry north-exit-of-site 10
+column 11 N 54 designs-with-a-carry 29 rule claims | entry 5 0>2/1 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 55 designs-with-a-carry 77 rule claims | entry 5 0>3/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 56 designs-with-a-carry 218 rule claims | entry 5 5>2/1 start 0 carry north-exit-of-site 10
+column 11 N 58 designs-with-a-carry 30 rule claims | entry 5 0>1/2 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 59 designs-with-a-carry 55 rule claims | entry 5 0>2/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 60 designs-with-a-carry 191 rule claims | entry 5 5>1/1 start 0 carry north-exit-of-site 10
+column 11 N 61 designs-with-a-carry 34 rule claims | entry 5 0>1/2 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 62 designs-with-a-carry 146 rule claims | entry 5 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 63 designs-with-a-carry 831 rule claims | entry 5 6>0/1 start 0 carry east-exit-of-site 4
+column 11 N 64 designs-with-a-carry 1197 rule claims | entry 5 start 0 carry north-exit-of-site 10
+column 11 N 72 designs-with-a-carry 8 rule claims | entry 4 4>2/1 7>5/1 start 0 carry north-exit-of-site 10
+column 11 N 80 designs-with-a-carry 23 rule claims | entry 3 3>4/2 9>5/1 start 0 carry north-exit-of-site 10
+column 11 N 84 designs-with-a-carry 14 rule claims | entry 4 4>1/1 7>5/1 start 0 carry north-exit-of-site 10
+column 11 N 88 designs-with-a-carry 25 rule claims | entry 4 0>2/1 4>0/1 start 0 carry north-exit-of-site 10
+column 11 N 90 designs-with-a-carry 13 rule claims | entry 4 4>0/1 7>5/1 start 0 carry north-exit-of-site 10
+column 11 N 92 designs-with-a-carry 27 rule claims | entry 4 0>3/1 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 93 designs-with-a-carry 7 rule claims | entry 4 4>2/1 10>5/1 start 0 carry north-exit-of-site 10
+column 11 N 94 designs-with-a-carry 27 rule claims | entry 4 1>5/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 95 designs-with-a-carry 137 rule claims | entry 4 0>5/1 7>0/1 start 0 carry east-exit-of-site 3
+column 11 N 96 designs-with-a-carry 245 rule claims | entry 4 4>2/1 start 0 carry north-exit-of-site 10
+column 11 N 98 designs-with-a-carry 6 rule claims | entry 4 4>1/1 8>5/1 start 0 carry north-exit-of-site 10
+column 11 N 104 designs-with-a-carry 28 rule claims | entry 4 0>1/2 4>0/1 start 0 carry north-exit-of-site 10
+column 11 N 105 designs-with-a-carry 9 rule claims | entry 4 4>0/1 8>5/1 start 0 carry north-exit-of-site 10
+column 11 N 108 designs-with-a-carry 29 rule claims | entry 4 0>2/1 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 110 designs-with-a-carry 28 rule claims | entry 4 0>3/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 111 designs-with-a-carry 111 rule claims | entry 4 1>5/1 7>0/1 start 0 carry east-exit-of-site 3
+column 11 N 112 designs-with-a-carry 226 rule claims | entry 4 4>1/1 start 0 carry north-exit-of-site 10
+column 11 N 116 designs-with-a-carry 29 rule claims | entry 4 0>1/2 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 118 designs-with-a-carry 27 rule claims | entry 4 0>2/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 119 designs-with-a-carry 78 rule claims | entry 4 0>3/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 120 designs-with-a-carry 183 rule claims | entry 4 4>0/1 start 0 carry north-exit-of-site 10
+column 11 N 122 designs-with-a-carry 22 rule claims | entry 4 0>1/2 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 123 designs-with-a-carry 47 rule claims | entry 4 0>2/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 124 designs-with-a-carry 135 rule claims | entry 4 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 125 designs-with-a-carry 21 rule claims | entry 4 0>1/2 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 126 designs-with-a-carry 96 rule claims | entry 4 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 127 designs-with-a-carry 751 rule claims | entry 4 7>0/1 start 0 carry east-exit-of-site 3
+column 11 N 128 designs-with-a-carry 853 rule claims | entry 4 start 0 carry north-exit-of-site 10
+column 11 N 144 designs-with-a-carry 12 rule claims | entry 3 3>1/1 6>4/1 start 0 carry north-exit-of-site 10
+column 11 N 160 designs-with-a-carry 31 rule claims | entry 2 2>3/2 8>4/1 start 0 carry north-exit-of-site 10
+column 11 N 168 designs-with-a-carry 22 rule claims | entry 2 2>3/2 10>4/1 start 0 carry north-exit-of-site 10
+column 11 N 176 designs-with-a-carry 27 rule claims | entry 3 0>2/1 4>0/1 start 0 carry north-exit-of-site 10
+column 11 N 180 designs-with-a-carry 14 rule claims | entry 3 3>1/1 8>4/1 start 0 carry north-exit-of-site 10
+column 11 N 184 designs-with-a-carry 27 rule claims | entry 3 1>4/1 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 186 designs-with-a-carry 9 rule claims | entry 3 3>1/1 9>4/1 start 0 carry north-exit-of-site 10
+column 11 N 188 designs-with-a-carry 27 rule claims | entry 3 0>4/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 189 designs-with-a-carry 4 rule claims | entry 3 3>1/1 10>4/1 start 0 carry north-exit-of-site 10
+column 11 N 190 designs-with-a-carry 24 rule claims | entry 3 0>5/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 191 designs-with-a-carry 151 rule claims | entry 3 0>6/1 8>0/1 start 0 carry east-exit-of-site 2
+column 11 N 192 designs-with-a-carry 241 rule claims | entry 3 3>1/1 start 0 carry north-exit-of-site 10
+column 11 N 196 designs-with-a-carry 9 rule claims | entry 3 3>0/1 7>4/1 start 0 carry north-exit-of-site 10
+column 11 N 204 designs-with-a-carry 1 rule does-not-claim | entry 1 1>3/1 10>2/1 start 0 carry north-exit-of-site 10
+column 11 N 208 designs-with-a-carry 27 rule claims | entry 3 0>1/2 4>0/1 start 0 carry north-exit-of-site 10
+column 11 N 210 designs-with-a-carry 12 rule claims | entry 3 3>0/1 8>4/1 start 0 carry north-exit-of-site 10
+column 11 N 216 designs-with-a-carry 28 rule claims | entry 3 0>2/1 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 217 designs-with-a-carry 6 rule claims | entry 3 3>0/1 9>4/1 start 0 carry north-exit-of-site 10
+column 11 N 220 designs-with-a-carry 27 rule claims | entry 3 1>4/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 222 designs-with-a-carry 24 rule claims | entry 3 0>4/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 223 designs-with-a-carry 123 rule claims | entry 3 0>5/1 8>0/1 start 0 carry east-exit-of-site 2
+column 11 N 224 designs-with-a-carry 206 rule claims | entry 3 3>0/1 start 0 carry north-exit-of-site 10
+column 11 N 225 designs-with-a-carry 3 rule claims | entry 3 4>0/1 9>5/1 start 0 carry north-exit-of-site 10
+column 11 N 232 designs-with-a-carry 26 rule claims | entry 3 0>1/2 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 236 designs-with-a-carry 24 rule claims | entry 3 0>2/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 238 designs-with-a-carry 20 rule claims | entry 3 1>4/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 239 designs-with-a-carry 93 rule claims | entry 3 0>4/1 8>0/1 start 0 carry east-exit-of-site 2
+column 11 N 240 designs-with-a-carry 162 rule claims | entry 3 4>0/1 start 0 carry north-exit-of-site 10
+column 11 N 244 designs-with-a-carry 19 rule claims | entry 3 0>1/2 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 246 designs-with-a-carry 16 rule claims | entry 3 0>2/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 247 designs-with-a-carry 63 rule claims | entry 3 1>4/1 8>0/1 start 0 carry east-exit-of-site 2
+column 11 N 248 designs-with-a-carry 124 rule claims | entry 3 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 250 designs-with-a-carry 12 rule claims | entry 3 0>1/2 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 251 designs-with-a-carry 35 rule claims | entry 3 0>2/1 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 252 designs-with-a-carry 87 rule claims | entry 3 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 253 designs-with-a-carry 11 rule claims | entry 3 0>1/2 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 254 designs-with-a-carry 55 rule claims | entry 3 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 255 designs-with-a-carry 539 rule claims | entry 3 8>0/1 start 0 carry east-exit-of-site 2
+column 11 N 256 designs-with-a-carry 565 rule claims | entry 3 start 0 carry north-exit-of-site 10
+column 11 N 288 designs-with-a-carry 17 rule claims | entry 2 2>0/1 5>3/1 start 0 carry north-exit-of-site 10
+column 11 N 320 designs-with-a-carry 36 rule claims | entry 1 1>2/2 7>3/1 start 0 carry north-exit-of-site 10
+column 11 N 336 designs-with-a-carry 27 rule claims | entry 1 1>2/2 9>3/1 start 0 carry north-exit-of-site 10
+column 11 N 352 designs-with-a-carry 28 rule claims | entry 2 1>3/1 4>0/1 start 0 carry north-exit-of-site 10
+column 11 N 360 designs-with-a-carry 16 rule claims | entry 2 2>0/1 7>3/1 start 0 carry north-exit-of-site 10
+column 11 N 368 designs-with-a-carry 28 rule claims | entry 2 0>3/1 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 372 designs-with-a-carry 10 rule claims | entry 2 2>0/1 8>3/1 start 0 carry north-exit-of-site 10
+column 11 N 376 designs-with-a-carry 25 rule claims | entry 2 0>4/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 378 designs-with-a-carry 6 rule claims | entry 2 2>0/1 9>3/1 start 0 carry north-exit-of-site 10
+column 11 N 380 designs-with-a-carry 22 rule claims | entry 2 0>5/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 381 designs-with-a-carry 2 rule claims | entry 2 2>0/1 10>3/1 start 0 carry north-exit-of-site 10
+column 11 N 382 designs-with-a-carry 17 rule claims | entry 2 0>6/1 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 383 designs-with-a-carry 128 rule claims | entry 2 0>7/1 9>0/1 start 0 carry east-exit-of-site 1
+column 11 N 384 designs-with-a-carry 211 rule claims | entry 2 2>0/1 start 0 carry north-exit-of-site 10
+column 11 N 392 designs-with-a-carry 8 rule claims | entry 2 3>0/1 7>4/1 start 0 carry north-exit-of-site 10
+column 11 N 408 designs-with-a-carry 2 rule does-not-claim | entry 0 0>2/1 9>1/1 start 0 carry north-exit-of-site 10
+column 11 N 416 designs-with-a-carry 27 rule claims | entry 2 0>1/2 4>0/1 start 0 carry north-exit-of-site 10
+column 11 N 420 designs-with-a-carry 10 rule claims | entry 2 3>0/1 8>4/1 start 0 carry north-exit-of-site 10
+column 11 N 432 designs-with-a-carry 26 rule claims | entry 2 1>3/1 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 434 designs-with-a-carry 6 rule claims | entry 2 3>0/1 9>4/1 start 0 carry north-exit-of-site 10
+column 11 N 440 designs-with-a-carry 25 rule claims | entry 2 0>3/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 441 designs-with-a-carry 2 rule claims | entry 2 3>0/1 10>4/1 start 0 carry north-exit-of-site 10
+column 11 N 444 designs-with-a-carry 21 rule claims | entry 2 0>4/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 446 designs-with-a-carry 15 rule claims | entry 2 0>5/1 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 447 designs-with-a-carry 107 rule claims | entry 2 0>6/1 9>0/1 start 0 carry east-exit-of-site 1
+column 11 N 448 designs-with-a-carry 167 rule claims | entry 2 3>0/1 start 0 carry north-exit-of-site 10
+column 11 N 450 designs-with-a-carry 3 rule claims | entry 2 4>0/1 9>5/1 start 0 carry north-exit-of-site 10
+column 11 N 464 designs-with-a-carry 24 rule claims | entry 2 0>1/2 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 465 designs-with-a-carry 2 rule claims | entry 2 4>0/1 10>5/1 start 0 carry north-exit-of-site 10
+column 11 N 472 designs-with-a-carry 22 rule claims | entry 2 1>3/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 476 designs-with-a-carry 18 rule claims | entry 2 0>3/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 478 designs-with-a-carry 13 rule claims | entry 2 0>4/1 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 479 designs-with-a-carry 86 rule claims | entry 2 0>5/1 9>0/1 start 0 carry east-exit-of-site 1
+column 11 N 480 designs-with-a-carry 138 rule claims | entry 2 4>0/1 start 0 carry north-exit-of-site 10
+column 11 N 488 designs-with-a-carry 17 rule claims | entry 2 0>1/2 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 492 designs-with-a-carry 14 rule claims | entry 2 1>3/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 494 designs-with-a-carry 11 rule claims | entry 2 0>3/1 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 495 designs-with-a-carry 65 rule claims | entry 2 0>4/1 9>0/1 start 0 carry east-exit-of-site 1
+column 11 N 496 designs-with-a-carry 107 rule claims | entry 2 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 500 designs-with-a-carry 10 rule claims | entry 2 0>1/2 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 502 designs-with-a-carry 8 rule claims | entry 2 1>3/1 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 503 designs-with-a-carry 44 rule claims | entry 2 0>3/1 9>0/1 start 0 carry east-exit-of-site 1
+column 11 N 504 designs-with-a-carry 77 rule claims | entry 2 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 506 designs-with-a-carry 5 rule claims | entry 2 0>1/2 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 507 designs-with-a-carry 23 rule claims | entry 2 1>3/1 9>0/1 start 0 carry east-exit-of-site 1
+column 11 N 508 designs-with-a-carry 48 rule claims | entry 2 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 509 designs-with-a-carry 4 rule claims | entry 2 0>1/2 9>0/1 start 0 carry north-exit-of-site 10
+column 11 N 510 designs-with-a-carry 23 rule claims | entry 2 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 511 designs-with-a-carry 257 rule claims | entry 2 9>0/1 start 0 carry east-exit-of-site 1
+column 11 N 512 designs-with-a-carry 327 rule claims | entry 2 start 0 carry north-exit-of-site 10
+column 11 N 576 designs-with-a-carry 16 rule claims | entry 1 2>0/1 5>3/1 start 0 carry north-exit-of-site 10
+column 11 N 640 designs-with-a-carry 42 rule claims | entry 0 0>1/2 6>2/1 start 0 carry north-exit-of-site 10
+column 11 N 672 designs-with-a-carry 28 rule claims | entry 0 0>1/2 8>2/1 start 0 carry north-exit-of-site 10
+column 11 N 680 designs-with-a-carry 1 rule does-not-claim | entry 0 0>1/2 10>2/1 start 0 carry north-exit-of-site 10
+column 11 N 704 designs-with-a-carry 29 rule claims | entry 1 0>2/1 4>0/1 start 0 carry north-exit-of-site 10
+column 11 N 720 designs-with-a-carry 14 rule claims | entry 1 2>0/1 7>3/1 start 0 carry north-exit-of-site 10
+column 11 N 736 designs-with-a-carry 28 rule claims | entry 1 0>3/1 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 744 designs-with-a-carry 8 rule claims | entry 1 2>0/1 8>3/1 start 0 carry north-exit-of-site 10
+column 11 N 752 designs-with-a-carry 25 rule claims | entry 1 0>4/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 756 designs-with-a-carry 4 rule claims | entry 1 2>0/1 9>3/1 start 0 carry north-exit-of-site 10
+column 11 N 760 designs-with-a-carry 20 rule claims | entry 1 0>5/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 762 designs-with-a-carry 2 rule claims | entry 1 2>0/1 10>3/1 start 0 carry north-exit-of-site 10
+column 11 N 764 designs-with-a-carry 15 rule claims | entry 1 0>6/1 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 766 designs-with-a-carry 8 rule claims | entry 1 0>7/1 9>0/1 start 0 carry north-exit-of-site 10
+column 11 N 767 designs-with-a-carry 77 rule claims | entry 1 0>8/1 10>0/1 start 0 carry east-exit-of-site 0
+column 11 N 768 designs-with-a-carry 146 rule claims | entry 1 2>0/1 start 0 carry north-exit-of-site 10
+column 11 N 784 designs-with-a-carry 7 rule claims | entry 1 3>0/1 7>4/1 start 0 carry north-exit-of-site 10
+column 11 N 832 designs-with-a-carry 28 rule claims | entry 1 3>0/1 6>2/1 start 0 carry north-exit-of-site 10
+column 11 N 840 designs-with-a-carry 8 rule claims | entry 1 3>0/1 8>4/1 start 0 carry north-exit-of-site 10
+column 11 N 864 designs-with-a-carry 27 rule claims | entry 1 0>2/1 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 868 designs-with-a-carry 4 rule claims | entry 1 3>0/1 9>4/1 start 0 carry north-exit-of-site 10
+column 11 N 880 designs-with-a-carry 23 rule claims | entry 1 0>3/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 882 designs-with-a-carry 2 rule claims | entry 1 3>0/1 10>4/1 start 0 carry north-exit-of-site 10
+column 11 N 888 designs-with-a-carry 19 rule claims | entry 1 0>4/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 892 designs-with-a-carry 13 rule claims | entry 1 0>5/1 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 894 designs-with-a-carry 7 rule claims | entry 1 0>6/1 9>0/1 start 0 carry north-exit-of-site 10
+column 11 N 895 designs-with-a-carry 66 rule claims | entry 1 0>7/1 10>0/1 start 0 carry east-exit-of-site 0
+column 11 N 896 designs-with-a-carry 126 rule claims | entry 1 3>0/1 start 0 carry north-exit-of-site 10
+column 11 N 900 designs-with-a-carry 2 rule claims | entry 1 4>0/1 9>5/1 start 0 carry north-exit-of-site 10
+column 11 N 928 designs-with-a-carry 23 rule claims | entry 1 4>0/1 7>2/1 start 0 carry north-exit-of-site 10
+column 11 N 930 designs-with-a-carry 2 rule claims | entry 1 4>0/1 10>5/1 start 0 carry north-exit-of-site 10
+column 11 N 944 designs-with-a-carry 21 rule claims | entry 1 0>2/1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 952 designs-with-a-carry 16 rule claims | entry 1 0>3/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 956 designs-with-a-carry 11 rule claims | entry 1 0>4/1 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 958 designs-with-a-carry 6 rule claims | entry 1 0>5/1 9>0/1 start 0 carry north-exit-of-site 10
+column 11 N 959 designs-with-a-carry 55 rule claims | entry 1 0>6/1 10>0/1 start 0 carry east-exit-of-site 0
+column 11 N 960 designs-with-a-carry 104 rule claims | entry 1 4>0/1 start 0 carry north-exit-of-site 10
+column 11 N 976 designs-with-a-carry 16 rule claims | entry 1 5>0/1 8>2/1 start 0 carry north-exit-of-site 10
+column 11 N 984 designs-with-a-carry 13 rule claims | entry 1 0>2/1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 988 designs-with-a-carry 9 rule claims | entry 1 0>3/1 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 990 designs-with-a-carry 5 rule claims | entry 1 0>4/1 9>0/1 start 0 carry north-exit-of-site 10
+column 11 N 991 designs-with-a-carry 44 rule claims | entry 1 0>5/1 10>0/1 start 0 carry east-exit-of-site 0
+column 11 N 992 designs-with-a-carry 81 rule claims | entry 1 5>0/1 start 0 carry north-exit-of-site 10
+column 11 N 1000 designs-with-a-carry 9 rule claims | entry 1 6>0/1 9>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1004 designs-with-a-carry 7 rule claims | entry 1 0>2/1 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 1006 designs-with-a-carry 4 rule claims | entry 1 0>3/1 9>0/1 start 0 carry north-exit-of-site 10
+column 11 N 1007 designs-with-a-carry 33 rule claims | entry 1 0>4/1 10>0/1 start 0 carry east-exit-of-site 0
+column 11 N 1008 designs-with-a-carry 59 rule claims | entry 1 6>0/1 start 0 carry north-exit-of-site 10
+column 11 N 1012 designs-with-a-carry 4 rule claims | entry 1 7>0/1 10>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1014 designs-with-a-carry 3 rule claims | entry 1 0>2/1 9>0/1 start 0 carry north-exit-of-site 10
+column 11 N 1015 designs-with-a-carry 22 rule claims | entry 1 0>3/1 10>0/1 start 0 carry east-exit-of-site 0
+column 11 N 1016 designs-with-a-carry 38 rule claims | entry 1 7>0/1 start 0 carry north-exit-of-site 10
+column 11 N 1018 designs-with-a-carry 1 rule claims | entry 1 9>0/1 10>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1019 designs-with-a-carry 11 rule claims | entry 1 0>2/1 10>0/1 start 0 carry east-exit-of-site 0
+column 11 N 1020 designs-with-a-carry 18 rule claims | entry 1 8>0/1 start 0 carry north-exit-of-site 10
+column 11 N 1022 designs-with-a-carry 1 rule claims | entry 1 9>0/1 start 0 carry north-exit-of-site 10
+column 11 N 1023 designs-with-a-carry 10 rule claims | entry 1 10>0/1 start 0 carry east-exit-of-site 0
+column 11 N 1024 designs-with-a-carry 68 rule claims | entry 1 start 0 carry north-exit-of-site 10
+column 11 N 1152 designs-with-a-carry 15 rule claims | entry 0 3>1/1 6>4/1 start 0 carry north-exit-of-site 10
+column 11 N 1280 designs-with-a-carry 29 rule claims | entry 0 3>1/1 5>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1344 designs-with-a-carry 20 rule claims | entry 0 3>1/1 7>4/1 start 0 carry north-exit-of-site 10
+column 11 N 1408 designs-with-a-carry 30 rule claims | entry 0 3>1/1 6>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1440 designs-with-a-carry 12 rule claims | entry 0 3>1/1 8>4/1 start 0 carry north-exit-of-site 10
+column 11 N 1472 designs-with-a-carry 29 rule claims | entry 0 3>1/1 7>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1488 designs-with-a-carry 6 rule claims | entry 0 3>1/1 9>4/1 start 0 carry north-exit-of-site 10
+column 11 N 1504 designs-with-a-carry 26 rule claims | entry 0 3>1/1 8>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1512 designs-with-a-carry 2 rule claims | entry 0 3>1/1 10>4/1 start 0 carry north-exit-of-site 10
+column 11 N 1520 designs-with-a-carry 21 rule claims | entry 0 3>1/1 9>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1528 designs-with-a-carry 14 rule claims | entry 0 3>1/1 10>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1532 designs-with-a-carry 7 rule claims | entry 0 4>2/1 10>1/1 start 0 carry north-exit-of-site 10
+column 11 N 1536 designs-with-a-carry 23 rule claims | entry 0 3>1/1 start 0 carry north-exit-of-site 10
+column 11 N 1568 designs-with-a-carry 6 rule claims | entry 0 4>1/1 8>5/1 start 0 carry north-exit-of-site 10
+column 11 N 1664 designs-with-a-carry 30 rule claims | entry 0 4>1/1 6>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1680 designs-with-a-carry 6 rule claims | entry 0 4>1/1 9>5/1 start 0 carry north-exit-of-site 10
+column 11 N 1728 designs-with-a-carry 28 rule claims | entry 0 4>1/1 7>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1736 designs-with-a-carry 2 rule claims | entry 0 4>1/1 10>5/1 start 0 carry north-exit-of-site 10
+column 11 N 1760 designs-with-a-carry 24 rule claims | entry 0 4>1/1 8>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1776 designs-with-a-carry 18 rule claims | entry 0 4>1/1 9>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1784 designs-with-a-carry 12 rule claims | entry 0 4>1/1 10>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1788 designs-with-a-carry 6 rule claims | entry 0 5>2/1 10>1/1 start 0 carry north-exit-of-site 10
+column 11 N 1792 designs-with-a-carry 21 rule claims | entry 0 4>1/1 start 0 carry north-exit-of-site 10
+column 11 N 1800 designs-with-a-carry 1 rule claims | entry 0 5>1/1 10>6/1 start 0 carry north-exit-of-site 10
+column 11 N 1856 designs-with-a-carry 25 rule claims | entry 0 5>1/1 7>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1888 designs-with-a-carry 20 rule claims | entry 0 5>1/1 8>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1904 designs-with-a-carry 15 rule claims | entry 0 5>1/1 9>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1912 designs-with-a-carry 10 rule claims | entry 0 5>1/1 10>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1916 designs-with-a-carry 5 rule claims | entry 0 6>2/1 10>1/1 start 0 carry north-exit-of-site 10
+column 11 N 1920 designs-with-a-carry 16 rule claims | entry 0 5>1/1 start 0 carry north-exit-of-site 10
+column 11 N 1952 designs-with-a-carry 16 rule claims | entry 0 6>1/1 8>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1968 designs-with-a-carry 12 rule claims | entry 0 6>1/1 9>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1976 designs-with-a-carry 8 rule claims | entry 0 6>1/1 10>2/1 start 0 carry north-exit-of-site 10
+column 11 N 1980 designs-with-a-carry 4 rule claims | entry 0 7>2/1 10>1/1 start 0 carry north-exit-of-site 10
+column 11 N 1984 designs-with-a-carry 11 rule claims | entry 0 6>1/1 start 0 carry north-exit-of-site 10
+column 11 N 2000 designs-with-a-carry 9 rule claims | entry 0 7>1/1 9>2/1 start 0 carry north-exit-of-site 10
+column 11 N 2008 designs-with-a-carry 6 rule claims | entry 0 7>1/1 10>2/1 start 0 carry north-exit-of-site 10
+column 11 N 2012 designs-with-a-carry 3 rule claims | entry 0 8>2/1 10>1/1 start 0 carry north-exit-of-site 10
+column 11 N 2016 designs-with-a-carry 7 rule claims | entry 0 7>1/1 start 0 carry north-exit-of-site 10
+column 11 N 2024 designs-with-a-carry 4 rule claims | entry 0 8>1/1 10>2/1 start 0 carry north-exit-of-site 10
+column 11 N 2028 designs-with-a-carry 2 rule claims | entry 0 9>2/1 10>1/1 start 0 carry north-exit-of-site 10
+column 11 N 2032 designs-with-a-carry 4 rule claims | entry 0 8>1/1 start 0 carry north-exit-of-site 10
+column 11 N 2036 designs-with-a-carry 1 rule claims | entry 0 10>1/1 10>2/1 start 0 carry north-exit-of-site 10
+column 11 N 2040 designs-with-a-carry 2 rule claims | entry 0 9>1/1 start 0 carry north-exit-of-site 10
+column 11 N 2044 designs-with-a-carry 1 rule claims | entry 0 10>1/1 start 0 carry north-exit-of-site 10
+column 11 N 2048 designs-with-a-carry 1 rule claims | entry 0 start 0 carry north-exit-of-site 10
+summary column 11 designs 50611 numbers-counted-with-a-carry 269 the-rule-claims 266 does-not 3 rule-designs-that-fit 202 of-them-found 202

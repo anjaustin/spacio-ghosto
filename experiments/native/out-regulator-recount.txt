@@ -1,0 +1,26 @@
+sample: regulator dump 20 clock-line
+recount cases 268 rest 268 pending 0 refused 0 unbuilt 0 same 268
+sample: regulator dump 10 clock-rect
+recount cases 256 rest 256 pending 0 refused 0 unbuilt 0 same 256
+sample: regulator dump 1 clock-rule
+recount cases 263 rest 263 pending 0 refused 0 unbuilt 0 same 263
+sample: regulator dump 1 clock-start
+recount cases 65 rest 52 pending 0 refused 0 unbuilt 13 same 65
+sample: regulator dump 30 clock-stop 1 4
+recount cases 283 rest 199 pending 0 refused 34 unbuilt 50 same 283
+sample: regulator dump 120 clock-stop 2 3
+recount cases 289 rest 209 pending 0 refused 31 unbuilt 49 same 289
+sample: regulator dump 20 gate 1 4
+recount cases 324 rest 115 pending 0 refused 209 unbuilt 0 same 324
+sample: regulator dump 20 gate 2 3
+recount cases 276 rest 120 pending 0 refused 156 unbuilt 0 same 276
+sample: regulator dump 10 queue 1 4
+recount cases 361 rest 345 pending 0 refused 16 unbuilt 0 same 361
+sample: regulator dump 120 queue 2 3
+recount cases 343 rest 324 pending 0 refused 19 unbuilt 0 same 343
+sample: regulator dump 1 regulate 4 32
+recount cases 230 rest 230 pending 0 refused 0 unbuilt 0 same 230
+sample: regulator dump 1 regulate 2 16
+recount cases 230 rest 230 pending 0 refused 0 unbuilt 0 same 230
+sample: regulator dump 1 regulate 5 40
+recount cases 230 rest 230 pending 0 refused 0 unbuilt 0 same 230

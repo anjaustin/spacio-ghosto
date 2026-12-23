@@ -1,0 +1,128 @@
+two N 2 bare column-of 1 entry 0 wires 0 back-at 2 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 1 ticks 2 works
+any N 2 bare column-of 1 entry 0 wires 0 back-at 2 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 1 ticks 2 works
+two N 3 all-ones column-of 3 entry 1 wires 1 2>0/1 back-at 3 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 4 ticks 8 works
+any N 3 all-ones column-of 3 entry 1 wires 1 2>0/1 back-at 3 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 4 ticks 8 works
+two N 4 bare column-of 2 entry 0 wires 0 back-at 4 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 2 ticks 6 works
+any N 4 bare column-of 2 entry 0 wires 0 back-at 4 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 2 ticks 6 works
+two N 5 one-zero column-of 5 entry 2 wires 2 3>0/1 0>1/2 back-at 5 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 23 works
+any N 5 one-zero column-of 5 entry 2 wires 2 3>0/1 0>1/2 back-at 5 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 23 works
+two N 6 all-ones column-of 4 entry 1 wires 1 2>0/1 back-at 6 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 4 ticks 16 works
+any N 6 all-ones column-of 4 entry 1 wires 1 2>0/1 back-at 6 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 4 ticks 16 works
+two N 7 all-ones column-of 4 entry 1 wires 1 3>0/1 back-at 7 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 5 ticks 16 works
+any N 7 all-ones column-of 4 entry 1 wires 1 3>0/1 back-at 7 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 5 ticks 16 works
+two N 8 bare column-of 3 entry 0 wires 0 back-at 8 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 3 ticks 14 works
+any N 8 bare column-of 3 entry 0 wires 0 back-at 8 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 3 ticks 14 works
+two N 9 product column-of 6 entry 2 wires 2 2>0/1 5>3/1 back-at 9 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 5 ticks 32 works
+any N 9 more-wires column-of 7 entry 3 wires 3 4>0/1 0>1/2 0>2/1 back-at 9 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 48 works
+two N 10 one-zero column-of 6 entry 2 wires 2 3>0/1 0>1/2 back-at 10 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 46 works
+any N 10 one-zero column-of 6 entry 2 wires 2 3>0/1 0>1/2 back-at 10 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 46 works
+two N 11 one-zero column-of 5 entry 1 wires 2 4>0/1 0>2/1 back-at 11 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 27 works
+any N 11 one-zero column-of 5 entry 1 wires 2 4>0/1 0>2/1 back-at 11 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 27 works
+two N 12 all-ones column-of 5 entry 1 wires 1 2>0/1 back-at 12 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 4 ticks 32 works
+any N 12 all-ones column-of 5 entry 1 wires 1 2>0/1 back-at 12 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 4 ticks 32 works
+two N 13 one-zero column-of 6 entry 2 wires 2 4>0/1 0>1/2 back-at 13 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 39 works
+any N 13 one-zero column-of 6 entry 2 wires 2 4>0/1 0>1/2 back-at 13 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 39 works
+two N 14 all-ones column-of 5 entry 1 wires 1 3>0/1 back-at 14 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 5 ticks 32 works
+any N 14 all-ones column-of 5 entry 1 wires 1 3>0/1 back-at 14 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 5 ticks 32 works
+two N 15 all-ones column-of 5 entry 1 wires 1 4>0/1 back-at 15 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 32 works
+any N 15 all-ones column-of 5 entry 1 wires 1 4>0/1 back-at 15 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 32 works
+two N 16 bare column-of 4 entry 0 wires 0 back-at 16 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 4 ticks 30 works
+any N 16 bare column-of 4 entry 0 wires 0 back-at 16 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 4 ticks 30 works
+two N 17 not covered
+any N 17 more-wires column-of 9 entry 4 wires 4 5>0/1 0>1/2 0>2/1 0>3/1 back-at 17 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 100 works
+two N 18 product column-of 7 entry 2 wires 2 2>0/1 5>3/1 back-at 18 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 5 ticks 64 works
+any N 18 more-wires column-of 8 entry 3 wires 3 4>0/1 0>1/2 0>2/1 back-at 18 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 96 works
+two N 19 not covered
+any N 19 more-wires column-of 6 entry 1 wires 3 5>0/1 0>2/1 0>3/1 back-at 19 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 45 works
+two N 20 one-zero column-of 7 entry 2 wires 2 3>0/1 0>1/2 back-at 20 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 92 works
+any N 20 one-zero column-of 7 entry 2 wires 2 3>0/1 0>1/2 back-at 20 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 92 works
+two N 21 product column-of 7 entry 2 wires 2 2>0/1 6>3/1 back-at 21 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 75 works
+any N 21 more-wires column-of 7 entry 2 wires 3 5>0/1 0>1/2 0>3/1 back-at 21 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 59 works
+two N 22 one-zero column-of 6 entry 1 wires 2 4>0/1 0>2/1 back-at 22 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 54 works
+any N 22 one-zero column-of 6 entry 1 wires 2 4>0/1 0>2/1 back-at 22 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 54 works
+two N 23 one-zero column-of 6 entry 1 wires 2 5>0/1 0>3/1 back-at 23 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 51 works
+any N 23 one-zero column-of 6 entry 1 wires 2 5>0/1 0>3/1 back-at 23 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 51 works
+two N 24 all-ones column-of 6 entry 1 wires 1 2>0/1 back-at 24 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 5 ticks 66 works
+any N 24 all-ones column-of 6 entry 1 wires 1 2>0/1 back-at 24 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 5 ticks 66 works
+two N 25 not covered
+any N 25 more-wires column-of 8 entry 3 wires 3 5>0/1 0>1/2 0>2/1 back-at 25 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 80 works
+two N 26 one-zero column-of 7 entry 2 wires 2 4>0/1 0>1/2 back-at 26 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 78 works
+any N 26 one-zero column-of 7 entry 2 wires 2 4>0/1 0>1/2 back-at 26 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 78 works
+two N 27 one-zero column-of 6 entry 1 wires 2 5>0/1 0>2/1 back-at 27 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 59 works
+any N 27 one-zero column-of 6 entry 1 wires 2 5>0/1 0>2/1 back-at 27 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 59 works
+two N 28 all-ones column-of 6 entry 1 wires 1 3>0/1 back-at 28 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 5 ticks 64 works
+any N 28 all-ones column-of 6 entry 1 wires 1 3>0/1 back-at 28 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 5 ticks 64 works
+two N 29 one-zero column-of 7 entry 2 wires 2 5>0/1 0>1/2 back-at 29 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 71 works
+any N 29 one-zero column-of 7 entry 2 wires 2 5>0/1 0>1/2 back-at 29 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 71 works
+two N 30 all-ones column-of 6 entry 1 wires 1 4>0/1 back-at 30 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 64 works
+any N 30 all-ones column-of 6 entry 1 wires 1 4>0/1 back-at 30 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 64 works
+two N 31 all-ones column-of 6 entry 1 wires 1 5>0/1 back-at 31 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 64 works
+any N 31 all-ones column-of 6 entry 1 wires 1 5>0/1 back-at 31 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 64 works
+two N 32 bare column-of 5 entry 0 wires 0 back-at 32 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 5 ticks 62 works
+any N 32 bare column-of 5 entry 0 wires 0 back-at 32 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 5 ticks 62 works
+two N 33 not covered
+any N 33 more-wires column-of 11 entry 5 wires 5 6>0/1 0>1/2 0>2/1 0>3/1 0>4/1 back-at 33 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 9 ticks 210 works
+two N 34 not covered
+any N 34 more-wires column-of 10 entry 4 wires 4 5>0/1 0>1/2 0>2/1 0>3/1 back-at 34 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 202 works
+two N 35 not covered
+any N 35 more-wires column-of 7 entry 1 wires 4 6>0/1 0>2/1 0>3/1 0>4/1 back-at 35 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 79 works
+two N 36 product column-of 8 entry 2 wires 2 2>0/1 5>3/1 back-at 36 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 130 works
+any N 36 more-wires column-of 9 entry 3 wires 3 4>0/1 0>1/2 0>2/1 back-at 36 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 194 works
+two N 37 not covered
+any N 37 more-wires column-of 8 entry 2 wires 4 6>0/1 0>1/2 0>3/1 0>4/1 back-at 37 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 9 ticks 95 works
+two N 38 not covered
+any N 38 more-wires column-of 7 entry 1 wires 3 5>0/1 0>2/1 0>3/1 back-at 38 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 90 works
+two N 39 not covered
+any N 39 more-wires column-of 7 entry 1 wires 3 6>0/1 0>3/1 0>4/1 back-at 39 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 85 works
+two N 40 one-zero column-of 8 entry 2 wires 2 3>0/1 0>1/2 back-at 40 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 186 works
+any N 40 one-zero column-of 8 entry 2 wires 2 3>0/1 0>1/2 back-at 40 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 186 works
+two N 41 not covered
+any N 41 more-wires column-of 9 entry 3 wires 4 6>0/1 0>1/2 0>2/1 0>4/1 back-at 41 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 9 ticks 120 works
+two N 42 product column-of 8 entry 2 wires 2 2>0/1 6>3/1 back-at 42 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 150 works
+any N 42 more-wires column-of 8 entry 2 wires 3 5>0/1 0>1/2 0>3/1 back-at 42 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 118 works
+two N 43 not covered
+any N 43 more-wires column-of 7 entry 1 wires 3 6>0/1 0>2/1 0>4/1 back-at 43 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 93 works
+two N 44 one-zero column-of 7 entry 1 wires 2 4>0/1 0>2/1 back-at 44 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 108 works
+any N 44 one-zero column-of 7 entry 1 wires 2 4>0/1 0>2/1 back-at 44 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 108 works
+two N 45 product column-of 8 entry 2 wires 2 2>0/1 7>3/1 back-at 45 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 160 works
+any N 45 more-wires column-of 8 entry 2 wires 3 6>0/1 0>1/2 0>4/1 back-at 45 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 9 ticks 107 works
+two N 46 one-zero column-of 7 entry 1 wires 2 5>0/1 0>3/1 back-at 46 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 102 works
+any N 46 one-zero column-of 7 entry 1 wires 2 5>0/1 0>3/1 back-at 46 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 102 works
+two N 47 one-zero column-of 7 entry 1 wires 2 6>0/1 0>4/1 back-at 47 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 99 works
+any N 47 one-zero column-of 7 entry 1 wires 2 6>0/1 0>4/1 back-at 47 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 99 works
+two N 48 all-ones column-of 7 entry 1 wires 1 2>0/1 back-at 48 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 134 works
+any N 48 all-ones column-of 7 entry 1 wires 1 2>0/1 back-at 48 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 134 works
+two N 49 product column-of 8 entry 2 wires 2 3>0/1 7>4/1 back-at 49 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 132 works
+any N 49 more-wires column-of 10 entry 4 wires 4 6>0/1 0>1/2 0>2/1 0>3/1 back-at 49 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 9 ticks 164 works
+two N 50 not covered
+any N 50 more-wires column-of 9 entry 3 wires 3 5>0/1 0>1/2 0>2/1 back-at 50 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 160 works
+two N 51 not covered
+any N 51 more-wires column-of 7 entry 1 wires 3 6>0/1 0>2/1 0>3/1 back-at 51 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 109 works
+two N 52 one-zero column-of 8 entry 2 wires 2 4>0/1 0>1/2 back-at 52 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 156 works
+any N 52 one-zero column-of 8 entry 2 wires 2 4>0/1 0>1/2 back-at 52 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 156 works
+two N 53 not covered
+any N 53 more-wires column-of 8 entry 2 wires 3 6>0/1 0>1/2 0>3/1 back-at 53 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 9 ticks 123 works
+two N 54 one-zero column-of 7 entry 1 wires 2 5>0/1 0>2/1 back-at 54 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 118 works
+any N 54 one-zero column-of 7 entry 1 wires 2 5>0/1 0>2/1 back-at 54 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 118 works
+two N 55 one-zero column-of 7 entry 1 wires 2 6>0/1 0>3/1 back-at 55 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 115 works
+any N 55 one-zero column-of 7 entry 1 wires 2 6>0/1 0>3/1 back-at 55 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 115 works
+two N 56 all-ones column-of 7 entry 1 wires 1 3>0/1 back-at 56 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 130 works
+any N 56 all-ones column-of 7 entry 1 wires 1 3>0/1 back-at 56 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 130 works
+two N 57 not covered
+any N 57 more-wires column-of 9 entry 3 wires 3 6>0/1 0>1/2 0>2/1 back-at 57 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 9 ticks 144 works
+two N 58 one-zero column-of 8 entry 2 wires 2 5>0/1 0>1/2 back-at 58 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 142 works
+any N 58 one-zero column-of 8 entry 2 wires 2 5>0/1 0>1/2 back-at 58 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 142 works
+two N 59 one-zero column-of 7 entry 1 wires 2 6>0/1 0>2/1 back-at 59 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 123 works
+any N 59 one-zero column-of 7 entry 1 wires 2 6>0/1 0>2/1 back-at 59 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 123 works
+two N 60 all-ones column-of 7 entry 1 wires 1 4>0/1 back-at 60 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 128 works
+any N 60 all-ones column-of 7 entry 1 wires 1 4>0/1 back-at 60 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 128 works
+two N 61 one-zero column-of 8 entry 2 wires 2 6>0/1 0>1/2 back-at 61 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 9 ticks 135 works
+any N 61 one-zero column-of 8 entry 2 wires 2 6>0/1 0>1/2 back-at 61 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 9 ticks 135 works
+two N 62 all-ones column-of 7 entry 1 wires 1 5>0/1 back-at 62 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 128 works
+any N 62 all-ones column-of 7 entry 1 wires 1 5>0/1 back-at 62 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 7 ticks 128 works
+two N 63 all-ones column-of 7 entry 1 wires 1 6>0/1 back-at 63 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 128 works
+any N 63 all-ones column-of 7 entry 1 wires 1 6>0/1 back-at 63 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 8 ticks 128 works
+two N 64 bare column-of 6 entry 0 wires 0 back-at 64 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 126 works
+any N 64 bare column-of 6 entry 0 wires 0 back-at 64 carries 1 on-pulse 1 refused 0 met 0 unrest 0 sites-with-odd-count 0 pulses-at-top 2 longest 6 ticks 126 works
+summary two-wires from 2 to 64 numbers 63 covered 48 work 48 every-site-even-and-top-twice 48 carry-on-the-first-pulse 48 ticks 3849 most-wires 2 most-sites 8 longest-pulse 9 designs-by-wires 0:6 1:15 2:27
+summary any-wires from 2 to 64 numbers 63 covered 63 work 63 every-site-even-and-top-twice 63 carry-on-the-first-pulse 63 ticks 5627 most-wires 5 most-sites 11 longest-pulse 9 designs-by-wires 0:6 1:15 2:20 3:15 4:6 5:1

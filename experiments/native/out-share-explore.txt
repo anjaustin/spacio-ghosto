@@ -1,0 +1,658 @@
+every-p 1x1 wires 0 q 2 shape 1x1 port 0 wires 0 warm-up-at-most 0
+explore 1x1 wires 0 nets 1 not-clean 0 clean 1 exit-sets-tried-on 1
+cycles 1x1 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x1 wires 0 p-in-q-made-of-q-less-1 2:1 4:1 6:1 8:1 10:1 12:1 14:1 16:1 18:1 20:1 22:1 24:1 26:1 28:1 30:1 32:1 34:1 36:1 38:1 40:1 42:1 44:1 46:1 48:1 50:1 52:1 54:1 56:1 58:1 60:1 62:1 64:1
+explore 1x1 wires 1 nets 0 not-clean 0 clean 0 exit-sets-tried-on 0
+cycles 1x1 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x1 wires 1 p-in-q-made-of-q-less-1
+explore 1x1 wires 2 nets 0 not-clean 0 clean 0 exit-sets-tried-on 0
+cycles 1x1 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x1 wires 2 p-in-q-made-of-q-less-1
+every-p 1x2 wires 0 q 2 shape 1x2 port 0 wires 0 warm-up-at-most 0
+every-p 1x2 wires 0 q 4 shape 1x2 port 0 wires 0 warm-up-at-most 0
+explore 1x2 wires 0 nets 2 not-clean 0 clean 2 exit-sets-tried-on 2
+cycles 1x2 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x2 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:3 10:1 12:3 14:1 16:3 18:1 20:3 22:1 24:3 26:1 28:3 30:1 32:3 34:1 36:3 38:1 40:3 42:1 44:3 46:1 48:3 50:1 52:3 54:1 56:3 58:1 60:3 62:1 64:3
+every-p 1x2 wires 1 q 2 shape 1x2 port 1 wires 1 0>0 warm-up-at-most 0
+explore 1x2 wires 1 nets 4 not-clean 1 clean 3 exit-sets-tried-on 3
+cycles 1x2 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x2 wires 1 p-in-q-made-of-q-less-1 2:1 4:2 6:1 8:2 10:1 12:2 14:1 16:2 18:1 20:2 22:1 24:2 26:1 28:2 30:1 32:2 34:1 36:2 38:1 40:2 42:1 44:2 46:1 48:2 50:1 52:2 54:1 56:2 58:1 60:2 62:1 64:2
+explore 1x2 wires 2 nets 0 not-clean 0 clean 0 exit-sets-tried-on 0
+cycles 1x2 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x2 wires 2 p-in-q-made-of-q-less-1
+every-p 1x3 wires 0 q 2 shape 1x3 port 0 wires 0 warm-up-at-most 0
+every-p 1x3 wires 0 q 4 shape 1x3 port 0 wires 0 warm-up-at-most 0
+every-p 1x3 wires 0 q 8 shape 1x3 port 0 wires 0 warm-up-at-most 0
+explore 1x3 wires 0 nets 3 not-clean 0 clean 3 exit-sets-tried-on 3
+cycles 1x3 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x3 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:7 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:7 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:7 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:7
+every-p 1x3 wires 1 q 2 shape 1x3 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x3 wires 1 q 4 shape 1x3 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x3 wires 1 q 3 shape 1x3 port 1 wires 1 2>0 warm-up-at-most 1
+explore 1x3 wires 1 nets 18 not-clean 3 clean 15 exit-sets-tried-on 15
+cycles 1x3 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:2 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x3 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 6:3 8:6 9:2 10:1 12:5 14:1 15:2 16:6 18:3 20:3 21:2 22:1 24:8 26:1 27:2 28:3 30:3 32:6 33:2 34:1 36:5 38:1 39:2 40:6 42:3 44:3 45:2 46:1 48:8 50:1 51:2 52:3 54:3 56:6 57:2 58:1 60:5 62:1 63:2 64:6
+every-p 1x3 wires 2 q 2 shape 1x3 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x3 wires 2 q 4 shape 1x3 port 1 wires 2 0>0 0>2 warm-up-at-most 0
+explore 1x3 wires 2 nets 27 not-clean 13 clean 14 exit-sets-tried-on 14
+cycles 1x3 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x3 wires 2 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:4 10:1 12:3 14:1 16:4 18:1 20:3 22:1 24:4 26:1 28:3 30:1 32:4 34:1 36:3 38:1 40:4 42:1 44:3 46:1 48:4 50:1 52:3 54:1 56:4 58:1 60:3 62:1 64:4
+every-p 1x4 wires 0 q 2 shape 1x4 port 0 wires 0 warm-up-at-most 0
+every-p 1x4 wires 0 q 4 shape 1x4 port 0 wires 0 warm-up-at-most 0
+every-p 1x4 wires 0 q 8 shape 1x4 port 0 wires 0 warm-up-at-most 0
+every-p 1x4 wires 0 q 16 shape 1x4 port 0 wires 0 warm-up-at-most 0
+explore 1x4 wires 0 nets 4 not-clean 0 clean 4 exit-sets-tried-on 4
+cycles 1x4 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x4 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:15 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:15 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:15 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:15
+every-p 1x4 wires 1 q 2 shape 1x4 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x4 wires 1 q 4 shape 1x4 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x4 wires 1 q 8 shape 1x4 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x4 wires 1 q 3 shape 1x4 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x4 wires 1 q 6 shape 1x4 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x4 wires 1 q 7 shape 1x4 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x4 wires 1 q 12 shape 1x4 port 0 wires 1 3>1 warm-up-at-most 2
+explore 1x4 wires 1 nets 48 not-clean 6 clean 42 exit-sets-tried-on 42
+cycles 1x4 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:5 5:0 7:3 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x4 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 6:5 7:6 8:7 9:2 10:1 12:11 14:7 15:2 16:14 18:5 20:3 21:8 22:1 24:15 26:1 27:2 28:9 30:5 32:14 33:2 34:1 35:6 36:11 38:1 39:2 40:7 42:11 44:3 45:2 46:1 48:22 49:6 50:1 51:2 52:3 54:5 56:13 57:2 58:1 60:11 62:1 63:8 64:14
+every-p 1x4 wires 2 q 2 shape 1x4 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x4 wires 2 q 4 shape 1x4 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x4 wires 2 q 8 shape 1x4 port 1 wires 2 0>0 0>2 warm-up-at-most 0
+every-p 1x4 wires 2 q 3 shape 1x4 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+explore 1x4 wires 2 nets 192 not-clean 66 clean 126 exit-sets-tried-on 126
+cycles 1x4 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:19 5:8 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x4 wires 2 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:3 6:4 8:7 9:2 10:4 12:8 14:1 15:5 16:12 18:4 20:6 21:2 22:1 24:12 25:3 26:1 27:2 28:3 30:7 32:12 33:2 34:1 35:3 36:8 38:1 39:2 40:10 42:4 44:3 45:5 46:1 48:17 50:4 51:2 52:3 54:4 55:3 56:7 57:2 58:1 60:11 62:1 63:2 64:12
+every-p 1x5 wires 0 q 2 shape 1x5 port 0 wires 0 warm-up-at-most 0
+every-p 1x5 wires 0 q 4 shape 1x5 port 0 wires 0 warm-up-at-most 0
+every-p 1x5 wires 0 q 8 shape 1x5 port 0 wires 0 warm-up-at-most 0
+every-p 1x5 wires 0 q 16 shape 1x5 port 0 wires 0 warm-up-at-most 0
+every-p 1x5 wires 0 q 32 shape 1x5 port 0 wires 0 warm-up-at-most 0
+explore 1x5 wires 0 nets 5 not-clean 0 clean 5 exit-sets-tried-on 5
+cycles 1x5 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x5 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:15 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:31 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:15 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:31
+every-p 1x5 wires 1 q 2 shape 1x5 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x5 wires 1 q 4 shape 1x5 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x5 wires 1 q 8 shape 1x5 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x5 wires 1 q 16 shape 1x5 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x5 wires 1 q 3 shape 1x5 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x5 wires 1 q 6 shape 1x5 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x5 wires 1 q 12 shape 1x5 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x5 wires 1 q 7 shape 1x5 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x5 wires 1 q 14 shape 1x5 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x5 wires 1 q 24 shape 1x5 port 0 wires 1 3>1 warm-up-at-most 2
+every-p 1x5 wires 1 q 15 shape 1x5 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 1x5 wires 1 q 28 shape 1x5 port 0 wires 1 4>1 warm-up-at-most 2
+explore 1x5 wires 1 nets 100 not-clean 10 clean 90 exit-sets-tried-on 90
+cycles 1x5 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:13 5:4 7:7 9:0 11:0 13:0 15:4 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x5 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 6:5 7:6 8:7 9:2 10:1 12:11 14:13 15:14 16:15 18:5 20:3 21:8 22:1 24:23 26:1 27:2 28:27 30:17 32:30 33:2 34:1 35:6 36:11 38:1 39:2 40:7 42:17 44:3 45:14 46:1 48:31 49:6 50:1 51:2 52:3 54:5 56:31 57:2 58:1 60:23 62:1 63:8 64:30
+every-p 1x5 wires 2 q 2 shape 1x5 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x5 wires 2 q 4 shape 1x5 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x5 wires 2 q 8 shape 1x5 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x5 wires 2 q 16 shape 1x5 port 1 wires 2 0>0 0>2 warm-up-at-most 0
+every-p 1x5 wires 2 q 3 shape 1x5 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x5 wires 2 q 6 shape 1x5 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x5 wires 2 q 7 shape 1x5 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x5 wires 2 q 12 shape 1x5 port 1 wires 2 0>0 4>2 warm-up-at-most 2
+every-p 1x5 wires 2 q 5 shape 1x5 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x5 wires 2 q 11 shape 1x5 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 1x5 wires 2 q 10 shape 1x5 port 1 wires 2 3>0 4>2 warm-up-at-most 3
+every-p 1x5 wires 2 q 20 shape 1x5 port 0 wires 2 4>1 4>2 warm-up-at-most 6
+explore 1x5 wires 2 nets 750 not-clean 200 clean 550 exit-sets-tried-on 550
+cycles 1x5 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:78 5:26 7:39 9:0 11:15 13:15 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x5 wires 2 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:4 6:5 7:6 8:7 9:2 10:9 11:10 12:11 13:11 14:12 15:6 16:15 18:5 20:19 21:8 22:11 24:22 25:4 26:12 27:2 28:22 30:13 32:28 33:12 34:1 35:10 36:11 38:1 39:13 40:23 42:16 44:13 45:6 46:1 48:30 49:6 50:9 51:2 52:14 54:5 55:14 56:26 57:2 58:1 60:27 62:1 63:8 64:28
+every-p 1x6 wires 0 q 2 shape 1x6 port 0 wires 0 warm-up-at-most 0
+every-p 1x6 wires 0 q 4 shape 1x6 port 0 wires 0 warm-up-at-most 0
+every-p 1x6 wires 0 q 8 shape 1x6 port 0 wires 0 warm-up-at-most 0
+every-p 1x6 wires 0 q 16 shape 1x6 port 0 wires 0 warm-up-at-most 0
+every-p 1x6 wires 0 q 32 shape 1x6 port 0 wires 0 warm-up-at-most 0
+every-p 1x6 wires 0 q 64 shape 1x6 port 0 wires 0 warm-up-at-most 0
+explore 1x6 wires 0 nets 6 not-clean 0 clean 6 exit-sets-tried-on 6
+cycles 1x6 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x6 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:15 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:31 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:15 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:63
+every-p 1x6 wires 1 q 2 shape 1x6 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x6 wires 1 q 4 shape 1x6 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x6 wires 1 q 8 shape 1x6 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x6 wires 1 q 16 shape 1x6 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x6 wires 1 q 32 shape 1x6 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x6 wires 1 q 3 shape 1x6 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x6 wires 1 q 6 shape 1x6 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x6 wires 1 q 12 shape 1x6 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x6 wires 1 q 24 shape 1x6 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x6 wires 1 q 7 shape 1x6 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x6 wires 1 q 14 shape 1x6 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x6 wires 1 q 28 shape 1x6 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x6 wires 1 q 48 shape 1x6 port 0 wires 1 3>1 warm-up-at-most 2
+every-p 1x6 wires 1 q 15 shape 1x6 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 1x6 wires 1 q 30 shape 1x6 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 1x6 wires 1 q 56 shape 1x6 port 0 wires 1 4>1 warm-up-at-most 2
+every-p 1x6 wires 1 q 31 shape 1x6 port 1 wires 1 5>0 warm-up-at-most 1
+every-p 1x6 wires 1 q 60 shape 1x6 port 0 wires 1 5>1 warm-up-at-most 2
+explore 1x6 wires 1 nets 180 not-clean 15 clean 165 exit-sets-tried-on 165
+cycles 1x6 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:23 5:9 7:12 9:0 11:0 13:0 15:9 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:5 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x6 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 6:5 7:6 8:7 9:2 10:1 12:11 14:13 15:14 16:15 18:5 20:3 21:8 22:1 24:23 26:1 27:2 28:27 30:29 31:30 32:31 33:2 34:1 35:6 36:11 38:1 39:2 40:7 42:17 44:3 45:14 46:1 48:47 49:6 50:1 51:2 52:3 54:5 56:55 57:2 58:1 60:59 62:31 63:8 64:62
+every-p 1x6 wires 2 q 2 shape 1x6 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x6 wires 2 q 4 shape 1x6 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x6 wires 2 q 8 shape 1x6 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x6 wires 2 q 16 shape 1x6 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x6 wires 2 q 32 shape 1x6 port 1 wires 2 0>0 0>2 warm-up-at-most 0
+every-p 1x6 wires 2 q 3 shape 1x6 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x6 wires 2 q 6 shape 1x6 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x6 wires 2 q 12 shape 1x6 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x6 wires 2 q 7 shape 1x6 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x6 wires 2 q 14 shape 1x6 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x6 wires 2 q 24 shape 1x6 port 1 wires 2 0>0 4>2 warm-up-at-most 2
+every-p 1x6 wires 2 q 15 shape 1x6 port 2 wires 2 0>0 5>1 warm-up-at-most 1
+every-p 1x6 wires 2 q 28 shape 1x6 port 1 wires 2 0>0 5>2 warm-up-at-most 2
+every-p 1x6 wires 2 q 5 shape 1x6 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x6 wires 2 q 10 shape 1x6 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x6 wires 2 q 13 shape 1x6 port 2 wires 2 0>1 4>0 warm-up-at-most 1
+every-p 1x6 wires 2 q 11 shape 1x6 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 1x6 wires 2 q 22 shape 1x6 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 1x6 wires 2 q 27 shape 1x6 port 1 wires 2 0>2 5>0 warm-up-at-most 3
+every-p 1x6 wires 2 q 23 shape 1x6 port 1 wires 2 0>3 5>0 warm-up-at-most 5
+every-p 1x6 wires 2 q 20 shape 1x6 port 1 wires 2 2>0 5>2 warm-up-at-most 3
+every-p 1x6 wires 2 q 9 shape 1x6 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 1x6 wires 2 q 18 shape 1x6 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 1x6 wires 2 q 40 shape 1x6 port 0 wires 2 3>1 5>2 warm-up-at-most 6
+every-p 1x6 wires 2 q 26 shape 1x6 port 1 wires 2 4>0 5>2 warm-up-at-most 3
+every-p 1x6 wires 2 q 48 shape 1x6 port 0 wires 2 4>1 5>2 warm-up-at-most 6
+every-p 1x6 wires 2 q 44 shape 1x6 port 0 wires 2 4>2 5>1 warm-up-at-most 6
+every-p 1x6 wires 2 q 52 shape 1x6 port 0 wires 2 5>1 5>2 warm-up-at-most 6
+explore 1x6 wires 2 nets 2160 not-clean 469 clean 1691 exit-sets-tried-on 1691
+cycles 1x6 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:289 5:121 7:144 9:26 11:43 13:43 15:61 17:0 19:0 21:0 23:24 25:0 27:24 29:24 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x6 wires 2 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:4 6:5 7:6 8:7 9:8 10:9 11:10 12:11 13:12 14:13 15:14 16:15 18:17 20:19 21:8 22:21 23:22 24:23 25:4 26:25 27:26 28:27 29:27 30:28 32:31 33:12 34:1 35:10 36:23 38:1 39:14 40:39 42:17 44:43 45:20 46:23 48:47 49:6 50:9 51:2 52:51 54:35 55:14 56:54 57:2 58:28 60:47 62:1 63:14 64:60
+every-p 1x7 wires 0 q 2 shape 1x7 port 0 wires 0 warm-up-at-most 0
+every-p 1x7 wires 0 q 4 shape 1x7 port 0 wires 0 warm-up-at-most 0
+every-p 1x7 wires 0 q 8 shape 1x7 port 0 wires 0 warm-up-at-most 0
+every-p 1x7 wires 0 q 16 shape 1x7 port 0 wires 0 warm-up-at-most 0
+every-p 1x7 wires 0 q 32 shape 1x7 port 0 wires 0 warm-up-at-most 0
+every-p 1x7 wires 0 q 64 shape 1x7 port 0 wires 0 warm-up-at-most 0
+explore 1x7 wires 0 nets 7 not-clean 0 clean 7 exit-sets-tried-on 7
+cycles 1x7 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x7 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:15 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:31 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:15 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:63
+every-p 1x7 wires 1 q 2 shape 1x7 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x7 wires 1 q 4 shape 1x7 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x7 wires 1 q 8 shape 1x7 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x7 wires 1 q 16 shape 1x7 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x7 wires 1 q 32 shape 1x7 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x7 wires 1 q 64 shape 1x7 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x7 wires 1 q 3 shape 1x7 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 6 shape 1x7 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 12 shape 1x7 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 24 shape 1x7 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 48 shape 1x7 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 7 shape 1x7 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 14 shape 1x7 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 28 shape 1x7 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 56 shape 1x7 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 15 shape 1x7 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 30 shape 1x7 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 60 shape 1x7 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 31 shape 1x7 port 1 wires 1 5>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 62 shape 1x7 port 1 wires 1 5>0 warm-up-at-most 1
+every-p 1x7 wires 1 q 63 shape 1x7 port 1 wires 1 6>0 warm-up-at-most 1
+explore 1x7 wires 1 nets 294 not-clean 21 clean 273 exit-sets-tried-on 273
+cycles 1x7 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:41 5:15 7:24 9:6 11:0 13:0 15:15 17:0 19:0 21:6 23:0 25:0 27:0 29:0 31:11 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:6
+made 1x7 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 6:5 7:6 8:7 9:2 10:1 12:11 14:13 15:14 16:15 18:5 20:3 21:8 22:1 24:23 26:1 27:2 28:27 30:29 31:30 32:31 33:2 34:1 35:6 36:11 38:1 39:2 40:7 42:17 44:3 45:14 46:1 48:47 49:6 50:1 51:2 52:3 54:5 56:55 57:2 58:1 60:59 62:61 63:62 64:63
+every-p 1x7 wires 2 q 2 shape 1x7 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x7 wires 2 q 4 shape 1x7 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x7 wires 2 q 8 shape 1x7 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x7 wires 2 q 16 shape 1x7 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x7 wires 2 q 32 shape 1x7 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x7 wires 2 q 64 shape 1x7 port 1 wires 2 0>0 0>2 warm-up-at-most 0
+every-p 1x7 wires 2 q 3 shape 1x7 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x7 wires 2 q 6 shape 1x7 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x7 wires 2 q 12 shape 1x7 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x7 wires 2 q 24 shape 1x7 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x7 wires 2 q 7 shape 1x7 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x7 wires 2 q 14 shape 1x7 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x7 wires 2 q 28 shape 1x7 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x7 wires 2 q 48 shape 1x7 port 1 wires 2 0>0 4>2 warm-up-at-most 2
+every-p 1x7 wires 2 q 15 shape 1x7 port 2 wires 2 0>0 5>1 warm-up-at-most 1
+every-p 1x7 wires 2 q 30 shape 1x7 port 2 wires 2 0>0 5>1 warm-up-at-most 1
+every-p 1x7 wires 2 q 56 shape 1x7 port 1 wires 2 0>0 5>2 warm-up-at-most 2
+every-p 1x7 wires 2 q 31 shape 1x7 port 2 wires 2 0>0 6>1 warm-up-at-most 1
+every-p 1x7 wires 2 q 60 shape 1x7 port 1 wires 2 0>0 6>2 warm-up-at-most 2
+every-p 1x7 wires 2 q 5 shape 1x7 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x7 wires 2 q 10 shape 1x7 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x7 wires 2 q 20 shape 1x7 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x7 wires 2 q 13 shape 1x7 port 2 wires 2 0>1 4>0 warm-up-at-most 1
+every-p 1x7 wires 2 q 26 shape 1x7 port 2 wires 2 0>1 4>0 warm-up-at-most 1
+every-p 1x7 wires 2 q 29 shape 1x7 port 2 wires 2 0>1 5>0 warm-up-at-most 1
+every-p 1x7 wires 2 q 40 shape 1x7 port 0 wires 2 0>1 6>2 warm-up-at-most 2
+every-p 1x7 wires 2 q 11 shape 1x7 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 1x7 wires 2 q 22 shape 1x7 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 1x7 wires 2 q 44 shape 1x7 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 1x7 wires 2 q 27 shape 1x7 port 1 wires 2 0>2 5>0 warm-up-at-most 3
+every-p 1x7 wires 2 q 54 shape 1x7 port 1 wires 2 0>2 5>0 warm-up-at-most 3
+every-p 1x7 wires 2 q 59 shape 1x7 port 1 wires 2 0>2 6>0 warm-up-at-most 3
+every-p 1x7 wires 2 q 23 shape 1x7 port 1 wires 2 0>3 5>0 warm-up-at-most 5
+every-p 1x7 wires 2 q 46 shape 1x7 port 1 wires 2 0>3 5>0 warm-up-at-most 5
+every-p 1x7 wires 2 q 55 shape 1x7 port 1 wires 2 0>3 6>0 warm-up-at-most 5
+every-p 1x7 wires 2 q 47 shape 1x7 port 1 wires 2 0>4 6>0 warm-up-at-most 9
+every-p 1x7 wires 2 q 9 shape 1x7 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 1x7 wires 2 q 18 shape 1x7 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 1x7 wires 2 q 36 shape 1x7 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 1x7 wires 2 q 21 shape 1x7 port 1 wires 2 2>0 6>3 warm-up-at-most 4
+every-p 1x7 wires 2 q 42 shape 1x7 port 1 wires 2 2>0 6>3 warm-up-at-most 4
+every-p 1x7 wires 2 q 52 shape 1x7 port 1 wires 2 3>0 6>2 warm-up-at-most 3
+every-p 1x7 wires 2 q 58 shape 1x7 port 1 wires 2 5>0 6>2 warm-up-at-most 3
+explore 1x7 wires 2 nets 5145 not-clean 942 clean 4203 exit-sets-tried-on 4203
+cycles 1x7 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:710 5:350 7:351 9:71 11:123 13:88 15:208 17:0 19:0 21:5 23:64 25:0 27:64 29:64 31:95 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:35 49:0 51:0 53:0 55:35 57:0 59:35 61:35 63:0
+made 1x7 wires 2 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:4 6:5 7:6 8:7 9:8 10:9 11:10 12:11 13:12 14:13 15:14 16:15 18:17 20:19 21:20 22:21 23:22 24:23 25:4 26:25 27:26 28:27 29:28 30:29 31:30 32:31 33:12 34:1 35:10 36:35 38:1 39:14 40:39 42:41 44:43 45:20 46:45 47:46 48:47 49:6 50:9 51:2 52:51 54:53 55:54 56:55 57:2 58:57 59:58 60:59 61:59 62:60 63:26 64:63
+every-p 1x8 wires 0 q 2 shape 1x8 port 0 wires 0 warm-up-at-most 0
+every-p 1x8 wires 0 q 4 shape 1x8 port 0 wires 0 warm-up-at-most 0
+every-p 1x8 wires 0 q 8 shape 1x8 port 0 wires 0 warm-up-at-most 0
+every-p 1x8 wires 0 q 16 shape 1x8 port 0 wires 0 warm-up-at-most 0
+every-p 1x8 wires 0 q 32 shape 1x8 port 0 wires 0 warm-up-at-most 0
+every-p 1x8 wires 0 q 64 shape 1x8 port 0 wires 0 warm-up-at-most 0
+explore 1x8 wires 0 nets 8 not-clean 0 clean 8 exit-sets-tried-on 8
+cycles 1x8 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x8 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:15 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:31 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:15 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:63
+every-p 1x8 wires 1 q 2 shape 1x8 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x8 wires 1 q 4 shape 1x8 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x8 wires 1 q 8 shape 1x8 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x8 wires 1 q 16 shape 1x8 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x8 wires 1 q 32 shape 1x8 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x8 wires 1 q 64 shape 1x8 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x8 wires 1 q 3 shape 1x8 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 6 shape 1x8 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 12 shape 1x8 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 24 shape 1x8 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 48 shape 1x8 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 7 shape 1x8 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 14 shape 1x8 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 28 shape 1x8 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 56 shape 1x8 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 15 shape 1x8 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 30 shape 1x8 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 60 shape 1x8 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 31 shape 1x8 port 1 wires 1 5>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 62 shape 1x8 port 1 wires 1 5>0 warm-up-at-most 1
+every-p 1x8 wires 1 q 63 shape 1x8 port 1 wires 1 6>0 warm-up-at-most 1
+explore 1x8 wires 1 nets 448 not-clean 28 clean 420 exit-sets-tried-on 420
+cycles 1x8 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:62 5:22 7:38 9:13 11:0 13:0 15:22 17:0 19:0 21:13 23:0 25:0 27:0 29:0 31:18 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:13
+made 1x8 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 6:5 7:6 8:7 9:2 10:1 12:11 14:13 15:14 16:15 18:5 20:3 21:8 22:1 24:23 26:1 27:2 28:27 30:29 31:30 32:31 33:2 34:1 35:6 36:11 38:1 39:2 40:7 42:17 44:3 45:14 46:1 48:47 49:6 50:1 51:2 52:3 54:5 56:55 57:2 58:1 60:59 62:61 63:62 64:63
+every-p 1x8 wires 2 q 2 shape 1x8 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x8 wires 2 q 4 shape 1x8 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x8 wires 2 q 8 shape 1x8 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x8 wires 2 q 16 shape 1x8 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x8 wires 2 q 32 shape 1x8 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x8 wires 2 q 64 shape 1x8 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x8 wires 2 q 3 shape 1x8 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 6 shape 1x8 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 12 shape 1x8 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 24 shape 1x8 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 48 shape 1x8 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 7 shape 1x8 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 14 shape 1x8 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 28 shape 1x8 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 56 shape 1x8 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 15 shape 1x8 port 2 wires 2 0>0 5>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 30 shape 1x8 port 2 wires 2 0>0 5>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 60 shape 1x8 port 2 wires 2 0>0 5>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 31 shape 1x8 port 2 wires 2 0>0 6>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 62 shape 1x8 port 2 wires 2 0>0 6>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 63 shape 1x8 port 2 wires 2 0>0 7>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 5 shape 1x8 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x8 wires 2 q 10 shape 1x8 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x8 wires 2 q 20 shape 1x8 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x8 wires 2 q 40 shape 1x8 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x8 wires 2 q 13 shape 1x8 port 2 wires 2 0>1 4>0 warm-up-at-most 1
+every-p 1x8 wires 2 q 26 shape 1x8 port 2 wires 2 0>1 4>0 warm-up-at-most 1
+every-p 1x8 wires 2 q 52 shape 1x8 port 2 wires 2 0>1 4>0 warm-up-at-most 1
+every-p 1x8 wires 2 q 29 shape 1x8 port 2 wires 2 0>1 5>0 warm-up-at-most 1
+every-p 1x8 wires 2 q 58 shape 1x8 port 2 wires 2 0>1 5>0 warm-up-at-most 1
+every-p 1x8 wires 2 q 61 shape 1x8 port 2 wires 2 0>1 6>0 warm-up-at-most 1
+every-p 1x8 wires 2 q 11 shape 1x8 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 1x8 wires 2 q 22 shape 1x8 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 1x8 wires 2 q 44 shape 1x8 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 1x8 wires 2 q 27 shape 1x8 port 1 wires 2 0>2 5>0 warm-up-at-most 3
+every-p 1x8 wires 2 q 54 shape 1x8 port 1 wires 2 0>2 5>0 warm-up-at-most 3
+every-p 1x8 wires 2 q 59 shape 1x8 port 1 wires 2 0>2 6>0 warm-up-at-most 3
+every-p 1x8 wires 2 q 23 shape 1x8 port 1 wires 2 0>3 5>0 warm-up-at-most 5
+every-p 1x8 wires 2 q 46 shape 1x8 port 1 wires 2 0>3 5>0 warm-up-at-most 5
+every-p 1x8 wires 2 q 55 shape 1x8 port 1 wires 2 0>3 6>0 warm-up-at-most 5
+every-p 1x8 wires 2 q 47 shape 1x8 port 1 wires 2 0>4 6>0 warm-up-at-most 9
+every-p 1x8 wires 2 q 42 shape 1x8 port 0 wires 2 0>7 7>1 warm-up-at-most 1
+every-p 1x8 wires 2 q 9 shape 1x8 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 1x8 wires 2 q 18 shape 1x8 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 1x8 wires 2 q 36 shape 1x8 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 1x8 wires 2 q 21 shape 1x8 port 1 wires 2 2>0 6>3 warm-up-at-most 4
+every-p 1x8 wires 2 q 45 shape 1x8 port 1 wires 2 2>0 7>3 warm-up-at-most 4
+every-p 1x8 wires 2 q 49 shape 1x8 port 1 wires 2 3>0 7>4 warm-up-at-most 8
+explore 1x8 wires 2 nets 10752 not-clean 1701 clean 9051 exit-sets-tried-on 9051
+cycles 1x8 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:1649 5:833 7:889 9:275 11:231 13:154 15:478 17:48 19:48 21:148 23:124 25:48 27:124 29:124 31:314 33:0 35:0 37:48 39:0 41:48 43:0 45:6 47:89 49:3 51:0 53:0 55:89 57:0 59:89 61:89 63:129
+made 1x8 wires 2 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:4 6:5 7:6 8:7 9:8 10:9 11:10 12:11 13:12 14:13 15:14 16:15 18:17 20:19 21:20 22:21 23:22 24:23 25:4 26:25 27:26 28:27 29:28 30:29 31:30 32:31 33:12 34:1 35:10 36:35 38:1 39:14 40:39 42:41 44:43 45:44 46:45 47:46 48:47 49:48 50:9 51:2 52:51 54:53 55:54 56:55 57:2 58:57 59:58 60:59 61:60 62:61 63:62 64:63
+every-p 1x9 wires 0 q 2 shape 1x9 port 0 wires 0 warm-up-at-most 0
+every-p 1x9 wires 0 q 4 shape 1x9 port 0 wires 0 warm-up-at-most 0
+every-p 1x9 wires 0 q 8 shape 1x9 port 0 wires 0 warm-up-at-most 0
+every-p 1x9 wires 0 q 16 shape 1x9 port 0 wires 0 warm-up-at-most 0
+every-p 1x9 wires 0 q 32 shape 1x9 port 0 wires 0 warm-up-at-most 0
+every-p 1x9 wires 0 q 64 shape 1x9 port 0 wires 0 warm-up-at-most 0
+explore 1x9 wires 0 nets 9 not-clean 0 clean 9 exit-sets-tried-on 9
+cycles 1x9 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 1x9 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:15 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:31 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:15 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:63
+every-p 1x9 wires 1 q 2 shape 1x9 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x9 wires 1 q 4 shape 1x9 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x9 wires 1 q 8 shape 1x9 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x9 wires 1 q 16 shape 1x9 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x9 wires 1 q 32 shape 1x9 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x9 wires 1 q 64 shape 1x9 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 1x9 wires 1 q 3 shape 1x9 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 6 shape 1x9 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 12 shape 1x9 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 24 shape 1x9 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 48 shape 1x9 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 7 shape 1x9 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 14 shape 1x9 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 28 shape 1x9 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 56 shape 1x9 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 15 shape 1x9 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 30 shape 1x9 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 60 shape 1x9 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 31 shape 1x9 port 1 wires 1 5>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 62 shape 1x9 port 1 wires 1 5>0 warm-up-at-most 1
+every-p 1x9 wires 1 q 63 shape 1x9 port 1 wires 1 6>0 warm-up-at-most 1
+explore 1x9 wires 1 nets 648 not-clean 36 clean 612 exit-sets-tried-on 612
+cycles 1x9 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:94 5:38 7:54 9:21 11:0 13:0 15:38 17:8 19:0 21:21 23:0 25:0 27:0 29:0 31:26 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:8 53:0 55:0 57:0 59:0 61:0 63:21
+made 1x9 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 6:5 7:6 8:7 9:2 10:1 12:11 14:13 15:14 16:15 18:5 20:3 21:8 22:1 24:23 26:1 27:2 28:27 30:29 31:30 32:31 33:2 34:1 35:6 36:11 38:1 39:2 40:7 42:17 44:3 45:14 46:1 48:47 49:6 50:1 51:2 52:3 54:5 56:55 57:2 58:1 60:59 62:61 63:62 64:63
+every-p 1x9 wires 2 q 2 shape 1x9 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x9 wires 2 q 4 shape 1x9 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x9 wires 2 q 8 shape 1x9 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x9 wires 2 q 16 shape 1x9 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x9 wires 2 q 32 shape 1x9 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x9 wires 2 q 64 shape 1x9 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 1x9 wires 2 q 3 shape 1x9 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 6 shape 1x9 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 12 shape 1x9 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 24 shape 1x9 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 48 shape 1x9 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 7 shape 1x9 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 14 shape 1x9 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 28 shape 1x9 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 56 shape 1x9 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 15 shape 1x9 port 2 wires 2 0>0 5>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 30 shape 1x9 port 2 wires 2 0>0 5>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 60 shape 1x9 port 2 wires 2 0>0 5>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 31 shape 1x9 port 2 wires 2 0>0 6>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 62 shape 1x9 port 2 wires 2 0>0 6>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 63 shape 1x9 port 2 wires 2 0>0 7>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 5 shape 1x9 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x9 wires 2 q 10 shape 1x9 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x9 wires 2 q 20 shape 1x9 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x9 wires 2 q 40 shape 1x9 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 1x9 wires 2 q 13 shape 1x9 port 2 wires 2 0>1 4>0 warm-up-at-most 1
+every-p 1x9 wires 2 q 26 shape 1x9 port 2 wires 2 0>1 4>0 warm-up-at-most 1
+every-p 1x9 wires 2 q 52 shape 1x9 port 2 wires 2 0>1 4>0 warm-up-at-most 1
+every-p 1x9 wires 2 q 29 shape 1x9 port 2 wires 2 0>1 5>0 warm-up-at-most 1
+every-p 1x9 wires 2 q 58 shape 1x9 port 2 wires 2 0>1 5>0 warm-up-at-most 1
+every-p 1x9 wires 2 q 61 shape 1x9 port 2 wires 2 0>1 6>0 warm-up-at-most 1
+every-p 1x9 wires 2 q 11 shape 1x9 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 1x9 wires 2 q 22 shape 1x9 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 1x9 wires 2 q 44 shape 1x9 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 1x9 wires 2 q 27 shape 1x9 port 1 wires 2 0>2 5>0 warm-up-at-most 3
+every-p 1x9 wires 2 q 54 shape 1x9 port 1 wires 2 0>2 5>0 warm-up-at-most 3
+every-p 1x9 wires 2 q 59 shape 1x9 port 1 wires 2 0>2 6>0 warm-up-at-most 3
+every-p 1x9 wires 2 q 23 shape 1x9 port 1 wires 2 0>3 5>0 warm-up-at-most 5
+every-p 1x9 wires 2 q 46 shape 1x9 port 1 wires 2 0>3 5>0 warm-up-at-most 5
+every-p 1x9 wires 2 q 55 shape 1x9 port 1 wires 2 0>3 6>0 warm-up-at-most 5
+every-p 1x9 wires 2 q 47 shape 1x9 port 1 wires 2 0>4 6>0 warm-up-at-most 9
+every-p 1x9 wires 2 q 42 shape 1x9 port 0 wires 2 0>7 7>1 warm-up-at-most 1
+every-p 1x9 wires 2 q 9 shape 1x9 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 1x9 wires 2 q 18 shape 1x9 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 1x9 wires 2 q 36 shape 1x9 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 1x9 wires 2 q 21 shape 1x9 port 1 wires 2 2>0 6>3 warm-up-at-most 4
+every-p 1x9 wires 2 q 45 shape 1x9 port 1 wires 2 2>0 7>3 warm-up-at-most 4
+every-p 1x9 wires 2 q 49 shape 1x9 port 1 wires 2 3>0 7>4 warm-up-at-most 8
+explore 1x9 wires 2 nets 20412 not-clean 2843 clean 17569 exit-sets-tried-on 17569
+cycles 1x9 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:3194 5:1580 7:1820 9:668 11:434 13:294 15:925 17:118 19:181 21:464 23:257 25:118 27:208 29:208 31:705 33:0 35:7 37:118 39:0 41:118 43:0 45:20 47:166 49:10 51:0 53:0 55:166 57:0 59:166 61:166 63:410
+made 1x9 wires 2 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:4 6:5 7:6 8:7 9:8 10:9 11:10 12:11 13:12 14:13 15:14 16:15 18:17 20:19 21:20 22:21 23:22 24:23 25:4 26:25 27:26 28:27 29:28 30:29 31:30 32:31 33:12 34:1 35:10 36:35 38:1 39:14 40:39 42:41 44:43 45:44 46:45 47:46 48:47 49:48 50:9 51:2 52:51 54:53 55:54 56:55 57:2 58:57 59:58 60:59 61:60 62:61 63:62 64:63
+every-p 2x1 wires 0 q 2 shape 2x1 port 0 wires 0 warm-up-at-most 0
+every-p 2x1 wires 0 q 4 shape 2x1 port 0 wires 0 warm-up-at-most 0
+explore 2x1 wires 0 nets 2 not-clean 0 clean 2 exit-sets-tried-on 2
+cycles 2x1 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x1 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:3 10:1 12:3 14:1 16:3 18:1 20:3 22:1 24:3 26:1 28:3 30:1 32:3 34:1 36:3 38:1 40:3 42:1 44:3 46:1 48:3 50:1 52:3 54:1 56:3 58:1 60:3 62:1 64:3
+every-p 2x1 wires 1 q 2 shape 2x1 port 1 wires 1 0>0 warm-up-at-most 0
+explore 2x1 wires 1 nets 4 not-clean 1 clean 3 exit-sets-tried-on 3
+cycles 2x1 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x1 wires 1 p-in-q-made-of-q-less-1 2:1 4:2 6:1 8:2 10:1 12:2 14:1 16:2 18:1 20:2 22:1 24:2 26:1 28:2 30:1 32:2 34:1 36:2 38:1 40:2 42:1 44:2 46:1 48:2 50:1 52:2 54:1 56:2 58:1 60:2 62:1 64:2
+explore 2x1 wires 2 nets 0 not-clean 0 clean 0 exit-sets-tried-on 0
+cycles 2x1 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x1 wires 2 p-in-q-made-of-q-less-1
+every-p 2x2 wires 0 q 4 shape 2x2 port 0 wires 0 warm-up-at-most 0
+every-p 2x2 wires 0 q 2 shape 2x2 port 1 wires 0 warm-up-at-most 0
+explore 2x2 wires 0 nets 3 not-clean 0 clean 3 exit-sets-tried-on 3
+cycles 2x2 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x2 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:3 10:1 12:3 14:1 16:3 18:1 20:3 22:1 24:3 26:1 28:3 30:1 32:3 34:1 36:3 38:1 40:3 42:1 44:3 46:1 48:3 50:1 52:3 54:1 56:3 58:1 60:3 62:1 64:3
+every-p 2x2 wires 1 q 2 shape 2x2 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 2x2 wires 1 q 4 shape 2x2 port 1 wires 1 0>0 warm-up-at-most 0
+explore 2x2 wires 1 nets 24 not-clean 2 clean 22 exit-sets-tried-on 22
+cycles 2x2 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x2 wires 1 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:6 10:1 12:3 14:1 16:6 18:1 20:3 22:1 24:6 26:1 28:3 30:1 32:6 34:1 36:3 38:1 40:6 42:1 44:3 46:1 48:6 50:1 52:3 54:1 56:6 58:1 60:3 62:1 64:6
+every-p 2x2 wires 2 q 2 shape 2x2 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 2x2 wires 2 q 4 shape 2x2 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+explore 2x2 wires 2 nets 48 not-clean 28 clean 20 exit-sets-tried-on 20
+cycles 2x2 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x2 wires 2 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:4 10:1 12:3 14:1 16:4 18:1 20:3 22:1 24:4 26:1 28:3 30:1 32:4 34:1 36:3 38:1 40:4 42:1 44:3 46:1 48:4 50:1 52:3 54:1 56:4 58:1 60:3 62:1 64:4
+every-p 2x3 wires 0 q 4 shape 2x3 port 0 wires 0 warm-up-at-most 0
+every-p 2x3 wires 0 q 8 shape 2x3 port 0 wires 0 warm-up-at-most 0
+every-p 2x3 wires 0 q 2 shape 2x3 port 1 wires 0 warm-up-at-most 0
+explore 2x3 wires 0 nets 4 not-clean 0 clean 4 exit-sets-tried-on 4
+cycles 2x3 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x3 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:13 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:13 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:13 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:13
+every-p 2x3 wires 1 q 2 shape 2x3 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 2x3 wires 1 q 4 shape 2x3 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 2x3 wires 1 q 8 shape 2x3 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 2x3 wires 1 q 3 shape 2x3 port 4 wires 1 4>0 warm-up-at-most 1
+every-p 2x3 wires 1 q 5 shape 2x3 port 4 wires 1 5>0 warm-up-at-most 2
+every-p 2x3 wires 1 q 6 shape 2x3 port 4 wires 1 5>1 warm-up-at-most 2
+explore 2x3 wires 1 nets 72 not-clean 4 clean 68 exit-sets-tried-on 68
+cycles 2x3 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:4 5:3 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x3 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:4 6:5 8:7 9:2 10:5 12:10 14:1 15:6 16:13 18:5 20:14 21:2 22:1 24:18 25:4 26:1 27:2 28:3 30:9 32:20 33:2 34:1 35:4 36:10 38:1 39:2 40:18 42:5 44:3 45:6 46:1 48:24 50:5 51:2 52:3 54:5 55:4 56:7 57:2 58:1 60:21 62:1 63:2 64:20
+every-p 2x3 wires 2 q 4 shape 2x3 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 2x3 wires 2 q 2 shape 2x3 port 4 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 2x3 wires 2 q 8 shape 2x3 port 1 wires 2 0>0 0>2 warm-up-at-most 0
+every-p 2x3 wires 2 q 6 shape 2x3 port 4 wires 2 0>0 5>1 warm-up-at-most 2
+explore 2x3 wires 2 nets 432 not-clean 133 clean 299 exit-sets-tried-on 299
+cycles 2x3 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:34 5:0 7:0 9:1 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x3 wires 2 p-in-q-made-of-q-less-1 2:1 3:2 4:3 6:5 8:7 9:2 10:1 12:10 14:1 15:2 16:13 18:9 20:3 21:2 22:1 24:18 26:1 27:2 28:3 30:5 32:19 33:2 34:1 36:14 38:1 39:2 40:7 42:5 44:3 45:2 46:1 48:24 50:1 51:2 52:3 54:9 56:7 57:2 58:1 60:10 62:1 63:2 64:19
+every-p 2x4 wires 0 q 4 shape 2x4 port 0 wires 0 warm-up-at-most 0
+every-p 2x4 wires 0 q 16 shape 2x4 port 0 wires 0 warm-up-at-most 0
+every-p 2x4 wires 0 q 2 shape 2x4 port 1 wires 0 warm-up-at-most 0
+every-p 2x4 wires 0 q 8 shape 2x4 port 1 wires 0 warm-up-at-most 0
+explore 2x4 wires 0 nets 5 not-clean 0 clean 5 exit-sets-tried-on 5
+cycles 2x4 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x4 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:15 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:15 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:15 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:15
+every-p 2x4 wires 1 q 2 shape 2x4 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 2x4 wires 1 q 4 shape 2x4 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 2x4 wires 1 q 8 shape 2x4 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 2x4 wires 1 q 16 shape 2x4 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 2x4 wires 1 q 3 shape 2x4 port 4 wires 1 4>0 warm-up-at-most 1
+every-p 2x4 wires 1 q 5 shape 2x4 port 4 wires 1 5>0 warm-up-at-most 2
+every-p 2x4 wires 1 q 6 shape 2x4 port 4 wires 1 5>1 warm-up-at-most 2
+every-p 2x4 wires 1 q 14 shape 2x4 port 6 wires 1 7>1 warm-up-at-most 2
+explore 2x4 wires 1 nets 160 not-clean 7 clean 153 exit-sets-tried-on 153
+cycles 2x4 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:10 5:7 7:7 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x4 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:4 6:5 7:5 8:7 9:2 10:8 12:11 14:13 15:6 16:15 18:5 20:16 21:7 22:1 24:21 25:4 26:1 27:2 28:24 30:12 32:29 33:2 34:1 35:9 36:11 38:1 39:2 40:36 42:17 44:3 45:6 46:1 48:41 49:5 50:8 51:2 52:3 54:5 55:4 56:43 57:2 58:1 60:24 62:1 63:7 64:52
+every-p 2x4 wires 2 q 4 shape 2x4 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 2x4 wires 2 q 8 shape 2x4 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 2x4 wires 2 q 2 shape 2x4 port 6 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 2x4 wires 2 q 16 shape 2x4 port 1 wires 2 0>0 0>2 warm-up-at-most 0
+every-p 2x4 wires 2 q 6 shape 2x4 port 4 wires 2 0>0 5>1 warm-up-at-most 2
+every-p 2x4 wires 2 q 3 shape 2x4 port 6 wires 2 0>0 6>2 warm-up-at-most 1
+every-p 2x4 wires 2 q 14 shape 2x4 port 6 wires 2 0>0 7>1 warm-up-at-most 2
+every-p 2x4 wires 2 q 5 shape 2x4 port 6 wires 2 0>0 7>2 warm-up-at-most 2
+every-p 2x4 wires 2 q 12 shape 2x4 port 1 wires 2 6>4 7>2 warm-up-at-most 22
+explore 2x4 wires 2 nets 1920 not-clean 411 clean 1509 exit-sets-tried-on 1509
+cycles 2x4 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:183 5:84 7:59 9:12 11:14 13:6 15:1 17:0 19:6 21:7 23:2 25:0 27:0 29:0 31:0 33:3 35:0 37:0 39:0 41:0 43:0 45:0 47:2 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x4 wires 2 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:4 6:5 7:6 8:7 9:6 10:9 11:10 12:11 13:10 14:13 15:12 16:15 18:15 19:13 20:17 21:16 22:21 24:22 25:4 26:16 27:6 28:25 30:19 32:29 33:21 34:1 35:10 36:34 38:18 39:12 40:37 42:32 44:36 45:16 46:22 47:15 48:43 49:6 50:9 51:2 52:34 54:15 55:14 56:46 57:15 58:1 60:31 62:1 63:20 64:59
+every-p 3x1 wires 0 q 2 shape 3x1 port 0 wires 0 warm-up-at-most 0
+every-p 3x1 wires 0 q 4 shape 3x1 port 0 wires 0 warm-up-at-most 0
+every-p 3x1 wires 0 q 8 shape 3x1 port 0 wires 0 warm-up-at-most 0
+explore 3x1 wires 0 nets 3 not-clean 0 clean 3 exit-sets-tried-on 3
+cycles 3x1 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 3x1 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:7 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:7 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:7 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:7
+every-p 3x1 wires 1 q 2 shape 3x1 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 3x1 wires 1 q 4 shape 3x1 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 3x1 wires 1 q 3 shape 3x1 port 1 wires 1 2>0 warm-up-at-most 1
+explore 3x1 wires 1 nets 18 not-clean 3 clean 15 exit-sets-tried-on 15
+cycles 3x1 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:2 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 3x1 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 6:3 8:6 9:2 10:1 12:5 14:1 15:2 16:6 18:3 20:3 21:2 22:1 24:8 26:1 27:2 28:3 30:3 32:6 33:2 34:1 36:5 38:1 39:2 40:6 42:3 44:3 45:2 46:1 48:8 50:1 51:2 52:3 54:3 56:6 57:2 58:1 60:5 62:1 63:2 64:6
+every-p 3x1 wires 2 q 2 shape 3x1 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 3x1 wires 2 q 4 shape 3x1 port 1 wires 2 0>0 0>2 warm-up-at-most 0
+explore 3x1 wires 2 nets 27 not-clean 13 clean 14 exit-sets-tried-on 14
+cycles 3x1 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 3x1 wires 2 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:4 10:1 12:3 14:1 16:4 18:1 20:3 22:1 24:4 26:1 28:3 30:1 32:4 34:1 36:3 38:1 40:4 42:1 44:3 46:1 48:4 50:1 52:3 54:1 56:4 58:1 60:3 62:1 64:4
+every-p 3x2 wires 0 q 4 shape 3x2 port 0 wires 0 warm-up-at-most 0
+every-p 3x2 wires 0 q 8 shape 3x2 port 0 wires 0 warm-up-at-most 0
+every-p 3x2 wires 0 q 2 shape 3x2 port 2 wires 0 warm-up-at-most 0
+explore 3x2 wires 0 nets 4 not-clean 0 clean 4 exit-sets-tried-on 4
+cycles 3x2 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 3x2 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:13 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:13 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:13 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:13
+every-p 3x2 wires 1 q 4 shape 3x2 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 3x2 wires 1 q 2 shape 3x2 port 2 wires 1 0>0 warm-up-at-most 0
+every-p 3x2 wires 1 q 8 shape 3x2 port 3 wires 1 0>0 warm-up-at-most 0
+every-p 3x2 wires 1 q 3 shape 3x2 port 2 wires 1 2>0 warm-up-at-most 1
+every-p 3x2 wires 1 q 5 shape 3x2 port 2 wires 1 5>0 warm-up-at-most 2
+every-p 3x2 wires 1 q 6 shape 3x2 port 2 wires 1 5>3 warm-up-at-most 2
+explore 3x2 wires 1 nets 72 not-clean 4 clean 68 exit-sets-tried-on 68
+cycles 3x2 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:4 5:3 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 3x2 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:4 6:5 8:7 9:2 10:5 12:10 14:1 15:6 16:13 18:5 20:14 21:2 22:1 24:18 25:4 26:1 27:2 28:3 30:9 32:20 33:2 34:1 35:4 36:10 38:1 39:2 40:18 42:5 44:3 45:6 46:1 48:24 50:5 51:2 52:3 54:5 55:4 56:7 57:2 58:1 60:21 62:1 63:2 64:20
+every-p 3x2 wires 2 q 2 shape 3x2 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 3x2 wires 2 q 4 shape 3x2 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 3x2 wires 2 q 8 shape 3x2 port 3 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 3x2 wires 2 q 6 shape 3x2 port 2 wires 2 0>0 5>3 warm-up-at-most 2
+explore 3x2 wires 2 nets 432 not-clean 133 clean 299 exit-sets-tried-on 299
+cycles 3x2 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:34 5:0 7:0 9:1 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 3x2 wires 2 p-in-q-made-of-q-less-1 2:1 3:2 4:3 6:5 8:7 9:2 10:1 12:10 14:1 15:2 16:13 18:9 20:3 21:2 22:1 24:18 26:1 27:2 28:3 30:5 32:19 33:2 34:1 36:14 38:1 39:2 40:7 42:5 44:3 45:2 46:1 48:24 50:1 51:2 52:3 54:9 56:7 57:2 58:1 60:10 62:1 63:2 64:19
+every-p 3x3 wires 0 q 4 shape 3x3 port 1 wires 0 warm-up-at-most 0
+every-p 3x3 wires 0 q 8 shape 3x3 port 1 wires 0 warm-up-at-most 0
+every-p 3x3 wires 0 q 2 shape 3x3 port 2 wires 0 warm-up-at-most 0
+explore 3x3 wires 0 nets 5 not-clean 0 clean 5 exit-sets-tried-on 5
+cycles 3x3 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 3x3 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:13 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:13 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:13 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:13
+every-p 3x3 wires 1 q 4 shape 3x3 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 3x3 wires 1 q 8 shape 3x3 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 3x3 wires 1 q 2 shape 3x3 port 2 wires 1 0>0 warm-up-at-most 0
+every-p 3x3 wires 1 q 6 shape 3x3 port 2 wires 1 5>3 warm-up-at-most 2
+every-p 3x3 wires 1 q 10 shape 3x3 port 6 wires 1 8>1 warm-up-at-most 4
+every-p 3x3 wires 1 q 12 shape 3x3 port 6 wires 1 8>2 warm-up-at-most 4
+explore 3x3 wires 1 nets 180 not-clean 6 clean 174 exit-sets-tried-on 174
+cycles 3x3 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:10 5:18 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 3x3 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:3 6:5 8:7 9:2 10:9 12:11 14:1 15:5 16:14 18:5 20:19 21:2 22:1 24:21 25:3 26:1 27:2 28:3 30:13 32:27 33:2 34:1 35:3 36:11 38:1 39:2 40:36 42:5 44:3 45:5 46:1 48:37 50:9 51:2 52:3 54:5 55:3 56:7 57:2 58:1 60:27 62:1 63:2 64:49
+every-p 3x3 wires 2 q 2 shape 3x3 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 3x3 wires 2 q 4 shape 3x3 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 3x3 wires 2 q 8 shape 3x3 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 3x3 wires 2 q 6 shape 3x3 port 2 wires 2 0>0 5>3 warm-up-at-most 2
+every-p 3x3 wires 2 q 10 shape 3x3 port 6 wires 2 0>0 8>1 warm-up-at-most 4
+every-p 3x3 wires 2 q 12 shape 3x3 port 6 wires 2 0>0 8>2 warm-up-at-most 4
+every-p 3x3 wires 2 q 3 shape 3x3 port 2 wires 2 1>3 2>0 warm-up-at-most 1
+every-p 3x3 wires 2 q 14 shape 3x3 port 6 wires 2 1>3 8>0 warm-up-at-most 6
+explore 3x3 wires 2 nets 2430 not-clean 515 clean 1915 exit-sets-tried-on 1915
+cycles 3x3 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:244 5:116 7:36 9:16 11:4 13:0 15:4 17:4 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 3x3 wires 2 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:4 6:5 7:5 8:7 9:7 10:9 12:11 14:13 15:10 16:14 18:15 20:18 21:7 22:13 24:21 25:4 26:1 27:7 28:25 30:20 32:28 33:2 34:1 35:9 36:28 38:1 39:2 40:35 42:17 44:15 45:15 46:1 48:39 49:5 50:9 51:2 52:3 54:15 55:4 56:36 57:2 58:1 60:33 62:1 63:12 64:53
+every-p 6x1 wires 0 q 2 shape 6x1 port 0 wires 0 warm-up-at-most 0
+every-p 6x1 wires 0 q 4 shape 6x1 port 0 wires 0 warm-up-at-most 0
+every-p 6x1 wires 0 q 8 shape 6x1 port 0 wires 0 warm-up-at-most 0
+every-p 6x1 wires 0 q 16 shape 6x1 port 0 wires 0 warm-up-at-most 0
+every-p 6x1 wires 0 q 32 shape 6x1 port 0 wires 0 warm-up-at-most 0
+every-p 6x1 wires 0 q 64 shape 6x1 port 0 wires 0 warm-up-at-most 0
+explore 6x1 wires 0 nets 6 not-clean 0 clean 6 exit-sets-tried-on 6
+cycles 6x1 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 6x1 wires 0 p-in-q-made-of-q-less-1 2:1 4:3 6:1 8:7 10:1 12:3 14:1 16:15 18:1 20:3 22:1 24:7 26:1 28:3 30:1 32:31 34:1 36:3 38:1 40:7 42:1 44:3 46:1 48:15 50:1 52:3 54:1 56:7 58:1 60:3 62:1 64:63
+every-p 6x1 wires 1 q 2 shape 6x1 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 6x1 wires 1 q 4 shape 6x1 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 6x1 wires 1 q 8 shape 6x1 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 6x1 wires 1 q 16 shape 6x1 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 6x1 wires 1 q 32 shape 6x1 port 1 wires 1 0>0 warm-up-at-most 0
+every-p 6x1 wires 1 q 3 shape 6x1 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 6x1 wires 1 q 6 shape 6x1 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 6x1 wires 1 q 12 shape 6x1 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 6x1 wires 1 q 24 shape 6x1 port 1 wires 1 2>0 warm-up-at-most 1
+every-p 6x1 wires 1 q 7 shape 6x1 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 6x1 wires 1 q 14 shape 6x1 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 6x1 wires 1 q 28 shape 6x1 port 1 wires 1 3>0 warm-up-at-most 1
+every-p 6x1 wires 1 q 48 shape 6x1 port 0 wires 1 3>1 warm-up-at-most 2
+every-p 6x1 wires 1 q 15 shape 6x1 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 6x1 wires 1 q 30 shape 6x1 port 1 wires 1 4>0 warm-up-at-most 1
+every-p 6x1 wires 1 q 56 shape 6x1 port 0 wires 1 4>1 warm-up-at-most 2
+every-p 6x1 wires 1 q 31 shape 6x1 port 1 wires 1 5>0 warm-up-at-most 1
+every-p 6x1 wires 1 q 60 shape 6x1 port 0 wires 1 5>1 warm-up-at-most 2
+explore 6x1 wires 1 nets 180 not-clean 15 clean 165 exit-sets-tried-on 165
+cycles 6x1 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:23 5:9 7:12 9:0 11:0 13:0 15:9 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:5 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 6x1 wires 1 p-in-q-made-of-q-less-1 2:1 3:2 4:3 6:5 7:6 8:7 9:2 10:1 12:11 14:13 15:14 16:15 18:5 20:3 21:8 22:1 24:23 26:1 27:2 28:27 30:29 31:30 32:31 33:2 34:1 35:6 36:11 38:1 39:2 40:7 42:17 44:3 45:14 46:1 48:47 49:6 50:1 51:2 52:3 54:5 56:55 57:2 58:1 60:59 62:31 63:8 64:62
+every-p 6x1 wires 2 q 2 shape 6x1 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 6x1 wires 2 q 4 shape 6x1 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 6x1 wires 2 q 8 shape 6x1 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 6x1 wires 2 q 16 shape 6x1 port 2 wires 2 0>0 0>1 warm-up-at-most 0
+every-p 6x1 wires 2 q 32 shape 6x1 port 1 wires 2 0>0 0>2 warm-up-at-most 0
+every-p 6x1 wires 2 q 3 shape 6x1 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 6x1 wires 2 q 6 shape 6x1 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 6x1 wires 2 q 12 shape 6x1 port 2 wires 2 0>0 3>1 warm-up-at-most 1
+every-p 6x1 wires 2 q 7 shape 6x1 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 6x1 wires 2 q 14 shape 6x1 port 2 wires 2 0>0 4>1 warm-up-at-most 1
+every-p 6x1 wires 2 q 24 shape 6x1 port 1 wires 2 0>0 4>2 warm-up-at-most 2
+every-p 6x1 wires 2 q 15 shape 6x1 port 2 wires 2 0>0 5>1 warm-up-at-most 1
+every-p 6x1 wires 2 q 28 shape 6x1 port 1 wires 2 0>0 5>2 warm-up-at-most 2
+every-p 6x1 wires 2 q 5 shape 6x1 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 6x1 wires 2 q 10 shape 6x1 port 2 wires 2 0>1 3>0 warm-up-at-most 1
+every-p 6x1 wires 2 q 13 shape 6x1 port 2 wires 2 0>1 4>0 warm-up-at-most 1
+every-p 6x1 wires 2 q 11 shape 6x1 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 6x1 wires 2 q 22 shape 6x1 port 1 wires 2 0>2 4>0 warm-up-at-most 3
+every-p 6x1 wires 2 q 27 shape 6x1 port 1 wires 2 0>2 5>0 warm-up-at-most 3
+every-p 6x1 wires 2 q 23 shape 6x1 port 1 wires 2 0>3 5>0 warm-up-at-most 5
+every-p 6x1 wires 2 q 20 shape 6x1 port 1 wires 2 2>0 5>2 warm-up-at-most 3
+every-p 6x1 wires 2 q 9 shape 6x1 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 6x1 wires 2 q 18 shape 6x1 port 1 wires 2 2>0 5>3 warm-up-at-most 4
+every-p 6x1 wires 2 q 40 shape 6x1 port 0 wires 2 3>1 5>2 warm-up-at-most 6
+every-p 6x1 wires 2 q 26 shape 6x1 port 1 wires 2 4>0 5>2 warm-up-at-most 3
+every-p 6x1 wires 2 q 48 shape 6x1 port 0 wires 2 4>1 5>2 warm-up-at-most 6
+every-p 6x1 wires 2 q 44 shape 6x1 port 0 wires 2 4>2 5>1 warm-up-at-most 6
+every-p 6x1 wires 2 q 52 shape 6x1 port 0 wires 2 5>1 5>2 warm-up-at-most 6
+explore 6x1 wires 2 nets 2160 not-clean 469 clean 1691 exit-sets-tried-on 1691
+cycles 6x1 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:289 5:121 7:144 9:26 11:43 13:43 15:61 17:0 19:0 21:0 23:24 25:0 27:24 29:24 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 6x1 wires 2 p-in-q-made-of-q-less-1 2:1 3:2 4:3 5:4 6:5 7:6 8:7 9:8 10:9 11:10 12:11 13:12 14:13 15:14 16:15 18:17 20:19 21:8 22:21 23:22 24:23 25:4 26:25 27:26 28:27 29:27 30:28 32:31 33:12 34:1 35:10 36:23 38:1 39:14 40:39 42:17 44:43 45:20 46:23 48:47 49:6 50:9 51:2 52:51 54:35 55:14 56:54 57:2 58:28 60:47 62:1 63:14 64:60
+explore 2x5 wires 0 nets 6 not-clean 0 clean 6 exit-sets-tried-on 0
+cycles 2x5 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x5 wires 0 p-in-q-made-of-q-less-1
+explore 2x5 wires 1 nets 300 not-clean 11 clean 289 exit-sets-tried-on 0
+cycles 2x5 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:31 5:19 7:11 9:5 11:0 13:0 15:7 17:0 19:0 21:0 23:0 25:0 27:4 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x5 wires 1 p-in-q-made-of-q-less-1
+every-p 2x5 wires 2 q 2 shape 2x5 port 1 wires 2 8>4 9>2 warm-up-at-most 46
+explore 2x5 wires 2 nets 6000 not-clean 1006 clean 4994 exit-sets-tried-on 146
+cycles 2x5 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:667 5:459 7:322 9:65 11:104 13:80 15:107 17:11 19:61 21:38 23:22 25:28 27:15 29:0 31:3 33:9 35:14 37:7 39:10 41:0 43:3 45:4 47:6 49:4 51:0 53:3 55:0 57:0 59:0 61:0 63:0
+made 2x5 wires 2 p-in-q-made-of-q-less-1 2:1 4:2 6:1 7:3 8:2 10:1 12:2 14:5 15:3 16:2 17:13 18:1 19:16 20:2 21:3 22:1 24:2 25:20 26:1 28:7 30:4 32:2 33:27 34:18 35:30 36:2 37:29 38:33 39:31 40:2 42:5 43:31 44:2 45:3 46:1 48:2 49:3 50:37 51:13 52:2 54:1 56:7 57:16 58:1 60:5 62:1 63:3 64:2
+explore 2x6 wires 0 nets 7 not-clean 0 clean 7 exit-sets-tried-on 0
+cycles 2x6 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x6 wires 0 p-in-q-made-of-q-less-1
+explore 2x6 wires 1 nets 504 not-clean 16 clean 488 exit-sets-tried-on 0
+cycles 2x6 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:51 5:29 7:16 9:11 11:0 13:0 15:12 17:0 19:0 21:0 23:0 25:0 27:8 29:6 31:11 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 2x6 wires 1 p-in-q-made-of-q-less-1
+every-p 2x6 wires 2 q 2 shape 2x6 port 1 wires 2 2>4 11>2 warm-up-at-most 36
+every-p 2x6 wires 2 q 17 shape 2x6 port 8 wires 2 7>1 11>6 warm-up-at-most 5
+every-p 2x6 wires 2 q 4 shape 2x6 port 1 wires 2 10>6 11>4 warm-up-at-most 92
+explore 2x6 wires 2 nets 15120 not-clean 2100 clean 13020 exit-sets-tried-on 450
+cycles 2x6 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:1973 5:1295 7:832 9:313 11:206 13:207 15:419 17:52 19:162 21:106 23:143 25:111 27:189 29:73 31:251 33:18 35:32 37:11 39:17 41:19 43:8 45:24 47:11 49:13 51:9 53:20 55:4 57:19 59:15 61:16 63:0
+made 2x6 wires 2 p-in-q-made-of-q-less-1 2:1 4:3 6:1 7:3 8:3 10:1 12:3 14:5 15:8 16:3 17:16 18:1 19:17 20:3 21:3 22:1 24:3 25:23 26:1 28:8 30:9 32:3 33:27 34:31 35:32 36:3 37:31 38:35 39:34 40:3 41:34 42:5 43:35 44:3 45:8 46:1 48:3 49:3 50:47 51:43 52:3 54:1 56:9 57:51 58:1 60:12 62:1 63:3 64:3
+explore 3x4 wires 0 nets 6 not-clean 0 clean 6 exit-sets-tried-on 0
+cycles 3x4 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 3x4 wires 0 p-in-q-made-of-q-less-1
+explore 3x4 wires 1 nets 360 not-clean 9 clean 351 exit-sets-tried-on 0
+cycles 3x4 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:22 5:30 7:12 9:0 11:5 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 3x4 wires 1 p-in-q-made-of-q-less-1
+every-p 3x4 wires 2 q 2 shape 3x4 port 9 wires 2 8>1 10>2 warm-up-at-most 8
+explore 3x4 wires 2 nets 8640 not-clean 1448 clean 7192 exit-sets-tried-on 87
+cycles 3x4 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:992 5:791 7:385 9:146 11:72 13:26 15:45 17:21 19:40 21:43 23:4 25:2 27:13 29:10 31:0 33:4 35:4 37:9 39:0 41:1 43:6 45:0 47:2 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 3x4 wires 2 p-in-q-made-of-q-less-1 2:1 4:3 6:1 7:3 8:5 10:1 12:3 14:4 16:7 17:15 18:1 19:14 20:3 21:3 22:1 24:5 26:1 28:6 30:1 32:7 33:5 34:29 35:8 36:3 37:22 38:32 40:5 42:4 44:3 46:1 48:7 49:3 50:1 51:15 52:3 54:1 56:8 57:14 58:1 60:3 62:1 63:3 64:7
+explore 6x2 wires 0 nets 7 not-clean 0 clean 7 exit-sets-tried-on 0
+cycles 6x2 wires 0 nets-whose-every-cycle-is-a-multiple-of 3:0 5:0 7:0 9:0 11:0 13:0 15:0 17:0 19:0 21:0 23:0 25:0 27:0 29:0 31:0 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 6x2 wires 0 p-in-q-made-of-q-less-1
+explore 6x2 wires 1 nets 504 not-clean 16 clean 488 exit-sets-tried-on 0
+cycles 6x2 wires 1 nets-whose-every-cycle-is-a-multiple-of 3:51 5:29 7:16 9:11 11:0 13:0 15:12 17:0 19:0 21:0 23:0 25:0 27:8 29:6 31:11 33:0 35:0 37:0 39:0 41:0 43:0 45:0 47:0 49:0 51:0 53:0 55:0 57:0 59:0 61:0 63:0
+made 6x2 wires 1 p-in-q-made-of-q-less-1
+every-p 6x2 wires 2 q 2 shape 6x2 port 6 wires 2 1>2 11>1 warm-up-at-most 36
+every-p 6x2 wires 2 q 4 shape 6x2 port 6 wires 2 5>3 11>2 warm-up-at-most 92
+every-p 6x2 wires 2 q 17 shape 6x2 port 4 wires 2 9>6 11>3 warm-up-at-most 5
+explore 6x2 wires 2 nets 15120 not-clean 2100 clean 13020 exit-sets-tried-on 450
+cycles 6x2 wires 2 nets-whose-every-cycle-is-a-multiple-of 3:1973 5:1295 7:832 9:313 11:206 13:207 15:419 17:52 19:162 21:106 23:143 25:111 27:189 29:73 31:251 33:18 35:32 37:11 39:17 41:19 43:8 45:24 47:11 49:13 51:9 53:20 55:4 57:19 59:15 61:16 63:0
+made 6x2 wires 2 p-in-q-made-of-q-less-1 2:1 4:3 6:1 7:3 8:3 10:1 12:3 14:5 15:8 16:3 17:16 18:1 19:17 20:3 21:3 22:1 24:3 25:23 26:1 28:8 30:9 32:3 33:27 34:31 35:32 36:3 37:31 38:35 39:34 40:3 41:34 42:5 43:35 44:3 45:8 46:1 48:3 49:3 50:47 51:43 52:3 54:1 56:9 57:51 58:1 60:12 62:1 63:3 64:3

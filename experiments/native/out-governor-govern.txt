@@ -1,0 +1,123 @@
+four h 2 P 12 spacing 2 start 0 in 3 rest out 3 first-output 3 each-P-after-the-last 1
+four h 2 P 12 spacing 2 start 10 in 3 rest out 3 first-output 13 each-P-after-the-last 1
+four h 2 P 12 spacing 2 start 22 in 3 rest out 3 first-output 25 each-P-after-the-last 1
+four h 2 P 12 spacing 4 start 0 in 3 rest out 3 first-output 3 each-P-after-the-last 1
+four h 2 P 12 spacing 4 start 10 in 3 rest out 3 first-output 13 each-P-after-the-last 1
+four h 2 P 12 spacing 4 start 22 in 3 rest out 3 first-output 25 each-P-after-the-last 1
+four h 2 P 12 spacing 6 start 0 in 3 rest out 3 first-output 3 each-P-after-the-last 1
+four h 2 P 12 spacing 6 start 10 in 3 rest out 3 first-output 13 each-P-after-the-last 1
+four h 2 P 12 spacing 6 start 22 in 3 rest out 3 first-output 25 each-P-after-the-last 1
+four h 2 P 12 spacing 8 start 0 in 3 rest out 3 first-output 3 each-P-after-the-last 1
+four h 2 P 12 spacing 8 start 10 in 3 rest out 3 first-output 13 each-P-after-the-last 1
+four h 2 P 12 spacing 8 start 22 in 3 rest out 3 first-output 25 each-P-after-the-last 1
+factor-of-four h 2 P 12 rule runtime runs 12 refused 0 same-as-the-model 12 model-has-two-times-equal 0 refused-and-those 0 pulses-in 36 pulses-out 36 runs-with-a-wait 0 runs-with-a-merge 0
+factor-of-four h 2 P 12 rule wait runs 12 refused 0 same-as-the-model 12 model-has-two-times-equal 0 refused-and-those 0 pulses-in 36 pulses-out 36 runs-with-a-wait 0 runs-with-a-merge 0
+factor-of-four h 2 P 12 rule merge runs 12 refused 0 same-as-the-model 12 model-has-two-times-equal 0 refused-and-those 0 pulses-in 36 pulses-out 36 runs-with-a-wait 0 runs-with-a-merge 0
+factor-of-four h 2 P 12 pulses 3 runs-exactly-constant 12 of 12
+in-the-band h 2 P 12 rule runtime runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 0 refused-and-those 0 pulses-in 597 pulses-out 597 runs-with-a-wait 0 runs-with-a-merge 0
+in-the-band h 2 P 12 rule wait runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 0 refused-and-those 0 pulses-in 597 pulses-out 597 runs-with-a-wait 0 runs-with-a-merge 0
+in-the-band h 2 P 12 rule merge runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 0 refused-and-those 0 pulses-in 597 pulses-out 597 runs-with-a-wait 0 runs-with-a-merge 0
+even-ticks-any-gap h 2 P 12 rule runtime runs 300 refused 5 same-as-the-model 295 model-has-two-times-equal 5 refused-and-those 5 pulses-in 604 pulses-out 591 runs-with-a-wait 0 runs-with-a-merge 0
+even-ticks-any-gap h 2 P 12 rule wait runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 5 refused-and-those 0 pulses-in 604 pulses-out 604 runs-with-a-wait 5 runs-with-a-merge 0
+even-ticks-any-gap h 2 P 12 rule merge runs 300 refused 0 same-as-the-model 295 model-has-two-times-equal 5 refused-and-those 0 pulses-in 604 pulses-out 598 runs-with-a-wait 0 runs-with-a-merge 5
+any-ticks h 2 P 12 rule runtime runs 300 refused 34 same-as-the-model 266 model-has-two-times-equal 3 refused-and-those 3 pulses-in 593 pulses-out 503 runs-with-a-wait 0 runs-with-a-merge 0
+any-ticks h 2 P 12 rule wait runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 3 refused-and-those 0 pulses-in 593 pulses-out 593 runs-with-a-wait 34 runs-with-a-merge 0
+any-ticks h 2 P 12 rule merge runs 300 refused 0 same-as-the-model 266 model-has-two-times-equal 3 refused-and-those 0 pulses-in 593 pulses-out 555 runs-with-a-wait 0 runs-with-a-merge 34
+drawn h 2 P 12 runs-the-runtime-refuses 39 of-those-wrong-under-the-merge-rule 39
+slow h 2 P 12 spacing 12 in 5 refused out 0 each-h-plus-1-after-its-pulse 0
+slow h 2 P 12 spacing 14 in 5 rest out 5 each-h-plus-1-after-its-pulse 1
+slow h 2 P 12 spacing 24 in 5 rest out 5 each-h-plus-1-after-its-pulse 1
+slow h 2 P 12 spacing 30 in 5 rest out 5 each-h-plus-1-after-its-pulse 1
+slower-than-the-clock h 2 P 12 rule runtime runs 4 refused 1 same-as-the-model 3 model-has-two-times-equal 1 refused-and-those 1 pulses-in 20 pulses-out 15 runs-with-a-wait 0 runs-with-a-merge 0
+slower-than-the-clock h 2 P 12 rule wait runs 4 refused 0 same-as-the-model 4 model-has-two-times-equal 1 refused-and-those 0 pulses-in 20 pulses-out 20 runs-with-a-wait 1 runs-with-a-merge 0
+slower-than-the-clock h 2 P 12 rule merge runs 4 refused 0 same-as-the-model 3 model-has-two-times-equal 1 refused-and-those 0 pulses-in 20 pulses-out 16 runs-with-a-wait 0 runs-with-a-merge 1
+filling h 2 P 12 rule runtime in 7 holds 3 rest out 7 least-gap 9 greatest-gap 12 last-output 72 last-wire-lands 334
+filling h 2 P 12 rule wait in 7 holds 3 rest out 7 least-gap 9 greatest-gap 12 last-output 72 last-wire-lands 334
+filling h 2 P 12 rule merge in 7 holds 3 rest out 7 least-gap 9 greatest-gap 12 last-output 72 last-wire-lands 334
+idle h 2 P 12 rest visits-to-any-site 0
+program h 2 P 12 sites 8 standing-wires 6 links 1981 ticks 341 holds 3 first-output-after 3
+witness govern runtime-rule programs 918 rest 878 pending 0 refused 40 unbuilt 0 neon-agree 918 scalar-agree 918
+witness govern wait-rule runs 917 replayed-through-the-runtime neon-agree 917 scalar-agree 917
+witness govern merge-rule runs 917 replayed-through-the-runtime neon-agree 917 scalar-agree 917
+four h 4 P 18 spacing 2 start 0 in 10 rest out 10 first-output 5 each-P-after-the-last 1
+four h 4 P 18 spacing 2 start 10 in 10 rest out 10 first-output 15 each-P-after-the-last 1
+four h 4 P 18 spacing 2 start 22 in 10 rest out 10 first-output 27 each-P-after-the-last 1
+four h 4 P 18 spacing 4 start 0 in 10 rest out 10 first-output 5 each-P-after-the-last 1
+four h 4 P 18 spacing 4 start 10 in 10 rest out 10 first-output 15 each-P-after-the-last 1
+four h 4 P 18 spacing 4 start 22 in 10 rest out 10 first-output 27 each-P-after-the-last 1
+four h 4 P 18 spacing 6 start 0 in 10 rest out 10 first-output 5 each-P-after-the-last 1
+four h 4 P 18 spacing 6 start 10 in 10 rest out 10 first-output 15 each-P-after-the-last 1
+four h 4 P 18 spacing 6 start 22 in 10 rest out 10 first-output 27 each-P-after-the-last 1
+four h 4 P 18 spacing 8 start 0 in 10 rest out 10 first-output 5 each-P-after-the-last 1
+four h 4 P 18 spacing 8 start 10 in 10 rest out 10 first-output 15 each-P-after-the-last 1
+four h 4 P 18 spacing 8 start 22 in 10 rest out 10 first-output 27 each-P-after-the-last 1
+factor-of-four h 4 P 18 rule runtime runs 12 refused 0 same-as-the-model 12 model-has-two-times-equal 0 refused-and-those 0 pulses-in 120 pulses-out 120 runs-with-a-wait 0 runs-with-a-merge 0
+factor-of-four h 4 P 18 rule wait runs 12 refused 0 same-as-the-model 12 model-has-two-times-equal 0 refused-and-those 0 pulses-in 120 pulses-out 120 runs-with-a-wait 0 runs-with-a-merge 0
+factor-of-four h 4 P 18 rule merge runs 12 refused 0 same-as-the-model 12 model-has-two-times-equal 0 refused-and-those 0 pulses-in 120 pulses-out 120 runs-with-a-wait 0 runs-with-a-merge 0
+factor-of-four h 4 P 18 pulses 10 runs-exactly-constant 12 of 12
+in-the-band h 4 P 18 rule runtime runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 0 refused-and-those 0 pulses-in 1695 pulses-out 1695 runs-with-a-wait 0 runs-with-a-merge 0
+in-the-band h 4 P 18 rule wait runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 0 refused-and-those 0 pulses-in 1695 pulses-out 1695 runs-with-a-wait 0 runs-with-a-merge 0
+in-the-band h 4 P 18 rule merge runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 0 refused-and-those 0 pulses-in 1695 pulses-out 1695 runs-with-a-wait 0 runs-with-a-merge 0
+even-ticks-any-gap h 4 P 18 rule runtime runs 300 refused 30 same-as-the-model 270 model-has-two-times-equal 30 refused-and-those 30 pulses-in 1611 pulses-out 1420 runs-with-a-wait 0 runs-with-a-merge 0
+even-ticks-any-gap h 4 P 18 rule wait runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 30 refused-and-those 0 pulses-in 1611 pulses-out 1611 runs-with-a-wait 30 runs-with-a-merge 0
+even-ticks-any-gap h 4 P 18 rule merge runs 300 refused 0 same-as-the-model 270 model-has-two-times-equal 30 refused-and-those 0 pulses-in 1611 pulses-out 1505 runs-with-a-wait 0 runs-with-a-merge 30
+any-ticks h 4 P 18 rule runtime runs 300 refused 133 same-as-the-model 167 model-has-two-times-equal 13 refused-and-those 13 pulses-in 1644 pulses-out 676 runs-with-a-wait 0 runs-with-a-merge 0
+any-ticks h 4 P 18 rule wait runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 13 refused-and-those 0 pulses-in 1644 pulses-out 1644 runs-with-a-wait 133 runs-with-a-merge 0
+any-ticks h 4 P 18 rule merge runs 300 refused 0 same-as-the-model 167 model-has-two-times-equal 13 refused-and-those 0 pulses-in 1644 pulses-out 1290 runs-with-a-wait 0 runs-with-a-merge 133
+drawn h 4 P 18 runs-the-runtime-refuses 163 of-those-wrong-under-the-merge-rule 163
+slow h 4 P 18 spacing 18 in 5 refused out 0 each-h-plus-1-after-its-pulse 0
+slow h 4 P 18 spacing 20 in 5 rest out 5 each-h-plus-1-after-its-pulse 1
+slow h 4 P 18 spacing 36 in 5 rest out 5 each-h-plus-1-after-its-pulse 1
+slow h 4 P 18 spacing 42 in 5 rest out 5 each-h-plus-1-after-its-pulse 1
+slower-than-the-clock h 4 P 18 rule runtime runs 4 refused 1 same-as-the-model 3 model-has-two-times-equal 1 refused-and-those 1 pulses-in 20 pulses-out 15 runs-with-a-wait 0 runs-with-a-merge 0
+slower-than-the-clock h 4 P 18 rule wait runs 4 refused 0 same-as-the-model 4 model-has-two-times-equal 1 refused-and-those 0 pulses-in 20 pulses-out 20 runs-with-a-wait 1 runs-with-a-merge 0
+slower-than-the-clock h 4 P 18 rule merge runs 4 refused 0 same-as-the-model 3 model-has-two-times-equal 1 refused-and-those 0 pulses-in 20 pulses-out 16 runs-with-a-wait 0 runs-with-a-merge 1
+filling h 4 P 18 rule runtime in 19 holds 15 refused out 0 least-gap 0 greatest-gap 0 last-output 0 last-wire-lands 247
+filling h 4 P 18 rule wait in 19 holds 15 rest out 14 least-gap 18 greatest-gap 18 last-output 241 last-wire-lands 247
+filling h 4 P 18 rule merge in 19 holds 15 rest out 3 least-gap 18 greatest-gap 18 last-output 43 last-wire-lands 247
+idle h 4 P 18 rest visits-to-any-site 0
+program h 4 P 18 sites 10 standing-wires 8 links 1926 ticks 256 holds 15 first-output-after 5
+witness govern runtime-rule programs 918 rest 753 pending 0 refused 165 unbuilt 0 neon-agree 918 scalar-agree 918
+witness govern wait-rule runs 917 replayed-through-the-runtime neon-agree 917 scalar-agree 917
+witness govern merge-rule runs 917 replayed-through-the-runtime neon-agree 917 scalar-agree 917
+four h 5 P 22 spacing 2 start 0 in 7 rest out 7 first-output 6 each-P-after-the-last 1
+four h 5 P 22 spacing 2 start 10 in 7 rest out 7 first-output 16 each-P-after-the-last 1
+four h 5 P 22 spacing 2 start 22 in 7 rest out 7 first-output 28 each-P-after-the-last 1
+four h 5 P 22 spacing 4 start 0 in 7 rest out 7 first-output 6 each-P-after-the-last 1
+four h 5 P 22 spacing 4 start 10 in 7 rest out 7 first-output 16 each-P-after-the-last 1
+four h 5 P 22 spacing 4 start 22 in 7 rest out 7 first-output 28 each-P-after-the-last 1
+four h 5 P 22 spacing 6 start 0 in 7 rest out 7 first-output 6 each-P-after-the-last 1
+four h 5 P 22 spacing 6 start 10 in 7 rest out 7 first-output 16 each-P-after-the-last 1
+four h 5 P 22 spacing 6 start 22 in 7 rest out 7 first-output 28 each-P-after-the-last 1
+four h 5 P 22 spacing 8 start 0 in 7 rest out 7 first-output 6 each-P-after-the-last 1
+four h 5 P 22 spacing 8 start 10 in 7 rest out 7 first-output 16 each-P-after-the-last 1
+four h 5 P 22 spacing 8 start 22 in 7 rest out 7 first-output 28 each-P-after-the-last 1
+factor-of-four h 5 P 22 rule runtime runs 12 refused 0 same-as-the-model 12 model-has-two-times-equal 0 refused-and-those 0 pulses-in 84 pulses-out 84 runs-with-a-wait 0 runs-with-a-merge 0
+factor-of-four h 5 P 22 rule wait runs 12 refused 0 same-as-the-model 12 model-has-two-times-equal 0 refused-and-those 0 pulses-in 84 pulses-out 84 runs-with-a-wait 0 runs-with-a-merge 0
+factor-of-four h 5 P 22 rule merge runs 12 refused 0 same-as-the-model 12 model-has-two-times-equal 0 refused-and-those 0 pulses-in 84 pulses-out 84 runs-with-a-wait 0 runs-with-a-merge 0
+factor-of-four h 5 P 22 pulses 7 runs-exactly-constant 12 of 12
+in-the-band h 5 P 22 rule runtime runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 0 refused-and-those 0 pulses-in 1179 pulses-out 1179 runs-with-a-wait 0 runs-with-a-merge 0
+in-the-band h 5 P 22 rule wait runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 0 refused-and-those 0 pulses-in 1179 pulses-out 1179 runs-with-a-wait 0 runs-with-a-merge 0
+in-the-band h 5 P 22 rule merge runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 0 refused-and-those 0 pulses-in 1179 pulses-out 1179 runs-with-a-wait 0 runs-with-a-merge 0
+even-ticks-any-gap h 5 P 22 rule runtime runs 300 refused 17 same-as-the-model 283 model-has-two-times-equal 17 refused-and-those 17 pulses-in 1178 pulses-out 1084 runs-with-a-wait 0 runs-with-a-merge 0
+even-ticks-any-gap h 5 P 22 rule wait runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 17 refused-and-those 0 pulses-in 1178 pulses-out 1178 runs-with-a-wait 17 runs-with-a-merge 0
+even-ticks-any-gap h 5 P 22 rule merge runs 300 refused 0 same-as-the-model 283 model-has-two-times-equal 17 refused-and-those 0 pulses-in 1178 pulses-out 1120 runs-with-a-wait 0 runs-with-a-merge 17
+any-ticks h 5 P 22 rule runtime runs 300 refused 71 same-as-the-model 229 model-has-two-times-equal 5 refused-and-those 5 pulses-in 1186 pulses-out 819 runs-with-a-wait 0 runs-with-a-merge 0
+any-ticks h 5 P 22 rule wait runs 300 refused 0 same-as-the-model 300 model-has-two-times-equal 5 refused-and-those 0 pulses-in 1186 pulses-out 1186 runs-with-a-wait 71 runs-with-a-merge 0
+any-ticks h 5 P 22 rule merge runs 300 refused 0 same-as-the-model 229 model-has-two-times-equal 5 refused-and-those 0 pulses-in 1186 pulses-out 1029 runs-with-a-wait 0 runs-with-a-merge 71
+drawn h 5 P 22 runs-the-runtime-refuses 88 of-those-wrong-under-the-merge-rule 88
+slow h 5 P 22 spacing 22 in 5 refused out 0 each-h-plus-1-after-its-pulse 0
+slow h 5 P 22 spacing 24 in 5 rest out 5 each-h-plus-1-after-its-pulse 1
+slow h 5 P 22 spacing 44 in 4 rest out 4 each-h-plus-1-after-its-pulse 1
+slow h 5 P 22 spacing 50 in 4 rest out 4 each-h-plus-1-after-its-pulse 1
+slower-than-the-clock h 5 P 22 rule runtime runs 4 refused 1 same-as-the-model 3 model-has-two-times-equal 1 refused-and-those 1 pulses-in 18 pulses-out 13 runs-with-a-wait 0 runs-with-a-merge 0
+slower-than-the-clock h 5 P 22 rule wait runs 4 refused 0 same-as-the-model 4 model-has-two-times-equal 1 refused-and-those 0 pulses-in 18 pulses-out 18 runs-with-a-wait 1 runs-with-a-merge 0
+slower-than-the-clock h 5 P 22 rule merge runs 4 refused 0 same-as-the-model 3 model-has-two-times-equal 1 refused-and-those 0 pulses-in 18 pulses-out 14 runs-with-a-wait 0 runs-with-a-merge 1
+filling h 5 P 22 rule runtime in 35 holds 31 rest out 10 least-gap 22 greatest-gap 22 last-output 206 last-wire-lands 217
+filling h 5 P 22 rule wait in 35 holds 31 rest out 10 least-gap 22 greatest-gap 22 last-output 206 last-wire-lands 217
+filling h 5 P 22 rule merge in 35 holds 31 rest out 10 least-gap 22 greatest-gap 22 last-output 206 last-wire-lands 217
+idle h 5 P 22 rest visits-to-any-site 0
+program h 5 P 22 sites 11 standing-wires 9 links 1890 ticks 227 holds 31 first-output-after 6
+witness govern runtime-rule programs 918 rest 829 pending 0 refused 89 unbuilt 0 neon-agree 918 scalar-agree 918
+witness govern wait-rule runs 917 replayed-through-the-runtime neon-agree 917 scalar-agree 917
+witness govern merge-rule runs 917 replayed-through-the-runtime neon-agree 917 scalar-agree 917

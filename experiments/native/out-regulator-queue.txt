@@ -1,0 +1,28 @@
+queue 1x4 machines 18432 holds 0:18344 1:72 2:16 replayed-as-programs 88 same-by-counts 88
+real-time 1x4 lap 29 machines 88 ended-refused 88 ended-miscount 0 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+real-time 1x4 lap 30 machines 88 ended-refused 88 ended-miscount 0 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+witness queue programs 3840 rest 3664 pending 0 refused 176 unbuilt 0 neon-agree 3840 scalar-agree 3840
+queue 1x5 machines 153600 holds 0:153248 1:288 2:64 replayed-as-programs 352 same-by-counts 352
+real-time 1x5 lap 29 machines 352 ended-refused 352 ended-miscount 0 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+real-time 1x5 lap 30 machines 352 ended-refused 352 ended-miscount 0 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+witness queue programs 15360 rest 14656 pending 0 refused 704 unbuilt 0 neon-agree 15360 scalar-agree 15360
+queue 1x6 machines 921600 holds 0:920544 1:864 2:192 replayed-as-programs 1056 same-by-counts 1056
+real-time 1x6 lap 29 machines 1056 ended-refused 1056 ended-miscount 0 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+real-time 1x6 lap 30 machines 1056 ended-refused 1056 ended-miscount 0 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+witness queue programs 46080 rest 43968 pending 0 refused 2112 unbuilt 0 neon-agree 46080 scalar-agree 46080
+queue 2x3 machines 184320 holds 0:183488 1:736 2:64 3:32 replayed-as-programs 832 same-by-counts 832
+real-time 2x3 lap 29 machines 832 ended-refused 832 ended-miscount 0 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+real-time 2x3 lap 30 machines 832 ended-refused 832 ended-miscount 0 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+witness queue programs 40704 rest 39040 pending 0 refused 1664 unbuilt 0 neon-agree 40704 scalar-agree 40704
+queue 3x2 machines 184320 holds 0:183488 1:736 2:64 3:32 replayed-as-programs 832 same-by-counts 832
+real-time 3x2 lap 29 machines 832 ended-refused 832 ended-miscount 0 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+real-time 3x2 lap 30 machines 832 ended-refused 832 ended-miscount 0 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+witness queue programs 40704 rest 39040 pending 0 refused 1664 unbuilt 0 neon-agree 40704 scalar-agree 40704
+queue 2x4 machines 3440640 holds 0:3435024 1:4688 2:800 3:128 replayed-as-programs 5616 same-by-counts 5616
+real-time 2x4 lap 29 machines 5616 ended-refused 5600 ended-miscount 16 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+real-time 2x4 lap 30 machines 5616 ended-refused 5600 ended-miscount 16 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+witness queue programs 265872 rest 254672 pending 0 refused 11200 unbuilt 0 neon-agree 265872 scalar-agree 265872
+queue 3x3 machines 8847360 holds 0:8833024 1:11776 2:2048 3:512 replayed-as-programs 14336 same-by-counts 14336
+real-time 3x3 lap 29 machines 14336 ended-refused 13824 ended-miscount 512 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+real-time 3x3 lap 30 machines 14336 ended-refused 13824 ended-miscount 512 ended-too-close 0 ended-not-at-rest 0 passed-the-sweep 0 passed-the-drawn-streams 0
+witness queue programs 718080 rest 690432 pending 0 refused 27648 unbuilt 0 neon-agree 718080 scalar-agree 718080

@@ -1,0 +1,34 @@
+move 1x1 pulses-that-differ 1 corner-never-matters 1 most-states-one-pulse-joins 1 so-at-least 0 pairs-never-joined 0 built-sequence 0 leaves 0 clean 1 shortest 0 leaves 1 clean 1 leads to 0 by
+rerun 1x1 move runtime-programs 0 agree 0 longer-than-640-ticks 0 not-built-otherwise 0
+move 1x2 pulses-that-differ 5 corner-never-matters 1 most-states-one-pulse-joins 2 so-at-least 1 pairs-never-joined 0 built-sequence 1 leaves 1 clean 1 built 0[1>0] ; shortest 1 leaves 1 clean 1 leads to 0 by 0[1>0]
+rerun 1x2 move runtime-programs 8 agree 8 longer-than-640-ticks 0 not-built-otherwise 0
+move 1x3 pulses-that-differ 15 corner-never-matters 1 most-states-one-pulse-joins 2 so-at-least 2 pairs-never-joined 0 built-sequence 3 leaves 1 clean 1 built 0 0[1>0] 0[2>1] ; shortest 2 leaves 1 clean 1 leads to 1 by 0[1>0] 0[2>1]
+rerun 1x3 move runtime-programs 16 agree 16 longer-than-640-ticks 0 not-built-otherwise 0
+move 1x4 pulses-that-differ 34 corner-never-matters 1 most-states-one-pulse-joins 2 so-at-least 3 pairs-never-joined 0 built-sequence 5 leaves 1 clean 1 built 0 0[1>0] 0 1[2>1] 1[3>2] ; shortest 3 leaves 1 clean 1 leads to 3 by 0[1>0] 0[2>1] 1[3>2]
+rerun 1x4 move runtime-programs 32 agree 32 longer-than-640-ticks 0 not-built-otherwise 0
+move 1x5 pulses-that-differ 65 corner-never-matters 1 most-states-one-pulse-joins 2 so-at-least 4 pairs-never-joined 0 built-sequence 7 leaves 1 clean 1 built 0 0[1>0] 0 1[2>1] 1 2[3>2] 2[4>3] ; shortest 4 leaves 1 clean 1 leads to 7 by 0[1>0] 0[2>1] 1[3>2] 2[4>3]
+rerun 1x5 move runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+move 1x6 pulses-that-differ 111 corner-never-matters 1 most-states-one-pulse-joins 2 so-at-least 5 pairs-never-joined 0 built-sequence 9 leaves 1 clean 1 built 0 0[1>0] 0 1[2>1] 1 2[3>2] 2 3[4>3] 3[5>4] ; shortest not-found none-of-at-most 4
+rerun 1x6 move runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+move 1x7 pulses-that-differ 175 corner-never-matters 1 most-states-one-pulse-joins 2 so-at-least 6 pairs-never-joined 0 built-sequence 11 leaves 1 clean 1 built 0 0[1>0] 0 1[2>1] 1 2[3>2] 2 3[4>3] 3 4[5>4] 4[6>5] ; shortest not-found none-of-at-most 4
+rerun 1x7 move runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+move 1x8 pulses-that-differ 260 corner-never-matters 1 most-states-one-pulse-joins 2 so-at-least 7 pairs-never-joined 0 built-sequence 13 leaves 1 clean 1 built 0 0[1>0] 0 1[2>1] 1 2[3>2] 2 3[4>3] 3 4[5>4] 4 5[6>5] 5[7>6] ; shortest not-found none-of-at-most 4
+rerun 1x8 move runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+move 1x9 pulses-that-differ 369 corner-never-matters 1 most-states-one-pulse-joins 2 so-at-least 8 pairs-never-joined 0 built-sequence 15 leaves 1 clean 1 built 0 0[1>0] 0 1[2>1] 1 2[3>2] 2 3[4>3] 3 4[5>4] 4 5[6>5] 5 6[7>6] 6[8>7] ; shortest not-found none-of-at-most 3
+rerun 1x9 move runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+move 2x1 pulses-that-differ 5 corner-never-matters 1 most-states-one-pulse-joins 2 so-at-least 1 pairs-never-joined 0 built-sequence 1 leaves 1 clean 1 built 0[1>0] ; shortest 1 leaves 1 clean 1 leads to 1 by 0[1>0]
+rerun 2x1 move runtime-programs 8 agree 8 longer-than-640-ticks 0 not-built-otherwise 0
+move 2x2 pulses-that-differ 21 corner-never-matters 1 most-states-one-pulse-joins 3 so-at-least 2 pairs-never-joined 0 built-sequence 3 leaves 1 clean 1 built 0[1>0] 0[3>1] 0[3>2] ; shortest 3 leaves 1 clean 1 leads to 5 by 0[1>0] 0[3>1] 0[3>2]
+rerun 2x2 move runtime-programs 32 agree 32 longer-than-640-ticks 0 not-built-otherwise 0
+move 2x3 pulses-that-differ 54 corner-never-matters 1 most-states-one-pulse-joins 3 so-at-least 4 pairs-never-joined 0 built-sequence 7 leaves 1 clean 1 built 0[1>0] 0[3>1] 0[3>1] 2[4>2] 0[5>1] 1[3>1] 0[5>4] ; shortest not-found none-of-at-most 5
+rerun 2x3 move runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+move 2x4 pulses-that-differ 110 corner-never-matters 1 most-states-one-pulse-joins 3 so-at-least 5 pairs-never-joined 0 built-sequence 15 leaves 1 clean 1 built 0[1>0] 0[3>1] 0[3>4] 0[3>2] 4 0[7>4] 2[5>2] 2[7>4] 2[5>2] 2[3>2] 4[6>4] 4 4[7>4] 2[7>6] 2[5>4] ; shortest not-found none-of-at-most 4
+rerun 2x4 move runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+move 3x1 pulses-that-differ 15 corner-never-matters 1 most-states-one-pulse-joins 2 so-at-least 2 pairs-never-joined 0 built-sequence 3 leaves 1 clean 1 built 0 0[1>0] 0[2>1] ; shortest 2 leaves 1 clean 1 leads to 2 by 0[1>0] 0[2>1]
+rerun 3x1 move runtime-programs 16 agree 16 longer-than-640-ticks 0 not-built-otherwise 0
+move 3x2 pulses-that-differ 54 corner-never-matters 1 most-states-one-pulse-joins 3 so-at-least 4 pairs-never-joined 0 built-sequence 7 leaves 1 clean 1 built 0[1>0] 0[4>1] 2[5>2] 0 0[4>3] 0[5>1] 0[5>2] ; shortest not-found none-of-at-most 5
+rerun 3x2 move runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+move 3x3 pulses-that-differ 125 corner-never-matters 1 most-states-one-pulse-joins 3 so-at-least 6 pairs-never-joined 0 built-sequence 19 leaves 1 clean 1 built 0[1>0] 0[4>1] 2 2[5>2] 0[4>6] 0[4>3] 0[7>6] 0[8>3] 0 0[7>6] 0[4>3] 3[7>2] 0[5>1] 2[8>2] 2[5>2] 0 0[7>6] 0[8>6] 3[7>6] ; shortest not-found none-of-at-most 4
+rerun 3x3 move runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0
+move 6x1 pulses-that-differ 111 corner-never-matters 1 most-states-one-pulse-joins 2 so-at-least 5 pairs-never-joined 0 built-sequence 9 leaves 1 clean 1 built 0 0[1>0] 0 1[2>1] 1 2[3>2] 2 3[4>3] 3[5>4] ; shortest not-found none-of-at-most 4
+rerun 6x1 move runtime-programs 64 agree 64 longer-than-640-ticks 0 not-built-otherwise 0

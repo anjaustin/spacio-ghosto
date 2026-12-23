@@ -1,0 +1,18 @@
+list 106: 101 5 sites 23 wires 16 links 478 clean yes every-window-exact yes
+list 118: 63 55 sites 23 wires 18 links 558 clean yes every-window-exact yes
+list 118: 10 108 sites 23 wires 13 links 398 clean yes every-window-exact yes
+lists q 65 to 256 outputs 2 drawn 200 built 200 fit-one-program 200 clean 200 every-window-exact 200 worst-discrepancy 254/255 = 0.996 most-sites 25 most-wires 20 most-links 687 pulses-after-warm-up 189492 with-no-signal 30693 with-one 128106 with-more 30693 lists-with-one-signal-on-every-pulse 0
+witness-lists q 65 to 256 outputs 2 neon drawn 100 built 100 ran 100 pulses 33983 agree 33983 lists-agreeing-throughout 100 windows 32832 lists-exact-by-the-runtime's-own-exits 100
+witness-lists q 65 to 256 outputs 2 scalar drawn 100 built 100 ran 100 pulses 33983 agree 33983 lists-agreeing-throughout 100 windows 32832 lists-exact-by-the-runtime's-own-exits 100
+list 207: 94 29 84 sites 37 wires 26 links 880 clean yes every-window-exact yes
+list 161: 58 9 94 sites 37 wires 28 links 940 clean yes every-window-exact yes
+list 74: 62 3 9 sites 31 wires 22 links 658 clean yes every-window-exact yes
+lists q 65 to 256 outputs 3 drawn 200 built 200 fit-one-program 200 clean 200 every-window-exact 200 worst-discrepancy 255/256 = 0.996 most-sites 37 most-wires 29 most-links 962 pulses-after-warm-up 191388 with-no-signal 43638 with-one 107325 with-more 40425 lists-with-one-signal-on-every-pulse 0
+witness-lists q 65 to 256 outputs 3 neon drawn 100 built 100 ran 100 pulses 36189 agree 36189 lists-agreeing-throughout 100 windows 50814 lists-exact-by-the-runtime's-own-exits 100
+witness-lists q 65 to 256 outputs 3 scalar drawn 100 built 100 ran 100 pulses 36189 agree 36189 lists-agreeing-throughout 100 windows 50814 lists-exact-by-the-runtime's-own-exits 100
+list 151: 27 45 60 19 sites 49 wires 35 links 1180 clean yes every-window-exact yes
+list 187: 84 56 46 1 sites 46 wires 28 links 934 clean yes every-window-exact yes
+list 243: 25 106 77 35 sites 49 wires 31 links 1053 clean yes every-window-exact yes
+lists q 65 to 256 outputs 4 drawn 200 built 200 fit-one-program 200 clean 200 every-window-exact 200 worst-discrepancy 250/251 = 0.996 most-sites 49 most-wires 40 most-links 1323 pulses-after-warm-up 190014 with-no-signal 50847 with-one 94074 with-more 45093 lists-with-one-signal-on-every-pulse 0
+witness-lists q 65 to 256 outputs 4 neon drawn 100 built 100 ran 100 pulses 34354 agree 34354 lists-agreeing-throughout 100 windows 62504 lists-exact-by-the-runtime's-own-exits 100
+witness-lists q 65 to 256 outputs 4 scalar drawn 100 built 100 ran 100 pulses 34354 agree 34354 lists-agreeing-throughout 100 windows 62504 lists-exact-by-the-runtime's-own-exits 100
