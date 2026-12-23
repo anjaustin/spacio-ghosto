@@ -19,7 +19,10 @@
  *                                         accepts who knows every input, and with held the start too
  *   open probes FILE -                    of every site on every tick, which the exhaust fixes
  *   open random FILE N                    the same for N cells with the links of FILE drawn at random
- *   open bare WIDTH HEIGHT                the same for a grid with no links, every start and every driven set */
+ *   open bare WIDTH HEIGHT                the same for a grid with no links, every start and every driven set
+ *   open bench FILE REFERENCE LOOPS       time per case beside the C function of that name in ../cellfile/ref.c
+ *   open join DIR sound GATES COUNT       chains of the gates in DIR: every one, or COUNT drawn; against their parts
+ *   open join DIR faults GATES COUNT SHARD SHARDS   every one-element change of each chain */
 #define main cell_main
 #include "../cellfile/cell.c"
 #undef main
@@ -982,7 +985,7 @@ static int concert(sg_runtime *rt, const cell *c, const char *name, unsigned sha
 }
 
 /* The rest is for journal/exhaust_atoms.md: a probe is one site on one tick, a flip one site's switch ending changed. */
-enum { MAXCASE = MAXS << MAXBITS, KEYW = 2 * SG_TICKS * MAXEDGE / 64, PROBEW = 16 };
+enum { MAXCASE = MAXS << MAXBITS, KEYW = 2 * SG_TICKS * MAXEDGE / 64, PROBEW = 24 };
 typedef struct { unsigned groups, vary, fixed, flips, flips_fixed; } verdict;
 static uint64_t (*AK)[KEYW], (*AP)[PROBEW], *AF, loose[PROBEW]; /* per case: exhaust, probes, flips; probes the exhaust leaves open */
 static uint16_t *AIN;
@@ -1115,10 +1118,600 @@ static int bare(sg_runtime *rt, unsigned width, unsigned height) {
     return 0;
 }
 
+/* The rest is for journal/bench_gaps.md: a cell beside the C function that computes the same thing. */
+#include "../cellfile/ref.c"
+typedef unsigned (*gate_fn)(unsigned, unsigned);
+typedef unsigned (*memory_fn)(unsigned, unsigned, unsigned);
+static gate_fn volatile ref_gate; /* volatile: the compiler cannot see which function is called */
+static memory_fn volatile ref_memory;
+static unsigned ref_call(const cell *c, unsigned q) {
+    unsigned v = q & ((1u << c->bits) - 1);
+    return ref_gate ? ref_gate(v & 1, v >> 1) : ref_memory(q >> c->bits, v >> 1, v & 1);
+}
+static int bench(sg_runtime *rt, const cell *c, const char *file, const char *what, unsigned loops) {
+    static const struct { const char *name; gate_fn fn; } gates[] = {
+        {"0", g_zero}, {"a AND NOT b", g_a_and_not_b}, {"NOT b", g_not_b}, {"b AND NOT a", g_b_and_not_a}, {"NOT a", g_not_a},
+        {"AND", g_and}, {"a", g_a}, {"b", g_b}, {"OR", g_or}, {"1", g_one}};
+    static const struct { const char *name; memory_fn fn; int lesson; } memories[] = {
+        {"four-key lesson", lesson4, 1}, {"four-key query", query4, 0}, {"eight-key query", query8, 0}};
+    static sg_plane initial[MAXS << MAXBITS];
+    static unsigned expect[MAXS << MAXBITS];
+    static uint64_t rec[FINAL + SG_LANES * SG_WORDS + 4 * SG_TICKS * MAXEDGE];
+    gate_fn gate = NULL;
+    memory_fn memory = NULL;
+    int lesson = 0;
+    for (unsigned i = 0; i < sizeof gates / sizeof *gates; i++) if (!strcmp(what, gates[i].name)) gate = gates[i].fn;
+    for (unsigned i = 0; i < sizeof memories / sizeof *memories; i++) if (!strcmp(what, memories[i].name)) memory = memories[i].fn, lesson = memories[i].lesson;
+    if ((!gate && !memory) || ready(rt, c)) return 1;
+    ref_gate = gate, ref_memory = memory;
+    const unsigned cases = c->starts << c->bits;
+    unsigned agree = 0;
+    for (unsigned q = 0; q < cases; q++) { /* the cell against the function: answer and next state */
+        unsigned s = q >> c->bits, out = ref_call(c, q);
+        unsigned answer = lesson ? 0 : out, next = lesson ? out : s;
+        initial[q] = c->start[s], expect[q] = out;
+        agree += (answer_of(R0, q) != 0) == answer && /* a memory answers on one of several taps */
+                 !memcmp(R0 + (size_t)(q / SG_LANES) * P0.rec + FINAL + (q % SG_LANES) * P0.finw, c->start[next].w, P0.finw * 8);
+    }
+    sg_program *p = build(c);
+    if (!p) return 1;
+    sg_point taps[MAXT];
+    sg_plane final[SG_LANES];
+    sg_error status[SG_LANES];
+    for (unsigned i = 0; i < c->taps; i++) taps[i] = (sg_point){c->tap[i][0], c->tap[i][1], {{0, 0}}};
+    double building, answer_only, with_exhaust, reference, twice, checked;
+    volatile unsigned sink = 0;
+    TIME(building, loops, { sg_program *b = build(c); sink += b != NULL; sg_program_free(b); });
+    TIME(answer_only, loops, {
+        for (unsigned first = 0; first < cases; first += SG_LANES) {
+            unsigned n = cases - first < SG_LANES ? cases - first : SG_LANES;
+            sink += (unsigned)sg_execute_lanes(rt, p, initial + first, n, P0.in, c->conds, taps, c->taps, final, status) + (unsigned)final[0].w[0];
+        }
+    });
+    TIME(with_exhaust, loops, {
+        for (unsigned first = 0; first < cases; first += SG_LANES) {
+            unsigned n = cases - first < SG_LANES ? cases - first : SG_LANES;
+            sink += (unsigned)observe(rt, c, &P0, p, initial + first, n, rec) + (unsigned)rec[P0.exits];
+        }
+    });
+    const unsigned many = loops * 64; /* the function is short: more loops for the same clock */
+    TIME(reference, many, { for (unsigned q = 0; q < cases; q++) sink += ref_call(c, q); });
+    TIME(twice, many, {
+        for (unsigned q = 0; q < cases; q++) {
+            unsigned one = ref_call(c, q);
+            unsigned two = ref_call(c, q);
+            sink += one + (one != two);
+        }
+    });
+    TIME(checked, many, {
+        for (unsigned q = 0; q < cases; q++) {
+            unsigned one = ref_call(c, q);
+            sink += one + (one != expect[q]);
+        }
+    });
+    sg_program_free(p);
+    printf("{\"file\": \"%s\", \"name\": \"%s\", \"backend\": \"%s\", \"cases\": %u, \"agree\": %u, \"build_ns\": %.1f, \"ns_per_case\": {\"cell_answer\": %.3f, "
+           "\"cell_exhaust\": %.3f, \"reference\": %.3f, \"reference_twice\": %.3f, \"reference_checked\": %.3f}}\n",
+           file, what, getenv("OPEN_BACKEND") ? getenv("OPEN_BACKEND") : HOST, cases, agree, building, answer_only / cases, with_exhaust / cases,
+           reference / cases, twice / cases, checked / cases);
+    return 0;
+}
+
+/* The rest is for journal/join.md and journal/join_nets.md: parts on their own grids, joined by links from taps. */
+enum { WINDOW = 12, MAXCHAIN = 6, GATES = 16, MAXPART = 8, FROM_TAP = 64, MAXALONE = 256, PAIRS = 24, CLASSES = 3 };
+typedef struct { uint16_t tick, site; uint8_t east; } an_exit;
+/* A part run alone for some number of ticks: for each of its cases the exits, the taps that fire and the final switches. */
+typedef struct { const cell *c; unsigned ticks, *count; an_exit **exit; uint8_t *taps; uint64_t *final; } alone;
+/* A whole: its parts in order, the tick each starts on, and for each input bit of each part where its pulses for 0 and
+ * for 1 come from: an input bit of the whole, or FROM_TAP + 8 * part + tap. */
+typedef struct { unsigned parts, bits, ticks, at[MAXPART], src[MAXPART][MAXBITS][2]; const cell *part[MAXPART]; } whole;
+static alone ALONE[MAXALONE];
+static unsigned alones, gate_table[GATES], pair_of[PAIRS][2];
+static cell GATE[GATES], MEMORY[2];
+static const char *const memory_name[2] = {"lesson4", "query4"};
+
+static const alone *alone_of(sg_runtime *rt, const cell *c, unsigned ticks) {
+    static plan pl;
+    static cell x;
+    static sg_plane initial[SG_LANES];
+    for (unsigned i = 0; i < alones; i++) if (ALONE[i].c == c && ALONE[i].ticks == ticks) return &ALONE[i];
+    const unsigned cases = c->starts << c->bits;
+    alone *a = &ALONE[alones];
+    sg_program *p;
+    x = *c, x.ticks = ticks;
+    if (alones == MAXALONE || cases > SG_LANES || plan_of(&x, &pl) || !(p = build(&x))) return NULL;
+    for (unsigned q = 0; q < cases; q++) initial[q] = x.start[q >> x.bits];
+    int bad = watch(rt, &x, &pl, p, initial, cases, 0);
+    sg_program_free(p);
+    *a = (alone){c, ticks, malloc(cases * sizeof *a->count), malloc(cases * sizeof *a->exit), malloc(cases), malloc(cases * 8)};
+    if (bad || !a->count || !a->exit || !a->taps || !a->final) return NULL;
+    for (unsigned q = 0; q < cases; q++) {
+        const unsigned bits = 2 * ticks * pl.nedge;
+        unsigned n = 0;
+        a->taps[q] = 0, a->final[q] = initial[q].w[0] ^ AF[q];
+        for (unsigned i = 0; i < x.taps; i++) {
+            unsigned k = x.tap[i][0] * x.sites + x.tap[i][1];
+            a->taps[q] |= (uint8_t)((AP[q][k / 64] >> k % 64 & 1) << i);
+        }
+        for (unsigned b = 0; b < bits; b++) n += (unsigned)(AK[q][b / 64] >> b % 64 & 1);
+        if (!(a->exit[q] = malloc((n + 1) * sizeof **a->exit))) return NULL;
+        a->count[q] = 0;
+        for (unsigned b = 0; b < bits; b++)
+            if (AK[q][b / 64] >> b % 64 & 1)
+                a->exit[q][a->count[q]++] = (an_exit){(uint16_t)(b / 2 / pl.nedge), pl.edge[b / 2 % pl.nedge], (uint8_t)(b & 1)};
+    }
+    alones++;
+    return a;
+}
+static int load_parts(sg_runtime *rt, const char *dir) {
+    static uint8_t buf[MAXFILE];
+    size_t sect[SECTIONS + 1];
+    char path[512];
+    unsigned pairs = 0;
+    if (watch_room()) return 1;
+    for (unsigned g = 0; g < GATES + 2; g++) {
+        cell *c = g < GATES ? &GATE[g] : &MEMORY[g - GATES];
+        if (g < GATES) snprintf(path, sizeof path, "%s/gate-%c%u.cell", dir, g < 6 ? 'a' : 'b', g < 6 ? g : g - 6);
+        else snprintf(path, sizeof path, "%s/%s.cell", dir, memory_name[g - GATES]);
+        size_t n = load(path, buf);
+        if (verify(rt, buf, n) || !parse(buf, n - TAIL, c, sect)) return 1;
+        if (g >= GATES) continue;
+        const alone *a = alone_of(rt, c, WINDOW);
+        if (!a || c->taps != 1 || c->starts != 1 || c->ticks != WINDOW || c->bits != 2) return 1;
+        for (unsigned v = 0; v < 4; v++) gate_table[g] |= (unsigned)(a->taps[v] & 1) << v;
+    }
+    for (unsigned f = 0; f < GATES; f++)
+        for (unsigned o = 0; o < GATES; o++)
+            if (gate_table[o] == (gate_table[f] ^ 15)) {
+                if (pairs == PAIRS) return 1;
+                pair_of[pairs][0] = f, pair_of[pairs++][1] = o;
+            }
+    return pairs != PAIRS;
+}
+/* 1 if the whole does not fit the limits of a cell. tap_of: the part and tap behind each tap of the whole. */
+static int assemble(const whole *w, cell *out, unsigned off[MAXPART], unsigned tap_of[MAXT]) {
+    unsigned read[MAXPART] = {0};
+    memset(out, 0, sizeof *out);
+    out->ticks = w->ticks, out->bits = w->bits, out->starts = 1;
+    for (unsigned k = 0; k < w->parts; k++) {
+        if (w->part[k]->starts > 1 && out->starts > 1) return 1;
+        if (w->part[k]->starts > 1) out->starts = w->part[k]->starts;
+        for (unsigned b = 0; b < w->part[k]->bits; b++)
+            for (unsigned v = 0; v < 2; v++)
+                if (w->src[k][b][v] >= FROM_TAP) read[(w->src[k][b][v] - FROM_TAP) / 8] |= 1u << (w->src[k][b][v] - FROM_TAP) % 8;
+    }
+    for (unsigned k = 0; k < w->parts; k++) {
+        const cell *c = w->part[k];
+        const unsigned at = w->at[k];
+        off[k] = out->sites;
+        if (out->grids + c->grids > MAXG || out->sites + c->sites > 64) return 1;
+        memcpy(out->grid[out->grids], c->grid, c->grids * sizeof *c->grid), out->grids += c->grids;
+        for (unsigned i = 0; i < out->starts; i++)
+            for (unsigned s = 0; s < c->sites; s++) if (has(&c->start[c->starts > 1 ? i : 0], s)) put(&out->start[i], off[k] + s);
+        for (unsigned i = 0; i < c->fixed; i++) {
+            if (out->fixed == MAXF) return 1;
+            out->pulse[out->fixed][0] = (uint16_t)(at + c->pulse[i][0]), out->pulse[out->fixed++][1] = (uint16_t)(off[k] + c->pulse[i][1]);
+        }
+        for (unsigned i = 0; i < c->conds; i++) {
+            const cond *x = &c->when[i];
+            const unsigned from = w->src[k][x->bit][x->value];
+            if (from >= FROM_TAP) { /* the join: from the tap, to where this part's file puts the pulse */
+                const unsigned p = (from - FROM_TAP) / 8, t = (from - FROM_TAP) % 8;
+                if (out->links == MAXL) return 1;
+                uint16_t *l = out->link[out->links++];
+                l[0] = (uint16_t)(w->at[p] + w->part[p]->tap[t][0]), l[1] = (uint16_t)(off[p] + w->part[p]->tap[t][1]);
+                l[2] = (uint16_t)(at + x->tick), l[3] = (uint16_t)(off[k] + x->site);
+            } else {
+                if (out->conds == MAXC) return 1;
+                out->when[out->conds++] = (cond){(uint16_t)(at + x->tick), (uint16_t)(off[k] + x->site), (uint8_t)from, x->value};
+            }
+        }
+        for (unsigned i = 0; i < c->links; i++) {
+            if (out->links == MAXL) return 1;
+            uint16_t *l = out->link[out->links++];
+            l[0] = (uint16_t)(at + c->link[i][0]), l[1] = (uint16_t)(off[k] + c->link[i][1]);
+            l[2] = (uint16_t)(at + c->link[i][2]), l[3] = (uint16_t)(off[k] + c->link[i][3]);
+        }
+        out->sites += c->sites;
+    }
+    for (unsigned k = 0; k < w->parts; k++) /* a tap nobody reads is an answer of the whole */
+        for (unsigned t = 0; t < w->part[k]->taps; t++) {
+            if (read[k] >> t & 1) continue;
+            if (out->taps == MAXT) return 1;
+            tap_of[out->taps] = 8 * k + t;
+            out->tap[out->taps][0] = (uint16_t)(w->at[k] + w->part[k]->tap[t][0]), out->tap[out->taps++][1] = (uint16_t)(off[k] + w->part[k]->tap[t][1]);
+        }
+    qsort(out->when, out->conds, sizeof *out->when, by_slot);
+    return 0;
+}
+/* Which of its own cases each part is on in case q of the whole, by the parts' own tables.
+ * 1 if some input is driven for 0 and for 1 at once, or for neither. */
+static int compose(const whole *w, const alone *const *a, unsigned q, unsigned on[MAXPART]) {
+    for (unsigned k = 0; k < w->parts; k++) {
+        const cell *c = w->part[k];
+        unsigned value = 0;
+        for (unsigned b = 0; b < c->bits; b++) {
+            unsigned is[2];
+            for (unsigned v = 0; v < 2; v++) {
+                const unsigned from = w->src[k][b][v];
+                is[v] = from < FROM_TAP ? (q >> from & 1) == v : a[(from - FROM_TAP) / 8]->taps[on[(from - FROM_TAP) / 8]] >> (from - FROM_TAP) % 8 & 1;
+            }
+            if (w->src[k][b][0] != w->src[k][b][1] && is[0] == is[1]) return 1;
+            value |= (w->src[k][b][1] < FROM_TAP ? q >> w->src[k][b][1] & 1 : is[1]) << b;
+        }
+        on[k] = (c->starts > 1 ? q >> w->bits << c->bits : 0) | value;
+    }
+    return 0;
+}
+/* tally: cases, with the composed answers, with the assembled exhaust, with the parts' own final switches.
+ * 1 if the whole does not build or run, 2 if it is not a whole its parts' tables can speak for. */
+static int sound(sg_runtime *rt, const whole *w, unsigned long long tally[4]) {
+    static cell x;
+    static plan pl;
+    static sg_plane initial[SG_LANES];
+    const alone *a[MAXPART];
+    unsigned off[MAXPART], tap_of[MAXT], on[MAXPART], edge_of[SG_SITES];
+    sg_program *p;
+    for (unsigned k = 0; k < w->parts; k++) if (!(a[k] = alone_of(rt, w->part[k], w->ticks - w->at[k]))) return 1;
+    if (assemble(w, &x, off, tap_of) || plan_of(&x, &pl) || !(p = build(&x))) return 1;
+    const unsigned cases = x.starts << x.bits;
+    int bad = 0;
+    for (unsigned first = 0; !bad && first < cases; first += SG_LANES) {
+        const unsigned n = cases - first < SG_LANES ? cases - first : SG_LANES;
+        for (unsigned lane = 0; lane < n; lane++) initial[lane] = x.start[(first + lane) >> x.bits];
+        bad = watch(rt, &x, &pl, p, initial, n, first);
+    }
+    sg_program_free(p);
+    if (bad) return 1;
+    for (unsigned q = 0; q < cases; q++) if (compose(w, a, q, on)) return 2;
+    for (unsigned e = 0; e < pl.nedge; e++) edge_of[pl.edge[e]] = e;
+    for (unsigned q = 0; q < cases; q++) {
+        uint64_t key[KEYW] = {0}, final = 0;
+        unsigned right = 1;
+        compose(w, a, q, on);
+        for (unsigned k = 0; k < w->parts; k++) {
+            final |= a[k]->final[on[k]] << off[k];
+            for (unsigned i = 0; i < a[k]->count[on[k]]; i++) {
+                const an_exit *z = &a[k]->exit[on[k]][i];
+                unsigned b = 2 * ((z->tick + w->at[k]) * pl.nedge + edge_of[off[k] + z->site]) + z->east;
+                key[b / 64] |= 1ull << b % 64;
+            }
+        }
+        for (unsigned i = 0; i < x.taps; i++) {
+            unsigned t = x.tap[i][0] * x.sites + x.tap[i][1];
+            right &= (AP[q][t / 64] >> t % 64 & 1) == (a[tap_of[i] / 8]->taps[on[tap_of[i] / 8]] >> tap_of[i] % 8 & 1u);
+        }
+        tally[0]++, tally[1] += right, tally[2] += !memcmp(AK[q], key, sizeof key), tally[3] += AF[q] == (x.start[q >> x.bits].w[0] ^ final);
+    }
+    return 0;
+}
+static void part(whole *w, const cell *c, unsigned at) {
+    w->part[w->parts] = c, w->at[w->parts] = at;
+    for (unsigned b = 0; b < MAXBITS; b++) w->src[w->parts][b][0] = w->src[w->parts][b][1] = b;
+    w->parts++;
+}
+static void feed(whole *w, unsigned k, unsigned b, unsigned from) { w->src[k][b][0] = w->src[k][b][1] = from; }
+static unsigned long long chains_of(unsigned n) { unsigned long long t = 1; for (unsigned k = 0; k < n; k++) t *= GATES; return t << (n - 1); }
+enum { CHAIN, NET, INTO, OUT, THROUGH, SHAPES };
+static const char *const shape_name[SHAPES] = {"chain", "net", "into", "out", "through"};
+static const char *const class_name[SHAPES][CLASSES] = {{"all", "", ""}, {"all", "read-twice", "meeting"}, {"all", "lesson4", "query4"},
+                                                        {"all", "", ""}, {"all", "", ""}};
+static const unsigned long long shape_count[SHAPES] = {0, 0, 4 * PAIRS, 2 * GATES, 4 * PAIRS * GATES};
+/* Whole number i of a shape. Returns the classes it is in, as bits. */
+static unsigned shape(int kind, unsigned n, unsigned long long i, uint64_t *rng, whole *w, char *said, size_t room) {
+    unsigned in = 1;
+    memset(w, 0, sizeof *w);
+    said[0] = 0;
+    if (kind == CHAIN) { /* each gate takes the answer of the one before on one input and a fresh input bit on the other */
+        w->bits = n + 1, w->ticks = WINDOW * n;
+        for (unsigned k = 0; k < n; k++) part(w, &GATE[i % GATES], WINDOW * k), i /= GATES;
+        for (unsigned k = 1; k < n; k++, i >>= 1) feed(w, k, i & 1, FROM_TAP + 8 * (k - 1)), feed(w, k, !(i & 1), k + 1);
+    } else if (kind == NET) { /* each input of gate k is one of three input bits or the tap of an earlier gate */
+        unsigned reads[MAXPART] = {0};
+        w->bits = 3, w->ticks = WINDOW * n;
+        for (unsigned k = 0; k < n; k++) {
+            unsigned taps = 0;
+            part(w, &GATE[step(rng) % GATES], WINDOW * k);
+            for (unsigned b = 0; b < 2; b++) {
+                unsigned from = (unsigned)(step(rng) % (3 + k));
+                feed(w, k, b, from < 3 ? from : FROM_TAP + 8 * (from - 3));
+                if (from >= 3) taps++, in |= ++reads[from - 3] == 2 ? 2 : 0;
+            }
+            if (taps == 2) in |= 4;
+        }
+    } else { /* a value and its opposite into a memory, a memory's two taps out to a gate, or both */
+        const unsigned x = (unsigned)(i % GATES), way = (unsigned)(i / GATES % 2);
+        const unsigned long long j = kind == THROUGH ? i / (2 * GATES) : i;
+        const unsigned memory = kind == INTO ? (unsigned)(j % 2) : 1, fed = (unsigned)((kind == INTO ? j / 2 : j) % 2);
+        const unsigned pair = (unsigned)((kind == INTO ? j / 4 : j / 2) % PAIRS);
+        unsigned at = 0;
+        w->bits = kind == OUT ? 2 : 3;
+        if (kind != OUT) {
+            part(w, &GATE[pair_of[pair][0]], 0), part(w, &GATE[pair_of[pair][1]], 0), at = WINDOW;
+            snprintf(said, room, " g%u g%u", pair_of[pair][0], pair_of[pair][1]);
+        }
+        const unsigned m = w->parts;
+        part(w, &MEMORY[memory], at), at += MEMORY[memory].ticks;
+        snprintf(said + strlen(said), room - strlen(said), " %s", memory_name[memory]);
+        if (kind != OUT) w->src[m][fed][1] = FROM_TAP, w->src[m][fed][0] = FROM_TAP + 8, feed(w, m, !fed, 2);
+        if (kind == INTO) in |= 2u << memory;
+        else {
+            part(w, &GATE[x], at), at += WINDOW;
+            feed(w, m + 1, 0, FROM_TAP + 8 * m + way), feed(w, m + 1, 1, FROM_TAP + 8 * m + !way);
+            snprintf(said + strlen(said), room - strlen(said), " g%u", x);
+        }
+        w->ticks = at;
+    }
+    if (kind == CHAIN || kind == NET)
+        for (unsigned k = 0; k < w->parts; k++) snprintf(said + strlen(said), room - strlen(said), " g%u", (unsigned)(w->part[k] - GATE));
+    return in;
+}
+/* The rest is for journal/join_redteam.md. */
+enum { SOUND, FAULTS, RUNS, PAIRS_OF, NEXT, AFTER, SAVE, DISTINCT, MODES, SAMPLED = 50000, MAXSEEN = 4096 };
+static const char *const mode_name[MODES] = {"sound", "faults", "runs", "pairs", "next", "after", "save", "distinct"};
+static const int mode_args[MODES] = {7, 9, 9, 9, 9, 9, 8, 7};
+
+/* For the runs of one record: those where an answer differs, a final switch, the exhaust; and the parts whose exhaust differs. */
+static unsigned differ(const cell *c, const uint64_t *a, const uint64_t *z, unsigned n, const uint8_t *part_of, uint64_t ans[2], uint64_t fin[2],
+                       uint64_t exh[2]) {
+    unsigned parts = 0;
+    ans[0] = ans[1] = fin[0] = fin[1] = exh[0] = exh[1] = 0;
+    for (unsigned i = 0; i < c->taps; i++) for (unsigned q = 0; q < 2; q++) ans[q] |= a[ANSWER + 2 * i + q] ^ z[ANSWER + 2 * i + q];
+    for (unsigned lane = 0; lane < n; lane++)
+        if (memcmp(a + FINAL + lane * P0.finw, z + FINAL + lane * P0.finw, P0.finw * 8)) fin[lane / 64] |= bit(lane);
+    for (unsigned k = 0; k < c->ticks * P0.nedge; k++)
+        for (unsigned q = 0; q < 2; q++) {
+            const uint64_t d = (a[P0.exits + 4 * k + q] ^ z[P0.exits + 4 * k + q]) | (a[P0.exits + 4 * k + 2 + q] ^ z[P0.exits + 4 * k + 2 + q]);
+            exh[q] |= d;
+            if (d && part_of) parts |= 1u << part_of[k % P0.nedge];
+        }
+    return parts;
+}
+/* Attacks 1 and 2. One line for a whole: changes that run; that change an answer; of those, with the exhaust differing in one
+ * part only; then changes and cases with a wrong answer and that case's own exhaust untouched; with a wrong switch, the answer
+ * right and the exhaust untouched; with a wrong answer and the exhaust of some start on that input; and of those, with the
+ * answer of that start as well. */
+static int runs(sg_runtime *rt, const cell *c, const char *label, const unsigned *off, unsigned parts) {
+    static cell x;
+    unsigned long long t[11] = {0};
+    const unsigned cases = c->starts << c->bits, values = 1u << c->bits;
+    uint8_t part_of[MAXEDGE];
+    for (unsigned e = 0; e < P0.nedge; e++) {
+        unsigned p = 0;
+        while (p + 1 < parts && P0.edge[e] >= off[p + 1]) p++;
+        part_of[e] = (uint8_t)p;
+    }
+    key_bytes = ((P0.rec - P0.exits) / 2 + 7) / 8;
+    free(K0), free(K1);
+    K0 = malloc((size_t)batches * SG_LANES * key_bytes), K1 = malloc((size_t)batches * SG_LANES * key_bytes);
+    if (!K0 || !K1) return 1;
+    case_keys(R0, K0);
+    all_changes(c, 1);
+    for (size_t i = 0; i < listed; i++) {
+        unsigned long long wrong = 0, switches = 0, blind = 0, taken = 0;
+        unsigned differs = 0, keyed = 0;
+        x = *c;
+        apply(&x, &list[i]);
+        const int r = judge(rt, &x);
+        if (r < 0) continue;
+        t[0]++;
+        if (!(r & 3)) continue;
+        for (unsigned b = 0; b < batches; b++) {
+            const unsigned n = cases - b * SG_LANES < SG_LANES ? cases - b * SG_LANES : SG_LANES;
+            uint64_t ans[2], fin[2], exh[2];
+            differs |= differ(c, R0 + (size_t)b * P0.rec, R1 + (size_t)b * P0.rec, n, part_of, ans, fin, exh);
+            for (unsigned q = 0; q < 2; q++) {
+                wrong += (unsigned)__builtin_popcountll(ans[q] & ~exh[q]), switches += (unsigned)__builtin_popcountll(fin[q] & ~ans[q] & ~exh[q]);
+                for (uint64_t w = c->starts > 1 ? ans[q] : 0; w; w &= w - 1) { /* a checker who does not know the start */
+                    const unsigned at = b * SG_LANES + 64 * q + (unsigned)__builtin_ctzll(w);
+                    unsigned as = 0, with = 0;
+                    if (!keyed) case_keys(R1, K1), keyed = 1;
+                    for (unsigned s = 0; s < c->starts; s++) {
+                        const unsigned other = s << c->bits | (at & (values - 1));
+                        if (memcmp(K1 + (size_t)at * key_bytes, K0 + (size_t)other * key_bytes, key_bytes)) continue;
+                        as = 1, with |= answer_of(R1, at) == answer_of(R0, other);
+                    }
+                    blind += as, taken += with;
+                }
+            }
+        }
+        if (r & 1) t[1]++, t[2] += __builtin_popcount(differs) == 1;
+        t[3] += wrong != 0, t[4] += wrong, t[5] += switches != 0, t[6] += switches, t[7] += blind != 0, t[8] += blind, t[9] += taken != 0, t[10] += taken;
+        if (wrong) printf("passes %s", label), show(&list[i]), printf(" cases %llu\n", wrong);
+    }
+    printf("runs %s", label);
+    for (unsigned k = 0; k < 11; k++) printf(" %llu", t[k]);
+    printf("\n");
+    return 0;
+}
+/* Attack 3: pairs of one-element changes to two different elements, drawn from a fixed generator. */
+static void pairs_of(sg_runtime *rt, const cell *c, const char *label, unsigned long long which) {
+    uint64_t rng = 20261223u + which;
+    all_changes(c, 0);
+    memset(pair_tally, 0, sizeof pair_tally);
+    for (unsigned k = 0; k < SAMPLED;) {
+        const size_t i = (size_t)(step(&rng) >> 8) % listed, j = (size_t)(step(&rng) >> 8) % listed;
+        if (!different_elements(&list[i], &list[j])) continue;
+        count_pair(rt, c, label, &list[i], &list[j]), k++;
+    }
+    printf("total %s sampled-pairs %zu", label, listed);
+    for (int q = 0; q < 7; q++) printf(" %llu", pair_tally[q]);
+    printf("\n");
+}
+/* Attack 4. For each escape that leaves a switch wrong, each different pair of the state it leaves and the right one, and
+ * each input: one more operation from the wrong state beside the correct whole from the right one. First with the correct
+ * whole, then with the changed one: runs; that fail; with the exhaust differing; with a wrong answer and the exhaust the
+ * same; with a wrong switch, the answer right and the exhaust the same; with nothing differing.
+ * With each: for every change, each case that ends with a wrong switch, a right answer and its own exhaust untouched. */
+static int once_more(sg_runtime *rt, const cell *c, const char *label, int each) {
+    static cell x;
+    static sg_plane from[SG_LANES], W[MAXS << MAXBITS], F[MAXS << MAXBITS];
+    static uint64_t quiet[(MAXS << MAXBITS) / 64];
+    const unsigned cases = c->starts << c->bits, values = 1u << c->bits;
+    unsigned long long t[2][6] = {{0}}, escapes = 0, states = 0;
+    uint64_t *ref = malloc(P0.rec * 8), *got = malloc(P0.rec * 8);
+    sg_program *p0 = build(c);
+    if (!ref || !got || !p0 || values > SG_LANES) return 1;
+    all_changes(c, 1);
+    for (size_t i = 0; i < listed; i++) {
+        unsigned n = 0;
+        x = *c;
+        apply(&x, &list[i]);
+        const int r = judge(rt, &x);
+        if (each ? r < 0 || !(r & 2) : r != 2) continue;
+        for (unsigned b = 0; b < batches; b++) {
+            uint64_t ans[2], fin[2], exh[2];
+            differ(c, R0 + (size_t)b * P0.rec, R1 + (size_t)b * P0.rec, cases - b * SG_LANES < SG_LANES ? cases - b * SG_LANES : SG_LANES, NULL, ans, fin, exh);
+            for (unsigned q = 0; q < 2; q++) quiet[2 * b + q] = fin[q] & ~ans[q] & ~exh[q];
+        }
+        for (unsigned q = 0; q < cases; q++) {
+            sg_plane w = {{0}}, f = {{0}};
+            unsigned k = 0;
+            if (!(quiet[q / 64] >> q % 64 & 1)) continue;
+            memcpy(w.w, R1 + (size_t)(q / SG_LANES) * P0.rec + FINAL + (q % SG_LANES) * P0.finw, P0.finw * 8);
+            memcpy(f.w, R0 + (size_t)(q / SG_LANES) * P0.rec + FINAL + (q % SG_LANES) * P0.finw, P0.finw * 8);
+            while (k < n && (memcmp(&W[k], &w, sizeof w) || memcmp(&F[k], &f, sizeof f))) k++;
+            if (k == n) W[n] = w, F[n++] = f;
+        }
+        if (!n) continue;
+        escapes++, states += n;
+        sg_program *px = build(&x);
+        if (!px) return 1;
+        for (unsigned k = 0; k < n; k++) {
+            for (unsigned v = 0; v < values; v++) from[v] = F[k];
+            if (observe(rt, c, &P0, p0, from, values, ref)) return 1;
+            for (unsigned v = 0; v < values; v++) from[v] = W[k];
+            for (unsigned stays = 0; stays < 2; stays++) {
+                uint64_t ans[2], fin[2], exh[2], failed[2] = {0, 0};
+                if (observe(rt, stays ? &x : c, stays ? &P1 : &P0, stays ? px : p0, from, values, got)) return 1;
+                differ(c, ref, got, values, NULL, ans, fin, exh);
+                for (unsigned v = 0; v < values; v++) if (((const uint8_t *)(got + STATUS))[v] || ((const uint8_t *)(ref + STATUS))[v]) failed[v / 64] |= bit(v);
+                t[stays][0] += values;
+                for (unsigned q = 0; q < 2; q++) {
+                    const uint64_t all = q * 64 >= values ? 0 : values - q * 64 >= 64 ? ~0ull : (1ull << (values - q * 64)) - 1, ok = all & ~failed[q];
+                    t[stays][1] += (unsigned)__builtin_popcountll(failed[q]), t[stays][2] += (unsigned)__builtin_popcountll(ok & exh[q]);
+                    t[stays][3] += (unsigned)__builtin_popcountll(ok & ans[q] & ~exh[q]);
+                    t[stays][4] += (unsigned)__builtin_popcountll(ok & fin[q] & ~ans[q] & ~exh[q]);
+                    t[stays][5] += (unsigned)__builtin_popcountll(ok & ~fin[q] & ~ans[q] & ~exh[q]);
+                }
+            }
+        }
+        sg_program_free(px);
+    }
+    sg_program_free(p0), free(ref), free(got);
+    printf("%s %s escapes %llu states %llu", each ? "after" : "next", label, escapes, states);
+    for (unsigned stays = 0; stays < 2; stays++) {
+        printf(" |");
+        for (unsigned k = 0; k < 6; k++) printf(" %llu", t[stays][k]);
+    }
+    printf("\n");
+    return 0;
+}
+/* Attack 5: the whole as a sealed cell file, and every case of it in words for a recount that shares no code with this. */
+static int save_whole(sg_runtime *rt, cell *x, const char *dir, const char *name) {
+    static uint8_t buf[MAXFILE];
+    static plan pl;
+    static sg_plane initial[SG_LANES];
+    char path[512];
+    sg_program *p;
+    qsort(x->tap, x->taps, sizeof *x->tap, by_tick);
+    const size_t size = seal(rt, buf, structure(x, buf), NULL);
+    snprintf(path, sizeof path, "%s/%s.cell", dir, name);
+    save(path, buf, size);
+    if (plan_of(x, &pl) || !(p = build(x))) return 1;
+    const unsigned cases = x->starts << x->bits;
+    int bad = 0;
+    for (unsigned first = 0; !bad && first < cases; first += SG_LANES) {
+        const unsigned n = cases - first < SG_LANES ? cases - first : SG_LANES;
+        for (unsigned lane = 0; lane < n; lane++) initial[lane] = x->start[(first + lane) >> x->bits];
+        bad = watch(rt, x, &pl, p, initial, n, first);
+    }
+    sg_program_free(p);
+    if (bad) return 1;
+    for (unsigned q = 0; q < cases; q++) {
+        unsigned taps = 0, any = 0;
+        for (unsigned i = 0; i < x->taps; i++) {
+            unsigned k = x->tap[i][0] * x->sites + x->tap[i][1];
+            taps |= (unsigned)(AP[q][k / 64] >> k % 64 & 1) << i;
+        }
+        printf("%s.cell %u %u %llx ", name, q, taps, (unsigned long long)(x->start[q >> x->bits].w[0] ^ AF[q]));
+        for (unsigned b = 0; b < 2 * x->ticks * pl.nedge; b++)
+            if (AK[q][b / 64] >> b % 64 & 1) printf("%s%u.%u.%u", any++ ? "," : "", b / 2 / pl.nedge, (unsigned)pl.edge[b / 2 % pl.nedge], b & 1);
+        printf("%s\n", any ? "" : "-");
+    }
+    return 0;
+}
+
+static int join(sg_runtime *rt, int argc, char **argv) {
+    static cell x;
+    static whole w, seen[MAXSEEN];
+    int kind = 0, mode = 0;
+    if (argc < 7 || load_parts(rt, argv[2])) return 1;
+    while (kind < SHAPES && strcmp(argv[3], shape_name[kind])) kind++;
+    while (mode < MODES && strcmp(argv[4], mode_name[mode])) mode++;
+    const unsigned n = (unsigned)atoi(argv[5]);
+    if (kind == SHAPES || mode == MODES || argc != mode_args[mode] || (kind <= NET && (!n || n > MAXCHAIN))) return 1;
+    const unsigned long long total = kind == CHAIN ? chains_of(n) : shape_count[kind], count = strtoull(argv[6], NULL, 10);
+    const unsigned shard = argc == 9 ? (unsigned)atoi(argv[7]) : 0, shards = argc == 9 ? (unsigned)atoi(argv[8]) : 1;
+    if ((kind == NET ? !count : !total) || (mode == DISTINCT && count > MAXSEEN)) return 1;
+    uint64_t rng = (kind == CHAIN ? 20261222u : 20261223u) + n;
+    unsigned long long tally[CLASSES][6] = {{0}}, distinct = 0;
+    unsigned off[MAXPART], tap_of[MAXT];
+    char said[96], label[48];
+    for (unsigned long long i = 0; i < (count ? count : total); i++) {
+        const unsigned long long which = kind == NET ? i : count ? step(&rng) % total : i;
+        const unsigned in = shape(kind, n, which, &rng, &w, said, sizeof said);
+        if (kind == CHAIN) snprintf(label, sizeof label, "n%u:%llu", n, which);
+        else if (kind == NET) snprintf(label, sizeof label, "net%u:%llu", n, which);
+        else snprintf(label, sizeof label, "%s:%llu", shape_name[kind], which);
+        if (mode == SOUND) {
+            unsigned long long one[4] = {0, 0, 0, 0};
+            const int r = sound(rt, &w, one);
+            if (r == 2) { printf("unfit %s\n", label); return 1; }
+            for (unsigned c = 0; c < CLASSES; c++)
+                if (in >> c & 1) {
+                    tally[c][r ? 1 : 0]++;
+                    for (unsigned q = 0; q < 4; q++) tally[c][2 + q] += one[q];
+                }
+            continue;
+        }
+        if (mode == DISTINCT) {
+            unsigned long long k = 0;
+            while (k < distinct && memcmp(&seen[k], &w, sizeof w)) k++;
+            if (k == distinct) seen[distinct++] = w;
+            continue;
+        }
+        if (i % shards != shard) continue;
+        if (mode == SAVE) {
+            snprintf(label, sizeof label, "%s-%u-%llu", shape_name[kind], n, which);
+            if (assemble(&w, &x, off, tap_of) || save_whole(rt, &x, argv[7], label)) fprintf(stderr, "refused %s\n", label);
+            continue;
+        }
+        free(R0), free(R1), R0 = R1 = NULL;
+        if (assemble(&w, &x, off, tap_of) || ready(rt, &x)) { printf("refused %s\n", label); continue; }
+        if (mode == FAULTS) {
+            if (kind != CHAIN) printf("whole %s parts%s read-twice %u meeting %u\n", label, said, in >> 1 & 1, in >> 2 & 1);
+            sweep(rt, &x, label, 0, 1, 0);
+        } else if (mode == PAIRS_OF) pairs_of(rt, &x, label, which);
+        else if (mode == RUNS ? runs(rt, &x, label, off, w.parts) : once_more(rt, &x, label, mode == AFTER)) return 1;
+    }
+    if (mode == DISTINCT) printf("distinct %s gates %u drawn %llu distinct %llu\n", shape_name[kind], n, count ? count : total, distinct);
+    if (mode != SOUND) return 0;
+    if (kind == CHAIN)
+        printf("sound gates %u chains %llu built %llu refused %llu cases %llu answer %llu exhaust %llu switches %llu\n", n, tally[0][0] + tally[0][1],
+               tally[0][0], tally[0][1], tally[0][2], tally[0][3], tally[0][4], tally[0][5]);
+    else
+        for (unsigned c = 0; c < CLASSES; c++)
+            if (class_name[kind][c][0])
+                printf("sound %s gates %u %s wholes %llu built %llu refused %llu cases %llu answer %llu exhaust %llu switches %llu\n", shape_name[kind], n,
+                       class_name[kind][c], tally[c][0] + tally[c][1], tally[c][0], tally[c][1], tally[c][2], tally[c][3], tally[c][4], tally[c][5]);
+    return 0;
+}
+
 int main(int argc, char **argv) {
     static uint8_t buf[MAXFILE];
     static cell c, tiled;
-    if (argc < 3 || (argc < 4 && strcmp(argv[1], "scrub"))) { fprintf(stderr, "usage: open one FILE SHARD SHARDS [beyond] | tile FILE K SHARD SHARDS | two FILE SHARD SHARDS | sample FILE N |\n            closed FILE - | after FILE OP... | composite PATH LABEL SHARD SHARDS | confuse FILE SHARD SHARDS |\n            conceal FILE SHARD SHARDS | wrong FILE - | scrub OP... | concert FILE K SHARD SHARDS [held] |\n            probes FILE - | random FILE N | bare WIDTH HEIGHT\n"); return 2; }
+    if (argc < 3 || (argc < 4 && strcmp(argv[1], "scrub"))) { fprintf(stderr, "usage: open one FILE SHARD SHARDS [beyond] | tile FILE K SHARD SHARDS | two FILE SHARD SHARDS | sample FILE N |\n            closed FILE - | after FILE OP... | composite PATH LABEL SHARD SHARDS | confuse FILE SHARD SHARDS |\n            conceal FILE SHARD SHARDS | wrong FILE - | scrub OP... | concert FILE K SHARD SHARDS [held] |\n            probes FILE - | random FILE N | bare WIDTH HEIGHT | bench FILE REFERENCE LOOPS |\n            join DIR chain|net|into|out|through sound|distinct GATES COUNT | join DIR SHAPE save GATES COUNT OUT |\n            join DIR SHAPE faults|runs|pairs|next|after GATES COUNT SHARD SHARDS\n"); return 2; }
     sg_runtime *rt = open_backend(getenv("OPEN_BACKEND") ? getenv("OPEN_BACKEND") : HOST); /* scalar, as a second witness */
     if (!strcmp(argv[1], "composite") && argc == 6) {
         if (composite(argv[2], &tiled) || ready(rt, &tiled)) { fprintf(stderr, "%s: does not run\n", argv[2]); return 1; }
@@ -1128,6 +1721,7 @@ int main(int argc, char **argv) {
         return 0;
     }
     if (!strcmp(argv[1], "bare") && argc == 4) return bare(rt, (unsigned)atoi(argv[2]), (unsigned)atoi(argv[3]));
+    if (!strcmp(argv[1], "join")) return join(rt, argc, argv);
     size_t n = load(argv[2], buf), sect[SECTIONS + 1];
     if (verify(rt, buf, n) || !parse(buf, n - TAIL, &c, sect)) return 1;
     const char *name = strrchr(argv[2], '/');
@@ -1172,6 +1766,8 @@ int main(int argc, char **argv) {
         snprintf(label, sizeof label, "%s*%u%s", name, k, argc == 7 ? "+start" : "");
         if (k > 1 && tile(&c, k, &tiled)) return 1;
         if (concert(rt, k > 1 ? &tiled : &c, label, (unsigned)atoi(argv[4]), (unsigned)atoi(argv[5]), argc == 7)) return 1;
+    } else if (!strcmp(argv[1], "bench") && argc == 5) {
+        if (bench(rt, &c, name, argv[3], (unsigned)atoi(argv[4]))) { fprintf(stderr, "%s: no reference named %s\n", name, argv[3]); return 1; }
     } else if (!strcmp(argv[1], "probes") && argc == 4) {
         verdict v[2];
         unsigned taps_fixed;

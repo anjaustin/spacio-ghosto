@@ -1,0 +1,8 @@
+distinct net gates 2 drawn 300 distinct 298
+distinct net gates 3 drawn 300 distinct 300
+distinct net gates 4 drawn 300 distinct 300
+distinct through gates 0 drawn 20 distinct 20
+files 178
+tool cases 17736 sha256 c8d00bf195e972eea9671bbb46bd24c89a5fa03afe9d50ce6ad1fb7b59b99d33
+python cases 17736 sha256 c8d00bf195e972eea9671bbb46bd24c89a5fa03afe9d50ce6ad1fb7b59b99d33
+178 of 178 files accepted, 17736 cases

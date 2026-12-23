@@ -1,0 +1,241 @@
+total into:0 sampled-pairs 53250 50000 10128 9741 0 0 46 341
+total into:8 sampled-pairs 59693 50000 8331 8328 0 0 3 0
+total into:16 sampled-pairs 59693 50000 8274 8271 0 0 2 1
+total into:24 sampled-pairs 59693 50000 8292 8290 0 0 2 0
+total into:32 sampled-pairs 59693 50000 8326 8323 0 0 3 0
+escape into:40 move-source l 28 23 0 0 0 move-delivery l 13 30 8 0 0 final
+escape into:40 move-source l 24 6 10 0 0 move-delivery l 18 26 12 0 0 final
+escape into:40 move-source l 1 4 5 0 0 move-delivery l 13 30 8 0 0 final
+total into:40 sampled-pairs 53250 50000 9121 8778 3 0 49 291
+escape into:48 move-delivery l 27 32 2 0 0 move-delivery l 28 29 17 0 0 final
+escape into:48 move-delivery l 14 29 8 0 0 move-delivery l 13 28 4 0 0 final
+total into:48 sampled-pairs 53250 50000 10157 9808 2 0 38 309
+total into:56 sampled-pairs 60450 50000 8198 8192 0 0 6 0
+total into:64 sampled-pairs 60450 50000 8472 8470 0 0 2 0
+total into:72 sampled-pairs 59693 50000 8178 8175 0 0 2 1
+total into:80 sampled-pairs 59693 50000 8059 8053 0 0 6 0
+escape into:88 move-delivery l 8 27 3 0 0 move-delivery l 11 35 14 0 0 final
+escape into:88 move-delivery l 13 28 2 0 0 move-delivery l 1 34 0 0 0 final
+total into:88 sampled-pairs 53250 50000 9070 8734 2 0 49 285
+total into:1 sampled-pairs 47494 50000 11232 11114 0 0 45 73
+total into:9 sampled-pairs 53649 50000 11036 11025 0 0 11 0
+total into:17 sampled-pairs 53649 50000 11060 11052 0 0 8 0
+total into:25 sampled-pairs 53649 50000 11072 11063 0 0 9 0
+total into:33 sampled-pairs 53649 50000 11016 11010 0 0 6 0
+escape into:41 move-source l 13 22 18 0 0 move-delivery l 16 31 12 0 0 final
+total into:41 sampled-pairs 47494 50000 11460 11338 1 0 42 79
+total into:49 sampled-pairs 47494 50000 11144 11046 0 0 35 63
+total into:57 sampled-pairs 54406 50000 11342 11332 0 0 10 0
+total into:65 sampled-pairs 54406 50000 11245 11237 0 0 8 0
+total into:73 sampled-pairs 53649 50000 11183 11175 0 0 8 0
+total into:81 sampled-pairs 53649 50000 11088 11077 0 0 10 1
+escape into:89 move-source l 25 4 3 0 0 move-delivery l 4 31 3 0 0 final
+total into:89 sampled-pairs 47494 50000 11176 11059 1 0 54 62
+escape into:2 move-delivery l 13 28 2 0 0 move-source l 19 7 7 0 0 final
+escape into:2 move-delivery l 27 28 11 0 0 move-source l 18 17 5 0 0 final
+escape into:2 move-source l 16 5 4 0 0 move-delivery l 13 30 8 0 0 final
+escape into:2 move-source l 6 6 3 0 0 move-delivery l 27 30 17 0 0 final
+escape into:2 move-delivery l 27 30 17 0 0 move-source l 28 3 1 0 0 final
+escape into:2 move-source l 28 19 6 0 0 move-delivery l 27 30 17 0 0 final
+total into:2 sampled-pairs 53250 50000 9288 8357 6 0 77 848
+total into:10 sampled-pairs 59693 50000 8188 8184 0 0 4 0
+total into:18 sampled-pairs 59693 50000 8178 8173 0 0 5 0
+total into:26 sampled-pairs 59693 50000 8327 8323 0 0 4 0
+total into:34 sampled-pairs 59693 50000 8153 8150 0 0 3 0
+escape into:42 move-source l 14 17 4 0 0 move-delivery l 4 18 1 0 0 final
+escape into:42 move-delivery l 27 28 11 0 0 move-source l 22 9 17 0 0 final
+escape into:42 move-source l 14 17 4 0 0 move-source l 22 23 13 0 0 final
+total into:42 sampled-pairs 53250 50000 9239 8381 3 0 68 787
+escape into:50 move-delivery l 13 28 2 0 0 move-source l 28 0 2 0 0 final
+escape into:50 move-delivery l 28 35 4 0 0 move-delivery l 14 29 8 0 0 final
+total into:50 sampled-pairs 53250 50000 9426 8506 2 0 68 850
+total into:58 sampled-pairs 60450 50000 8308 8304 0 0 4 0
+total into:66 sampled-pairs 60450 50000 8223 8218 0 0 5 0
+total into:74 sampled-pairs 59693 50000 8214 8209 0 0 5 0
+total into:82 sampled-pairs 59693 50000 8267 8262 0 0 5 0
+escape into:90 move-source l 1 10 6 0 0 move-delivery l 27 30 17 0 0 final
+escape into:90 move-source l 22 4 9 0 0 move-delivery l 13 28 2 0 0 final
+escape into:90 move-delivery l 27 28 11 0 0 move-source l 14 10 14 0 0 final
+escape into:90 move-source l 14 19 10 0 0 move-source l 20 6 15 0 0 final
+total into:90 sampled-pairs 53250 50000 9115 8197 4 0 74 840
+escape into:3 move-delivery l 7 19 0 0 0 move-source l 15 25 13 0 0 final
+escape into:3 move-source l 0 7 8 0 0 move-pulse f 9 19 12 0 0 final
+escape into:3 move-delivery l 4 31 3 0 0 move-source l 18 8 6 0 0 final
+total into:3 sampled-pairs 47494 50000 12236 10803 3 0 124 1306
+total into:11 sampled-pairs 53649 50000 11188 11181 0 0 5 2
+total into:19 sampled-pairs 53649 50000 11154 11144 0 0 7 3
+total into:27 sampled-pairs 53649 50000 11158 11151 0 0 6 1
+total into:35 sampled-pairs 53649 50000 11145 11137 0 0 7 1
+escape into:43 move-delivery l 16 31 12 0 0 move-source l 21 6 4 0 0 final
+total into:43 sampled-pairs 47494 50000 12016 10697 1 0 122 1196
+escape into:51 move-pulse f 9 19 12 0 0 move-source l 17 14 18 0 0 final
+escape into:51 move-pulse f 9 19 12 0 0 move-source l 16 3 11 0 0 final
+total into:51 sampled-pairs 47494 50000 12073 10643 2 0 135 1293
+total into:59 sampled-pairs 54406 50000 11249 11242 0 0 7 0
+total into:67 sampled-pairs 54406 50000 11240 11228 0 0 11 1
+total into:75 sampled-pairs 53649 50000 11203 11193 0 0 10 0
+total into:83 sampled-pairs 53649 50000 11089 11086 0 0 2 1
+escape into:91 move-source l 6 0 13 0 0 move-source l 3 13 4 0 0 final
+total into:91 sampled-pairs 47494 50000 11898 10635 1 0 135 1127
+total into:4 sampled-pairs 53250 50000 10130 9765 0 0 43 322
+total into:12 sampled-pairs 59693 50000 8205 8201 0 0 4 0
+total into:20 sampled-pairs 59693 50000 8421 8421 0 0 0 0
+total into:28 sampled-pairs 60450 50000 8329 8324 0 0 5 0
+total into:36 sampled-pairs 60450 50000 8329 8319 0 0 9 1
+escape into:44 move-source l 28 3 16 0 0 move-delivery l 13 28 2 0 0 final
+escape into:44 move-delivery l 27 30 17 0 0 move-delivery l 1 21 14 0 0 final
+total into:44 sampled-pairs 53250 50000 9236 8887 2 0 49 298
+total into:52 sampled-pairs 53250 50000 10174 9804 0 0 53 317
+total into:60 sampled-pairs 60450 50000 8372 8367 0 0 5 0
+total into:68 sampled-pairs 60450 50000 8305 8303 0 0 2 0
+total into:76 sampled-pairs 60450 50000 8428 8423 0 0 5 0
+total into:84 sampled-pairs 60450 50000 8136 8132 0 0 4 0
+escape into:92 move-delivery l 13 28 2 0 0 move-delivery l 10 20 12 0 0 final
+escape into:92 move-delivery l 22 27 12 0 0 move-source l 11 2 8 0 0 final
+escape into:92 move-source l 24 14 9 0 0 move-delivery l 13 30 8 0 0 final
+escape into:92 move-delivery l 8 27 3 0 0 move-source l 14 7 16 0 0 final
+escape into:92 move-delivery l 27 30 17 0 0 move-source l 24 0 14 0 0 final
+total into:92 sampled-pairs 53250 50000 9091 8716 5 0 46 324
+escape into:5 move-delivery l 4 31 3 0 0 move-delivery l 0 30 14 0 0 final
+total into:5 sampled-pairs 47494 50000 11213 11095 1 0 41 76
+escape into:13 move-delivery l 17 31 13 0 0 move-source l 18 27 4 0 0 final
+total into:13 sampled-pairs 53649 50000 11158 11149 1 0 8 0
+total into:21 sampled-pairs 53649 50000 11267 11261 0 0 6 0
+total into:29 sampled-pairs 54406 50000 11187 11181 0 0 6 0
+total into:37 sampled-pairs 54406 50000 11283 11273 0 0 10 0
+total into:45 sampled-pairs 47494 50000 11538 11405 0 0 60 73
+total into:53 sampled-pairs 47494 50000 11520 11400 0 0 44 76
+total into:61 sampled-pairs 54406 50000 11379 11368 0 0 11 0
+total into:69 sampled-pairs 54406 50000 11399 11394 0 0 5 0
+total into:77 sampled-pairs 54406 50000 11488 11480 0 0 7 1
+total into:85 sampled-pairs 54406 50000 11254 11246 0 0 8 0
+total into:93 sampled-pairs 47494 50000 11530 11413 0 0 43 74
+escape into:6 move-source l 0 7 18 0 0 move-delivery l 25 28 12 0 0 final
+escape into:6 move-delivery l 17 17 8 0 0 move-delivery l 14 29 8 0 0 final
+escape into:6 move-source l 7 10 8 0 0 move-delivery l 27 30 17 0 0 final
+total into:6 sampled-pairs 53250 50000 9369 8485 3 0 71 810
+total into:14 sampled-pairs 59693 50000 8151 8148 0 0 3 0
+total into:22 sampled-pairs 59693 50000 8410 8409 0 0 1 0
+total into:30 sampled-pairs 60450 50000 8209 8205 0 0 3 1
+total into:38 sampled-pairs 60450 50000 8304 8298 0 0 6 0
+escape into:46 move-source l 2 5 10 0 0 move-delivery l 28 29 17 0 0 final
+escape into:46 move-delivery l 13 28 2 0 0 move-source l 2 4 5 0 0 final
+escape into:46 move-delivery l 4 18 14 0 0 move-delivery l 27 28 11 0 0 final
+total into:46 sampled-pairs 53250 50000 9266 8393 3 0 68 802
+escape into:54 move-delivery l 11 28 3 0 0 move-source l 29 21 1 0 0 final
+escape into:54 move-delivery l 13 30 8 0 0 move-source l 16 23 15 0 0 final
+total into:54 sampled-pairs 53250 50000 9287 8344 2 0 85 856
+total into:62 sampled-pairs 60450 50000 8268 8258 0 0 10 0
+total into:70 sampled-pairs 60450 50000 8166 8162 0 0 4 0
+total into:78 sampled-pairs 60450 50000 8250 8243 0 0 6 1
+total into:86 sampled-pairs 60450 50000 8212 8209 0 0 3 0
+escape into:94 move-source l 20 12 13 0 0 move-delivery l 11 28 3 0 0 final
+escape into:94 move-delivery l 28 29 17 0 0 move-delivery l 21 30 5 0 0 final
+escape into:94 move-source l 3 1 10 0 0 move-delivery l 27 28 11 0 0 final
+escape into:94 move-source l 15 6 5 0 0 move-source l 14 19 10 0 0 final
+total into:94 sampled-pairs 53250 50000 9035 8208 4 0 61 762
+total into:7 sampled-pairs 47494 50000 12081 10605 0 0 136 1340
+total into:15 sampled-pairs 53649 50000 11103 11094 0 0 9 0
+total into:23 sampled-pairs 53649 50000 11018 11008 0 0 10 0
+total into:31 sampled-pairs 54406 50000 11251 11236 0 0 15 0
+total into:39 sampled-pairs 54406 50000 11360 11346 0 0 13 1
+escape into:47 move-source l 3 13 4 0 0 move-source l 20 15 11 0 0 final
+escape into:47 move-source l 6 19 7 0 0 move-source l 3 18 9 0 0 final
+escape into:47 move-delivery l 23 20 2 0 0 move-delivery l 16 31 12 0 0 final
+total into:47 sampled-pairs 47494 50000 12130 10800 3 0 135 1192
+total into:55 sampled-pairs 47494 50000 12157 10750 0 0 124 1283
+total into:63 sampled-pairs 54406 50000 11324 11313 0 0 11 0
+total into:71 sampled-pairs 54406 50000 11411 11397 0 0 13 1
+total into:79 sampled-pairs 54406 50000 11368 11359 0 0 9 0
+total into:87 sampled-pairs 54406 50000 11431 11424 0 0 6 1
+escape into:95 move-source l 3 13 4 0 0 move-delivery l 21 21 13 0 0 final
+escape into:95 move-pulse f 4 19 3 0 0 move-source l 4 11 2 0 0 final
+escape into:95 move-source l 3 25 4 0 0 move-source l 23 1 6 0 0 final
+escape into:95 move-source l 3 13 4 0 0 move-source l 21 2 16 0 0 final
+total into:95 sampled-pairs 47494 50000 12092 10813 4 0 111 1164
+escape net4:0 move-source l 1 10 5 0 0 move-pulse c 5 4 1 0 0 final
+escape net4:0 move-delivery l 1 38 3 0 0 move-pulse c 8 40 5 0 0 final
+escape net4:0 move-delivery l 0 34 3 0 0 move-pulse c 5 4 1 0 0 final
+escape net4:0 move-pulse c 5 4 1 0 0 move-delivery l 1 46 0 0 0 final
+escape net4:0 move-source l 1 17 3 0 0 move-pulse c 8 40 5 0 0 final
+escape net4:0 move-pulse c 8 40 5 0 0 move-delivery l 1 39 0 0 0 final
+escape net4:0 move-delivery l 2 37 0 0 0 move-pulse c 5 4 1 0 0 final
+escape net4:0 move-delivery l 0 11 3 0 0 move-pulse c 8 40 5 0 0 final
+total net4:0 sampled-pairs 4893 50000 39276 33987 8 0 2322 2959
+total net4:4 sampled-pairs 2639 50000 38046 37569 0 0 477 0
+total net4:8 sampled-pairs 4608 50000 28510 27870 0 0 640 0
+total net4:12 sampled-pairs 3834 50000 23745 23013 0 0 729 3
+total net4:16 sampled-pairs 3597 50000 32586 31929 0 0 657 0
+total net4:1 sampled-pairs 3743 50000 38565 37830 0 0 735 0
+total net4:5 sampled-pairs 2878 50000 36601 35194 0 0 1407 0
+total net4:9 sampled-pairs 8728 50000 22933 22632 0 0 299 2
+total net4:13 sampled-pairs 4893 50000 28257 28095 0 0 162 0
+total net4:17 sampled-pairs 4606 50000 34636 34129 0 0 507 0
+total net4:2 sampled-pairs 7388 50000 25571 25364 0 0 206 1
+escape net4:6 move-delivery l 5 16 2 0 0 move-source l 7 15 0 0 0 final
+total net4:6 sampled-pairs 6328 50000 23936 23243 1 0 673 19
+total net4:10 sampled-pairs 1536 50000 46703 42672 0 0 4030 1
+total net4:14 sampled-pairs 6383 50000 32507 32157 0 0 350 0
+total net4:18 sampled-pairs 5467 50000 26131 26025 0 0 106 0
+total net4:3 sampled-pairs 2880 50000 41606 40230 0 0 1376 0
+total net4:7 sampled-pairs 3836 50000 34138 33887 0 0 250 1
+total net4:11 sampled-pairs 4604 50000 27383 27142 0 0 241 0
+total net4:15 sampled-pairs 6383 50000 28348 27922 0 0 426 0
+total net4:19 sampled-pairs 6383 50000 34762 34540 0 0 221 1
+total out:0 sampled-pairs 42384 50000 8327 8293 0 0 34 0
+total out:4 sampled-pairs 45118 50000 8299 8283 0 0 16 0
+total out:8 sampled-pairs 51093 50000 8315 8301 0 0 14 0
+total out:12 sampled-pairs 45118 50000 8323 8308 0 0 15 0
+total out:16 sampled-pairs 42384 50000 8224 8198 0 0 26 0
+total out:20 sampled-pairs 45118 50000 8221 8204 0 0 17 0
+total out:24 sampled-pairs 51093 50000 8317 8298 0 0 19 0
+total out:28 sampled-pairs 45118 50000 8333 8313 0 0 20 0
+total out:1 sampled-pairs 48934 50000 8677 8671 0 0 6 0
+total out:5 sampled-pairs 43752 50000 8350 8321 0 0 29 0
+total out:9 sampled-pairs 53250 50000 8802 8790 0 0 12 0
+total out:13 sampled-pairs 45118 50000 8162 8145 0 0 17 0
+total out:17 sampled-pairs 48934 50000 8720 8703 0 0 16 1
+total out:21 sampled-pairs 43752 50000 8191 8172 0 0 18 1
+total out:25 sampled-pairs 53250 50000 8726 8719 0 0 6 1
+total out:29 sampled-pairs 45118 50000 8447 8435 0 0 12 0
+total out:2 sampled-pairs 48934 50000 8868 8850 0 0 18 0
+total out:6 sampled-pairs 42384 50000 8181 8152 0 0 29 0
+total out:10 sampled-pairs 51093 50000 8395 8380 0 0 15 0
+total out:14 sampled-pairs 53250 50000 8284 8277 0 0 6 1
+total out:18 sampled-pairs 48934 50000 8732 8720 0 0 11 1
+total out:22 sampled-pairs 42384 50000 8253 8220 0 0 33 0
+total out:26 sampled-pairs 51093 50000 8416 8403 0 0 13 0
+total out:30 sampled-pairs 53250 50000 8371 8366 0 0 5 0
+total out:3 sampled-pairs 45118 50000 8267 8251 0 0 16 0
+total out:7 sampled-pairs 53250 50000 8611 8602 0 0 9 0
+total out:11 sampled-pairs 53250 50000 8662 8641 0 0 21 0
+total out:15 sampled-pairs 43752 50000 8089 8058 0 0 28 3
+total out:19 sampled-pairs 45118 50000 8354 8343 0 0 11 0
+total out:23 sampled-pairs 53250 50000 8670 8657 0 0 13 0
+total out:27 sampled-pairs 53250 50000 8617 8597 0 0 20 0
+total out:31 sampled-pairs 43752 50000 8190 8173 0 0 17 0
+total through:245 sampled-pairs 77061 50000 10747 10721 0 0 26 0
+total through:1367 sampled-pairs 92704 50000 11096 11086 0 0 10 0
+escape through:1514 move-source l 3 17 6 0 0 move-source l 20 9 19 0 0 final
+total through:1514 sampled-pairs 79171 50000 11318 9847 1 0 180 1290
+total through:217 sampled-pairs 91599 50000 10785 10780 0 0 5 0
+total through:1236 sampled-pairs 80228 50000 10909 10899 0 0 10 0
+total through:576 sampled-pairs 76006 50000 10865 10852 0 0 13 0
+total through:917 sampled-pairs 78118 50000 11009 10984 0 0 23 2
+total through:201 sampled-pairs 91599 50000 11032 11025 0 0 7 0
+total through:1504 sampled-pairs 66502 50000 11064 9912 0 0 158 994
+total through:717 sampled-pairs 70532 50000 10766 10641 0 0 60 65
+total through:352 sampled-pairs 74949 50000 10553 10535 0 0 17 1
+total through:1254 sampled-pairs 76006 50000 11007 10999 0 0 8 0
+escape through:748 move-source l 6 7 3 0 0 move-source l 3 13 4 0 0 final
+escape through:748 move-delivery l 26 36 13 0 0 move-source l 3 17 6 0 0 final
+escape through:748 move-source l 21 6 8 0 0 move-source l 3 17 6 0 0 final
+total through:748 sampled-pairs 70532 50000 11188 9762 3 0 163 1260
+total through:599 sampled-pairs 92704 50000 11206 11200 0 0 6 0
+total through:852 sampled-pairs 70532 50000 10535 10435 0 0 52 48
+total through:234 sampled-pairs 88290 50000 10536 10531 0 0 5 0
+total through:1167 sampled-pairs 77061 50000 10582 10567 0 0 15 0
+escape through:49 move-pulse f 9 19 12 0 0 move-source l 10 9 3 0 0 final
+total through:49 sampled-pairs 76004 50000 11447 10375 1 0 113 958
+total through:1483 sampled-pairs 82336 50000 11000 10909 0 0 51 40
+total through:354 sampled-pairs 84979 50000 11024 11019 0 0 5 0

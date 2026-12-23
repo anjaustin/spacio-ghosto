@@ -1,0 +1,9 @@
+sound net gates 4 all wholes 5000 built 4923 refused 77 cases 39384 answer 20166 exhaust 10544 switches 39384
+sound net gates 4 read-twice wholes 2508 built 2499 refused 9 cases 19992 answer 8245 exhaust 2704 switches 19992
+sound net gates 4 meeting wholes 2018 built 2012 refused 6 cases 16096 answer 6712 exhaust 1992 switches 16096
+sound into gates 0 all wholes 96 built 96 refused 0 cases 12288 answer 8448 exhaust 0 switches 7680
+sound into gates 0 lesson4 wholes 48 built 48 refused 0 cases 6144 answer 6144 exhaust 0 switches 1536
+sound into gates 0 query4 wholes 48 built 48 refused 0 cases 6144 answer 2304 exhaust 0 switches 6144
+sound out gates 0 all wholes 32 built 32 refused 0 cases 2048 answer 768 exhaust 512 switches 2048
+sound through gates 0 all wholes 1536 built 1536 refused 0 cases 196608 answer 113664 exhaust 0 switches 196608
+sound gates 3 chains 16384 built 16384 refused 0 cases 262144 answer 200704 exhaust 65536 switches 262144

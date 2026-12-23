@@ -1,0 +1,6 @@
+sound gates 1 chains 16 built 16 refused 0 cases 64 answer 64 exhaust 64 switches 64
+sound gates 2 chains 512 built 512 refused 0 cases 4096 answer 4096 exhaust 4096 switches 4096
+sound gates 3 chains 16384 built 16384 refused 0 cases 262144 answer 262144 exhaust 262144 switches 262144
+sound gates 4 chains 5000 built 5000 refused 0 cases 160000 answer 160000 exhaust 160000 switches 160000
+sound gates 5 chains 5000 built 4972 refused 28 cases 318208 answer 318208 exhaust 318208 switches 318208
+sound gates 6 chains 5000 built 4871 refused 129 cases 623488 answer 623488 exhaust 623488 switches 623488
