@@ -98,6 +98,7 @@ def tally(files):
                 count(form, "runs-every-choice", number(every, "every-choice"))
                 count(form, "runs-shaken", number(shaken, "shaken"))
                 count(form, "runs-the-runtime-was-not-asked", number(every, "cannot-cut") + number(shaken, "cannot-cut"))
+                count(form, "first-way-now-and-its-runs-not-there", not number(every, "every-choice") or number(shaken, "shaken") != 20)
                 count(form, "most-choices-a-net", 0)
                 t[form]["most-choices-a-net"] = max(t[form]["most-choices-a-net"], number(every, "every-choice"))
     for form in sorted(t):

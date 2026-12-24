@@ -52,7 +52,7 @@ enum { MAXP = 32, MAXS = 64, MAXW = 250, MAXIN = 256, MAXFL = 32, MAXWORD = 16, 
 _Static_assert(MAXWORD <= 16, "GOT has a bit for each share or governor");
 /* bound: under a contract, with head the grid its pulses go into; settle and when are that contract, and once has a bit for each site
  * that no one pulse makes active twice. rare: for the grid a counter's carry or a share's output is on, the least number of pulses in
- * from one of them to the next; lead is the number in before the first, and carry is that site. gov: the grid a governor under contract takes its pulses in, and which governor, counted from 1. */
+ * from one of them to the next; lead is which pulse in brings the first, counted from 1, and carry is that site. gov: the grid a governor under contract takes its pulses in, and which governor, counted from 1. */
 typedef struct { char name[32]; int kind; unsigned w, h, n, base, entry, carry, settle, gap, head, bound, gov, rare, lead; unsigned long count_to, from; uint64_t start, once, when[MAXS]; } part;
 /* inside: 1 the own wire of a part under contract, 2 a clock's, 3 another word's or a reset's. only: for a single link, the tick of its source and one more. */
 typedef struct { unsigned sp, ss, dp, ds, d, want, fixed, line, inside, only; } wire;
@@ -280,17 +280,21 @@ static int add_share(const char *name, unsigned long p, unsigned long q) {
     memset(&r, 0, sizeof r);
     for (unsigned long k = 0; k < warm; k++) if (one_pulse(&r, in, 0, acc, t) == ~0ul) return fail("this share's design fails alone", name);
     for (unsigned g = in; g < NP; g++) P[g].start = r.state[g];
-    unsigned long rare = q, lead = 0;
+    /* rare and lead, for the contract: the switches come back after 2 Q pulses, so the last output and the first are that far apart
+     * too. A share that gave two outputs for one pulse would not count in this sense, and gets no rare. */
+    unsigned long rare = q, lead = 0, twice = 0;
     for (unsigned long k = 1, out = 0, last = 0; k <= 2 * q; k++) {
         const unsigned long now = one_pulse(&r, in, 0, acc, t);
         if (now == ~0ul) return fail("this share's design fails alone", name);
+        if (now > 1) twice = 1;
         if (now && last && k - last < rare) rare = k - last;
         if (now && !lead) lead = k;
         if (now) last = k;
+        if (k == 2 * q && lead + 2 * q - last < rare) rare = lead + 2 * q - last;
         out += now;
         if (out * q + q <= k * p || out * q >= k * p + q || (k == 2 * q && out != 2 * p)) return fail("this share's design fails alone", name);
     }
-    if (measure(in, NP - 1, 2 * q)) { for (unsigned i = first; i < NW; i++) W[i].inside = 1; P[acc].rare = (unsigned)rare, P[acc].lead = (unsigned)lead, P[acc].carry = t; }
+    if (measure(in, NP - 1, 2 * q)) { for (unsigned i = first; i < NW; i++) W[i].inside = 1; P[acc].rare = twice ? 0 : (unsigned)rare, P[acc].lead = (unsigned)lead, P[acc].carry = t; }
     LINE = line, NWD++;
     return 0;
 }
@@ -514,7 +518,8 @@ static clash CLASH;
 /* For each governor under contract: the ticks a pulse could go in (1) or does go in whatever happens (2), the ticks an output could
  * come that have been passed on, the parity of its intake, counted from 1, its first tick, and whether its outputs are to be done again. */
 static uint8_t GIN[MAXWORD][MAXT], GOUT[MAXWORD][MAXT];
-/* For each grid: one more than the first tick a pulse could be put in, or 0. REDO: a first tick has moved back since the last spread. */
+/* For each grid a counter or a share takes its pulses in: one more than the first tick a pulse could be put in, or 0. REDO: a first
+ * tick has moved back since the last spread. */
 static unsigned EARLY[MAXP], REDO;
 static unsigned GPAR[MAXWORD], GFIRST[MAXWORD], GDIRTY[MAXWORD];
 /* For the grid a counter's carry or a share's output is on: the least number of ticks from one carry or output to another that comes
@@ -559,7 +564,7 @@ static int put(unsigned p, unsigned s, unsigned t, unsigned src, unsigned origin
         if (OWNER[p][ph]) { const unsigned was = OWNER[p][ph] - 1; CLASH = (clash){FIRST[g->base + was / MAXT][was % MAXT], src, p, t, was % MAXT, PHASE}; return 0; }
         OWNER[p][ph] = s * MAXT + t + 1;
     }
-    if (!EARLY[p] || t + 1 < EARLY[p]) EARLY[p] = t + 1, REDO = 1;
+    if (g->bound && (!EARLY[p] || t + 1 < EARLY[p])) EARLY[p] = t + 1, REDO = 1;
     NSRC[at][t] = 1, FIRST[at][t] = (uint16_t)src, ORIGIN[at][t] = origin;
     LOG[NLOG].p = (uint8_t)p, LOG[NLOG].s = (uint8_t)s, LOG[NLOG].t = (uint16_t)t, NLOG++;
     return 1;

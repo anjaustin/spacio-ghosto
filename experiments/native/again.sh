@@ -1,5 +1,7 @@
 #!/bin/sh
-# For journal/native_interface.md. Usage: again.sh RUN
+# For journal/native_interface.md, and the tool as that entry committed it. Usage: again.sh RUN
+#   The tool of journal/native_count.md and later lays more nets out without running them and writes fewer links, so four of these
+#   comparisons no longer say "same"; count.py earlier is the comparison for it.
 #   RUN holds what net.sh and work.sh wrote, one file a shard: counters.*.txt, chains.*.txt, from.*.txt and nets.*.txt from net.sh;
 #   work-chains.*.txt, shaken.*.txt, listed.*.txt and shook.*.txt from work.sh. Each is compared, sorted, with the output kept here.
 set -u

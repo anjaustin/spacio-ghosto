@@ -105,3 +105,21 @@ The earlier entries' kept outputs are left as they were made. With this tool 2,6
 * 1,266 of the 3,447 nets laid out are still laid out only by running. How many of those are safe on every choice was not measured here.
 * The test's nets have one wire into each part that counts. Two wires into one counter were not drawn.
 * The limits listed under "What this does not do" stand.
+
+## Red team, 24 December 2026
+
+Commit `cec040e` was read against its intent by me and by a second reader given the code and not my conclusions. Neither found a net that the change makes the tool call safe when it is not. What was found:
+
+**1. A wrong run in the two wrong versions is always a missing link.** In `out-count-generous.txt` and `out-count-no-again.txt` every wrong run is one where a wire's source was active and the tool had written no link for it: 16 nets and 120. None is refused, none has two pulses meet. That is a real fault, a pulse the net should carry is dropped, but prediction 4 reads as if runs clashed, and they did not.
+
+**2. One figure in the frozen exploration is of an earlier form of the rule.** "With *rare* alone 1,190" was measured when *rare* was (R - 1) x G ticks, before it became R x G - S. The figure for the rule as built was not taken. The 1,299 with both is of the rule as built.
+
+**3. The S in R x G - S is caution that no net was found to need.** For a counter S is 0: the carry comes a fixed number of ticks after its pulse. Only some shares have more. The second reader ran a version without it on 2,307 nets with shares and found no wrong run. It is kept because the argument needs it, and nothing here measures what it costs. Their nets are not kept and earn no credit.
+
+**4. How a share's R is measured, made firmer.** The trial runs 2 Q pulses; the distance from the last output round to the first is now counted as well, and a share that ever gave two outputs for one pulse would get no R. Neither changes any share tried: the second reader measured all 19,900 shares with Q to 200 over 6 Q pulses and the tool's R and L were right for every one.
+
+**5. In the code.** The first tick a pulse could go in was kept for every grid and is now kept only where it is used. A comment said L was the number of pulses before the first carry; it is which pulse brings it. `count.py` now counts a net laid out the first way whose runs are not in its line, so a tool that failed without a word could not pass as clean: 0 in all three files.
+
+**6. Found, and older than this entry: a flip in a net with maybe pulses.** The tool checks that a flip comes when nothing is on its way in the run where every pulse comes. With some pulses left out, something can be on its way at that tick, and the flip cannot be done as written. In 600 drawn nets of a bare grid with maybe pulses and a flip, 453 were laid out the first way and 74 of those had a choice like that. And the second reader's net with a flipped counter was laid out the first way by this tool and by the one before it, with a link missing in 2,730 of its 8,192 choices: a flipped counter is not the counter its contract measured. Neither is fixed here. The nets are not kept. Until it is fixed, "safe whichever pulses come" should not be read as covering a net with a flip.
+
+After the changes of 4 and 5 the test was made again from the start, and all three kept outputs are the same byte for byte. The tool's line is also the same for the 3,600 practice nets and the 7,660 nets of the interface entry. The comparison with the earlier outputs above was made with the tool of `cec040e` and was not made again. `make check` exits 0.
