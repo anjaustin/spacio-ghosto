@@ -36,6 +36,10 @@
  * it went in, each later one a period after the one before or H + 1 after it went in, whichever is later. The tool tries every choice
  * of the pulses that may or may not come. An input is sure to come; a maybe, or a pulse a wire brings, is not.
  *
+ * A counter and a share count, and that is part of their contracts. A counter to N gives a carry for every Nth pulse in and no other,
+ * and a share its outputs for pulses a known number apart at least; the pulses in are a gap apart; so two carries, or two outputs,
+ * closer than that many gaps are never both there, and none comes before the pulses it takes to bring the first have had time to go in.
+ *
  * A run longer than one program of the runtime is cut where no pulse is inside any grid. The switches the runtime ends one program
  * with start the next, and a wire's pulse that is on its way across the cut is driven into the next program. */
 #include "sg.h"
@@ -47,8 +51,9 @@ enum { MAXP = 32, MAXS = 64, MAXW = 250, MAXIN = 256, MAXFL = 32, MAXWORD = 16, 
        GRID = 0, COUNTER = 1, CLOCK = 2, INNER = 3, SHARE = 0, GOVERNOR = 1, REST = 0, REFUSED = 1, PENDING = 2, PHASE = 0, SAME = 1, CLOSE = 2, FULL = 3, ODD = 4, GATE = 5, OVER = 6, LONG = 7, MOSTHELD = 1023, MOSTWORK = 1 << 26, MOSTMAYBE = 16 };
 _Static_assert(MAXWORD <= 16, "GOT has a bit for each share or governor");
 /* bound: under a contract, with head the grid its pulses go into; settle and when are that contract, and once has a bit for each site
- * that no one pulse makes active twice. gov: the grid a governor under contract takes its pulses in, and which governor, counted from 1. */
-typedef struct { char name[32]; int kind; unsigned w, h, n, base, entry, carry, settle, gap, head, bound, gov; unsigned long count_to, from; uint64_t start, once, when[MAXS]; } part;
+ * that no one pulse makes active twice. rare: for the grid a counter's carry or a share's output is on, the least number of pulses in
+ * from one of them to the next; lead is the number in before the first, and carry is that site. gov: the grid a governor under contract takes its pulses in, and which governor, counted from 1. */
+typedef struct { char name[32]; int kind; unsigned w, h, n, base, entry, carry, settle, gap, head, bound, gov, rare, lead; unsigned long count_to, from; uint64_t start, once, when[MAXS]; } part;
 /* inside: 1 the own wire of a part under contract, 2 a clock's, 3 another word's or a reset's. only: for a single link, the tick of its source and one more. */
 typedef struct { unsigned sp, ss, dp, ds, d, want, fixed, line, inside, only; } wire;
 /* nth: for a maybe, how many maybe pulses the lines before it have. */
@@ -163,7 +168,7 @@ static int contract(unsigned p) {
         if (k && carries != (k % g->count_to ? 0u : 1u)) return fail("this counter's carry does not come on every Nth pulse and no other", g->name);
     }
     if (st != first) return fail("this counter does not come back to its start", g->name);
-    g->gap = g->settle + 1, g->bound = 1;
+    g->gap = g->settle + 1, g->bound = 1, g->rare = (unsigned)g->count_to, g->lead = (unsigned)(g->count_to - g->from % g->count_to);
     return 0;
 }
 /* The any-wire rule of journal/native_modulus.md, with one more site on top to be the carry, started one pulse on. Its own wires keep
@@ -275,13 +280,17 @@ static int add_share(const char *name, unsigned long p, unsigned long q) {
     memset(&r, 0, sizeof r);
     for (unsigned long k = 0; k < warm; k++) if (one_pulse(&r, in, 0, acc, t) == ~0ul) return fail("this share's design fails alone", name);
     for (unsigned g = in; g < NP; g++) P[g].start = r.state[g];
-    for (unsigned long k = 1, out = 0; k <= 2 * q; k++) {
+    unsigned long rare = q, lead = 0;
+    for (unsigned long k = 1, out = 0, last = 0; k <= 2 * q; k++) {
         const unsigned long now = one_pulse(&r, in, 0, acc, t);
         if (now == ~0ul) return fail("this share's design fails alone", name);
+        if (now && last && k - last < rare) rare = k - last;
+        if (now && !lead) lead = k;
+        if (now) last = k;
         out += now;
         if (out * q + q <= k * p || out * q >= k * p + q || (k == 2 * q && out != 2 * p)) return fail("this share's design fails alone", name);
     }
-    if (measure(in, NP - 1, 2 * q)) for (unsigned i = first; i < NW; i++) W[i].inside = 1;
+    if (measure(in, NP - 1, 2 * q)) { for (unsigned i = first; i < NW; i++) W[i].inside = 1; P[acc].rare = (unsigned)rare, P[acc].lead = (unsigned)lead, P[acc].carry = t; }
     LINE = line, NWD++;
     return 0;
 }
@@ -475,7 +484,7 @@ static int read_net(FILE *f) {
             if (NFL == MAXFL) return fail("more than 32 flips", NULL);
             if (a_part(w[1], &p) || number(w[3], 2, MAXT - 2, &a)) return 2;
             if (P[p].kind == INNER) return fail("a share or a governor cannot be flipped", w[1]);
-            FL[NFL++] = (turn){p, (unsigned)a, LINE};
+            FL[NFL++] = (turn){p, (unsigned)a, LINE}, P[p].rare = 0;
         } else return fail("not a line of a net", w[0]);
     }
     LINE = 0;
@@ -505,15 +514,29 @@ static clash CLASH;
 /* For each governor under contract: the ticks a pulse could go in (1) or does go in whatever happens (2), the ticks an output could
  * come that have been passed on, the parity of its intake, counted from 1, its first tick, and whether its outputs are to be done again. */
 static uint8_t GIN[MAXWORD][MAXT], GOUT[MAXWORD][MAXT];
+/* For each grid: one more than the first tick a pulse could be put in, or 0. REDO: a first tick has moved back since the last spread. */
+static unsigned EARLY[MAXP], REDO;
 static unsigned GPAR[MAXWORD], GFIRST[MAXWORD], GDIRTY[MAXWORD];
-/* For a wire that leaves the output of a governor under contract, its period: by its interface no two of its outputs are closer. */
-static unsigned apart(unsigned i) {
-    const unsigned g = P[W[i].sp].gov;
-    return g && W[i].ss == WD[g - 1].os ? (unsigned)WD[g - 1].b : 0;
+/* For the grid a counter's carry or a share's output is on: the least number of ticks from one carry or output to another that comes
+ * count pulses in after it. The pulses in are a gap apart at least, and a carry or output comes one of a few ticks after its pulse. */
+static unsigned sooner(const part *g, unsigned count) {
+    const uint64_t after = g->when[g->carry];
+    return count * (P[g->head].settle + 1) - ((63 - (unsigned)__builtin_clzll(after)) - (unsigned)__builtin_ctzll(after));
 }
-/* One more pulse that could be put in: by source src, set off by the pulse numbered origin. Two ticks at which one wire could deliver
- * for one pulse are one delivery or the other, where that pulse makes the wire's source active once at most. So are two ticks less
- * than a period apart at which a wire from a governor's output could deliver. */
+/* Whether two pulses that one wire could put into one place, on ticks u and t, can never both come. They cannot where the wire's
+ * source is under a contract that says so. No two outputs of a governor are less than its period apart. One pulse into a counter or
+ * a share makes a site active once at most, so two ticks for the same pulse, numbered by origin, are one or the other. And a counter
+ * or a share counts: from one carry or output to the next it takes rare pulses in, each a gap after the one before; see sooner. */
+static int never_both(unsigned src, unsigned u, unsigned origin_u, unsigned t, unsigned origin_t) {
+    if (src < NI || u == t) return 0;
+    const wire *v = &W[src - NI];
+    const part *from = &P[v->sp];
+    const unsigned between = u > t ? u - t : t - u;
+    if (from->gov && v->ss == WD[from->gov - 1].os) return between < WD[from->gov - 1].b;
+    if (from->rare && v->ss == from->carry && between < sooner(from, from->rare)) return 1;
+    return origin_u == origin_t && from->once >> v->ss & 1;
+}
+/* One more pulse that could be put in: by source src, set off by the pulse numbered origin. */
 static int put(unsigned p, unsigned s, unsigned t, unsigned src, unsigned origin) {
     const part *g = &P[p];
     const unsigned ph = t + 2 * MAXS - diag(g, s), at = g->base + s;
@@ -527,8 +550,7 @@ static int put(unsigned p, unsigned s, unsigned t, unsigned src, unsigned origin
     } else if (g->bound) {
         for (unsigned u = t > g->settle ? t - g->settle : 0; u <= t + g->settle && u < T; u++)
             if (NSRC[at][u]) {
-                if (u != t && src >= NI && FIRST[at][u] == src && ORIGIN[at][u] == origin && P[W[src - NI].sp].once >> W[src - NI].ss & 1) continue;
-                if (u != t && src >= NI && FIRST[at][u] == src && apart(src - NI) > (u > t ? u - t : t - u)) continue;
+                if (FIRST[at][u] == src && never_both(src, u, ORIGIN[at][u], t, origin)) continue;
                 CLASH = (clash){FIRST[at][u], src, p, t, u, u == t ? SAME : CLOSE};
                 return 0;
             }
@@ -537,6 +559,7 @@ static int put(unsigned p, unsigned s, unsigned t, unsigned src, unsigned origin
         if (OWNER[p][ph]) { const unsigned was = OWNER[p][ph] - 1; CLASH = (clash){FIRST[g->base + was / MAXT][was % MAXT], src, p, t, was % MAXT, PHASE}; return 0; }
         OWNER[p][ph] = s * MAXT + t + 1;
     }
+    if (!EARLY[p] || t + 1 < EARLY[p]) EARLY[p] = t + 1, REDO = 1;
     NSRC[at][t] = 1, FIRST[at][t] = (uint16_t)src, ORIGIN[at][t] = origin;
     LOG[NLOG].p = (uint8_t)p, LOG[NLOG].s = (uint8_t)s, LOG[NLOG].t = (uint16_t)t, NLOG++;
     return 1;
@@ -554,35 +577,47 @@ static void forget(void) {
         if (P[LOG[k].p].gov) GIN[P[LOG[k].p].gov - 1][LOG[k].t] = 0;
     }
     for (unsigned w = 0; w < NWD; w++) if (GPAR[w]) memset(GOUT[w], 0, T), GPAR[w] = 0, GDIRTY[w] = 0;
+    memset(EARLY, 0, sizeof EARLY), REDO = 0;
     for (unsigned k = 0; k < NWLOG; k++) COULD[WLOG[k].w][WLOG[k].t] = 0;
     NLOG = NWLOG = 0;
 }
+/* One more pulse has been passed by: every "how many pulses ago" is one more, and the oldest joins those too old to matter. */
+static inline uint64_t older(uint64_t ages) { return (ages & ~1ull) << 1 | (ages & 1) | ages >> 63; }
 /* A governor under contract, from the ticks pulses could go into it: 0 if some choice of them breaks its interface, by putting a pulse
  * at its gate as a lap comes home or by putting in more than it holds. Else every tick an output could come on is passed to its wires.
- * live holds the ticks the last output could have been on, over every choice of the pulses so far that are not sure to come, all of
- * them from lo to hi; idle says it could be that no output is recent enough to matter. out is what is promised if every pulse comes:
- * leaving pulses out never makes an output later, so the store is fullest then. */
+ * live[o] is not 0 if the last output could have been on tick o, over every choice of the pulses so far that are not sure to come; all
+ * such o are from lo to hi. Its bits say which pulse was the last one taken in such a choice: bit j the jth before this one, bit 0 one
+ * too long ago to matter. A choice never takes two pulses that can never both come. idle is the same for the case that no output is
+ * recent enough to matter. out is what is promised if every pulse comes: leaving pulses out never makes an output later, so the store
+ * is fullest then. */
 static int govern(unsigned w, unsigned wires) {
-    static uint8_t live[MAXT], fresh[MAXT];
+    static uint64_t live[MAXT];
+    static uint8_t fresh[MAXT];
     static unsigned in[MAXT];
     static unsigned long out[MAXT];
     const unsigned h = (unsigned)WD[w].a, period = (unsigned)WD[w].b, col = WD[w].ip, at = P[col].base + WD[w].is;
-    unsigned lo = 0, hi = 0, n = 0, idle = 1;
+    unsigned lo = 0, hi = 0, n = 0;
+    uint64_t idle = 1;
     unsigned long work = 0;
-    memset(live, 0, T), memset(fresh, 0, T);
+    memset(live, 0, T * sizeof *live), memset(fresh, 0, T);
     for (unsigned a = 0; a < T; a++) {
         if (!GIN[w][a]) continue;
         const unsigned own = a + h + 1, sure = GIN[w][a] == 2;
-        for (; lo + period < own && lo <= hi; lo++) if (live[lo]) live[lo] = 0, idle = 1;
-        if (own >= period && live[own - period]) { CLASH = (clash){FIRST[at][a], FIRST[at][a], col, a, own - period, GATE}; return 0; }
+        uint64_t barred = 0;
+        for (unsigned j = 1; j < 64 && j <= n; j++)
+            if (FIRST[at][in[n - j]] == FIRST[at][a] && never_both(FIRST[at][a], in[n - j], ORIGIN[at][in[n - j]], a, ORIGIN[at][a])) barred |= 1ull << j;
+        for (; lo + period < own && lo <= hi; lo++) idle |= live[lo], live[lo] = 0;
+        if (own >= period && live[own - period] & ~barred) { CLASH = (clash){FIRST[at][a], FIRST[at][a], col, a, own - period, GATE}; return 0; }
         if ((work += hi - lo + 1) > MOSTWORK) { CLASH = (clash){FIRST[at][a], FIRST[at][a], col, a, a, LONG}; return 0; }
         for (unsigned o = hi + 1; o-- > lo;) {
-            if (!live[o]) continue;
-            if (sure) live[o] = 0;
-            if (o + period < T) live[o + period] = 1, fresh[o + period] = 1;
+            const uint64_t was = live[o];
+            if (!was) continue;
+            live[o] = sure ? 0 : older(was);
+            if (was & ~barred && o + period < T) live[o + period] |= 2, fresh[o + period] = 1;
         }
-        if (idle && own < T) live[own] = 1, fresh[own] = 1;
-        if (sure) idle = 0, lo = own < lo + period ? own : lo + period;
+        if (idle & ~barred && own < T) live[own] |= 2, fresh[own] = 1;
+        idle = sure ? 0 : older(idle);
+        if (sure) lo = own < lo + period ? own : lo + period;
         else if (own < lo) lo = own;
         hi = hi + period > own ? hi + period : own;
         if (hi >= T) hi = T - 1;
@@ -607,10 +642,13 @@ static int govern(unsigned w, unsigned wires) {
     }
     return 1;
 }
-/* Every pulse that could be put in, passed on along the wires that leave where it could go. */
+/* Every pulse that could be put in, passed on along the wires that leave where it could go. A counter's carry or a share's output
+ * is not passed on for a pulse too soon after the first that could go in to be the one that brings the first of them. If a first
+ * tick has moved back, every pulse is passed on again: what was too soon may not be now. */
 static int spread(unsigned wires, unsigned *from) {
-    unsigned head = *from;
+    unsigned head = REDO ? 0 : *from;
     int clean = 1;
+    REDO = 0;
     while (clean && head < NLOG) {
         const unsigned p = LOG[head].p, q = LOG[head].s, t = LOG[head].t;
         const part *g = &P[p];
@@ -619,7 +657,10 @@ static int spread(unsigned wires, unsigned *from) {
         for (unsigned i = 0; clean && i < wires; i++) {
             const wire *w = &W[i];
             if (g->bound) {
-                if (P[w->sp].bound && P[w->sp].head == p) for (uint64_t o = P[w->sp].when[w->ss]; clean && o; o &= o - 1) clean = deliver(i, t + (unsigned)__builtin_ctzll(o) + w->d, head);
+                const part *out = &P[w->sp];
+                if (!out->bound || out->head != p) continue;
+                if (out->rare && w->ss == out->carry && t + 1 < EARLY[p] + (out->lead - 1) * (g->settle + 1)) continue;
+                for (uint64_t o = out->when[w->ss]; clean && o; o &= o - 1) clean = deliver(i, t + (unsigned)__builtin_ctzll(o) + w->d, head);
             } else if (w->sp != p) continue;
             else if (w->ss % g->w >= q % g->w && w->ss / g->w >= q / g->w) clean = deliver(i, t + diag(g, w->ss) - diag(g, q) + w->d, head);
         }
@@ -636,7 +677,7 @@ static int check(unsigned wires) {
     for (unsigned i = 0; clean && i < NI; i++)
         for (unsigned k = 0; clean && k < IN[i].count && IN[i].first + k * IN[i].spacing < T; k++) clean = put(IN[i].p, IN[i].s, IN[i].first + k * IN[i].spacing, i, 0);
     for (int more = 1; clean && more;) {
-        clean = spread(wires, &head), more = 0;
+        clean = spread(wires, &head), more = REDO;
         for (unsigned w = 0; clean && w < NWD; w++) if (GDIRTY[w]) GDIRTY[w] = 0, more = 1, clean = govern(w, wires);
     }
     return clean;
