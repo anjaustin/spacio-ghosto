@@ -1,0 +1,4 @@
+# A net the governor's contract turns away: the second pulse reaches the gate just as the first one's lap comes home.
+governor g 3 16
+input g.in at 0
+input g.in at 16

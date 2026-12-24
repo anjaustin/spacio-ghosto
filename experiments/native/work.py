@@ -63,6 +63,99 @@ def nets(out):
         for period in (3 * h + 6 + h % 2, 3 * h + 10 + h % 2):
             add("V", f"{h} {period} 20", f"governor g {h} {period}\nmaybe g.in at 0 every 2 times {min(2 ** h - 1, 10)}\n")
     (out / "list-shake").write_text("\n".join(rows) + "\n")
+    interface_nets(out)
+
+# For journal/native_interface.md: a governor's interface as its contract.
+HELD = [(1, 12), (2, 18), (3, 18), (4, 24), (5, 28), (6, 26), (7, 28), (8, 30)]
+
+
+def outputs(h, period, ticks):
+    """What the interface gives for pulses in at these ticks, and the first pulse that would reach the gate as a lap comes home."""
+    out = []
+    for k, a in enumerate(ticks):
+        own = a + h + 1
+        if out and out[-1] + period == own:
+            return out, k
+        out.append(max(out[-1] + period, own) if out else own)
+    return out, None
+
+
+def breaks(h, period, pulses):
+    """Every choice of the pulses that are not sure to come, one at a time. pulses is a sorted list of (tick, sure).
+    Returns safe; or odd; or gate with the pulses of a choice that ends at the gate; or over."""
+    if len({t & 1 for t, _ in pulses}) > 1:
+        return "odd", None
+    hold = min(2 ** h, 1024) - 1
+    may = [i for i, (_, sure) in enumerate(pulses) if not sure]
+    over = False
+    for m in range(2 ** len(may)):
+        left_out = {may[j] for j in range(len(may)) if not m >> j & 1}
+        ticks = [t for i, (t, _) in enumerate(pulses) if i not in left_out]
+        out, gate = outputs(h, period, ticks)
+        gone, full = 0, False
+        for k in range(len(ticks) if gate is None else gate + 1):
+            while gone < k and out[gone] <= ticks[k]:
+                gone += 1
+            full = full or k - gone > hold
+        if full:
+            over = True
+        elif gate is not None:
+            return "gate", ticks[:gate + 1]
+    return ("over" if over else "safe"), None
+
+
+def interface_nets(out):
+    rng = random.Random(20261224)
+    rows = []
+
+    def add(part, what, text):
+        name = f"{part}.{len(rows)}.net"
+        (out / name).write_text(text)
+        rows.append(f"{part} {what} {name}")
+
+    # H: drawn streams into a governor alone, each pulse sure or not, with what trying every choice says. W: the choice that ends at the gate.
+    for _ in range(4000):
+        h, period = rng.choice(HELD[:5])
+        ticks, t, fast, odd = set(), 2 * rng.randrange(6), rng.random() < 0.5, rng.random() < 0.1
+        for _ in range(rng.randint(1, 12)):
+            ticks.add(t + (1 if odd and rng.random() < 0.1 else 0))
+            t += 2 * rng.randint(1, 3 if fast else period)
+        pulses = [(t, rng.random() < 0.5) for t in sorted(ticks)]
+        verdict, witness = breaks(h, period, pulses)
+        add("H", f"{h} {period} {verdict} 20", f"governor g {h} {period}\n" + "".join(f"{'input' if sure else 'maybe'} g.in at {t}\n" for t, sure in pulses))
+        if witness:
+            add("W", f"{h} {period} 0", f"governor g {h} {period}\n" + "".join(f"input g.in at {t}\n" for t in witness))
+    # K: filling with pulses that are sure to come.
+    for h, period in HELD:
+        full = 2 ** h
+        for spacing in (2, 4, 6, 8):
+            for n in sorted(set(list(range(1, min(full, 16) + 1)) + [full // 2, full - 1] + list(range(full, full + 5)))):
+                if n < 1:
+                    continue
+                verdict, _ = breaks(h, period, [(spacing * k, True) for k in range(n)])
+                ticks = min(65536, spacing * n + (n + 2) * period + 64)
+                add("K", f"{h} {period} {spacing} {n} {verdict} 0", f"ticks {ticks}\ngovernor g {h} {period}\ninput g.in at 0 every {spacing} times {n}\n")
+    # N: a governor among other parts, every input a maybe.
+    for _ in range(2000):
+        h, period = rng.choice(HELD[:5])
+        form = rng.choice("abcd")
+        t0 = rng.randint(0, 5)
+        if form == "a":
+            k, s, tall = rng.randint(1, 8), 2 * rng.randint(1, 8), rng.randint(1, 4)
+            text = f"column a {tall} start {rng.getrandbits(tall):x}\n" if rng.random() < 0.5 else f"grid a 2 2 start {rng.getrandbits(4):x}\n"
+            text += f"governor g {h} {period}\ncounter c {rng.randint(2, 5)}\nwire a.top -> g.in\nwire g.out -> c.in\nmaybe a.0 at {t0} every {s} times {k}\n"
+        elif form == "b":
+            q = rng.randint(2, 6)
+            p = rng.randint(1, q - 1)
+            text = f"share s {p} {q}\ngovernor g {h} {period}\ncounter c {rng.randint(2, 5)}\nwire s.out -> g.in\nwire g.out -> c.in\nmaybe s.in at {t0} times {rng.randint(1, 2 * q)}\n"
+        elif form == "c":
+            h2, period2 = rng.choice(HELD[:5])
+            text = f"governor g {h} {period}\ngovernor k {h2} {period2}\nwire g.out -> k.in\nmaybe g.in at {t0} every {2 * rng.randint(1, 4)} times {rng.randint(1, min(8, 2 ** h))}\n"
+        else:
+            n = rng.randint(2, 4)
+            text = f"counter c {n}\ngovernor g {h} {period}\ncolumn b 3 start {rng.getrandbits(3):x}\nwire c.carry -> g.in\nwire g.out -> b.0\nmaybe c.in at {t0} times {rng.randint(1, 4 * n)}\n"
+        add("N", f"{form} {h} {period} 10", text)
+    (out / "list-interface").write_text("\n".join(rows) + "\n")
 
 
 def field(line, key):
@@ -85,6 +178,14 @@ def tally(files):
             count(part, "nets")
             if not line.startswith("net ok"):
                 count(part, "not-laid-out:" + line.split()[1])
+                if " contract " in line:
+                    count(part, "turned-away-for-" + field(line, "contract"))
+                if part in "HK":
+                    count(part, "tool-not-always-and-every-choice-safe", w[-2] == "safe")
+                    count(part, "tool-not-always-and-some-choice-breaks", w[-2] != "safe")
+                if part == "W":
+                    count(part, "refused-as-written", " as-written refused-on-tick " in line)
+                    count(part, "runtime-refuses-too", line.endswith("scalar agrees neon agrees") and " as-written " in line)
                 continue
             count(part, "laid-out")
             count(part, "safe-" + field(line, "safe"))
@@ -98,7 +199,11 @@ def tally(files):
             count(part, "more-than-one-program", programs > 1)
             count(part, "links", int(field(line, "links")))
             if " contract " in line:
-                count(part, "share-under-contract", " contract yes " in line)
+                count(part, "governor-under-contract" if " governor " in line else "share-under-contract", " contract yes " in line)
+            if " as-interface " in line:
+                count(part, "governor-out-as-interface", " as-interface no" not in line)
+            if " unlinked " in line:
+                count(part, "unlinked")
             if part == "A":
                 n = int(w[1])
                 m = re.search(r"in (\d+) carries (\d+)", line)
@@ -114,7 +219,18 @@ def tally(files):
                 count(part, "first-right", ca == ia // a and ib == ca)
                 count(part, "carries-right", cb == ia // (a * b))
                 count(part, "carried-twice", cb == 2)
-            elif part in "CSV":
+            elif part in "CSVHKN":
+                if part in "HK":
+                    count(part, "tool-always-and-every-choice-safe", field(line, "safe") == "always" and w[-2] == "safe")
+                    count(part, "tool-always-and-some-choice-breaks", field(line, "safe") == "always" and w[-2] != "safe")
+                    count(part, "tool-not-always-and-every-choice-safe", field(line, "safe") != "always" and w[-2] == "safe")
+                    count(part, "tool-not-always-and-some-choice-breaks", field(line, "safe") != "always" and w[-2] != "safe")
+                if part == "K" and field(line, "safe") != "always":
+                    count(part, "turned-away-yet-out-as-interface", " as-interface yes" in line)
+                if part == "N":
+                    count(part, "form-" + w[1] + "-" + field(line, "safe"))
+                if " not-as-interface " in line and field(line, "safe") == "always":
+                    count(part, "shaken-not-as-interface", int(field(line, "not-as-interface")))
                 if field(line, "safe") == "always":
                     count(part, "shaken-runs", int(field(line, "shaken")))
                     count(part, "shaken-pulses", int(field(line, "pulses")))

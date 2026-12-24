@@ -1,0 +1,6 @@
+# Pulses that may or may not come, in a burst; a governor lets them out one every 16 ticks; a counter counts them.
+# The governor's interface is its contract, so this is laid out without being run. Try: net --shake 5 burst.net
+governor g 3 16
+counter c 3
+wire g.out -> c.in
+maybe g.in at 0 every 2 times 7

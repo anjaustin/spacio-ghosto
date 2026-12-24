@@ -82,3 +82,13 @@ That journal's prediction 10 said every earlier output was the same byte for byt
 * A share's pulses must be further apart than the longest one takes, at most 62 ticks. That is its rate.
 * The governor has no contract, and what would give it one is not known.
 * Measured, not proved.
+
+## Correction, 24 December 2026
+
+What this entry says of the governor's shaken runs is weaker than it reads, and its fourth prediction was marked failed on runs that could not test it. See [the governor's interface as its contract](native_interface.md#a-correction-to-native_contractmd).
+
+"5,200 runs with a drawn half of the pulses left out were all clean" is true only in that none was refused. Those nets were laid out by running, so they had links only on the ticks their wires fired with every pulse coming. With pulses left out the governor's own wires fire on other ticks and are not delivered. Measured in the later entry on the same ten nets: of 5,000 such runs, none refused, 1,578 in which the governor's outputs were not on the ticks its interface gives.
+
+And there is a choice the runtime refuses, which those runs never drew: at (4, 18), the first and the last of the ten pulses alone. The later entry's tool finds it without running the net, and the runtime refuses that net of two pulses on tick 22.
+
+The line in Limits, "The governor has no contract, and what would give it one is not known", is answered there: its interface is its contract.
