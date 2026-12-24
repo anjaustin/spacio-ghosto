@@ -131,3 +131,5 @@ What was found, and what was done:
 **Not fixed.** Where the first way is closed, the run from the start takes the first delays at which nothing collides and only then looks at the flip. A net that another delay would have saved is turned away with "move the flip later". The second reader's example is a column into a column with a flip 6 ticks on: refused as written, laid out with `delay 2` on the wire. That was so before this entry.
 
 After all of it the test was made again from the start with the tool as it stands. Every count in the table above is the same: 1,853 nets and 1,454,520 runs with none wrong; 380 before; 12 opened, all D; 2,814 laid out before and now; 143 and 174 for the wrong versions; 451 of 647. The kept outputs are of that run. `make check` exits 0.
+
+**Later.** The fallback search now looks at the flip: [The run from the start looks at the flip](native_fallback.md).

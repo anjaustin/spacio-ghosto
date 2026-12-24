@@ -1,4 +1,4 @@
-/* For journal/native_net.md, native_work.md, native_contract.md, native_interface.md, native_count.md and native_flip.md: a net laid out and run
+/* For journal/native_net.md, native_work.md, native_contract.md, native_interface.md, native_count.md, native_flip.md and native_fallback.md: a net laid out and run
  * with nothing refused.
  *
  *   net FILE              lay the net out, run it on the runtime, and say what happened
@@ -746,60 +746,102 @@ static int timed(unsigned i) {
     return 0;
 }
 /* The second way: run it. Every wire delivers whenever its source is active. 1 if no two pulses are put into one port on one tick,
- * none is put onto a site a pulse is arriving at, and no two meet; else the wire to blame, or NW if none is. With record, the ticks
- * on which the wires delivered become the links. */
+ * none is put onto a site a pulse is arriving at, no two meet, and every flip comes with nothing on its way. With record, the ticks
+ * on which the wires delivered become the links.
+ * What a run that will not do says of itself: collided, with the wire to blame, or NW if none is, and the run stops there; if not,
+ * flip, the line of the first flip that came with something on its way, with the wire that was carrying it to blame, or NW if it was
+ * in a grid. With halt the run stops at that flip; without, it goes on, to see whether it collides. fated: at that flip the pulse
+ * was where no choice of delays reaches, so every run that gets so far has it there. */
+typedef struct { unsigned blame, flip; int collided, fated; } fault;
 static uint64_t ACT[MAXT][MAXP];
-static int exact(int record, unsigned *blame) {
+/* SWAYED has a bit for each grid that a pulse from a wire with a delay still to choose could get to, by that wire or on from it. A
+ * grid without its bit takes the same pulses on the same ticks in every run. */
+static uint64_t SWAYED;
+static void sway(void) {
+    SWAYED = 0;
+    for (unsigned i = 0; i < NW; i++) if (!W[i].fixed) SWAYED |= 1ull << W[i].dp;
+    for (int more = 1; more;) {
+        more = 0;
+        for (unsigned i = 0; i < NW; i++) if (SWAYED >> W[i].sp & 1 && !(SWAYED >> W[i].dp & 1)) SWAYED |= 1ull << W[i].dp, more = 1;
+    }
+}
+static int exact(int record, int halt, fault *why) {
     uint64_t st[MAXP], pend[MAXP] = {0};
-    *blame = NW;
+    *why = (fault){NW, 0, 0, 0};
     if (record) forget();
     for (unsigned p = 0; p < NP; p++) st[p] = START[p];
     for (unsigned t = 0; t < T; t++) {
         uint64_t in[MAXP] = {0};
-        for (unsigned i = 0; i < NFL; i++) if (FL[i].t == t) st[FL[i].p] ^= all_of(&P[FL[i].p]);
+        for (unsigned f = 0; f < NFL; f++) {
+            if (FL[f].t != t) continue;
+            if (!why->flip) {
+                /* on its way: a pulse in a grid, or in a wire, its source active on one of the last d ticks */
+                for (unsigned p = 0; p < NP; p++) if (pend[p]) why->flip = FL[f].line, why->fated |= !(SWAYED >> p & 1);
+                for (unsigned i = 0; i < NW; i++)
+                    for (unsigned s = t > W[i].d ? t - W[i].d : 0; s < t; s++)
+                        if (ACT[s][W[i].sp] >> W[i].ss & 1 && (!W[i].only || W[i].only - 1 == s)) {
+                            why->flip = FL[f].line, why->fated |= W[i].fixed && !(SWAYED >> W[i].sp & 1);
+                            if (!W[i].fixed) why->blame = i;
+                        }
+                if (halt && why->flip) return 0;
+            }
+            st[FL[f].p] ^= all_of(&P[FL[f].p]);
+        }
         for (unsigned i = 0; i < NI; i++)
             if (pulse_at(i, t)) {
-                if (in[IN[i].p] >> IN[i].s & 1) return 0;
+                if (in[IN[i].p] >> IN[i].s & 1) { why->collided = 1, why->blame = NW; return 0; }
                 in[IN[i].p] |= 1ull << IN[i].s;
             }
         for (unsigned i = 0; i < NW; i++)
             if (t >= W[i].d && ACT[t - W[i].d][W[i].sp] >> W[i].ss & 1 && (!W[i].only || W[i].only - 1 == t - W[i].d)) {
                 if (in[W[i].dp] >> W[i].ds & 1 || pend[W[i].dp] >> W[i].ds & 1) {
                     if (record && NWLOG < MAXEV) COULD[i][t] = 1, WLOG[NWLOG].w = (uint8_t)i, WLOG[NWLOG].t = (uint16_t)t, NWLOG++;
-                    *blame = i;
+                    why->collided = 1, why->blame = i;
                     return 0;
                 }
                 in[W[i].dp] |= 1ull << W[i].ds;
-                if (record) { if (NWLOG == MAXEV) return 0; COULD[i][t] = 1, WLOG[NWLOG].w = (uint8_t)i, WLOG[NWLOG].t = (uint16_t)t, NWLOG++; }
+                if (record) { if (NWLOG == MAXEV) { why->collided = 1, why->blame = NW; return 0; } COULD[i][t] = 1, WLOG[NWLOG].w = (uint8_t)i, WLOG[NWLOG].t = (uint16_t)t, NWLOG++; }
             }
         for (unsigned p = 0; p < NP; p++) {
             const part *g = &P[p];
             const uint64_t here = pend[p] | in[p];
             uint64_t next = 0;
-            if (in[p] & pend[p]) return 0;
+            if (in[p] & pend[p]) { why->collided = 1, why->blame = NW; return 0; }
             for (uint64_t u = here; u; u &= u - 1) {
                 const unsigned s = (unsigned)__builtin_ctzll(u), x = s % g->w, y = s / g->w;
                 unsigned to = g->n;
                 if (st[p] >> s & 1) { if (x + 1 < g->w) to = s + 1; }
                 else if (y + 1 < g->h) to = s + g->w;
-                if (to < g->n) { if (next >> to & 1) return 0; next |= 1ull << to; }
+                if (to < g->n) { if (next >> to & 1) { why->collided = 1, why->blame = NW; return 0; } next |= 1ull << to; }
             }
             ACT[t][p] = here, st[p] ^= here, pend[p] = next;
         }
     }
-    return 1;
+    return !why->flip;
 }
+/* One run after another, each with a new delay for the wire the last one blamed, or for a drawn wire, until one will do. Up to the
+ * first run in which nothing collides, the runs are the ones they were before flips were looked at. If that run has a flip not at
+ * rest, its line is kept in all->flip and the search goes on, each run now stopping at the first flip not at rest. all->fated: it
+ * stopped early, at a flip no choice of delays could leave at rest. */
+typedef struct { unsigned flip; int fated; } search;
 static unsigned long RAN;
-static int by_running(void) {
+static int by_running(search *all) {
     uint64_t seed = 20261223;
-    unsigned free_wires = 0, blame;
+    unsigned free_wires = 0;
+    fault why;
     for (unsigned i = 0; i < NW; i++) W[i].d = W[i].want, free_wires += !W[i].fixed;
+    sway(), *all = (search){0, 0};
     for (RAN = 1; RAN <= MOST_RUNS; RAN++) {
-        if (exact(0, &blame)) return 1;
+        if (exact(0, all->flip != 0, &why)) return 1;
+        if (!why.collided) {
+            if (!all->flip) all->flip = why.flip;
+            if (why.fated) { all->fated = 1; return 0; }
+        }
         if (!free_wires) return 0;
         seed += 0x9e3779b97f4a7c15ull;
         uint64_t z = seed;
         z = (z ^ z >> 30) * 0xbf58476d1ce4e5b9ull, z = (z ^ z >> 27) * 0x94d049bb133111ebull, z ^= z >> 31;
+        unsigned blame = why.blame;
         if (blame == NW || W[blame].fixed) { blame = (unsigned)(z % NW); while (W[blame].fixed) blame = (blame + 1) % NW; }
         W[blame].d = 1 + (unsigned)(z >> 32) % MAXD;
     }
@@ -996,10 +1038,11 @@ static const char *broken(int kind) { return kind == ODD ? "both-parities" : kin
 static unsigned as_written(int *asked, int *scalar, int *neon) {
     static end run;
     const unsigned whole = T;
-    unsigned blame, stuck;
+    unsigned stuck;
+    fault why;
     *asked = 0;
     for (unsigned i = 0; i < NW; i++) if (!W[i].fixed) return 0;
-    exact(1, &blame), clocked(&run);
+    exact(1, 0, &why), clocked(&run);
     if (run.kind != REFUSED) return 0;
     const unsigned at = run.at;
     *scalar = *neon = 1;
@@ -1022,7 +1065,7 @@ int main(int argc, char **argv) {
     const int line = argc == 3 && !strcmp(argv[1], "--line"), dumping = argc == 3 && !strcmp(argv[1], "--dump");
     static end a, b;
     static tally ref;
-    unsigned blame, stuck = 0, maybes = 0, shown = 0;
+    unsigned stuck = 0, maybes = 0, shown = 0;
     if (argc != 2 && !line && !dumping && !shaking) { fprintf(stderr, "usage: net [--line|--dump|--shake N|--every] FILE\n"); return 2; }
     FILE_NAME = argv[argc - 1];
     FILE *f = fopen(FILE_NAME, "r");
@@ -1044,7 +1087,18 @@ int main(int argc, char **argv) {
         const clash why = inputs ? CLASH : WORST;
         barred = why;
         const unsigned long tries = TRIES > MOST_TRIES ? MOST_TRIES : TRIES;
-        if ((inputs && why.kind == SAME) || !by_running()) {
+        search all = {0, 0};
+        if ((inputs && why.kind == SAME) || !by_running(&all)) {
+            if (all.flip) { /* a choice of delays at which nothing collides was found, and none that leaves the flips at rest too */
+                if (line || shaking) printf("net flip-not-at-rest line %u runs %lu%s\n", all.flip, RAN, all.fated ? " fated" : "");
+                else {
+                    printf("Cannot be run: the flip on line %u comes while a pulse is still on its way.\n", all.flip);
+                    if (all.fated) printf("No choice of delays moves a pulse that is on its way at a flip. Move the flip later, or the pulse.\n");
+                    else if (RAN > 1) printf("Running it from its start with %lu choices of delays did not find one with every flip at rest and nothing colliding. Move the flip later, or the pulse.\n", RAN);
+                    else printf("Move the flip later, or the pulse.\n");
+                }
+                return 1;
+            }
             int asked = 0, scalar = 0, neon = 0;
             const unsigned refused_on = why.kind >= ODD ? as_written(&asked, &scalar, &neon) : 0;
             if (line || shaking) {
@@ -1070,13 +1124,14 @@ int main(int argc, char **argv) {
             }
             return 1;
         }
-        exact(1, &blame);
+        fault none;
+        exact(1, 0, &none);
     }
     clocked(&a);
-    if (a.unrest) {
-        if (line || shaking) printf("net flip-not-at-rest line %u\n", a.unrest);
-        else printf("Cannot be run: the flip on line %u comes while a pulse is still on its way. Move it later.\n", a.unrest);
-        return 1;
+    if (a.unrest) { /* a check on the tool, not a part of it: at_rest() keeps the first way from this and exact() the second */
+        if (line || shaking) printf("net FLIP-NOT-AT-REST line %u\n", a.unrest);
+        else printf("THE TOOL LAID OUT A RUN IN WHICH THE FLIP ON LINE %u COMES WHILE A PULSE IS ON ITS WAY. Please report the net.\n", a.unrest);
+        return 3;
     }
     if (dumping) {
         if (NFL) { fprintf(stderr, "%s: a net with a flip is more than one program\n", FILE_NAME); return 2; }
