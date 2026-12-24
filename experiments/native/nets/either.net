@@ -1,0 +1,5 @@
+grid g 2 2
+column b 3
+wire g.1 -> b.0 delay 2
+wire g.2 -> b.0 delay 2
+input g.0 at 0

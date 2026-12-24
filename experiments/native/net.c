@@ -1,10 +1,12 @@
-/* For journal/native_net.md, native_work.md, native_contract.md, native_interface.md, native_count.md, native_flip.md, native_fallback.md and native_search.md: a net laid out and run
+/* For journal/native_net.md, native_work.md, native_contract.md, native_interface.md, native_count.md, native_flip.md, native_fallback.md, native_search.md and native_starts.md: a net laid out and run
  * with nothing refused.
  *
  *   net FILE              lay the net out, run it on the runtime, and say what happened
  *   net --line FILE       the same, as one line for a script
  *   net --shake N FILE    the same, and then N more runs, each with a drawn choice of the maybe pulses and drawn switches in the bare grids
  *   net --every FILE      the same, and then one more run for every choice of the maybe pulses, 16 of them at most, the switches as built
+ *   net --starts FILE     the same, and then a run from every start: every setting of the switches of the bare grids with every choice of
+ *                         the maybe pulses, 16 switches and maybe pulses at most
  *   net --dump FILE       the whole run as one program in words, for layout.py
  *
  * The lines of a net ("#" starts a comment):
@@ -30,7 +32,9 @@
  * delays so that no two pulses that could be put into one grid have the same phase. It writes a link only where one could be needed.
  * A timetable found so is safe whatever the switches hold and whichever pulses come. Where there is none, the tool runs the net from
  * its start with one delay after another until nothing is refused and nothing meets: that timetable is safe from this start and with
- * these inputs only.
+ * these inputs only. Where the starts are few enough it then runs every one with those delays. If all are safe and one layout can
+ * hold the links of them all, the timetable is safe whatever the switches hold and whichever pulses come, found by running each; if
+ * not, the tool says how many are.
  *
  * A governor's contract is its interface. What it takes: pulses at NAME.in on ticks all even or all odd, never one that would reach
  * its gate as a lap comes home, never more held than its store counts. What it gives: each pulse out once, the first H + 1 ticks after
@@ -50,7 +54,7 @@
 
 enum { MAXP = 32, MAXS = 64, MAXW = 250, MAXIN = 256, MAXFL = 32, MAXWORD = 16, MAXT = 65536, MAXD = 64, PH = MAXT + 2 * MAXS, MAXEV = 1 << 24, BUDGET = 2000000, RUNS = 200000,
        /* the kinds of clash from ODD on are a governor's contract */
-       GRID = 0, COUNTER = 1, CLOCK = 2, INNER = 3, SHARE = 0, GOVERNOR = 1, REST = 0, REFUSED = 1, PENDING = 2, PHASE = 0, SAME = 1, CLOSE = 2, FULL = 3, UNREST = 4, ODD = 5, GATE = 6, OVER = 7, LONG = 8, MOSTHELD = 1023, MOSTWORK = 1 << 26, MOSTMAYBE = 16 };
+       GRID = 0, COUNTER = 1, CLOCK = 2, INNER = 3, SHARE = 0, GOVERNOR = 1, REST = 0, REFUSED = 1, PENDING = 2, PHASE = 0, SAME = 1, CLOSE = 2, FULL = 3, UNREST = 4, ODD = 5, GATE = 6, OVER = 7, LONG = 8, MOSTHELD = 1023, MOSTWORK = 1 << 26, MOSTMAYBE = 16, MOSTSTARTS = 16 };
 _Static_assert(MAXWORD <= 16, "GOT has a bit for each share or governor");
 /* bound: under a contract, with head the grid its pulses go into; settle and when are that contract, and once has a bit for each site
  * that no one pulse makes active twice. rare: for the grid a counter's carry or a share's output is on, the least number of pulses in
@@ -747,7 +751,7 @@ static int timed(unsigned i) {
 }
 /* The second way: run it. Every wire delivers whenever its source is active. 1 if no two pulses are put into one port on one tick,
  * none is put onto a site a pulse is arriving at, no two meet, and every flip comes with nothing on its way. With record, the ticks
- * on which the wires delivered become the links.
+ * on which the wires delivered are added to the links; forget() first for the links of this run alone.
  * What a run that will not do says of itself: collided, with the wire to blame, or NW if none is, and the run stops there; if not,
  * flip, the line of the first flip that came with something on its way. With halt the run stops at that flip; without, it goes on,
  * to see whether it collides. fated: at that flip the pulse was where no choice of delays reaches, so every run that gets so far has
@@ -771,7 +775,6 @@ static int exact(int record, int halt, fault *why) {
     uint64_t st[MAXP], pend[MAXP] = {0};
     unsigned busy = 0; /* the tick after the last one a pulse was in a grid */
     *why = (fault){NW, 0, NONE, 0, 0};
-    if (record) forget();
     for (unsigned p = 0; p < NP; p++) st[p] = START[p];
     for (unsigned t = 0; t < T; t++) {
         uint64_t in[MAXP] = {0};
@@ -797,12 +800,12 @@ static int exact(int record, int halt, fault *why) {
         for (unsigned i = 0; i < NW; i++)
             if (t >= W[i].d && ACT[t - W[i].d][W[i].sp] >> W[i].ss & 1 && (!W[i].only || W[i].only - 1 == t - W[i].d)) {
                 if (in[W[i].dp] >> W[i].ds & 1 || pend[W[i].dp] >> W[i].ds & 1) {
-                    if (record && NWLOG < MAXEV) COULD[i][t] = 1, WLOG[NWLOG].w = (uint8_t)i, WLOG[NWLOG].t = (uint16_t)t, NWLOG++;
+                    if (record && !COULD[i][t] && NWLOG < MAXEV) COULD[i][t] = 1, WLOG[NWLOG].w = (uint8_t)i, WLOG[NWLOG].t = (uint16_t)t, NWLOG++;
                     why->collided = 1, why->blame = i;
                     return 0;
                 }
                 in[W[i].dp] |= 1ull << W[i].ds;
-                if (record) { if (NWLOG == MAXEV) { why->collided = 1, why->blame = NW; return 0; } COULD[i][t] = 1, WLOG[NWLOG].w = (uint8_t)i, WLOG[NWLOG].t = (uint16_t)t, NWLOG++; }
+                if (record && !COULD[i][t]) { if (NWLOG == MAXEV) { why->collided = 1, why->blame = NW; return 0; } COULD[i][t] = 1, WLOG[NWLOG].w = (uint8_t)i, WLOG[NWLOG].t = (uint16_t)t, NWLOG++; }
             }
         for (unsigned p = 0; p < NP; p++) {
             const part *g = &P[p];
@@ -886,6 +889,48 @@ static int by_running(search *all) {
     }
     if (RAN > MOST_RUNS) RAN = MOST_RUNS;
     return short_first(free_wires, all);
+}
+/* The switches of the bare grids, which are what a start is: how many there are, and the start numbered s put into START. */
+static unsigned switches(void) {
+    unsigned n = 0;
+    for (unsigned p = 0; p < NP; p++) if (P[p].kind == GRID) n += P[p].n;
+    return n;
+}
+static void start_at(uint64_t s) {
+    for (unsigned p = 0; p < NP; p++) if (P[p].kind == GRID) START[p] = s & all_of(&P[p]), s = P[p].n < 64 ? s >> P[p].n : 0;
+}
+/* Whether the links there are can all be written into one layout: the runtime takes one pulse for a site on a tick, so no two links
+ * may deliver to one site on one tick, and none where an input pulse, sure or maybe, is put. */
+static int one_layout(void) {
+    static uint64_t claimed[MAXT][MAXP];
+    memset(claimed, 0, T * sizeof *claimed);
+    for (unsigned k = 0; k < NWLOG; k++) {
+        const wire *w = &W[WLOG[k].w];
+        if (claimed[WLOG[k].t][w->dp] >> w->ds & 1) return 0;
+        claimed[WLOG[k].t][w->dp] |= 1ull << w->ds;
+    }
+    for (unsigned i = 0; i < NI; i++)
+        for (unsigned k = 0; k < IN[i].count && IN[i].first + k * IN[i].spacing < T; k++)
+            if (claimed[IN[i].first + k * IN[i].spacing][IN[i].p] >> IN[i].s & 1) return 0;
+    return 1;
+}
+/* The third way: the delays of the second, run from every start there is and with every choice of the maybe pulses. 0 if those are
+ * too many to run. Else runs is how many there are and good how many will do. If all do, the links become those of all the runs
+ * together, so that a wire delivers whenever its source is active, whichever the start; one says whether one layout can hold them.
+ * If it cannot, or not every run will do, the links are left as those of the net's own start. */
+static int every_start(unsigned maybes, unsigned long *runs, unsigned long *good, int *one) {
+    const unsigned bits = switches() + maybes;
+    fault why;
+    if (bits > MOSTSTARTS || (1ull << bits) * T > (1ull << MOSTSTARTS) * 640) return 0;
+    *runs = 1ul << bits, *good = 0, *one = 0, EVERY = 1;
+    for (int record = 0; record < 2 && (!record || *good == *runs); record++)
+        for (unsigned long k = 0; k < *runs; k++) CHOICE = k & ((1ul << maybes) - 1), start_at(k >> maybes), *good += (unsigned long)(exact(record, 0, &why) && !record);
+    EVERY = 0, CHOICE = 0;
+    for (unsigned p = 0; p < NP; p++) START[p] = P[p].start;
+    if (*good == *runs) *one = one_layout();
+    if (!*one) forget();
+    exact(1, 0, &why); /* the net's own start again, which is the run that is shown */
+    return 1;
 }
 static void name_source(char *out, size_t size, unsigned src) {
     if (src < NI) snprintf(out, size, "the %s on line %u", IN[src].maybe ? "maybe" : "input", IN[src].line);
@@ -1081,7 +1126,7 @@ static unsigned as_written(int *asked, int *scalar, int *neon) {
     fault why;
     *asked = 0;
     for (unsigned i = 0; i < NW; i++) if (!W[i].fixed) return 0;
-    exact(1, 0, &why), clocked(&run);
+    forget(), exact(1, 0, &why), clocked(&run);
     if (run.kind != REFUSED) return 0;
     const unsigned at = run.at;
     *scalar = *neon = 1;
@@ -1100,12 +1145,16 @@ static unsigned as_written(int *asked, int *scalar, int *neon) {
 }
 
 int main(int argc, char **argv) {
-    const int every = argc == 3 && !strcmp(argv[1], "--every"), shaking = every || (argc == 4 && !strcmp(argv[1], "--shake"));
+    const int every = argc == 3 && !strcmp(argv[1], "--every"), starts = argc == 3 && !strcmp(argv[1], "--starts");
+    const int shaking = every || starts || (argc == 4 && !strcmp(argv[1], "--shake"));
     const int line = argc == 3 && !strcmp(argv[1], "--line"), dumping = argc == 3 && !strcmp(argv[1], "--dump");
     static end a, b;
     static tally ref;
     unsigned stuck = 0, maybes = 0, shown = 0;
-    if (argc != 2 && !line && !dumping && !shaking) { fprintf(stderr, "usage: net [--line|--dump|--shake N|--every] FILE\n"); return 2; }
+    unsigned long all_starts = 0, good_starts = 0;
+    int tried = 0, one = 0; /* every start was run; and one layout serves them all */
+    fault none;
+    if (argc != 2 && !line && !dumping && !shaking) { fprintf(stderr, "usage: net [--line|--dump|--shake N|--every|--starts] FILE\n"); return 2; }
     FILE_NAME = argv[argc - 1];
     FILE *f = fopen(FILE_NAME, "r");
     if (!f) { fprintf(stderr, "%s: cannot be opened\n", FILE_NAME); return 2; }
@@ -1114,6 +1163,7 @@ int main(int argc, char **argv) {
     if (unread) return 2;
     for (unsigned p = 0; p < NP; p++) START[p] = P[p].start, shown += P[p].kind != INNER;
     for (unsigned i = 0; i < NI; i++) if (IN[i].maybe) IN[i].nth = maybes, maybes += IN[i].count;
+    if (starts && switches() + maybes > MOSTSTARTS) { fprintf(stderr, "%s: more than %d switches and maybe pulses: too many starts to run each one\n", FILE_NAME, MOSTSTARTS); return 2; }
     if (every && maybes > MOSTMAYBE) { fprintf(stderr, "%s: more than %d maybe pulses: too many choices to run each one\n", FILE_NAME, MOSTMAYBE); return 2; }
     shown += NWD;
     MOST_TRIES = T > 640 ? (unsigned long)(BUDGET * 640ull / T) : BUDGET, MOST_RUNS = T > 640 ? (unsigned long)(RUNS * 640ull / T) : RUNS;
@@ -1168,8 +1218,8 @@ int main(int argc, char **argv) {
             }
             return 1;
         }
-        fault none;
-        exact(1, 0, &none);
+        forget(), exact(1, 0, &none);
+        tried = every_start(maybes, &all_starts, &good_starts, &one);
     }
     clocked(&a);
     if (a.unrest) { /* a check on the tool, not a part of it: at_rest() keeps the first way from this and exact() the second */
@@ -1181,7 +1231,13 @@ int main(int argc, char **argv) {
         if (NFL) { fprintf(stderr, "%s: a net with a flip is more than one program\n", FILE_NAME); return 2; }
         return dump(&a);
     }
-    if (!cut_run(&stuck)) {
+    int cut = cut_run(&stuck);
+    if (!cut && one) { /* the links of every start are too many for the programs: back to those of the net's own start */
+        one = 0, forget(), exact(1, 0, &none), clocked(&a);
+        cut = cut_run(&stuck);
+    }
+    const int sure = phase || one;
+    if (!cut) {
         if (line || shaking) printf("net cannot-cut tick %u\n", stuck);
         else printf("Cannot be run in pieces: from tick %u there is no tick within %d at which no pulse is inside a grid%s.\nSpace the inputs further apart.\n", stuck, SG_TICKS,
                     NFL ? ", or a flip cannot be reached" : "");
@@ -1198,10 +1254,11 @@ int main(int argc, char **argv) {
 #endif
     const char *how = a.kind == REFUSED ? "refused" : a.met ? "meeting" : a.kind == PENDING ? "running" : a.cut ? "cut" : "rest";
     if (line || shaking) {
-        printf("net ok safe %s parts %u wires %u inputs %u ticks %u links %u tries %lu runs %lu end %s last-tick %u as-one-at-a-time %s scalar %s neon %s", phase ? "always" : "from-this-start", shown, NW, NI, T, a.links,
+        printf("net ok safe %s parts %u wires %u inputs %u ticks %u links %u tries %lu runs %lu end %s last-tick %u as-one-at-a-time %s scalar %s neon %s", phase ? "always" : sure ? "every-start" : "from-this-start", shown, NW, NI, T, a.links,
                TRIES > MOST_TRIES ? MOST_TRIES : TRIES, RAN, how, a.last, !rest || SINGLE ? "na" : same ? "yes" : "no", scalar ? "agrees" : "DIFFERS", neon ? "agrees" : "DIFFERS");
         if (programs > 1) printf(" programs %u", programs);
-        if (phase && a.unlinked) printf(" unlinked %u", a.unlinked);
+        if (sure && a.unlinked) printf(" unlinked %u", a.unlinked);
+        if (tried) printf(" starts %lu good %lu%s", all_starts, good_starts, good_starts == all_starts && !one ? " no-one-layout" : "");
         for (unsigned p = 0; p < NP; p++) {
             if (P[p].kind == INNER) continue;
             printf(" | %s state %llx", P[p].name, (unsigned long long)a.state[p]);
@@ -1212,7 +1269,10 @@ int main(int argc, char **argv) {
         if (programs > 1) printf("Laid out: %u parts, %u wires, %u inputs, %u ticks in %u programs, %u links.\n", shown, NW, NI, T, programs, a.links);
         else printf("Laid out: %u parts, %u wires, %u inputs, %u ticks, %u links of the runtime's %d.\n", shown, NW, NI, T, a.links, SG_WIRES);
         if (phase) printf("Timetable found without running it, in %lu tries: safe whatever the switches hold%s.\n", TRIES, maybes ? " and whichever of the maybe pulses come" : "");
+        else if (sure) printf("Timetable found by running it, on run %lu, and then run from every start there is, %lu of them: safe whatever the switches hold%s.\n", RAN, all_starts, maybes ? " and whichever of the maybe pulses come" : "");
         else printf("Timetable found by running it, on run %lu: safe from this start and with these inputs%s.\n", RAN, maybes ? ", every maybe pulse coming.\n  NOTE: it is not known to be safe when some of them do not come" : "");
+        if (tried && good_starts == all_starts && !sure) printf("  With these delays every start there is%s runs as safely, %lu of them, but no one layout serves them all: each needs links of its own.\n", maybes ? ", counting each choice of the maybe pulses" : "", all_starts);
+        else if (tried && !sure) printf("  With these delays, of the %lu starts there are%s, %lu run as safely: nothing collides and every flip comes at rest.\n", all_starts, maybes ? ", counting each choice of the maybe pulses" : "", good_starts);
         if (barred.kind >= ODD) printf("  A governor's contract kept it from the first way: "), say(&barred);
         if (barred.kind == UNREST) printf("  A flip kept it from the first way: "), say(&barred);
         for (unsigned i = 0; i < NI; i++)
@@ -1223,7 +1283,7 @@ int main(int argc, char **argv) {
                : a.cut ? (programs > 1 ? "nothing refused; a wire's pulse fell past the end of the run." : "nothing refused; a wire's pulse fell past the end of the program.") : "nothing refused; at rest.");
         if (a.kind != PENDING && !a.cut && a.kind != REFUSED && !SINGLE) printf("  last pulse on tick %u; ends as the same pulses one at a time would: %s\n", a.last, same ? "yes" : "NO");
         if (!scalar || !neon) printf("  THE RUNTIME DISAGREES WITH THE TOOL. Please report the net.\n");
-        if (phase && a.unlinked) printf("  A WIRE'S SOURCE WAS ACTIVE %u TIMES WITH NO LINK WRITTEN FOR IT. Please report the net.\n", a.unlinked);
+        if (sure && a.unlinked) printf("  A WIRE'S SOURCE WAS ACTIVE %u TIMES WITH NO LINK WRITTEN FOR IT. Please report the net.\n", a.unlinked);
         if (NFL) printf("  NOTE: a flip is done from outside, between two programs. It is not something a pulse does.\n");
         for (unsigned p = 0; p < NP; p++) if (P[p].kind == COUNTER && !P[p].bound) printf("  NOTE: %s is flipped, so it is laid out as a grid and its wires, without a counter's contract.\n", P[p].name);
         for (unsigned p = 0; p < NP; p++) {
@@ -1256,17 +1316,19 @@ int main(int argc, char **argv) {
         } else if (w->kind == SHARE) printf("  %s: share, %lu of every %lu, %u ticks between pulses%s. %u pulses in, %u out.\n", w->name, w->a, w->b, P[w->ip].gap, P[w->ip].bound ? ", under contract" : "", (unsigned)a.put[w->ip][w->is], seen);
         else printf("  %s: governor, a store of %lu, one out every %lu ticks%s. %u pulses in, %u out, never closer than %u ticks; out when its interface says: %s.\n", w->name, w->a, w->b, P[w->ip].gov ? ", under contract" : "", (unsigned)a.put[w->ip][w->is], seen, least, kept ? "yes" : "NO");
     }
-    int wrong = a.kind == REFUSED || a.met || !scalar || !neon || (phase && (a.unlinked || off));
+    int wrong = a.kind == REFUSED || a.met || !scalar || !neon || (sure && a.unlinked) || (phase && off);
     if (shaking) {
-        const unsigned long runs = every ? 1ul << maybes : strtoul(argv[2], NULL, 10);
-        unsigned long refused = 0, met = 0, differs = 0, uncut = 0, pulses = 0, unlinked = 0, strayed = 0, unrest = 0;
-        EVERY = every;
+        const unsigned long runs = every ? 1ul << maybes : starts ? 1ul << (switches() + maybes) : strtoul(argv[2], NULL, 10);
+        unsigned long refused = 0, met = 0, differs = 0, uncut = 0, pulses = 0, unlinked = 0, strayed = 0, unrest = 0, fine = 0;
+        EVERY = every || starts;
         for (unsigned long k = 1; k <= runs; k++) {
             if (every) CHOICE = k - 1;
+            else if (starts) CHOICE = (k - 1) & ((1ul << maybes) - 1), start_at((k - 1) >> maybes);
             else {
                 SHAKE = k;
                 for (unsigned p = 0; p < NP; p++) if (P[p].kind == GRID) START[p] = mix(k * 0x9e3779b97f4a7c15ull + p * 7919ull) & all_of(&P[p]);
             }
+            if (starts && !sure) forget(), exact(1, 0, &none); /* each start with the links of its own run */
             clocked(&b);
             for (unsigned i = 0; i < NI; i++) for (unsigned j = 0; j < IN[i].count && IN[i].first + j * IN[i].spacing < T; j++) pulses += (unsigned long)came(i, j);
             refused += b.kind == REFUSED, met += b.met;
@@ -1274,16 +1336,19 @@ int main(int argc, char **argv) {
             unlinked += b.unlinked, unrest += b.unrest != 0;
             for (unsigned i = 0, stray = 0; i < NWD; i++) if (WD[i].kind == GOVERNOR && !stray && !as_promised(i)) stray = 1, strayed++;
             if (!cut_run(&stuck)) { uncut++; continue; }
+            const unsigned long differed = differs;
             differs += !through(SG_SCALAR, &b);
 #ifdef __aarch64__
             differs += !through(SG_NEON, &b);
 #endif
+            fine += !b.met && !b.unrest && !b.unlinked && differs == differed;
         }
-        printf(" | %s %lu pulses %lu refused %lu meeting %lu cannot-cut %lu runtime-differs %lu", every ? "every-choice" : "shaken", runs, pulses, refused, met, uncut, differs);
+        printf(" | %s %lu pulses %lu refused %lu meeting %lu cannot-cut %lu runtime-differs %lu", every ? "every-choice" : starts ? "every-start" : "shaken", runs, pulses, refused, met, uncut, differs);
         if (governors) printf(" not-as-interface %lu", strayed);
-        if (phase && unlinked) printf(" unlinked %lu", unlinked);
+        if ((sure || starts) && unlinked) printf(" unlinked %lu", unlinked);
         if (NFL) printf(" flip-not-at-rest %lu", unrest);
-        wrong |= phase && (refused || met || differs || unlinked || strayed || unrest || (NFL && uncut));
+        if (starts) printf(" good %lu", fine);
+        wrong |= (sure && (refused || met || differs || unlinked || unrest || (NFL && uncut))) || (phase && strayed);
     }
     if (line || shaking) printf("\n");
     return wrong ? 3 : 0;
