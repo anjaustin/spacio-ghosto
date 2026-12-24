@@ -1,6 +1,6 @@
 #!/bin/sh
 # For journal/native_work.md. Usage: work.sh NET LAYOUT WORK PART SHARD SHARDS
-#   NET and LAYOUT are the built tools, WORK a directory. PART is listed (the nets work.py wrote into WORK/nets), chains or shaken.
+#   NET and LAYOUT are the built tools, WORK a directory. PART is listed (the nets work.py wrote into WORK/nets), shook, chains or shaken.
 # Every line of output is what the net was, " :: ", and what `net --line` said of it.
 set -u
 net=$1 layout=$2 work=$3 part=$4 shard=$5 shards=$6
@@ -11,6 +11,11 @@ listed)
     awk -v s="$shard" -v n="$shards" 'NR % n == s' "$work/nets/list" | while read -r line; do
         f=${line##* }
         echo "${line% *} :: $("$net" --line "$work/nets/$f")"
+    done ;;
+shook) # for journal/native_contract.md: the nets of WORK/nets/list-shake, each run again as often as its line says
+    awk -v s="$shard" -v n="$shards" 'NR % n == s' "$work/nets/list-shake" | while read -r line; do
+        f=${line##* }; what=${line% *}
+        echo "$what :: $("$net" --shake "${what##* }" "$work/nets/$f")"
     done ;;
 chains) # B: every ordered pair from 2 to 12, 2AB + 1 pulses, as close as both counters take them
     a=$((2 + shard))

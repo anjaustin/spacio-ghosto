@@ -1,6 +1,6 @@
 """For journal/native_work.md. Writes the nets of parts A, D, E, F and G, and tallies what net.c said of every part.
 
-Usage: python3 -B -S experiments/native/work.py nets DIR      one file a net, and DIR/list with a line for each: part, what it is, file
+Usage: python3 -B -S experiments/native/work.py nets DIR      one file a net, and DIR/list and DIR/list-shake with a line for each: part, what it is, file
        python3 -B -S experiments/native/work.py tally FILE... the lines work.sh wrote
 """
 import random
@@ -54,6 +54,15 @@ def nets(out):
         text += f"flip g at {32 * k}\n"
         add("G", f"{w} {h} {start:x} {k}", text)
     (out / "list").write_text("\n".join(rows) + "\n")
+    # For journal/native_contract.md: nets to be shaken. The last number before the file is how many times.
+    rows.clear()
+    for q in range(2, 33):
+        for p in range(1, q):
+            add("S", f"{p} {q} 5", f"share s {p} {q}\ncounter c 3\nwire s.out -> c.in\nmaybe s.in at 0 times {2 * q}\n")
+    for h in range(1, 6):
+        for period in (3 * h + 6 + h % 2, 3 * h + 10 + h % 2):
+            add("V", f"{h} {period} 20", f"governor g {h} {period}\nmaybe g.in at 0 every 2 times {min(2 ** h - 1, 10)}\n")
+    (out / "list-shake").write_text("\n".join(rows) + "\n")
 
 
 def field(line, key):
@@ -88,6 +97,8 @@ def tally(files):
             count(part, "programs", programs)
             count(part, "more-than-one-program", programs > 1)
             count(part, "links", int(field(line, "links")))
+            if " contract " in line:
+                count(part, "share-under-contract", " contract yes " in line)
             if part == "A":
                 n = int(w[1])
                 m = re.search(r"in (\d+) carries (\d+)", line)
@@ -103,7 +114,7 @@ def tally(files):
                 count(part, "first-right", ca == ia // a and ib == ca)
                 count(part, "carries-right", cb == ia // (a * b))
                 count(part, "carried-twice", cb == 2)
-            elif part == "C":
+            elif part in "CSV":
                 if field(line, "safe") == "always":
                     count(part, "shaken-runs", int(field(line, "shaken")))
                     count(part, "shaken-pulses", int(field(line, "pulses")))
@@ -116,7 +127,7 @@ def tally(files):
                     count(part, "from-this-start-shaken-meeting", int(m.group(3)))
             elif part == "D":
                 p, q, to = int(w[1]), int(w[2]), int(w[3])
-                m = re.search(r"share \d+ of \d+ in (\d+) out (\d+)", line)
+                m = re.search(r"share \d+ of \d+(?: contract \S+)? in (\d+) out (\d+)", line)
                 got, out = int(m.group(1)), int(m.group(2))
                 key = "alone" if not to else "into-a-counter"
                 count(part, key)

@@ -128,3 +128,7 @@ Ten example nets are in `experiments/native/nets/`, and what the tool says of ea
 * **The undo is the host's.** The reversal journal showed there is none the rule can do cheaply itself.
 * The switches are carried by the tool, between programs. Nothing is yet written to disk between runs of the tool.
 * Random and small nets, as before; nothing proved.
+
+## Correction, 24 December 2026
+
+Prediction 10 is marked held above. One line was not: see [the share's contract](native_contract.md#a-correction-to-native_workmd). The examples of native_net.md were compared before the default length of a run was changed and not again after; with the tool as committed then, `chain.net` runs 1,240 ticks in 2 programs where `out-net-examples.txt` has 640 in one. Its counts are the same.

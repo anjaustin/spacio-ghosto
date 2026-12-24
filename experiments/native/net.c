@@ -38,8 +38,10 @@
 
 enum { MAXP = 32, MAXS = 64, MAXW = 250, MAXIN = 256, MAXFL = 32, MAXWORD = 16, MAXT = 65536, MAXD = 64, PH = MAXT + 2 * MAXS, MAXEV = 1 << 24, BUDGET = 2000000, RUNS = 200000,
        GRID = 0, COUNTER = 1, CLOCK = 2, INNER = 3, SHARE = 0, GOVERNOR = 1, REST = 0, REFUSED = 1, PENDING = 2, PHASE = 0, SAME = 1, CLOSE = 2, FULL = 3 };
-typedef struct { char name[32]; int kind; unsigned w, h, n, base, entry, carry, settle, gap; unsigned long count_to, from; uint64_t start, when[MAXS]; } part;
-/* inside: 1 a counter's own wire, 2 a clock's, 3 a word's or a reset's. only: for a single link, the tick of its source and one more. */
+/* bound: under a contract, with head the grid its pulses go into; settle and when are that contract, and once has a bit for each site
+ * that no one pulse makes active twice. */
+typedef struct { char name[32]; int kind; unsigned w, h, n, base, entry, carry, settle, gap, head, bound; unsigned long count_to, from; uint64_t start, once, when[MAXS]; } part;
+/* inside: 1 the own wire of a part under contract, 2 a clock's, 3 another word's or a reset's. only: for a single link, the tick of its source and one more. */
 typedef struct { unsigned sp, ss, dp, ds, d, want, fixed, line, inside, only; } wire;
 typedef struct { unsigned p, s, first, count, spacing, line, maybe; } input;
 typedef struct { unsigned p, t, line; } turn;
@@ -98,7 +100,7 @@ static int add_part(const char *name, int kind, unsigned w, unsigned h, uint64_t
     if (w * h > MAXS) return fail("a part is at most 64 sites", name);
     part *p = &P[NP];
     memset(p, 0, sizeof *p);
-    strcpy(p->name, name), p->kind = kind, p->w = w, p->h = h, p->n = w * h, p->base = NP ? P[NP - 1].base + P[NP - 1].n : 0, p->start = start, p->gap = 1;
+    strcpy(p->name, name), p->kind = kind, p->w = w, p->h = h, p->n = w * h, p->base = NP ? P[NP - 1].base + P[NP - 1].n : 0, p->start = start, p->gap = 1, p->head = NP;
     if (p->base + p->n > SG_SITES) return fail("the runtime holds 384 sites", NULL);
     if (p->n < 64 && start >> p->n) return fail("the start has more switches than the grid", name);
     NP++;
@@ -117,8 +119,9 @@ static int add_wire(unsigned sp, unsigned ss, unsigned dp, unsigned ds, unsigned
 static int contract(unsigned p) {
     part *g = &P[p];
     uint64_t st = 0, first = 0;
+    g->once = ~0ull;
     for (unsigned long k = 0; k <= 2 * g->count_to; k++) {
-        uint64_t due[64 + MAXD + 1] = {0}, pend = 0;
+        uint64_t due[64 + MAXD + 1] = {0}, pend = 0, seen = 0;
         unsigned last = 0, carries = 0;
         due[0] = 1ull << g->entry;
         for (unsigned t = 0; t <= last || pend; t++) {
@@ -136,7 +139,7 @@ static int contract(unsigned p) {
                     if (t + W[i].d > last) last = t + W[i].d;
                 }
             }
-            carries += (unsigned)(here >> g->carry & 1), st ^= here;
+            carries += (unsigned)(here >> g->carry & 1), st ^= here, g->once &= ~(here & seen), seen |= here;
             if (t > g->settle) g->settle = t;
         }
         if (k == g->from) g->start = st;
@@ -144,7 +147,7 @@ static int contract(unsigned p) {
         if (k && carries != (k % g->count_to ? 0u : 1u)) return fail("this counter's carry does not come on every Nth pulse and no other", g->name);
     }
     if (st != first) return fail("this counter does not come back to its start", g->name);
-    g->gap = g->settle + 1;
+    g->gap = g->settle + 1, g->bound = 1;
     return 0;
 }
 /* The any-wire rule of journal/native_modulus.md, with one more site on top to be the carry, started one pulse on. Its own wires keep
@@ -182,6 +185,53 @@ static unsigned long one_pulse(tally *r, unsigned p, unsigned s, unsigned wp, un
     QUEUE[0][0] = (uint8_t)p, QUEUE[0][1] = (uint8_t)s;
     return settle(r, 1) ? r->visits[wp][ws] - before : ~0ul;
 }
+/* A contract for a word of grids first to last, its pulses going in at site 0 of the first: alone, on a clock, one pulse from each of
+ * the states it passes through. 1 if nothing is refused, no two pulses meet, every pulse is over within 63 ticks and the switches
+ * come back; it then has the longest a pulse takes and the ticks after a pulse on which each site can be active. */
+static int measure(unsigned first, unsigned last, unsigned long pulses) {
+    enum { MOST = 4 };
+    static uint64_t when[MOST][MAXS];
+    uint64_t st[MOST], once[MOST] = {~0ull, ~0ull, ~0ull, ~0ull};
+    unsigned settle = 0;
+    const unsigned grids = last - first + 1;
+    memset(when, 0, sizeof when);
+    for (unsigned g = 0; g < grids; g++) st[g] = P[first + g].start;
+    for (unsigned long k = 0; k < pulses; k++) {
+        uint64_t due[MOST][64 + MAXD + 1] = {{0}}, pend[MOST] = {0}, seen[MOST] = {0};
+        unsigned until = 0, moving = 0;
+        due[0][0] = 1;
+        for (unsigned t = 0; t <= until || moving; t++) {
+            if (t >= 64) return 0;
+            moving = 0;
+            for (unsigned g = 0; g < grids; g++) if (due[g][t] & pend[g]) return 0;
+            for (unsigned g = 0; g < grids; g++) {
+                const part *p = &P[first + g];
+                const uint64_t here = pend[g] | due[g][t];
+                uint64_t next = 0;
+                for (uint64_t u = here; u; u &= u - 1) {
+                    const unsigned s = (unsigned)__builtin_ctzll(u), x = s % p->w, y = s / p->w;
+                    unsigned to = p->n;
+                    when[g][s] |= 1ull << t;
+                    if (st[g] >> s & 1) { if (x + 1 < p->w) to = s + 1; }
+                    else if (y + 1 < p->h) to = s + p->w;
+                    if (to < p->n) { if (next >> to & 1) return 0; next |= 1ull << to; }
+                    for (unsigned i = 0; i < NW; i++) {
+                        if (W[i].sp != first + g || W[i].ss != s) continue;
+                        if (due[W[i].dp - first][t + W[i].d] >> W[i].ds & 1) return 0;
+                        due[W[i].dp - first][t + W[i].d] |= 1ull << W[i].ds;
+                        if (t + W[i].d > until) until = t + W[i].d;
+                    }
+                }
+                st[g] ^= here, pend[g] = next, moving |= next != 0, once[g] &= ~(here & seen[g]), seen[g] |= here;
+            }
+            if (t > settle) settle = t;
+        }
+    }
+    for (unsigned g = 0; g < grids; g++) if (st[g] != P[first + g].start) return 0;
+    for (unsigned g = 0; g < grids; g++) memcpy(P[first + g].when, when[g], sizeof when[g]), P[first + g].once = once[g], P[first + g].head = first, P[first + g].bound = 1;
+    P[first].settle = settle;
+    return 1;
+}
 /* The even rule of journal/native_anyshare.md: an entry site, an accumulator, and a hub where P and the amount put back share a digit.
  * It is started past its warm-up, and tried alone, a pulse at a time, before it is let into the net. */
 static int add_share(const char *name, unsigned long p, unsigned long q) {
@@ -215,6 +265,7 @@ static int add_share(const char *name, unsigned long p, unsigned long q) {
         out += now;
         if (out * q + q <= k * p || out * q >= k * p + q || (k == 2 * q && out != 2 * p)) return fail("this share's design fails alone", name);
     }
+    if (measure(in, NP - 1, 2 * q)) for (unsigned i = first; i < NW; i++) W[i].inside = 1;
     LINE = line, NWD++;
     return 0;
 }
@@ -246,7 +297,7 @@ static int place(char *text, unsigned *p, unsigned *s) {
             return 0;
         }
     for (*p = 0; *p < NP && strcmp(P[*p].name, text); ++*p) {}
-    if (*p == NP) return fail("no part of this name", text);
+    if (*p == NP || P[*p].kind == INNER) return fail("no part of this name", text);
     const part *g = &P[*p];
     if (!strcmp(dot, "in")) *s = g->entry;
     else if (!strcmp(dot, "top")) *s = g->n - 1;
@@ -302,6 +353,7 @@ static int read_net(FILE *f) {
             if (place(w[1], &sp, &ss) || place(w[3], &dp, &ds)) return 2;
             if (n == 6 && (strcmp(w[4], "delay") || number(w[5], 1, MAXD, &a))) return fail("expected delay D, from 1 to 64", NULL);
             if (P[dp].kind == COUNTER && ds != P[dp].entry) return fail("pulses go into a counter only at its .in", P[dp].name);
+            if (P[dp].kind == INNER && strcmp(strchr(w[3], 0) + 1, "in")) return fail("pulses go into a share or a governor only at its .in", w[3]);
             if (add_wire(sp, ss, dp, ds, (unsigned)a, n == 6)) return 2;
         } else if ((!strcmp(w[0], "input") || !strcmp(w[0], "maybe")) && (n == 4 || n == 6 || n == 8) && !strcmp(w[2], "at")) {
             unsigned p, s;
@@ -313,6 +365,7 @@ static int read_net(FILE *f) {
             if (n == 6) b = P[p].gap;
             if (s % P[p].w && s / P[p].w) return fail("a pulse is put in at a port: a site of the west column or the south row", NULL);
             if (P[p].kind == COUNTER && s != P[p].entry) return fail("pulses go into a counter only at its .in", P[p].name);
+            if (P[p].kind == INNER && strcmp(strchr(w[1], 0) + 1, "in")) return fail("pulses go into a share or a governor only at its .in", w[1]);
             IN[NI++] = (input){p, s, (unsigned)a, (unsigned)c, (unsigned)b, LINE, w[0][0] == 'm'};
         } else if (!strcmp(w[0], "reset") && n == 4 && !strcmp(w[2], "at")) {
             unsigned p;
@@ -345,38 +398,46 @@ static int read_net(FILE *f) {
 }
 
 /* The check. Every tick on which each wire could deliver, from the inputs' ticks alone. A source is an input, or a wire numbered after
- * the inputs. In a grid no two pulses that could be put in may have the same phase. A counter is taken at its contract: pulses into it
- * must be further apart than the longest any pulse takes, and its sites can be active only on the ticks its contract gives. */
+ * the inputs. In a grid no two pulses that could be put in may have the same phase. A counter or a share is taken at its contract:
+ * pulses into it must be further apart than the longest any pulse takes, and its sites can be active only on the ticks its contract
+ * gives. */
 static uint8_t NSRC[SG_SITES][MAXT], COULD[MAXW][MAXT];
 static uint16_t FIRST[SG_SITES][MAXT];
+static uint32_t ORIGIN[SG_SITES][MAXT];
 static uint32_t OWNER[MAXP][PH];
 static struct { uint8_t p, s; uint16_t t; } LOG[MAXEV];
 static struct { uint8_t w; uint16_t t; } WLOG[MAXEV];
 static unsigned NLOG, NWLOG;
 typedef struct { unsigned a, b, p, t, other; int kind; } clash;
 static clash CLASH;
-static int put(unsigned p, unsigned s, unsigned t, unsigned src) {
+/* One more pulse that could be put in: by source src, set off by the pulse numbered origin. Two ticks at which one wire could deliver
+ * for one pulse are one delivery or the other, where that pulse makes the wire's source active once at most. */
+static int put(unsigned p, unsigned s, unsigned t, unsigned src, unsigned origin) {
     const part *g = &P[p];
     const unsigned ph = t + 2 * MAXS - diag(g, s), at = g->base + s;
     if (NLOG == MAXEV) { CLASH = (clash){src, src, p, t, t, FULL}; return 0; }
-    if (g->kind == COUNTER) {
+    if (g->bound) {
         for (unsigned u = t > g->settle ? t - g->settle : 0; u <= t + g->settle && u < T; u++)
-            if (NSRC[at][u]) { CLASH = (clash){FIRST[at][u], src, p, t, u, u == t ? SAME : CLOSE}; return 0; }
+            if (NSRC[at][u]) {
+                if (u != t && src >= NI && FIRST[at][u] == src && ORIGIN[at][u] == origin && P[W[src - NI].sp].once >> W[src - NI].ss & 1) continue;
+                CLASH = (clash){FIRST[at][u], src, p, t, u, u == t ? SAME : CLOSE};
+                return 0;
+            }
     } else {
         if (NSRC[at][t]) { CLASH = (clash){FIRST[at][t], src, p, t, t, SAME}; return 0; }
         if (OWNER[p][ph]) { const unsigned was = OWNER[p][ph] - 1; CLASH = (clash){FIRST[g->base + was / MAXT][was % MAXT], src, p, t, was % MAXT, PHASE}; return 0; }
         OWNER[p][ph] = s * MAXT + t + 1;
     }
-    NSRC[at][t] = 1, FIRST[at][t] = (uint16_t)src;
+    NSRC[at][t] = 1, FIRST[at][t] = (uint16_t)src, ORIGIN[at][t] = origin;
     LOG[NLOG].p = (uint8_t)p, LOG[NLOG].s = (uint8_t)s, LOG[NLOG].t = (uint16_t)t, NLOG++;
     return 1;
 }
-static int deliver(unsigned i, unsigned at) {
+static int deliver(unsigned i, unsigned at, unsigned origin) {
     if (at >= T || COULD[i][at]) return 1;
     if (W[i].only && W[i].only - 1 + W[i].d != at) return 1;
     if (NWLOG == MAXEV) { CLASH = (clash){NI + i, NI + i, W[i].dp, at, at, FULL}; return 0; }
     COULD[i][at] = 1, WLOG[NWLOG].w = (uint8_t)i, WLOG[NWLOG].t = (uint16_t)at, NWLOG++;
-    return W[i].inside == 1 || put(W[i].dp, W[i].ds, at, NI + i);
+    return W[i].inside == 1 || put(W[i].dp, W[i].ds, at, NI + i, origin);
 }
 static void forget(void) {
     for (unsigned k = 0; k < NLOG; k++) NSRC[P[LOG[k].p].base + LOG[k].s][LOG[k].t] = 0, OWNER[LOG[k].p][LOG[k].t + 2 * MAXS - diag(&P[LOG[k].p], LOG[k].s)] = 0;
@@ -388,16 +449,17 @@ static int check(unsigned wires) {
     int clean = 1;
     forget();
     for (unsigned i = 0; clean && i < NI; i++)
-        for (unsigned k = 0; clean && k < IN[i].count && IN[i].first + k * IN[i].spacing < T; k++) clean = put(IN[i].p, IN[i].s, IN[i].first + k * IN[i].spacing, i);
+        for (unsigned k = 0; clean && k < IN[i].count && IN[i].first + k * IN[i].spacing < T; k++) clean = put(IN[i].p, IN[i].s, IN[i].first + k * IN[i].spacing, i, 0);
     while (clean && head < NLOG) {
         const unsigned p = LOG[head].p, q = LOG[head].s, t = LOG[head].t;
         const part *g = &P[p];
         head++;
         for (unsigned i = 0; clean && i < wires; i++) {
             const wire *w = &W[i];
-            if (w->sp != p) continue;
-            if (g->kind == COUNTER) for (uint64_t o = g->when[w->ss]; clean && o; o &= o - 1) clean = deliver(i, t + (unsigned)__builtin_ctzll(o) + w->d);
-            else if (w->ss % g->w >= q % g->w && w->ss / g->w >= q / g->w) clean = deliver(i, t + diag(g, w->ss) - diag(g, q) + w->d);
+            if (g->bound) {
+                if (P[w->sp].bound && P[w->sp].head == p) for (uint64_t o = P[w->sp].when[w->ss]; clean && o; o &= o - 1) clean = deliver(i, t + (unsigned)__builtin_ctzll(o) + w->d, head);
+            } else if (w->sp != p) continue;
+            else if (w->ss % g->w >= q % g->w && w->ss / g->w >= q / g->w) clean = deliver(i, t + diag(g, w->ss) - diag(g, q) + w->d, head);
         }
     }
     return clean;
@@ -746,9 +808,9 @@ int main(int argc, char **argv) {
         for (unsigned t = 0; t < T; t++)
             if (ACT[t][w->op] >> w->os & 1) { if (!seen) first = t; else if (!least || t - before < least) least = t - before; before = t, seen++; }
         if (line || shaking) {
-            if (w->kind == SHARE) printf(" | %s share %lu of %lu in %u out %u", w->name, w->a, w->b, (unsigned)a.put[w->ip][w->is], seen);
+            if (w->kind == SHARE) printf(" | %s share %lu of %lu contract %s in %u out %u", w->name, w->a, w->b, P[w->ip].bound ? "yes" : "no", (unsigned)a.put[w->ip][w->is], seen);
             else printf(" | %s governor %lu period %lu in %u out %u first-out %u least-between %u", w->name, w->a, w->b, (unsigned)a.put[w->ip][w->is], seen, first, least);
-        } else if (w->kind == SHARE) printf("  %s: share, %lu of every %lu, %u ticks between pulses. %u pulses in, %u out.\n", w->name, w->a, w->b, P[w->ip].gap, (unsigned)a.put[w->ip][w->is], seen);
+        } else if (w->kind == SHARE) printf("  %s: share, %lu of every %lu, %u ticks between pulses%s. %u pulses in, %u out.\n", w->name, w->a, w->b, P[w->ip].gap, P[w->ip].bound ? ", under contract" : "", (unsigned)a.put[w->ip][w->is], seen);
         else printf("  %s: governor, a store of %lu, one out every %lu ticks. %u pulses in, %u out, never closer than %u ticks.\n", w->name, w->a, w->b, (unsigned)a.put[w->ip][w->is], seen, least);
     }
     int wrong = a.kind == REFUSED || a.met || !scalar || !neon;
