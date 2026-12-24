@@ -1,0 +1,8 @@
+# Two pulses, and then taken back: flip, the same pulses in the opposite order, flip.
+grid g 3 3 start 155
+input g.0 at 0
+input g.3 at 16
+flip g at 40
+input g.3 at 48
+input g.0 at 64
+flip g at 90

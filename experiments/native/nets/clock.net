@@ -1,0 +1,6 @@
+# A clock that beats every 16 ticks, counted in fives.
+ticks 200
+clock beat 16
+counter five 5
+wire beat.0 -> five.in
+input beat.in at 0

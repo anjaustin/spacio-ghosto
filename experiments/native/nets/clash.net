@@ -1,0 +1,4 @@
+# Two inputs that cannot both be had: the tool says which.
+grid g 2 3
+input g.0 at 0 every 3 times 8
+input g.0 at 9

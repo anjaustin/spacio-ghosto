@@ -1,0 +1,151 @@
+"""For journal/native_work.md. Writes the nets of parts A, D, E, F and G, and tallies what net.c said of every part.
+
+Usage: python3 -B -S experiments/native/work.py nets DIR      one file a net, and DIR/list with a line for each: part, what it is, file
+       python3 -B -S experiments/native/work.py tally FILE... the lines work.sh wrote
+"""
+import random
+import re
+import sys
+from pathlib import Path
+
+SHAPES = [(1, h) for h in range(1, 10)] + [(2, 1), (2, 2), (2, 3), (2, 4), (3, 1), (3, 2), (3, 3), (6, 1)]
+
+
+def nets(out):
+    out.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(20261223)
+    rows = []
+
+    def add(part, what, text):
+        name = f"{part}.{len(rows)}.net"
+        (out / name).write_text(text)
+        rows.append(f"{part} {what} {name}")
+
+    for n in range(2, 257):
+        add("A", f"{n} {2 * n + 3}", f"counter c {n}\ninput c.in at 0 times {2 * n + 3}\n")
+    for n in (500, 1000, 2000):
+        add("A", f"{n} {2 * n + 3}", f"ticks 65536\ncounter c {n}\ninput c.in at 0 times {2 * n + 3}\n")
+    for q in range(2, 65):
+        for p in range(1, q):
+            add("D", f"{p} {q} 0", f"share s {p} {q}\ninput s.in at 0 times {2 * q}\n")
+    for q in range(2, 13):
+        for p in range(1, q):
+            add("D", f"{p} {q} 3", f"share s {p} {q}\ncounter c 3\nwire s.out -> c.in\ninput s.in at 0 times {2 * q}\n")
+    for h in range(1, 6):
+        for period in (3 * h + 6 + h % 2, 3 * h + 10 + h % 2):
+            for spacing in (2, 4, 6, 8):
+                k = min(2 ** h - 1, 10)
+                add("E", f"{h} {period} {spacing} {k}", f"governor g {h} {period}\ninput g.in at 0 every {spacing} times {k}\n")
+    for n in list(range(2, 36)) + [-2, -3, -6]:
+        for _ in range(20):
+            start = rng.getrandbits(abs(n))
+            shape = f"column c {n}" if n > 0 else f"grid c {-n} 1"
+            add("F", f"{n} {start:x}", f"{shape} start {start:x}\nreset c at 0\n")
+    for _ in range(2000):
+        w, h = rng.choice(SHAPES)
+        start = rng.getrandbits(w * h)
+        ports = [s for s in range(w * h) if s % w == 0 or s // w == 0]
+        pulses = [rng.choice(ports) for _ in range(rng.randint(1, 6))]
+        k = len(pulses)
+        text = f"grid g {w} {h} start {start:x}\n"
+        text += "".join(f"input g.{s} at {16 * i}\n" for i, s in enumerate(pulses))
+        text += f"flip g at {16 * k}\n"
+        text += "".join(f"input g.{s} at {16 * (k + i)}\n" for i, s in enumerate(reversed(pulses)))
+        text += f"flip g at {32 * k}\n"
+        add("G", f"{w} {h} {start:x} {k}", text)
+    (out / "list").write_text("\n".join(rows) + "\n")
+
+
+def field(line, key):
+    m = re.search(rf"(?:^| ){key} (\S+)", line)
+    return m.group(1) if m else None
+
+
+def tally(files):
+    t = {}
+
+    def count(part, key, by=1):
+        t.setdefault(part, {})
+        t[part][key] = t[part].get(key, 0) + by
+
+    for name in files:
+        for raw in Path(name).read_text().splitlines():
+            what, _, line = raw.partition(" :: ")
+            w = what.split()
+            part = w[0]
+            count(part, "nets")
+            if not line.startswith("net ok"):
+                count(part, "not-laid-out:" + line.split()[1])
+                continue
+            count(part, "laid-out")
+            count(part, "safe-" + field(line, "safe"))
+            end = field(line, "end")
+            count(part, "end-" + end)
+            count(part, "refused-or-meeting", end in ("refused", "meeting"))
+            count(part, "as-one-at-a-time-" + field(line, "as-one-at-a-time"))
+            count(part, "runtime-agrees", field(line, "scalar") == "agrees" and field(line, "neon") == "agrees")
+            programs = int(field(line, "programs") or 1)
+            count(part, "programs", programs)
+            count(part, "more-than-one-program", programs > 1)
+            count(part, "links", int(field(line, "links")))
+            if part == "A":
+                n = int(w[1])
+                m = re.search(r"in (\d+) carries (\d+)", line)
+                got, carries = int(m.group(1)), int(m.group(2))
+                count(part, "every-pulse-went-in", got == int(w[2]))
+                count(part, "carries-right", carries == got // n)
+                count(part, "carried-at-least-twice", carries >= 2)
+            elif part == "B":
+                a, b = int(w[1]), int(w[2])
+                m = re.findall(r"in (\d+) carries (\d+)", line)
+                (ia, ca), (ib, cb) = ((int(x), int(y)) for x, y in m)
+                count(part, "every-pulse-went-in", ia == int(w[3]))
+                count(part, "first-right", ca == ia // a and ib == ca)
+                count(part, "carries-right", cb == ia // (a * b))
+                count(part, "carried-twice", cb == 2)
+            elif part == "C":
+                if field(line, "safe") == "always":
+                    count(part, "shaken-runs", int(field(line, "shaken")))
+                    count(part, "shaken-pulses", int(field(line, "pulses")))
+                    for key in ("refused", "meeting", "cannot-cut", "runtime-differs"):
+                        count(part, "shaken-" + key, int(re.search(rf"shaken .* {key} (\d+)", line).group(1)))
+                else:
+                    m = re.search(r"shaken (\d+) pulses \d+ refused (\d+) meeting (\d+)", line)
+                    count(part, "from-this-start-shaken-runs", int(m.group(1)))
+                    count(part, "from-this-start-shaken-refused", int(m.group(2)))
+                    count(part, "from-this-start-shaken-meeting", int(m.group(3)))
+            elif part == "D":
+                p, q, to = int(w[1]), int(w[2]), int(w[3])
+                m = re.search(r"share \d+ of \d+ in (\d+) out (\d+)", line)
+                got, out = int(m.group(1)), int(m.group(2))
+                key = "alone" if not to else "into-a-counter"
+                count(part, key)
+                count(part, key + "-out-right", got == 2 * q and out == 2 * p)
+                if to:
+                    c = re.search(r"in (\d+) carries (\d+)", line)
+                    count(part, "counter-right", int(c.group(1)) == out and int(c.group(2)) == out // to)
+            elif part == "E":
+                period, spacing, k = int(w[2]), int(w[3]), int(w[4])
+                m = re.search(r"in (\d+) out (\d+) first-out (\d+) least-between (\d+)", line)
+                got, out, least = int(m.group(1)), int(m.group(2)), int(m.group(4))
+                count(part, f"spacing-{spacing}-laid-out")
+                count(part, f"spacing-{spacing}-one-out-for-each-in", got == k and out == k)
+                if spacing < period and k > 1:
+                    count(part, "faster-than-the-period")
+                    count(part, "faster-and-out-a-period-apart", out == k and least == period)
+            elif part == "F":
+                n = int(w[1])
+                state = int(re.search(r"\| c state (\S+)", line).group(1), 16)
+                low = (1 << (abs(n) - 1)) - 1
+                count(part, "reset-right", state & low == (0 if n > 0 else low))
+            elif part == "G":
+                state = re.search(r"\| g state (\S+)", line).group(1)
+                count(part, "back-at-the-start", int(state, 16) == int(w[3], 16))
+    for part in sorted(t):
+        print(part, " ".join(f"{k} {v}" for k, v in sorted(t[part].items())))
+
+
+if sys.argv[1] == "nets":
+    nets(Path(sys.argv[2]))
+else:
+    tally(sys.argv[2:])

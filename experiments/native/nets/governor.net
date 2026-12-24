@@ -1,0 +1,3 @@
+# Ten pulses in a burst, let out one every 18 ticks.
+governor g 4 18
+input g.in at 0 every 2 times 10

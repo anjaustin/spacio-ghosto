@@ -1,0 +1,5 @@
+# Count to 30: a counter to 10 whose carry feeds a counter to 3.
+counter tens 10
+counter threes 3
+wire tens.carry -> threes.in
+input tens.in at 0 every 10 times 61

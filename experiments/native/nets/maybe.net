@@ -1,0 +1,5 @@
+# Pulses that may or may not come. Try: net --shake 5 maybe.net
+grid a 2 3
+column b 4
+wire a.5 -> b.0
+maybe a.0 at 0 every 3 times 8

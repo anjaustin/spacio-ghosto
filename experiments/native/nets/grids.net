@@ -1,0 +1,5 @@
+# Two bare grids: the north-east site of one feeds the other.
+grid left 2 3
+column right 4
+wire left.top -> right.0
+input left.0 at 0 every 3 times 8

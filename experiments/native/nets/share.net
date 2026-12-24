@@ -1,0 +1,5 @@
+# Three pulses in every ten, counted in threes.
+share s 3 10
+counter c 3
+wire s.out -> c.in
+input s.in at 0 times 20

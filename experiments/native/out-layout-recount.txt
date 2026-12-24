@@ -1,0 +1,6 @@
+recount cases 213 rest 163 refused 12 pending 3 unbuilt 35 same 213
+recount cases 212 rest 158 refused 14 pending 0 unbuilt 40 same 212
+recount cases 200 rest 124 refused 12 pending 0 unbuilt 64 same 200
+recount cases 221 rest 177 refused 10 pending 0 unbuilt 34 same 221
+recount cases 218 rest 175 refused 4 pending 2 unbuilt 37 same 218
+recount cases 212 rest 167 refused 12 pending 1 unbuilt 32 same 212

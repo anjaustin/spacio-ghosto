@@ -1,0 +1,3 @@
+# A counter to 200, taken twice round: longer than one program of the runtime.
+counter c 200
+input c.in at 0 times 403

@@ -1,0 +1,48 @@
+$ net experiments/native/nets/long.net
+Laid out: 1 parts, 3 wires, 1 inputs, 4258 ticks in 7 programs, 1209 links.
+Timetable found without running it, in 3 tries: safe whatever the switches hold.
+Ran on the runtime: nothing refused; at rest.
+  last pulse on tick 3624; ends as the same pulses one at a time would: yes
+  c: counter to 200, 9 ticks between pulses. 403 pulses in, count 3, 2 carries.
+
+$ net experiments/native/nets/share.net
+Laid out: 2 parts, 8 wires, 1 inputs, 640 ticks, 100 links of the runtime's 2048.
+Timetable found by running it, on run 1: safe from this start and with these inputs.
+  wire on line 4: delay 1
+Ran on the runtime: nothing refused; at rest.
+  last pulse on tick 433; ends as the same pulses one at a time would: yes
+  c: counter to 3, 4 ticks between pulses. 6 pulses in, count 0, 2 carries.
+  s: share, 3 of every 10, 22 ticks between pulses. 20 pulses in, 6 out.
+
+$ net experiments/native/nets/governor.net
+Laid out: 1 parts, 8 wires, 1 inputs, 640 ticks, 85 links of the runtime's 2048.
+Timetable found by running it, on run 1: safe from this start and with these inputs.
+Ran on the runtime: nothing refused; at rest.
+  last pulse on tick 184; ends as the same pulses one at a time would: yes
+  g: governor, a store of 4, one out every 18 ticks. 10 pulses in, 10 out, never closer than 18 ticks.
+
+$ net experiments/native/nets/reset.net
+Laid out: 1 parts, 7 wires, 7 inputs, 640 ticks, 7 links of the runtime's 2048.
+Timetable found without running it, in 7 tries: safe whatever the switches hold.
+Ran on the runtime: nothing refused; at rest.
+  c: 1 by 8. Switches 0. Pulses left north 0, east 1 1 2 1 1 2 1 1.
+
+$ net experiments/native/nets/undo.net
+Laid out: 1 parts, 0 wires, 4 inputs, 640 ticks in 3 programs, 0 links.
+Timetable found without running it, in 0 tries: safe whatever the switches hold.
+Ran on the runtime: nothing refused; at rest.
+  last pulse on tick 68; ends as the same pulses one at a time would: yes
+  NOTE: a flip is done from outside, between two programs. It is not something a pulse does.
+  g: 3 by 3. Switches 155. Pulses left north 0 2 0, east 0 0 2.
+
+$ net experiments/native/nets/maybe.net
+Laid out: 2 parts, 1 wires, 1 inputs, 640 ticks, 8 links of the runtime's 2048.
+Timetable found without running it, in 1 tries: safe whatever the switches hold and whichever of the maybe pulses come.
+  wire on line 4: delay 1
+Ran on the runtime: nothing refused; at rest.
+  last pulse on tick 22; ends as the same pulses one at a time would: yes
+  a: 2 by 3. Switches 20. Pulses left north 1 2, east 2 2 1.
+  b: 1 by 4. Switches d. Pulses left north 1, east 1 1 0 0.
+
+$ net --shake 5 experiments/native/nets/maybe.net
+net ok safe always parts 2 wires 1 inputs 1 ticks 640 links 8 tries 1 runs 0 end rest last-tick 22 as-one-at-a-time yes scalar agrees neon agrees | a state 20 | b state d | shaken 5 pulses 20 refused 0 meeting 0 cannot-cut 0 runtime-differs 0
