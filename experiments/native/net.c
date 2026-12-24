@@ -1,4 +1,4 @@
-/* For journal/native_net.md, native_work.md, native_contract.md, native_interface.md, native_count.md, native_flip.md and native_fallback.md: a net laid out and run
+/* For journal/native_net.md, native_work.md, native_contract.md, native_interface.md, native_count.md, native_flip.md, native_fallback.md and native_search.md: a net laid out and run
  * with nothing refused.
  *
  *   net FILE              lay the net out, run it on the runtime, and say what happened
@@ -749,10 +749,12 @@ static int timed(unsigned i) {
  * none is put onto a site a pulse is arriving at, no two meet, and every flip comes with nothing on its way. With record, the ticks
  * on which the wires delivered become the links.
  * What a run that will not do says of itself: collided, with the wire to blame, or NW if none is, and the run stops there; if not,
- * flip, the line of the first flip that came with something on its way, with the wire that was carrying it to blame, or NW if it was
- * in a grid. With halt the run stops at that flip; without, it goes on, to see whether it collides. fated: at that flip the pulse
- * was where no choice of delays reaches, so every run that gets so far has it there. */
-typedef struct { unsigned blame, flip; int collided, fated; } fault;
+ * flip, the line of the first flip that came with something on its way. With halt the run stops at that flip; without, it goes on,
+ * to see whether it collides. fated: at that flip the pulse was where no choice of delays reaches, so every run that gets so far has
+ * it there.
+ * What a run that will do says: slack, the fewest ticks of rest there were before a flip, or NONE with no flip. */
+enum { NONE = ~0u };
+typedef struct { unsigned blame, flip, slack; int collided, fated; } fault;
 static uint64_t ACT[MAXT][MAXP];
 /* SWAYED has a bit for each grid that a pulse from a wire with a delay still to choose could get to, by that wire or on from it. A
  * grid without its bit takes the same pulses on the same ticks in every run. */
@@ -767,7 +769,8 @@ static void sway(void) {
 }
 static int exact(int record, int halt, fault *why) {
     uint64_t st[MAXP], pend[MAXP] = {0};
-    *why = (fault){NW, 0, 0, 0};
+    unsigned busy = 0; /* the tick after the last one a pulse was in a grid */
+    *why = (fault){NW, 0, NONE, 0, 0};
     if (record) forget();
     for (unsigned p = 0; p < NP; p++) st[p] = START[p];
     for (unsigned t = 0; t < T; t++) {
@@ -779,11 +782,10 @@ static int exact(int record, int halt, fault *why) {
                 for (unsigned p = 0; p < NP; p++) if (pend[p]) why->flip = FL[f].line, why->fated |= !(SWAYED >> p & 1);
                 for (unsigned i = 0; i < NW; i++)
                     for (unsigned s = t > W[i].d ? t - W[i].d : 0; s < t; s++)
-                        if (ACT[s][W[i].sp] >> W[i].ss & 1 && (!W[i].only || W[i].only - 1 == s)) {
+                        if (ACT[s][W[i].sp] >> W[i].ss & 1 && (!W[i].only || W[i].only - 1 == s))
                             why->flip = FL[f].line, why->fated |= W[i].fixed && !(SWAYED >> W[i].sp & 1);
-                            if (!W[i].fixed) why->blame = i;
-                        }
                 if (halt && why->flip) return 0;
+                if (!why->flip && t - busy < why->slack) why->slack = t - busy;
             }
             st[FL[f].p] ^= all_of(&P[FL[f].p]);
         }
@@ -814,30 +816,67 @@ static int exact(int record, int halt, fault *why) {
                 else if (y + 1 < g->h) to = s + g->w;
                 if (to < g->n) { if (next >> to & 1) { why->collided = 1, why->blame = NW; return 0; } next |= 1ull << to; }
             }
+            if (here) busy = t + 1;
             ACT[t][p] = here, st[p] ^= here, pend[p] = next;
         }
     }
     return !why->flip;
 }
-/* One run after another, each with a new delay for the wire the last one blamed, or for a drawn wire, until one will do. Up to the
- * first run in which nothing collides, the runs are the ones they were before flips were looked at. If that run has a flip not at
- * rest, its line is kept in all->flip and the search goes on, each run now stopping at the first flip not at rest. all->fated: it
- * stopped early, at a flip no choice of delays could leave at rest. */
-typedef struct { unsigned flip; int fated; } search;
+/* What the search for delays found out where it found none. flip: the line of the flip not at rest in the first run in which nothing
+ * collided, or 0 if there was no such run. fated: it stopped at a flip no choice of delays could leave at rest. upto: every choice
+ * of delays from 1 to upto was run, which at MAXD is every choice there is; 0 if the short delays were not gone through. */
+typedef struct { unsigned flip, upto; int fated; } search;
 static unsigned long RAN;
+/* The short delays first: every choice with no delay over 1, then those with one of 2 and none over, and so on for as long as the
+ * runs made so are no more than the limit. It stops after the first of these rounds in which a choice will do, and of the choices of
+ * that round that will do keeps the one with the most slack, and of those the first. Each run stops at a flip not at rest. */
+static int short_first(unsigned free_wires, search *all) {
+    static unsigned best[MAXW], d[MAXW], at[MAXW];
+    unsigned n = 0, slack = 0;
+    int found = 0;
+    fault why;
+    for (unsigned i = 0; i < NW; i++) if (!W[i].fixed) at[n++] = i;
+    for (unsigned most = 1; most <= MAXD && !found; most++) {
+        double runs = 1;
+        for (unsigned i = 0; i < free_wires && runs <= (double)MOST_RUNS; i++) runs *= most;
+        if (runs > (double)MOST_RUNS) break;
+        for (unsigned i = 0; i < n; i++) d[i] = 1;
+        for (int more = 1; more;) {
+            unsigned longest = 0, i = 0;
+            for (unsigned j = 0; j < n; j++) if (d[j] > longest) longest = d[j];
+            if (longest == most) {
+                for (unsigned j = 0; j < n; j++) W[at[j]].d = d[j];
+                RAN++;
+                if (exact(0, 1, &why) && (!found || why.slack > slack)) {
+                    found = 1, slack = why.slack;
+                    for (unsigned j = 0; j < n; j++) best[j] = d[j];
+                }
+            }
+            while (i < n && d[i] == most) d[i++] = 1;
+            if (i < n) d[i]++; else more = 0;
+        }
+        all->upto = most;
+    }
+    for (unsigned j = 0; j < n && found; j++) W[at[j]].d = best[j];
+    return found;
+}
+/* One run after another, each with a new delay for the wire the last one blamed, or for a drawn wire, until one will do. Up to the
+ * first run in which nothing collides, the runs are the ones they were before flips were looked at; if that run has every flip at
+ * rest the net is laid out with it. If it has not, or no such run comes, the short delays are gone through. */
 static int by_running(search *all) {
     uint64_t seed = 20261223;
     unsigned free_wires = 0;
     fault why;
     for (unsigned i = 0; i < NW; i++) W[i].d = W[i].want, free_wires += !W[i].fixed;
-    sway(), *all = (search){0, 0};
+    sway(), *all = (search){0, 0, 0};
     for (RAN = 1; RAN <= MOST_RUNS; RAN++) {
-        if (exact(0, all->flip != 0, &why)) return 1;
+        if (exact(0, 0, &why)) return 1;
         if (!why.collided) {
-            if (!all->flip) all->flip = why.flip;
+            all->flip = why.flip;
             if (why.fated) { all->fated = 1; return 0; }
         }
         if (!free_wires) return 0;
+        if (all->flip) break;
         seed += 0x9e3779b97f4a7c15ull;
         uint64_t z = seed;
         z = (z ^ z >> 30) * 0xbf58476d1ce4e5b9ull, z = (z ^ z >> 27) * 0x94d049bb133111ebull, z ^= z >> 31;
@@ -845,8 +884,8 @@ static int by_running(search *all) {
         if (blame == NW || W[blame].fixed) { blame = (unsigned)(z % NW); while (W[blame].fixed) blame = (blame + 1) % NW; }
         W[blame].d = 1 + (unsigned)(z >> 32) % MAXD;
     }
-    RAN = MOST_RUNS;
-    return 0;
+    if (RAN > MOST_RUNS) RAN = MOST_RUNS;
+    return short_first(free_wires, all);
 }
 static void name_source(char *out, size_t size, unsigned src) {
     if (src < NI) snprintf(out, size, "the %s on line %u", IN[src].maybe ? "maybe" : "input", IN[src].line);
@@ -1087,14 +1126,17 @@ int main(int argc, char **argv) {
         const clash why = inputs ? CLASH : WORST;
         barred = why;
         const unsigned long tries = TRIES > MOST_TRIES ? MOST_TRIES : TRIES;
-        search all = {0, 0};
+        search all = {0, 0, 0};
         if ((inputs && why.kind == SAME) || !by_running(&all)) {
             if (all.flip) { /* a choice of delays at which nothing collides was found, and none that leaves the flips at rest too */
-                if (line || shaking) printf("net flip-not-at-rest line %u runs %lu%s\n", all.flip, RAN, all.fated ? " fated" : "");
+                if (line || shaking) printf("net flip-not-at-rest line %u runs %lu%s", all.flip, RAN, all.fated ? " fated" : "");
+                if ((line || shaking) && all.upto) printf(" delays-up-to %u", all.upto);
+                if (line || shaking) printf("\n");
                 else {
                     printf("Cannot be run: the flip on line %u comes while a pulse is still on its way.\n", all.flip);
                     if (all.fated) printf("No choice of delays moves a pulse that is on its way at a flip. Move the flip later, or the pulse.\n");
-                    else if (RAN > 1) printf("Running it from its start with %lu choices of delays did not find one with every flip at rest and nothing colliding. Move the flip later, or the pulse.\n", RAN);
+                    else if (all.upto == MAXD) printf("Every choice of delays was run from its start, and none has every flip at rest and nothing colliding. Move the flip later, or the pulse.\n");
+                    else if (RAN > 1) printf("Running it from its start with %lu choices of delays, every one with no delay over %u among them, did not find one with every flip at rest and nothing colliding. Move the flip later, or the pulse.\n", RAN, all.upto);
                     else printf("Move the flip later, or the pulse.\n");
                 }
                 return 1;
@@ -1109,6 +1151,7 @@ int main(int argc, char **argv) {
                 if (why.kind == UNREST) printf(" flip-line %u", FL[why.other].line);
                 if (refused_on) printf(" as-written refused-on-tick %u", refused_on);
                 if (asked) printf(" scalar %s neon %s", scalar ? "agrees" : "DIFFERS", neon ? "agrees" : "DIFFERS");
+                if (all.upto) printf(" delays-up-to %u", all.upto);
                 printf("\n");
             } else {
                 if (inputs && why.kind >= ODD) printf("Cannot be laid out: the inputs do not keep to a governor's contract.\n");
@@ -1117,7 +1160,8 @@ int main(int argc, char **argv) {
                 else printf("Cannot be laid out: no timetable found in %lu tries%s.\nThe search got no further than the %s on line %u. At the last delay it tried there:\n", tries,
                             TRIES > MOST_TRIES ? ", where the search stops" : ", which is every delay from 1 to 64", W[DEEPEST].inside == 2 ? "clock" : W[DEEPEST].inside ? "part" : "wire", W[DEEPEST].line);
                 say(&why);
-                if (RAN) printf("Running it from its start with %lu choice%s of delays did not find one that works either.\n", RAN, RAN == 1 ? "" : "s");
+                if (all.upto == MAXD) printf("Every choice of delays was run from its start, and none works.\n");
+                else if (RAN) printf("Running it from its start with %lu choice%s of delays did not find one that works either.\n", RAN, RAN == 1 ? "" : "s");
                 if (refused_on) printf("Run as it is written, it is refused on tick %u%s.\n", refused_on, !asked ? "" : scalar && neon ? ", and the runtime refuses it on that tick too" : ". THE RUNTIME DISAGREES; please report the net");
                 printf("%s\n", why.kind == GATE ? "Move that pulse by two ticks or more, or make the pulses before it sure to come." : why.kind == OVER ? "Put fewer pulses in at once, or give it a bigger store." : why.kind == LONG ? "Put fewer pulses into it, or shorten the run."
                        : why.kind == ODD ? "Move one of them by one tick." : why.kind == UNREST ? "Moving the flip later, or the pulse, opens the first way. The run from its start may have failed for another reason." : inputs ? why.a == why.b ? "Space its pulses further apart." : "Move one of them." : "Move an input, or give the net more ticks.");
