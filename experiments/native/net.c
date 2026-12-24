@@ -4,6 +4,7 @@
  *   net FILE              lay the net out, run it on the runtime, and say what happened
  *   net --line FILE       the same, as one line for a script
  *   net --shake N FILE    the same, and then N more runs, each with a drawn choice of the maybe pulses and drawn switches in the bare grids
+ *   net --every FILE      the same, and then one more run for every choice of the maybe pulses, 16 of them at most, the switches as built
  *   net --dump FILE       the whole run as one program in words, for layout.py
  *
  * The lines of a net ("#" starts a comment):
@@ -43,13 +44,15 @@
 #include <string.h>
 
 enum { MAXP = 32, MAXS = 64, MAXW = 250, MAXIN = 256, MAXFL = 32, MAXWORD = 16, MAXT = 65536, MAXD = 64, PH = MAXT + 2 * MAXS, MAXEV = 1 << 24, BUDGET = 2000000, RUNS = 200000,
-       GRID = 0, COUNTER = 1, CLOCK = 2, INNER = 3, SHARE = 0, GOVERNOR = 1, REST = 0, REFUSED = 1, PENDING = 2, PHASE = 0, SAME = 1, CLOSE = 2, FULL = 3, ODD = 4, GATE = 5, OVER = 6, MOSTHELD = 1024 };
+       GRID = 0, COUNTER = 1, CLOCK = 2, INNER = 3, SHARE = 0, GOVERNOR = 1, REST = 0, REFUSED = 1, PENDING = 2, PHASE = 0, SAME = 1, CLOSE = 2, FULL = 3, ODD = 4, GATE = 5, OVER = 6, LONG = 7, MOSTHELD = 1023, MOSTWORK = 1 << 26, MOSTMAYBE = 16 };
+_Static_assert(MAXWORD <= 16, "GOT has a bit for each share or governor");
 /* bound: under a contract, with head the grid its pulses go into; settle and when are that contract, and once has a bit for each site
  * that no one pulse makes active twice. gov: the grid a governor under contract takes its pulses in, and which governor, counted from 1. */
 typedef struct { char name[32]; int kind; unsigned w, h, n, base, entry, carry, settle, gap, head, bound, gov; unsigned long count_to, from; uint64_t start, once, when[MAXS]; } part;
 /* inside: 1 the own wire of a part under contract, 2 a clock's, 3 another word's or a reset's. only: for a single link, the tick of its source and one more. */
 typedef struct { unsigned sp, ss, dp, ds, d, want, fixed, line, inside, only; } wire;
-typedef struct { unsigned p, s, first, count, spacing, line, maybe; } input;
+/* nth: for a maybe, how many maybe pulses the lines before it have. */
+typedef struct { unsigned p, s, first, count, spacing, line, maybe, nth; } input;
 typedef struct { unsigned p, t, line; } turn;
 /* hold: for a governor under contract, the most pulses that may be in it and not yet out when one more goes in. */
 typedef struct { char name[24]; int kind; unsigned long a, b; unsigned ip, is, op, os, hold; } word;
@@ -59,7 +62,8 @@ static input IN[MAXIN];
 static turn FL[MAXFL];
 static word WD[MAXWORD];
 static unsigned NP, NW, NI, NFL, NWD, T = 640, TSET, LINE, SINGLE;
-static uint64_t START[MAXP], SHAKE;
+static uint64_t START[MAXP], SHAKE, CHOICE;
+static int EVERY;
 static const char *FILE_NAME;
 
 static int fail(const char *what, const char *more) {
@@ -69,8 +73,13 @@ static int fail(const char *what, const char *more) {
 static inline unsigned diag(const part *p, unsigned s) { return s % p->w + s / p->w; }
 static inline uint64_t all_of(const part *p) { return p->n < 64 ? (1ull << p->n) - 1 : ~0ull; }
 static uint64_t mix(uint64_t z) { z = (z ^ z >> 30) * 0xbf58476d1ce4e5b9ull, z = (z ^ z >> 27) * 0x94d049bb133111ebull; return z ^ z >> 31; }
-/* Whether pulse k of input i comes in this run. */
-static inline int came(unsigned i, unsigned k) { return !SHAKE || !IN[i].maybe || mix(SHAKE * 0x9e3779b97f4a7c15ull + i * 1000003ull + k) >> 17 & 1; }
+/* Whether pulse k of input i comes in this run. A sure pulse always does. A maybe does in the first run; in a shaken run a drawn half
+ * of them do; in a run of every choice, the ones the choice names. */
+static inline int came(unsigned i, unsigned k) {
+    if (!IN[i].maybe) return 1;
+    if (EVERY) return (int)(CHOICE >> (IN[i].nth + k) & 1);
+    return !SHAKE || mix(SHAKE * 0x9e3779b97f4a7c15ull + i * 1000003ull + k) >> 17 & 1;
+}
 static inline int pulse_at(unsigned i, unsigned t) {
     return t >= IN[i].first && (t - IN[i].first) % IN[i].spacing == 0 && (t - IN[i].first) / IN[i].spacing < IN[i].count && came(i, (t - IN[i].first) / IN[i].spacing);
 }
@@ -276,10 +285,19 @@ static int add_share(const char *name, unsigned long p, unsigned long q) {
     LINE = line, NWD++;
     return 0;
 }
-/* A governor's interface, as journal/native_governor.md has it. Pulses in at ticks in[0], in[1], and on: the first is out h + 1 ticks
- * after it went in, and each later one a period after the one before or h + 1 after it went in, whichever is later. If those two are
- * the same tick the pulse reaches the gate as a lap comes home, and there is no output to give: 0. */
-static int interface(unsigned h, unsigned period, const unsigned *in, unsigned n, unsigned long *out) {
+/* A governor, by the design rule of journal/native_governor.md. Its first grid is a column: Y, X, the store of h switches from GOV_IN
+ * up, the gate, the output. Its second is a column of two, GOV_TOP its upper site. gov_b is the delay that keeps the step, the pulse X
+ * sends into the store after each output, off the parity of the intake. After an output on tick o the sources of the governor's own
+ * wires are active on no other tick but these: GOV_TOP on o + 1 and o + 3, and GOV_IN, by the step, on o + gov_step. */
+enum { GOV_IN = 2, GOV_TOP = 1, GOV_TOP_ONCE = 1, GOV_TOP_TWICE = 3 };
+static inline unsigned gov_gate(unsigned h) { return h + 2; }
+static inline unsigned gov_out(unsigned h) { return h + 3; }
+static inline unsigned gov_b(unsigned h) { return h % 2 ? 1 : 2; }
+static inline unsigned gov_step(unsigned h) { return gov_b(h) + 2; }
+/* What a governor's interface promises, as journal/native_governor.md has it. Pulses in at ticks in[0], in[1], and on: the first is out
+ * h + 1 ticks after it went in, and each later one a period after the one before or h + 1 after it went in, whichever is later. If
+ * those two are the same tick the pulse reaches the gate as a lap comes home, and nothing is promised: 0. */
+static int promised(unsigned h, unsigned period, const unsigned *in, unsigned n, unsigned long *out) {
     for (unsigned k = 0; k < n; k++) {
         const unsigned long own = (unsigned long)in[k] + h + 1, lap = k ? out[k - 1] + period : 0;
         if (k && own == lap) return 0;
@@ -287,34 +305,41 @@ static int interface(unsigned h, unsigned period, const unsigned *in, unsigned n
     }
     return 1;
 }
+/* After the n pulses already in in[], pulses 2 ticks apart from tick from, for as long as none goes in with more than hold before it
+ * not yet out: the governor filled to the limit its contract would give it, and no further. The number of pulses then. */
+static unsigned fill(unsigned h, unsigned period, unsigned hold, unsigned from, unsigned *in, unsigned long *out, unsigned n) {
+    for (unsigned gone = 0; n < 2 * MOSTHELD; n++, from += 2) {
+        in[n] = from;
+        if (!promised(h, period, in, n + 1, out)) break;
+        while (gone < n && out[gone] <= from) gone++;
+        if (n - gone > hold) break;
+    }
+    return n;
+}
 /* The governor of grids col and col + 1 alone, with its wires standing, given n pulses: 1 if nothing is refused, its output is active
- * on the ticks its interface gives and no other, and its wires' sources are active only where the contract says they could be: the
- * output, the top of the column of two 1 and 3 ticks after an output, and the intake on a pulse in or b + 2 ticks after an output. */
-static int alone(unsigned col, unsigned first, unsigned h, unsigned period, const unsigned *in, unsigned n) {
-    static unsigned long out[MOSTHELD + 1];
-    uint64_t st[2] = {P[col].start, P[col + 1].start}, pend[2] = {0, 0}, due[2][64] = {{0}};
-    const unsigned b = h % 2 ? 1 : 2;
+ * on the ticks its interface promises and no other, and the sources of its wires are active only where the contract says they can be. */
+static int alone(unsigned col, unsigned first, unsigned h, unsigned period, const unsigned *in, const unsigned long *out, unsigned n) {
+    uint64_t st[2] = {P[col].start, P[col + 1].start}, pend[2] = {0, 0}, due[2][MAXD] = {{0}};
     unsigned ki = 0, ko = 0;
     unsigned long last = 0;
-    if (!interface(h, period, in, n, out)) return 0;
     for (unsigned long t = 0; t <= out[n - 1] + period + 1; t++) {
-        uint64_t inj[2] = {due[0][t & 63], due[1][t & 63]};
+        uint64_t inj[2] = {due[0][t % MAXD], due[1][t % MAXD]};
         const int pulse = ki < n && in[ki] == t;
-        due[0][t & 63] = due[1][t & 63] = 0;
-        if (pulse) { if (inj[0] >> 2 & 1) return 0; inj[0] |= 4, ki++; }
+        due[0][t % MAXD] = due[1][t % MAXD] = 0;
+        if (pulse) { if (inj[0] >> GOV_IN & 1) return 0; inj[0] |= 1ull << GOV_IN, ki++; }
         if (inj[0] & pend[0] || inj[1] & pend[1]) return 0;
         for (unsigned g = 0; g < 2; g++) {
             const uint64_t here = pend[g] | inj[g];
             uint64_t next = 0;
             for (uint64_t u = here; u; u &= u - 1) {
                 const unsigned s = (unsigned)__builtin_ctzll(u);
-                if (!g && s == h + 3) { if (ko == n || out[ko] != t) return 0; ko++, last = t; }
-                if (g && s == 1 && !(ko && (t == last + 1 || t == last + 3))) return 0;
-                if (!g && s == 2 && !pulse && !(ko && t == last + b + 2)) return 0;
+                if (!g && s == gov_out(h)) { if (ko == n || out[ko] != t) return 0; ko++, last = t; }
+                if (g && s == GOV_TOP && !(ko && (t == last + GOV_TOP_ONCE || t == last + GOV_TOP_TWICE))) return 0;
+                if (!g && s == GOV_IN && !pulse && !(ko && t == last + gov_step(h))) return 0;
                 if (!(st[g] >> s & 1) && s + 1 < P[col + g].n) next |= 1ull << (s + 1);
                 for (unsigned i = first; i < NW; i++) {
                     if (W[i].sp != col + g || W[i].ss != s) continue;
-                    uint64_t *slot = &due[W[i].dp - col][(t + W[i].d) & 63];
+                    uint64_t *slot = &due[W[i].dp - col][(t + W[i].d) % MAXD];
                     if (*slot >> W[i].ds & 1) return 0;
                     *slot |= 1ull << W[i].ds;
                 }
@@ -323,32 +348,32 @@ static int alone(unsigned col, unsigned first, unsigned h, unsigned period, cons
         }
     }
     if (ko != n || pend[0] || pend[1]) return 0;
-    for (unsigned k = 0; k < 64; k++) if (due[0][k] || due[1][k]) return 0;
+    for (unsigned k = 0; k < MAXD; k++) if (due[0][k] || due[1][k]) return 0;
     return 1;
 }
-/* The design rule of journal/native_governor.md: a column Y, X, the store, the gate T and the output, and a column of two. It is tried
- * alone before it is let into the net: filled as fast as it takes pulses, from rest and again one output on. If it does as its
- * interface says both times, the interface is its contract. */
+/* The design rule of journal/native_governor.md. The governor is tried alone before it is let into the net: filled to the limit of its
+ * contract as fast as it takes pulses, from rest and again one output on. If it does as its interface promises both times, the
+ * interface is its contract. A store of 10 or more counts past MOSTHELD; its contract stops there, so that the trial stays short. */
 static int add_governor(const char *name, unsigned long h, unsigned long period) {
-    static unsigned in[MOSTHELD + 1];
+    static unsigned in[2 * MOSTHELD + 1];
+    static unsigned long gives[2 * MOSTHELD + 1];
     char inner[32];
-    if (h < 1 || h > 20 || period % 2 || period < 3 * h + 6 || period > MAXD + 1) return fail("a governor has a store of 1 to 20 and a period that is even, at least 3 x store + 6 and at most 64", NULL);
-    const unsigned first = NW, col = NP, two = NP + 1, out = (unsigned)h + 3, b = h % 2 ? 1 : 2;
+    if (h < 1 || period % 2 || period < 3 * h + 6 || period > MAXD) return fail("a governor has a store of 1 to 19 and a period that is even, at least 3 x store + 6 and at most 64", NULL);
+    const unsigned first = NW, col = NP, two = NP + 1, out = gov_out((unsigned)h), b = gov_b((unsigned)h), hold = h < 10 ? (1u << h) - 1 : MOSTHELD;
     if (add_word(name, GOVERNOR, h, period) || add_part(name, INNER, 1, (unsigned)h + 4, 1)) return 2;
     snprintf(inner, sizeof inner, "%s~two", name);
     if (add_part(inner, INNER, 1, 2, 0)) return 2;
-    if (add_wire(col, out, two, 1, 1, 1) || add_wire(col, out, two, 0, 2, 1) || add_wire(col, out, col, 0, b + 4, 1)) return 2;
-    for (unsigned j = 1; j < h; j++) if (add_wire(col, out, col, 2 + j, b + 2 + 3 * j, 1)) return 2;
-    if (add_wire(col, out, col, (unsigned)h + 2, (unsigned)period - 1, 1) || add_wire(two, 1, col, 1, b, 1)) return 2;
+    if (add_wire(col, out, two, GOV_TOP, 1, 1) || add_wire(col, out, two, 0, 2, 1) || add_wire(col, out, col, 0, b + 4, 1)) return 2;
+    for (unsigned j = 1; j < h; j++) if (add_wire(col, out, col, GOV_IN + j, b + 2 + 3 * j, 1)) return 2;
+    if (add_wire(col, out, col, gov_gate((unsigned)h), (unsigned)period - 1, 1) || add_wire(two, GOV_TOP, col, 1, b, 1)) return 2;
     for (unsigned i = first; i < NW; i++) W[i].inside = 3;
-    WD[NWD].ip = col, WD[NWD].is = 2, WD[NWD].op = col, WD[NWD].os = out, P[col].gap = 2;
-    const unsigned most = h < 10 ? 1u << h : MOSTHELD;
-    for (unsigned k = 0; k < most; k++) in[k] = 2 * k;
-    int kept = alone(col, first, (unsigned)h, (unsigned)period, in, most);
-    in[0] = 0;
-    for (unsigned k = 0; k < most; k++) in[k + 1] = 4 * (unsigned)period + 2 * k;
-    kept = kept && alone(col, first, (unsigned)h, (unsigned)period, in, most + 1);
-    if (kept) { for (unsigned i = first; i < NW; i++) W[i].inside = 1; P[col].gov = NWD + 1, WD[NWD].hold = most - 1; }
+    WD[NWD].ip = col, WD[NWD].is = GOV_IN, WD[NWD].op = col, WD[NWD].os = out, P[col].gap = 2;
+    unsigned n = fill((unsigned)h, (unsigned)period, hold, 0, in, gives, 0);
+    int kept = alone(col, first, (unsigned)h, (unsigned)period, in, gives, n);
+    /* Again with one pulse through first, and the governor long at rest before the rest go in. */
+    n = fill((unsigned)h, (unsigned)period, hold, 4 * (unsigned)period, in, gives, 1);
+    kept = kept && alone(col, first, (unsigned)h, (unsigned)period, in, gives, n);
+    if (kept) { for (unsigned i = first; i < NW; i++) W[i].inside = 1; P[col].gov = NWD + 1, WD[NWD].hold = hold; }
     NWD++;
     return 0;
 }
@@ -413,7 +438,7 @@ static int read_net(FILE *f) {
             if (number(w[2], 1, MAXD, &a) || add_part(w[1], CLOCK, 1, 1, 0) || add_wire(NP - 1, 0, NP - 1, 0, (unsigned)a, 1)) return 2;
             W[NW - 1].inside = 2;
         } else if (!strcmp(w[0], "share") && n == 4) { if (number(w[2], 1, 16384, &a) || number(w[3], 2, 16384, &b) || add_share(w[1], a, b)) return 2; }
-        else if (!strcmp(w[0], "governor") && n == 4) { if (number(w[2], 1, 64, &a) || number(w[3], 2, 128, &b) || add_governor(w[1], a, b)) return 2; }
+        else if (!strcmp(w[0], "governor") && n == 4) { if (number(w[2], 0, MAXT, &a) || number(w[3], 0, MAXT, &b) || add_governor(w[1], a, b)) return 2; }
         else if (!strcmp(w[0], "wire") && (n == 4 || n == 6) && !strcmp(w[2], "->")) {
             unsigned sp, ss, dp, ds;
             a = 1;
@@ -433,7 +458,7 @@ static int read_net(FILE *f) {
             if (s % P[p].w && s / P[p].w) return fail("a pulse is put in at a port: a site of the west column or the south row", NULL);
             if (P[p].kind == COUNTER && s != P[p].entry) return fail("pulses go into a counter only at its .in", P[p].name);
             if (P[p].kind == INNER && strcmp(strchr(w[1], 0) + 1, "in")) return fail("pulses go into a share or a governor only at its .in", w[1]);
-            IN[NI++] = (input){p, s, (unsigned)a, (unsigned)c, (unsigned)b, LINE, w[0][0] == 'm'};
+            IN[NI++] = (input){p, s, (unsigned)a, (unsigned)c, (unsigned)b, LINE, w[0][0] == 'm', 0};
         } else if (!strcmp(w[0], "reset") && n == 4 && !strcmp(w[2], "at")) {
             unsigned p;
             if (a_part(w[1], &p) || number(w[3], 0, MAXT - 1, &a)) return 2;
@@ -441,7 +466,7 @@ static int read_net(FILE *f) {
             for (unsigned j = 0; j + 1 < P[p].n; a += P[p].n - j > 4 ? P[p].n - j : 4, j++) {
                 if (NI == MAXIN) return fail("more than 256 inputs", NULL);
                 if (a + 2 >= MAXT) return fail("the reset runs past the last tick there can be", NULL);
-                IN[NI++] = (input){p, j, (unsigned)a, 1, 1, LINE, 0};
+                IN[NI++] = (input){p, j, (unsigned)a, 1, 1, LINE, 0, 0};
                 if (add_wire(p, j + 1, p, j, 1, 1)) return 2;
                 W[NW - 1].inside = 3, W[NW - 1].only = (unsigned)a + 2, SINGLE = 1;
             }
@@ -467,7 +492,7 @@ static int read_net(FILE *f) {
 /* The check. Every tick on which each wire could deliver, from the inputs' ticks alone. A source is an input, or a wire numbered after
  * the inputs. In a grid no two pulses that could be put in may have the same phase. A counter or a share is taken at its contract:
  * pulses into it must be further apart than the longest any pulse takes, and its sites can be active only on the ticks its contract
- * gives. */
+ * gives. A governor is taken at its interface: see govern. */
 static uint8_t NSRC[SG_SITES][MAXT], COULD[MAXW][MAXT];
 static uint16_t FIRST[SG_SITES][MAXT];
 static uint32_t ORIGIN[SG_SITES][MAXT];
@@ -534,66 +559,53 @@ static void forget(void) {
 }
 /* A governor under contract, from the ticks pulses could go into it: 0 if some choice of them breaks its interface, by putting a pulse
  * at its gate as a lap comes home or by putting in more than it holds. Else every tick an output could come on is passed to its wires.
- * live holds the ticks the last output could have been on, over every choice of the pulses so far that are not sure to come; idle
- * says it could be that no output is recent enough to matter. */
+ * live holds the ticks the last output could have been on, over every choice of the pulses so far that are not sure to come, all of
+ * them from lo to hi; idle says it could be that no output is recent enough to matter. out is what is promised if every pulse comes:
+ * leaving pulses out never makes an output later, so the store is fullest then. */
 static int govern(unsigned w, unsigned wires) {
     static uint8_t live[MAXT], fresh[MAXT];
     static unsigned in[MAXT];
     static unsigned long out[MAXT];
-    const unsigned h = (unsigned)WD[w].a, period = (unsigned)WD[w].b, col = WD[w].ip, at = P[col].base + WD[w].is, b = h % 2 ? 1 : 2;
+    const unsigned h = (unsigned)WD[w].a, period = (unsigned)WD[w].b, col = WD[w].ip, at = P[col].base + WD[w].is;
     unsigned lo = 0, hi = 0, n = 0, idle = 1;
     unsigned long work = 0;
     memset(live, 0, T), memset(fresh, 0, T);
     for (unsigned a = 0; a < T; a++) {
         if (!GIN[w][a]) continue;
-        const unsigned own = a + h + 1;
-        in[n++] = a;
+        const unsigned own = a + h + 1, sure = GIN[w][a] == 2;
         for (; lo + period < own && lo <= hi; lo++) if (live[lo]) live[lo] = 0, idle = 1;
         if (own >= period && live[own - period]) { CLASH = (clash){FIRST[at][a], FIRST[at][a], col, a, own - period, GATE}; return 0; }
-        if ((work += hi - lo + 1) > 1ul << 26) { CLASH = (clash){FIRST[at][a], FIRST[at][a], col, a, a, FULL}; return 0; }
+        if ((work += hi - lo + 1) > MOSTWORK) { CLASH = (clash){FIRST[at][a], FIRST[at][a], col, a, a, LONG}; return 0; }
         for (unsigned o = hi + 1; o-- > lo;) {
             if (!live[o]) continue;
-            if (GIN[w][a] == 2) live[o] = 0;
+            if (sure) live[o] = 0;
             if (o + period < T) live[o + period] = 1, fresh[o + period] = 1;
         }
         if (idle && own < T) live[own] = 1, fresh[own] = 1;
-        if (GIN[w][a] == 2) idle = 0, lo = own < lo + period ? own : lo + period;
+        if (sure) idle = 0, lo = own < lo + period ? own : lo + period;
         else if (own < lo) lo = own;
         hi = hi + period > own ? hi + period : own;
         if (hi >= T) hi = T - 1;
         if (lo > hi) lo = hi;
+        in[n] = a, out[n] = n && out[n - 1] + period > own ? out[n - 1] + period : own, n++;
     }
-    if (!interface(h, period, in, n, out)) { CLASH = (clash){FIRST[at][in[0]], FIRST[at][in[0]], col, in[0], in[0], GATE}; return 0; }
     for (unsigned k = 0, gone = 0; k < n; k++) {
         while (gone < k && out[gone] <= in[k]) gone++;
         if (k - gone > WD[w].hold) { CLASH = (clash){FIRST[at][in[k]], FIRST[at][in[k]], col, in[k], in[k], OVER}; return 0; }
     }
     for (unsigned k = 0; k < n; k++)
-        for (unsigned i = 0; i < wires; i++) if (W[i].sp == col && W[i].ss == WD[w].is && !deliver(i, in[k] + W[i].d, 0)) return 0;
+        for (unsigned i = 0; i < wires; i++) if (W[i].sp == col && W[i].ss == GOV_IN && !deliver(i, in[k] + W[i].d, 0)) return 0;
     for (unsigned o = 0; o < T; o++) {
         if (!fresh[o] || GOUT[w][o]) continue;
         GOUT[w][o] = 1;
         for (unsigned i = 0; i < wires; i++) {
             const wire *v = &W[i];
-            if (v->sp == col && v->ss == WD[w].os) { if (!deliver(i, o + v->d, 0)) return 0; }
-            else if (v->sp == col && v->ss == WD[w].is) { if (!deliver(i, o + b + 2 + v->d, 0)) return 0; }
-            else if (v->sp == col + 1 && v->ss == 1) { if (!deliver(i, o + 1 + v->d, 0) || !deliver(i, o + 3 + v->d, 0)) return 0; }
+            if (v->sp == col && v->ss == gov_out(h)) { if (!deliver(i, o + v->d, 0)) return 0; }
+            else if (v->sp == col && v->ss == GOV_IN) { if (!deliver(i, o + gov_step(h) + v->d, 0)) return 0; }
+            else if (v->sp == col + 1 && v->ss == GOV_TOP) { if (!deliver(i, o + GOV_TOP_ONCE + v->d, 0) || !deliver(i, o + GOV_TOP_TWICE + v->d, 0)) return 0; }
         }
     }
     return 1;
-}
-static int spread(unsigned wires, unsigned *from);
-static int check(unsigned wires) {
-    unsigned head = 0;
-    int clean = 1;
-    forget();
-    for (unsigned i = 0; clean && i < NI; i++)
-        for (unsigned k = 0; clean && k < IN[i].count && IN[i].first + k * IN[i].spacing < T; k++) clean = put(IN[i].p, IN[i].s, IN[i].first + k * IN[i].spacing, i, 0);
-    for (int more = 1; clean && more;) {
-        clean = spread(wires, &head), more = 0;
-        for (unsigned w = 0; clean && w < NWD; w++) if (GDIRTY[w]) GDIRTY[w] = 0, more = 1, clean = govern(w, wires);
-    }
-    return clean;
 }
 /* Every pulse that could be put in, passed on along the wires that leave where it could go. */
 static int spread(unsigned wires, unsigned *from) {
@@ -613,6 +625,20 @@ static int spread(unsigned wires, unsigned *from) {
         }
     }
     *from = head;
+    return clean;
+}
+/* The whole check: the inputs, then what they could set off, then what each governor could give for what could go into it, and round
+ * again until nothing new could be put in anywhere. */
+static int check(unsigned wires) {
+    unsigned head = 0;
+    int clean = 1;
+    forget();
+    for (unsigned i = 0; clean && i < NI; i++)
+        for (unsigned k = 0; clean && k < IN[i].count && IN[i].first + k * IN[i].spacing < T; k++) clean = put(IN[i].p, IN[i].s, IN[i].first + k * IN[i].spacing, i, 0);
+    for (int more = 1; clean && more;) {
+        clean = spread(wires, &head), more = 0;
+        for (unsigned w = 0; clean && w < NWD; w++) if (GDIRTY[w]) GDIRTY[w] = 0, more = 1, clean = govern(w, wires);
+    }
     return clean;
 }
 /* The search: a delay for each wire that has none fixed, the one its design names first. */
@@ -699,7 +725,8 @@ static void name_source(char *out, size_t size, unsigned src) {
 static void say(const clash *c) {
     char one[48], two[48];
     name_source(one, sizeof one, c->a), name_source(two, sizeof two, c->b);
-    if (c->kind == FULL) printf("the run is too long and too busy for the tool: more than %d pulses could be put in.\n", MAXEV);
+    if (c->kind == LONG) printf("too many pulses could go into %s for the tool to follow every choice of them.\n", P[c->p].name);
+    else if (c->kind == FULL) printf("the run is too long and too busy for the tool: more than %d pulses could be put in.\n", MAXEV);
     else if (c->kind == SAME) printf("%s and %s both put a pulse into one port of %s on tick %u.\n", one, two, P[c->p].name, c->t);
     else if (c->kind == CLOSE)
         printf("%s and %s put pulses into %s on ticks %u and %u. It needs %u ticks between pulses.\n", one, two, P[c->p].name, c->other < c->t ? c->other : c->t,
@@ -753,13 +780,13 @@ static void clocked(end *r) {
     }
     for (unsigned p = 0; p < NP; p++) { r->state[p] = st[p]; if (pend[p]) r->kind = PENDING; }
 }
-/* Whether governor w, in the run just made, gave its outputs on the ticks its interface gives for the pulses that went in. */
-static int as_interface(unsigned w) {
+/* Whether governor w, in the run just made, gave its outputs on the ticks its interface promises for the pulses that went in. */
+static int as_promised(unsigned w) {
     static unsigned in[MAXT];
     static unsigned long out[MAXT];
     unsigned n = 0, k = 0;
     for (unsigned t = 0; t < T; t++) if (GOT[t] >> w & 1) in[n++] = t;
-    if (!interface((unsigned)WD[w].a, (unsigned)WD[w].b, in, n, out)) return 0;
+    if (!promised((unsigned)WD[w].a, (unsigned)WD[w].b, in, n, out)) return 0;
     for (unsigned t = 0; t < T; t++) if (ACT[t][WD[w].op] >> WD[w].os & 1) { if (k == n || out[k] != t) return 0; k++; }
     return k == n || out[k] >= T;
 }
@@ -873,12 +900,41 @@ static int one_at_a_time(tally *ref) {
     }
 }
 
+static const char *broken(int kind) { return kind == ODD ? "both-parities" : kind == GATE ? "gate" : kind == OVER ? "over" : "too-long"; }
+/* A net a governor's contract turned away, run as it is written: 0 if a delay is still the tool's to choose or the run is not refused,
+ * else the tick it is refused on. asked: whether the runtime could be asked, which needs the run cut into programs. scalar and neon:
+ * whether that backend runs every tick before that one just as the tool does, and refuses the run that goes one tick further. */
+static unsigned as_written(int *asked, int *scalar, int *neon) {
+    static end run;
+    const unsigned whole = T;
+    unsigned blame, stuck;
+    *asked = 0;
+    for (unsigned i = 0; i < NW; i++) if (!W[i].fixed) return 0;
+    exact(1, &blame), clocked(&run);
+    if (run.kind != REFUSED) return 0;
+    const unsigned at = run.at;
+    *scalar = *neon = 1;
+    for (unsigned stop = at > 1 ? at : at + 1; stop <= at + 1; stop++) {
+        T = stop, clocked(&run);
+        if (!cut_run(&stuck)) { T = whole; return at; }
+        *scalar &= through(SG_SCALAR, &run);
+#ifdef __aarch64__
+        *neon &= through(SG_NEON, &run);
+#else
+        *neon = *scalar;
+#endif
+    }
+    T = whole, *asked = 1;
+    return at;
+}
+
 int main(int argc, char **argv) {
-    const int line = argc == 3 && !strcmp(argv[1], "--line"), dumping = argc == 3 && !strcmp(argv[1], "--dump"), shaking = argc == 4 && !strcmp(argv[1], "--shake");
+    const int every = argc == 3 && !strcmp(argv[1], "--every"), shaking = every || (argc == 4 && !strcmp(argv[1], "--shake"));
+    const int line = argc == 3 && !strcmp(argv[1], "--line"), dumping = argc == 3 && !strcmp(argv[1], "--dump");
     static end a, b;
     static tally ref;
     unsigned blame, stuck = 0, maybes = 0, shown = 0;
-    if (argc != 2 && !line && !dumping && !shaking) { fprintf(stderr, "usage: net [--line|--dump|--shake N] FILE\n"); return 2; }
+    if (argc != 2 && !line && !dumping && !shaking) { fprintf(stderr, "usage: net [--line|--dump|--shake N|--every] FILE\n"); return 2; }
     FILE_NAME = argv[argc - 1];
     FILE *f = fopen(FILE_NAME, "r");
     if (!f) { fprintf(stderr, "%s: cannot be opened\n", FILE_NAME); return 2; }
@@ -886,7 +942,8 @@ int main(int argc, char **argv) {
     fclose(f);
     if (unread) return 2;
     for (unsigned p = 0; p < NP; p++) START[p] = P[p].start, shown += P[p].kind != INNER;
-    for (unsigned i = 0; i < NI; i++) maybes += IN[i].maybe;
+    for (unsigned i = 0; i < NI; i++) if (IN[i].maybe) IN[i].nth = maybes, maybes += IN[i].count;
+    if (every && maybes > MOSTMAYBE) { fprintf(stderr, "%s: more than %d maybe pulses: too many choices to run each one\n", FILE_NAME, MOSTMAYBE); return 2; }
     shown += NWD;
     MOST_TRIES = T > 640 ? (unsigned long)(BUDGET * 640ull / T) : BUDGET, MOST_RUNS = T > 640 ? (unsigned long)(RUNS * 640ull / T) : RUNS;
 
@@ -899,26 +956,14 @@ int main(int argc, char **argv) {
         barred = why;
         const unsigned long tries = TRIES > MOST_TRIES ? MOST_TRIES : TRIES;
         if ((inputs && why.kind == SAME) || !by_running()) {
-            /* Turned away by a governor's contract, with no delay left to choose: what the runtime says of the net as it is written. */
-            int written = 0, scalar = 0, neon = 0;
-            if (why.kind >= ODD) {
-                written = 1;
-                for (unsigned i = 0; i < NW; i++) written &= W[i].fixed != 0;
-                if (written) exact(1, &blame), clocked(&a);
-                if (written && a.kind == REFUSED) T = a.at + 1;
-                written = written && a.kind == REFUSED && cut_run(&stuck);
-                if (written) {
-                    scalar = neon = through(SG_SCALAR, &a);
-#ifdef __aarch64__
-                    neon = through(SG_NEON, &a);
-#endif
-                }
-            }
+            int asked = 0, scalar = 0, neon = 0;
+            const unsigned refused_on = why.kind >= ODD ? as_written(&asked, &scalar, &neon) : 0;
             if (line || shaking) {
                 if (inputs) printf("net inputs-clash lines %u %u part %s tick %u runs %lu", IN[why.a].line, IN[why.b].line, P[why.p].name, why.t, RAN);
                 else printf("net no-timetable tries %lu out-of-tries %d stuck-at-wire-line %u runs %lu", tries, TRIES > MOST_TRIES, W[DEEPEST].line, RAN);
-                if (why.kind >= ODD) printf(" contract %s", why.kind == ODD ? "both-parities" : why.kind == GATE ? "gate" : "over");
-                if (written) printf(" as-written refused-on-tick %u scalar %s neon %s", a.at, scalar ? "agrees" : "DIFFERS", neon ? "agrees" : "DIFFERS");
+                if (why.kind >= ODD) printf(" contract %s", broken(why.kind));
+                if (refused_on) printf(" as-written refused-on-tick %u", refused_on);
+                if (asked) printf(" scalar %s neon %s", scalar ? "agrees" : "DIFFERS", neon ? "agrees" : "DIFFERS");
                 printf("\n");
             } else {
                 if (inputs && why.kind >= ODD) printf("Cannot be laid out: the inputs do not keep to a governor's contract.\n");
@@ -927,8 +972,8 @@ int main(int argc, char **argv) {
                             TRIES > MOST_TRIES ? ", where the search stops" : ", which is every delay from 1 to 64", W[DEEPEST].inside == 2 ? "clock" : W[DEEPEST].inside ? "part" : "wire", W[DEEPEST].line);
                 say(&why);
                 if (RAN) printf("Running it from its start with %lu choice%s of delays did not find one that works either.\n", RAN, RAN == 1 ? "" : "s");
-                if (written) printf("Run as it is written, it is refused on tick %u%s.\n", a.at, scalar && neon ? ", and the runtime refuses it too" : ". THE RUNTIME DISAGREES; please report the net");
-                printf("%s\n", why.kind == GATE ? "Move that pulse by two ticks or more, or make the pulses before it sure to come." : why.kind == OVER ? "Put fewer pulses in at once, or give it a bigger store."
+                if (refused_on) printf("Run as it is written, it is refused on tick %u%s.\n", refused_on, !asked ? "" : scalar && neon ? ", and the runtime refuses it on that tick too" : ". THE RUNTIME DISAGREES; please report the net");
+                printf("%s\n", why.kind == GATE ? "Move that pulse by two ticks or more, or make the pulses before it sure to come." : why.kind == OVER ? "Put fewer pulses in at once, or give it a bigger store." : why.kind == LONG ? "Put fewer pulses into it, or shorten the run."
                        : why.kind == ODD ? "Move one of them by one tick." : inputs ? why.a == why.b ? "Space its pulses further apart." : "Move one of them." : "Move an input, or give the net more ticks.");
             }
             return 1;
@@ -1006,7 +1051,7 @@ int main(int argc, char **argv) {
     for (unsigned i = 0; i < NWD; i++) {
         const word *w = &WD[i];
         unsigned first = 0, least = 0, before = 0, seen = 0;
-        const int kept = w->kind == GOVERNOR && a.kind != REFUSED && as_interface(i);
+        const int kept = w->kind == GOVERNOR && a.kind != REFUSED && as_promised(i);
         governors += w->kind == GOVERNOR, off |= w->kind == GOVERNOR && P[w->ip].gov && !kept;
         for (unsigned t = 0; t < T; t++)
             if (ACT[t][w->op] >> w->os & 1) { if (!seen) first = t; else if (!least || t - before < least) least = t - before; before = t, seen++; }
@@ -1018,24 +1063,28 @@ int main(int argc, char **argv) {
     }
     int wrong = a.kind == REFUSED || a.met || !scalar || !neon || (phase && (a.unlinked || off));
     if (shaking) {
-        const unsigned long runs = strtoul(argv[2], NULL, 10);
+        const unsigned long runs = every ? 1ul << maybes : strtoul(argv[2], NULL, 10);
         unsigned long refused = 0, met = 0, differs = 0, uncut = 0, pulses = 0, unlinked = 0, strayed = 0;
+        EVERY = every;
         for (unsigned long k = 1; k <= runs; k++) {
-            SHAKE = k;
-            for (unsigned p = 0; p < NP; p++) if (P[p].kind == GRID) START[p] = mix(k * 0x9e3779b97f4a7c15ull + p * 7919ull) & all_of(&P[p]);
+            if (every) CHOICE = k - 1;
+            else {
+                SHAKE = k;
+                for (unsigned p = 0; p < NP; p++) if (P[p].kind == GRID) START[p] = mix(k * 0x9e3779b97f4a7c15ull + p * 7919ull) & all_of(&P[p]);
+            }
             clocked(&b);
             for (unsigned i = 0; i < NI; i++) for (unsigned j = 0; j < IN[i].count && IN[i].first + j * IN[i].spacing < T; j++) pulses += (unsigned long)came(i, j);
             refused += b.kind == REFUSED, met += b.met;
             if (b.kind == REFUSED) continue;
             unlinked += b.unlinked;
-            for (unsigned i = 0, stray = 0; i < NWD; i++) if (WD[i].kind == GOVERNOR && !stray && !as_interface(i)) stray = 1, strayed++;
+            for (unsigned i = 0, stray = 0; i < NWD; i++) if (WD[i].kind == GOVERNOR && !stray && !as_promised(i)) stray = 1, strayed++;
             if (!cut_run(&stuck)) { uncut++; continue; }
             differs += !through(SG_SCALAR, &b);
 #ifdef __aarch64__
             differs += !through(SG_NEON, &b);
 #endif
         }
-        printf(" | shaken %lu pulses %lu refused %lu meeting %lu cannot-cut %lu runtime-differs %lu", runs, pulses, refused, met, uncut, differs);
+        printf(" | %s %lu pulses %lu refused %lu meeting %lu cannot-cut %lu runtime-differs %lu", every ? "every-choice" : "shaken", runs, pulses, refused, met, uncut, differs);
         if (governors) printf(" not-as-interface %lu", strayed);
         if (phase && unlinked) printf(" unlinked %lu", unlinked);
         wrong |= phase && (refused || met || differs || unlinked || strayed);

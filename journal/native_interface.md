@@ -86,7 +86,7 @@ All eleven predictions held as the tool was frozen. One change was made after th
 
 | | Prediction | Result |
 |---|---|---|
-| 1 | Every governor of the test is under contract when read | **Held.** All eight sizes, in all 7,360 nets. |
+| 1 | Every governor of the test is under contract when read | **Held.** All eight sizes. Of the 7,360 lines, the 5,465 for nets laid out say so, and the other 1,895 give the contract's reason for turning the net away, which the tool gives only for a governor under contract. |
 | 2 | H: the first kind of answer exactly when no choice breaks the interface | **Held.** 2,528 nets with no breaking choice, and the tool gave the first kind of answer to those 2,528 and to none of the other 1,472. |
 | 3 | H: no shaken run of those goes wrong | **Held.** 50,560 runs, 200,786 pulses: refused 0, meeting 0, a wire active with no link 0, off the interface 0. |
 | 4 | W: every witness is turned away for the gate, refused as written, and refused by the runtime | **Held.** 812 of 812, scalar and NEON. |
@@ -100,7 +100,7 @@ All eleven predictions held as the tool was frozen. One change was made after th
 
 ## What the contract is worth
 
-**The tool's answer is exact against the interface.** In 4,000 drawn streams it said "safe whichever pulses come" for every stream in which no choice of the maybe pulses breaks the interface, and for no stream in which one does. `work.py` tried every choice with its own lines, 1 to 4,096 choices a net; the tool goes through the ticks once.
+**The tool's answer is exact against the interface.** In 4,000 drawn streams it said "safe whichever pulses come" for every stream in which no choice of the maybe pulses breaks the interface, and for no stream in which one does. `work.py` tried every choice with its own lines, 1 to 1,024 choices a net; the tool goes through the ticks once.
 
 **What it turns away, the runtime refuses.** For each of the 812 streams with a choice that ends at the gate, that choice was written out as a net of its own. The tool turned every one away, ran it as written, and the runtime refused it on the tick the tool named. Of the 1,472 streams not given the first kind of answer, 864 could not be laid out by running either, and all 864 are refused by the runtime as written, with every maybe pulse coming.
 
@@ -140,7 +140,7 @@ Measured here, with the contract switched off in a copy of the tool by one chang
 
 The same ten nets under the contract: nine are laid out the first way, and in their 180 shaken runs every output is on its tick. The tenth, (4, 18) with ten maybe pulses 2 ticks apart, the tool turns away: its first and last pulses are 18 ticks apart, and if only those two come the second reaches the gate as the first one's lap comes home. That net of two pulses is refused by the runtime on tick 22. In 520 shaken runs of ten maybe pulses native_contract.md never drew that choice; it is 1 in 1,024.
 
-So that journal's fourth prediction, that some shaken run of a governor is refused, was marked failed on runs that could not have shown it. As a statement about the governor it is right at (4, 18): there is a choice the runtime refuses. The tool now finds it without running anything.
+So that journal's fourth prediction, that some shaken run of a governor is refused, was marked failed on runs that did not find the one choice that is, and a third of which were not runs of a working governor. As a statement about the governor it is right at (4, 18): there is a choice the runtime refuses. The tool now finds it without running anything.
 
 ## What this shows
 
@@ -154,7 +154,8 @@ So that journal's fourth prediction, that some shaken run of a governor is refus
 * **A number in the frozen text is wrong.** It says of K "the longest 7,864 ticks". I wrote that without working it out. The longest net of K is 10,004 ticks.
 * The change after the run, above.
 * After the run the tool was also made to say, when a governor's contract keeps a net from the first way and it is laid out by running, which pulse and why. This changes only what is printed for a person.
-* Every comparison with the earlier outputs was made three times: with the tool as frozen, after the change, and with the tool as committed. All three were the same.
+* Every comparison with the earlier outputs was made with the tool as frozen, after the change, and with the tool as committed. All were the same. `again.sh` makes the comparison and `out-interface-same.txt` is what it says.
+* The copy of the tool with the contract switched off is made by `sed 's/    if (kept) {/    if (0 \&\& kept) {/' net.c`. It is not kept.
 * `out-interface-again.txt` has one line more than E and V: the net of two pulses at (4, 18), which is what shows that the tenth net of V is turned away for the gate. The tool's one line for a net laid out by running does not say why the first way was closed.
 * The examples `burst.net` and `gate.net` were added. `governor.net` is now laid out the first way; `out-interface-examples.txt` has what the tool says of every example now.
 
@@ -166,3 +167,37 @@ So that journal's fourth prediction, that some shaken run of a governor is refus
 * A governor still takes its pulses on ticks of one parity, and the one tick in each period on which a lap comes home is still closed. The contract says so exactly; it does not remove either. A port that waits would.
 * Pulses go into a governor only at its `.in` and its switches are as built. The contract says nothing of a governor started any other way.
 * For a store of 10 or more the contract holds 1,023, not 2^H - 1.
+
+## Red team, 24 December 2026
+
+The commit of this entry was then read against its own intent: by me, and by a second reader given the code and not my conclusions. Neither found a net the tool calls safe that is not. What was found, and what was done about each:
+
+**1. The trial of a governor alone did not reach the limit it then granted.** It put in 2^H pulses 2 ticks apart, and by the time the last went in some had come out: at (3, 16) the most held was 6, and the contract then allowed 7. The limit rested on the K runs of this entry, not on the trial. *Now* the trial puts pulses in 2 ticks apart until one more would pass the limit, so the store is at its limit when the last pulse goes in; from rest, and again one output on. Every governor of the test is still under contract, and all 7,360 lines are the same.
+
+**2. "The runtime refused it on the tick the tool named" was not what the code tested.** It ran the net up to that tick and saw the runtime refuse, which shows a refusal on that tick or before. *Now* the net is run twice: to the tick before, where the runtime must give the tool's own trace tick for tick, and one tick further, where it must refuse. All 1,688 nets turned away and run as written agree, scalar and NEON: the 812 of W, 864 of H and 12 of K.
+
+**3. The shaken runs were drawn, not every choice.** 20 or 10 draws a net leaves most choices of the maybe pulses untried. *Now* `net --every` runs a net once for each choice. Every net laid out the first way was run so:
+
+| | Nets laid out the first way | Runs, one for each choice | Refused, meeting, no link, or off the interface |
+|---|---:|---:|---:|
+| H | 2,528 | 46,267 | 0 |
+| N | 1,127 | 64,472 | 0 |
+| T, below | 258 | 8,666 | 0 |
+
+For H this closes the claim both ways with the runtime and not only the model: every choice of every net the tool lets through runs clean, 1 to 1,024 choices a net; and in every net with a choice that ends at the gate, that choice is refused by the runtime.
+
+**4. A wire that leaves a governor's `.in` had its own lines in the check and no net in the test.** *Now* part T: 300 drawn nets with a wire from the intake into a column and one from the output into a counter. 258 are laid out the first way; their 2,580 shaken runs and 8,666 runs of every choice are clean.
+
+**5. In the code.** A branch that could not be reached was removed. The governor's sites and timings were written out in two places and are now named in one. Running out of the governor's working budget printed the message of a different limit, and has its own. The run as written was three flags and a change to the length of the run in the middle of `main`, and is one function that puts the length back. The comment on the check did not mention governors. The parser's limits on a governor did not match the real ones, which are now the only ones. None of this changed a line of output.
+
+**6. In `work.py`.** A line with a share and a governor was tallied as a governor only; shares and governors are now counted each on its own. The earlier tallies come out the same.
+
+**7. In this entry's text**, corrected in place: the choices tried were 1 to 1,024 a net, not 4,096; the store-of-6-to-8 runs were in up to 16 programs; prediction 1 is shown by 5,465 lines directly and 1,895 by the reason given; and the correction to native_contract.md said its runs "could not have shown" a refusal, which was more than was known. What is known is that none of them drew the one choice that is refused.
+
+**8. Two claims had nothing kept behind them.** That the earlier outputs are the same is now `again.sh` and `out-interface-same.txt`. The copy of the tool with the contract off is now one `sed` line, given above.
+
+After all of it, every output of this entry and every earlier output was made again with the tool as it stands: 46,328 earlier lines and the 7,360 of this entry the same, byte for byte.
+
+The second reader also ran throwaway nets of its own: 2,700 drawn in ten forms, feedback from a governor's output to its own intake and two governors into one counter among them, 1,226 laid out the first way and shaken 40 to 60 times, with nothing refused. They are not kept and earn no credit.
+
+Not done, and still true: the limits above.

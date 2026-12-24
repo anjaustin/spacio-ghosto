@@ -1,0 +1,9 @@
+same net-counters 255
+same net-chains 121
+same net-from 255
+same net-nets 20000
+same work-chains 121
+same work-shaken 20000
+same work-listed-A-F-G 2998
+same contract-shares 2082
+same contract-shook-S 496

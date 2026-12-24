@@ -155,6 +155,12 @@ def interface_nets(out):
             n = rng.randint(2, 4)
             text = f"counter c {n}\ngovernor g {h} {period}\ncolumn b 3 start {rng.getrandbits(3):x}\nwire c.carry -> g.in\nwire g.out -> b.0\nmaybe c.in at {t0} times {rng.randint(1, 4 * n)}\n"
         add("N", f"{form} {h} {period} 10", text)
+    # T: a wire from a governor's intake as well as from its output. Added by the red team; drawn after N, so that N is as it was.
+    for _ in range(300):
+        h, period = rng.choice(HELD[:5])
+        text = f"governor g {h} {period}\ncolumn b 3 start {rng.getrandbits(3):x}\ncounter c {rng.randint(2, 5)}\nwire g.in -> b.0\nwire g.out -> c.in\n"
+        text += f"maybe g.in at {rng.randint(0, 5)} every {2 * rng.randint(1, 4)} times {rng.randint(1, min(8, 2 ** h))}\n"
+        add("T", f"{h} {period} 10", text)
     (out / "list-interface").write_text("\n".join(rows) + "\n")
 
 
@@ -198,10 +204,13 @@ def tally(files):
             count(part, "programs", programs)
             count(part, "more-than-one-program", programs > 1)
             count(part, "links", int(field(line, "links")))
-            if " contract " in line:
-                count(part, "governor-under-contract" if " governor " in line else "share-under-contract", " contract yes " in line)
-            if " as-interface " in line:
-                count(part, "governor-out-as-interface", " as-interface no" not in line)
+            shares = re.findall(r"share \d+ of \d+ contract (\S+)", line)
+            governors = re.findall(r"governor \d+ period \d+ contract (\S+) .*? as-interface (\S+)", line)
+            if shares:
+                count(part, "share-under-contract", all(s == "yes" for s in shares))
+            if governors:
+                count(part, "governor-under-contract", all(c == "yes" for c, _ in governors))
+                count(part, "governor-out-as-interface", all(a == "yes" for _, a in governors))
             if " unlinked " in line:
                 count(part, "unlinked")
             if part == "A":
@@ -219,7 +228,7 @@ def tally(files):
                 count(part, "first-right", ca == ia // a and ib == ca)
                 count(part, "carries-right", cb == ia // (a * b))
                 count(part, "carried-twice", cb == 2)
-            elif part in "CSVHKN":
+            elif part in ("C", "S", "V", "H", "K", "N", "T"):
                 if part in "HK":
                     count(part, "tool-always-and-every-choice-safe", field(line, "safe") == "always" and w[-2] == "safe")
                     count(part, "tool-always-and-some-choice-breaks", field(line, "safe") == "always" and w[-2] != "safe")
@@ -229,18 +238,19 @@ def tally(files):
                     count(part, "turned-away-yet-out-as-interface", " as-interface yes" in line)
                 if part == "N":
                     count(part, "form-" + w[1] + "-" + field(line, "safe"))
+                how = "every-choice" if " every-choice " in line else "shaken"
                 if " not-as-interface " in line and field(line, "safe") == "always":
-                    count(part, "shaken-not-as-interface", int(field(line, "not-as-interface")))
+                    count(part, how + "-not-as-interface", int(field(line, "not-as-interface")))
                 if field(line, "safe") == "always":
-                    count(part, "shaken-runs", int(field(line, "shaken")))
-                    count(part, "shaken-pulses", int(field(line, "pulses")))
+                    count(part, how + "-runs", int(field(line, how)))
+                    count(part, how + "-pulses", int(field(line, "pulses")))
                     for key in ("refused", "meeting", "cannot-cut", "runtime-differs"):
-                        count(part, "shaken-" + key, int(re.search(rf"shaken .* {key} (\d+)", line).group(1)))
+                        count(part, how + "-" + key, int(re.search(rf"{how} .* {key} (\d+)", line).group(1)))
                 else:
-                    m = re.search(r"shaken (\d+) pulses \d+ refused (\d+) meeting (\d+)", line)
-                    count(part, "from-this-start-shaken-runs", int(m.group(1)))
-                    count(part, "from-this-start-shaken-refused", int(m.group(2)))
-                    count(part, "from-this-start-shaken-meeting", int(m.group(3)))
+                    m = re.search(rf"{how} (\d+) pulses \d+ refused (\d+) meeting (\d+)", line)
+                    count(part, f"from-this-start-{how}-runs", int(m.group(1)))
+                    count(part, f"from-this-start-{how}-refused", int(m.group(2)))
+                    count(part, f"from-this-start-{how}-meeting", int(m.group(3)))
             elif part == "D":
                 p, q, to = int(w[1]), int(w[2]), int(w[3])
                 m = re.search(r"share \d+ of \d+(?: contract \S+)? in (\d+) out (\d+)", line)

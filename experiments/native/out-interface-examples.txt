@@ -33,7 +33,7 @@ $ net experiments/native/nets/gate.net
 Cannot be laid out: the inputs do not keep to a governor's contract.
 a pulse into g on tick 16, from the input on line 4, could reach its gate just as a lap comes home from an output on tick 4.
 Running it from its start with 1 choice of delays did not find one that works either.
-Run as it is written, it is refused on tick 19, and the runtime refuses it too.
+Run as it is written, it is refused on tick 19, and the runtime refuses it on that tick too.
 Move that pulse by two ticks or more, or make the pulses before it sure to come.
 
 $ net experiments/native/nets/governor.net
@@ -96,3 +96,6 @@ net ok safe always parts 2 wires 1 inputs 1 ticks 640 links 8 tries 1 runs 0 end
 
 $ net --shake 5 experiments/native/nets/burst.net
 net ok safe always parts 2 wires 9 inputs 1 ticks 640 links 259 tries 9 runs 0 end rest last-tick 115 as-one-at-a-time yes scalar agrees neon agrees | c state a to 3 from 0 gap 4 in 7 carries 2 | g governor 3 period 16 contract yes in 7 out 7 first-out 4 least-between 16 as-interface yes | shaken 5 pulses 17 refused 0 meeting 0 cannot-cut 0 runtime-differs 0 not-as-interface 0
+
+$ net --every experiments/native/nets/burst.net
+net ok safe always parts 2 wires 9 inputs 1 ticks 640 links 259 tries 9 runs 0 end rest last-tick 115 as-one-at-a-time yes scalar agrees neon agrees | c state a to 3 from 0 gap 4 in 7 carries 2 | g governor 3 period 16 contract yes in 7 out 7 first-out 4 least-between 16 as-interface yes | every-choice 128 pulses 448 refused 0 meeting 0 cannot-cut 0 runtime-differs 0 not-as-interface 0
