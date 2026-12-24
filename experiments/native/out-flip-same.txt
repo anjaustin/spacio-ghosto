@@ -1,0 +1,3 @@
+# flip.sh same: the tool of 6be8bb5 and the tool
+count.py nets DIR 20261225, every net: lines 3600 differ 0 first-way-before 2181 first-way-now 2181
+work.py nets DIR, the G lines of its list: lines 2000 differ 0 first-way-before 2000 first-way-now 2000
