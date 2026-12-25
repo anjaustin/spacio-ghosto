@@ -102,4 +102,53 @@ In no net of the test was every start safe and no one layout to be had; that pat
 * **The third draw gains least, and only where it is easiest.** Its 27 are all nets with one switch, 2 starts each. Its 362 others are the nets of the flip entries, where a column's own pulse is near the flip: 89% of their starts are safe, and no choice of delays was looked for that would make it more.
 * **The time is in the second witness, not the tool.** The three draws took 234, 135 and 7 seconds, on 10 processes, with both builds and `--starts` for each net. What the third way adds to one run of the tool was not timed.
 * **One layout for every start was needed in no drawn net.** The rule that turns it down is tested by one net made by hand.
-* Not yet read by anyone else.
+* Not yet read by anyone else. (It since was: see the red team below.)
+
+## Red team, 24 December 2026
+
+Read after the commit (`bba2cc0`), by me and by a reviewer who was given the code and not the conclusions. The reviewer wrote nets by hand, two generators of their own and a second simulator in another language; none of that is kept here but three nets. Nothing above this section is changed. What was found, most serious first, and what was done.
+
+**1. A net was called safe from every start when some of its starts cannot be run at all.** The tool counted a start as good if its run was safe. It asked whether the run can be cut into programs for the net's own start only. `nets/loop-or-not.net`, the reviewer's: a switch decides whether a loop starts; 2,000 ticks. The tool of `bba2cc0` said `safe every-start`, `starts 4096 good 4096`, and its own second witness `cannot-cut 1536 … good 2560`. So prediction 3 does not hold for every net: it held in the test because every one of the 1,426 nets given the answer there has 640 ticks, one program or two with a flip between. *Done:* a start is good only if its run is safe and can be cut; and the answer is `every-start` only if every start can be cut with the links of all of them. The net now says `starts 4096 good 2560`, as the witness does.
+
+**2. A net with one start was given the answer.** With no bare grid and no maybe pulse there is one start, the net's own, and the tool of `bba2cc0` ran it once more and said `safe every-start`, `starts 1 good 1` (`nets/no-bare-grid.net`). No net of the test is one of these; of the reviewer's first 20,000 nets, 254 of the 2,570 given the answer were. *Done:* where the net's own start is the only one, nothing is run and nothing is said.
+
+**3. The tool's sentence said more than was run.** "Safe whatever the switches hold" is the first way's sentence. Here only the switches of the bare grids are tried. The entry said so under what it does not do; the tool and the comment at its head did not. It matters for every net of the test: each of the 1,426 has a counter, a share or a governor (first draw: a counter in all 1,098, a share in 257, a governor in 1,002; second: a counter in 246, a governor in 55; third: a counter in all 27), which started as written in every run. The reviewer's pair: a flipped counter from 0 with a column is `safe every-start`; the same net with the counter from 1 has no timetable. *Done:* the sentence is "safe whatever the switches of the bare grids hold", with a note that a counter, a share, a governor and a clock start as they are written and no other start of theirs was run. **The results above are to be read so.**
+
+**4. The second witness numbered the starts with the code it was checking.** Both went through `start_at()`. The reviewer changed it to set the first switch of every bare grid to 1: the tool of `bba2cc0` so changed says `safe every-start … starts 8 good 8` of a net with 4 good starts, and its witness agrees, `good 8`. The wrong version of the test changed the caller, not `start_at()`, and so did not show this. *Done:* `--starts` numbers the starts its own way, the last grid first and the maybe pulses on top. With that, on the second draw: the reviewer's wrong version calls 402 nets safe from every start, 113 of them have a wrong run in `--starts`, and the two counts differ for 203 (`out-starts-forced.txt`); on the reviewer's net it exits 3. The wrong version of the test, now one substitution in `start_at()`,
+
+    sed 's/uint64_t s = k >> maybes;/uint64_t s = k >> maybes \& ~1ull;/' net.c
+
+gives what it gave: 4 nets with a wrong run, 89 where the counts differ, and `out-starts-half.txt` is byte for byte the file it was. *Still shared:* which maybe pulses come (`came()`), the run that gives a second-way net its links (`exact()`), and the clock. The reviewer's own simulator, which shares none of it, ran all 794,606 starts of 3,548 nets against the tool of `bba2cc0` and its count of safe starts was the tool's for every net.
+
+**5. A collision the tool foresaw was booked as the runtime disagreeing.** The clock let a wire's pulse land on a site an input pulse was put on in the same tick, as one pulse; the runtime turns that program away as it is written, and `--starts` counted it under `runtime-differs` (`nets/wire-on-input.net`: `runtime-differs 8`). No answer was wrong by it, since such a start was never counted good. *Done:* the clock refuses it, as the run that looks for delays always did. That net now says `refused 4 … runtime-differs 0`. Four lines of `out-starts-count.txt` change so, nets with the second answer: `runtime-differs` 256, 10,240, 3,072 and 16,384 become 0, and `refused` rises.
+
+**6. Prediction 4 was worded too narrowly.** With the links of every start a run can need more programs. The reviewer's `n00902`: 1,116 links and one program before, 2,293 and two now. In the test no line moved so.
+
+**7. The cost, which was not timed, is not small.** One `--line` for each net of a draw, 10 processes, seconds, for the tool of `8a016fc`, of `bba2cc0` and now:
+
+| Draw | `8a016fc` | `bba2cc0` | now |
+|---|---|---|---|
+| first | 12.5 | 36.7 | 61.9 |
+| second | 2.9 | 14.6 | 31.0 |
+| third | 1.5 | 1.9 | 2.6 |
+
+The slowest net found, the reviewer's, with 16 switches and 245 wires: 0.17, 11.9 and 24.1 seconds. Finding 1 is what doubled it: each start is now run through the clock and cut.
+
+**8. Smaller things.**
+* `one_layout()` looked for a link on a site and tick an input pulse is put on. It cannot find one where every start is safe: the run that made the link has that pulse too, or is the same up to that tick as a run that has, and that run collides. The reviewer took the look out and no line of 20,150 nets changed. It is taken out, with the reason in its place.
+* Where every start was safe but the programs could not hold the links of them all, the tool went back to the links of its own start and said no one layout serves. That is another cause and now has its own word, `no-room`. It was reached by no net, so it was tried with the runtime's 2,048 links a program brought down to 6 in the tool's cutting: 230 nets of the first draw say `no-room`, and each has the line the tool of `8a016fc` gives it with the same 6. (The path it replaces was tried the same way before it went, with 3, 6, 10 and 16: 438 nets, each with the old tool's line.)
+* `--starts` now turns down a net the tool would not run every start of, for its length as for its switches.
+* The loop of `every_start()` did two things in one expression. It is plain loops now, one thing each, and `start_at()` sets the choice of maybe pulses as well as the switches.
+
+**Looked for and not found.**
+* An unsafe start under `safe every-start`. The reviewer's first 20,000 nets (bare grids, counters, clocks, wires that converge, maybe pulses, flips, 641 to 1,600 ticks, delays given and free), with the tool as it is now: every start run for 3,294; 2,316 safe from every start, 487,022 starts through the clock and both backends, none wrong and none that cannot be cut; 91 say `no-one-layout`; the two counts agree for all 3,294. Against the tool of `bba2cc0`: the 254 one-start nets lose the answer and no other line or exit code moves. The reviewer's second generator, with shares, governors and resets: 10,601 nets, nothing flagged, with seven of its eight workers stopped on time.
+* A refused start counted good. The line that counts reads as if it forgot them; it does not, since a refused run has left the loop before it. In the 1,216 nets of the second and third draws where every start was run, 6,944,590 starts were counted good and none of them was refused.
+* State kept from one run to the next. The reviewer read each global through each path; all are put back or written before they are read.
+* The same fault in the first way: a net `safe always` with a start that cannot be cut. 1,757 such nets of more than one program, 20 drawn starts each, 35,140 runs: none. That is a look and not a proof; the first way's exit code still passes over a run that cannot be cut where there is no flip.
+
+**After all of it,** the three draws of the test again, with the tool as it is now: every count in the table of results is the same (1,098, 301 and 27; 9,515,666 starts, none wrong; the two counts agree for all 2,438; nothing lost and no line moved otherwise), and of 10,600 lines the four of finding 5 are the only ones that differ from what was kept. `make check` exits 0. The kept files are those of the tool as it is now.
+
+**Still open.**
+* The counters, shares, governors and clocks are not varied. A counter has as many states as it counts to, so trying each is within reach, and is not built.
+* The witness for a net with the second answer takes its links from the same run the tool judges by.
+* The cost in finding 7. A net with 16 switches can take the better part of half a minute.
