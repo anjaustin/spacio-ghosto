@@ -1,0 +1,57 @@
+--- net.c (7ad99c2)
++++ net.c with the probe
+@@ -993,6 +993,7 @@
+         const wire *w = &W[WLOG[k].w];
+         const unsigned t = WLOG[k].t, out = t + longest(&P[w->dp], w->ds);
+         more[t]++, more[out < T ? out : T]--;
++        if (getenv("STRICT")) more[t - w->d]++, more[t]--;
+     }
+     for (unsigned t = 0; t < T; t++) inside += more[t], SURE[t] = !inside;
+ }
+@@ -1025,6 +1026,20 @@
+     }
+     return 1;
+ }
++static unsigned long long CROSS, CARRY, CSIG;
++static void carried(void) {
++    CROSS = CARRY = 0, CSIG = 1469598103934665603ull;
++    for (unsigned c = 0; c < NCUTS; c++) {
++        const unsigned s = CUTS[c], e = CUTS[c + 1];
++        for (unsigned t = s; t < e; t++)
++            for (unsigned k = HEAD[t]; k < HEAD[t + 1]; k++) {
++                const wire *w = &W[WLOG[ORDER[k]].w];
++                if (t >= w->d + s) continue;
++                CROSS++;
++                if (ACT[t - w->d][w->sp] >> w->ss & 1) CARRY++, CSIG = (CSIG ^ (t * 4096ull + WLOG[ORDER[k]].w + 1)) * 1099511628211ull;
++            }
++    }
++}
+ /* The switches of the bare grids, which with a choice of the maybe pulses are what a start is: how many there are, and the start
+  * numbered k put into START and CHOICE. */
+ static unsigned switches(void) {
+@@ -1314,6 +1329,9 @@
+         return 1;
+     }
+     const unsigned programs = NCUTS;
++    carried();
++    const unsigned long long cross0 = CROSS, carry0 = CARRY, sig0 = CSIG;
++    unsigned long sigdiff = 0;
+     const int rests = !SINGLE && one_at_a_time(&ref), rest = a.kind == REST && !a.cut;
+     const int same = rest && rests && !memcmp(a.state, ref.state, sizeof a.state) && !memcmp(a.exits, ref.exits, sizeof a.exits);
+     const int scalar = through(SG_SCALAR, &a);
+@@ -1418,6 +1436,7 @@
+             unlinked += b.unlinked, unrest += b.unrest != 0;
+             for (unsigned i = 0, stray = 0; i < NWD; i++) if (WD[i].kind == GOVERNOR && !stray && !as_promised(i)) stray = 1, strayed++;
+             if (!cut_run(whole ? SURE : EMPTY, &stuck)) { uncut++; continue; }
++            carried(); sigdiff += CSIG != sig0;
+             const unsigned long differed = differs;
+             differs += !through(SG_SCALAR, &b);
+ #ifdef __aarch64__
+@@ -1432,6 +1451,6 @@
+         if (starts) printf(" good %lu", fine);
+         wrong |= (sure && (refused || met || differs || unlinked || unrest || (NFL && uncut))) || (phase && strayed) || ((fit == ALL || whole || (cut_tried && cut_good == cut_starts)) && uncut);
+     }
+-    if (line || shaking) printf("\n");
++    if (line || shaking) printf(" | cross %llu carry %llu carry-differs %lu\n", cross0, carry0, sigdiff);
+     return wrong ? 3 : 0;
+ }

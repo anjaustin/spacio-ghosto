@@ -108,3 +108,53 @@ By form, the 3,125 first-way nets, every one more than one program:
 * **By running, the programs are not the same for every start.** Each start is cut where it is at rest. Only the proof gives one set of programs for all.
 * **The long form is read by no test but the one added here.** The fault above was found by eye.
 * Not yet read by anyone else.
+
+## Red team, 24 December 2026
+
+The entry was committed as `7ad99c2` and then read by a reviewer who was given the code and not the conclusions, and attacked again here. Nothing above this section is changed. Two of its claims were false, both with exit 0; four smaller faults were found with them. All six are mended and the test run again. The numbers below are after the fact and earn no credit as predictions.
+
+**1. "The same programs serve every start" was false.** A wire's pulse that is on its way across a cut is driven into the next program, and whether it is there depends on the start. The proof is about pulses inside grids; it says nothing of pulses in wires. The reviewer's net, kept as `nets/carried-across.net`: its programs, taken from the run with `start 0` and run on the runtime from `start 1`, end with switches `3 2` where the true end is `3 1`, and every program returns `SG_OK`. Measured here with the tool of `7ad99c2` and a probe that counts (`cut-carry.diff`): of the 2,340 nets of the test cut by proof, 1,559 have a link that crosses a cut, and in 111 the pulses carried across differ between the net's own start and one of 20 drawn (10 of form A, 87 of D, 14 of G; A and D have no maybe pulses). What the test did show, and still shows, is that the places are right: every start can be cut there. So the words are changed, not the proof: every start is cut in the same places, and the programs of two starts differ only in the pulses put in, those that may or may not come and those a wire has on its way across a cut. A stricter rest, with no pulse in a wire either, would give programs that are the same; the probe finds it for 791 of the 2,340 (all 400 of form A and the 391 of F) and for no net with a clock, whose wire is never empty. It is not built.
+
+**2. The end of the run was not asked to be at rest.** The last program ended where the run ends, whatever could be inside, and the runtime keeps nothing of a program that ends with a pulse inside a grid. The reviewer's net, kept as `nets/ends-inside.net`: called cut for every start, and 32 of its 256 starts are refused with `SG_PENDING`. The witness counted such a start as good, because the check against the runtime passed a run that both sides call pending. Now the proof must hold at the last tick too, a start is good only if it also ends at rest, in the first way and in the third, and a drawn or enumerated run that ends with a pulse inside is counted as one that cannot be cut. The control for this, `sed 's/const int proved = phase && CLEAR\[T - 1\] && /const int proved = phase \&\& /'`: 200 nets of the test are then called cut by proof with a start that ends so, and the tool exits 3 on each (`out-cut-no-end.txt`). The answer of the net's own run is as it was: `end running` and exit 0; the long form no longer says "nothing refused" of it.
+
+**3. A sentence gave one cause where there are four.** "The others have a pulse inside a grid at every tick of some 640" was printed for a net 600 ticks long whose cut failed on the 2,048 links a program holds. A cut can fail on the 640 ticks, on the links, on the 2 ticks a program must have, or on a flip. The sentences now say that there is no place where a program must end, and the message for a net that cannot be cut names all the limits and no longer advises spacing the inputs.
+
+**4. The cut was greedy and could strand itself.** Each program was made as long as it could be. In the reviewer's net, kept as `nets/flip-at-the-edge.net`, that leaves 1 tick before a flip, and the net was turned away though an earlier cut serves. This is older than the entry. Now a tick no program can start at is marked and the program before ends sooner. One net of the test, `F.2304`, is laid out that was not, and all 2,048 of its starts run.
+
+**5. A count was thrown away.** Where the net's own start cannot be cut the tool said so and stopped, though it had run every start. It now gives the count on that line and in a sentence: 20 nets of the test, form D. The witness does not run for a net that is not laid out, so each of the 20 was written again with a start that can be cut and the witness run on that: the count is the witness's for all 20.
+
+**6. Words left out.** "Every start there is" did not say that counters, shares, governors and clocks start as written, nor that the count includes the choices of the maybe pulses. It says both now.
+
+Also changed: the long form gives the ticks the programs end on, which nobody outside could see before; `SURE` is `CLEAR`, so that it is not a third thing called sure; `every_cut` and `every_start` share `start_at`, `own_start` and `ends_well`. One rule of exit 3 went: a net with a flip and a run that cannot be cut. A flip that comes with a pulse on its way is still counted and still exits 3; a run that cannot be cut is wrong only where the tool said every start can be, and it now says when not. Without this the 10 nets below with a flip and a start that ends with a pulse inside exited 3 for a thing the line had said.
+
+**The test again, the same 3,200 nets** (`out-cut-nets.txt`, `out-cut-tally.txt`; the files of the first run are in `7ad99c2`):
+
+| | first run | now |
+|---|---|---|
+| Laid out, first way | 3,125 | 3,126 |
+| Cut by proof | 2,340 | 1,947 |
+| Every start run, all can be cut and end at rest | 383 | 328 |
+| Every start run, some cannot | 48 | 497 |
+| Not known | 354 | 354 |
+| Own start cannot be cut, count given | 0 | 20 |
+| Shaken runs, starts by the witness | 62,500 and 993,702 | 62,520 and 995,750 |
+| Wrong runs, exit 3 | 0, 0 | 0, 0 |
+| Cut by proof, or all by running, with a start that cannot be cut | 0 | 0 |
+| `cut-good` not the witness's count | 0 | 0 |
+| Wrong version: nets with a wrong shaken run, with a wrong start, exit 3 | 472, 306, 485 | 247, 203, 344 |
+
+By form, cut by proof / all by running / some cannot / not known: A 391/0/9/0, B 341/0/59/0, C 276/86/38/0, D 55/0/325/0, E 158/242/0/0, F 392/0/0/0, G 334/0/66/0, H 0/0/0/354. Prediction 6 asked for 60% by proof; it is 62.3% now (1,947 of 3,126). A start that cannot be run was found in 851 first-way nets, among them all 354 of form H, each from 20 drawn starts; the tool of `87649ed` says nothing of any.
+
+**The earlier draws.** The 10,600 nets of the three draws of `native_starts.md`: every line is the line of the tool of `7ad99c2`. Their runs are 640 ticks past the last input, and no line of theirs says `end running`. The 20,150 nets a reviewer made for that entry are not so kind: 888 lines moved and no exit code. 483 one-program nets of the first way now say `cut every-start`, the end not proved but every start ending at rest; 213 say some starts cannot be run, and 30 more that said every start could; 6 with no bare grid say `cut this-start`. And the third way is corrected in 156: 69 nets that `87649ed` called `safe every-start` have a start that ends with a pulse inside a grid and are `safe from-this-start` now, and in 87 the count of good starts fell. The witness was run on all 888, 270,568 starts: every count is its count, and every exit is 0.
+
+**The reviewer could not break:** the places themselves. With a simulator of the reviewer's own, sharing no code with the tool, over every start of 1,087 nets cut by proof (2,123,096 starts of 1,700 nets drawn), no start had a pulse inside a grid at a proved cut between two programs; 600 more nets with counters, shares, governors, clocks, flips and resets ran under the address and undefined-behaviour sanitizers with no report, as do the five nets kept here and one of 65,536 ticks.
+
+`make check` exits 0. The cost, one `--line` for each of the 3,200 nets, 10 processes: 2.7 seconds with the tool of `7ad99c2`, 3.1 now. The reviewer's worst case, 32,768 starts of 1,280 ticks: 730 ms where the tool of `87649ed` takes 14.
+
+### Limits, after the red team
+
+* **The programs are not one set.** They are one set of places. A host must carry a wire's pulse across a cut, from the trace of the program before.
+* **The witness is the tool's own run and its own cut.** What is independent is the runtime: it refuses a program that ends with a pulse inside, at every cut. The cross-check of one start's programs from another start was the reviewer's, by hand.
+* **A counter or a share under contract is taken at its contract** for the proof too; no net can start one off its own cycle, and nothing here tests that.
+* **`end running` is still exit 0** for the net's own run, as it has been since `native_net.md`, though the runtime keeps nothing of that last program.
+* The limits above stand, but the third: by proof, too, the programs differ.

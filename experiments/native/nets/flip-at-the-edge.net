@@ -1,0 +1,16 @@
+ticks 700
+column v 1
+column u 1
+column x1 1
+column x2 1
+column x3 1
+column x4 1
+column x5 1
+wire v.0 -> x1.0 delay 1
+wire v.0 -> x2.0 delay 1
+wire v.0 -> x3.0 delay 1
+wire v.0 -> x4.0 delay 1
+wire u.0 -> x5.0 delay 1
+input v.0 at 0 every 1 times 512
+input u.0 at 518
+flip x5 at 520

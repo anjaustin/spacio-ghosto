@@ -71,7 +71,7 @@ def tally(files):
         return {k: int(v) for k, v in re.findall(r"([a-z-]+) (\d+)", text)}
 
     def bare(line):  # the line without what this entry adds to it
-        return re.sub(r" cut (every-start cut-starts \d+|this-start cut-starts \d+ cut-good \d+|this-start)", "", line)
+        return re.sub(r" cut (every-start cut-starts \d+|this-start cut-starts \d+ cut-good \d+|this-start)|(?<!this-start) cut-starts \d+ cut-good \d+$", "", line)
 
     for name in files:
         for raw in Path(name).read_text().splitlines():
@@ -90,7 +90,8 @@ def tally(files):
             count(form, "first-way-more-than-one-program", first and long)
             count(form, "cut-proven", proven and long)
             count(form, "cut-every-start-by-running", " cut every-start" in after)
-            count(form, "cut-this-start-some-starts-cannot", bool(good))
+            count(form, "cut-this-start-some-starts-cannot", bool(good) and first)
+            count(form, "own-start-cannot-be-cut-with-a-count-of-those-that-can", bool(good) and not first)
             count(form, "cut-this-start-not-run", first and bool(tag) and not ran)
             s, e = fields(shook), fields(each)
             wrong = lambda n: n.get("refused", 0) + n.get("meeting", 0) + n.get("runtime-differs", 0) + n.get("unlinked", 0) + n.get("flip-not-at-rest", 0)
@@ -102,7 +103,7 @@ def tally(files):
             count(form, "first-way-with-a-witness-run-wrong", first and wrong(e) > 0)
             count(form, "cut-proven-with-a-start-that-cannot-be-cut", proven and e.get("cannot-cut", 0) > 0)
             count(form, "cut-every-start-with-a-start-that-cannot-be-cut", " cut every-start" in after and e.get("cannot-cut", 0) > 0)
-            count(form, "cut-good-differs-from-the-witness", bool(good) and int(ran.group(1)) - int(good.group(1)) != e.get("cannot-cut", -1))
+            count(form, "cut-good-differs-from-the-witness", bool(good) and first and int(ran.group(1)) - int(good.group(1)) != e.get("cannot-cut", -1))
             count(form, "first-way-with-a-start-that-cannot-be-cut", first and (s.get("cannot-cut", 0) > 0 or e.get("cannot-cut", 0) > 0))
             count(form, "of-those-not-said-on-the-line", first and (s.get("cannot-cut", 0) > 0 or e.get("cannot-cut", 0) > 0) and not tag)
             count(form, "exit-3", " exit 3" in raw)
