@@ -1,0 +1,6 @@
+# A maybe pulse written past the end of the run is no choice: 2 maybe pulses come before tick 20, so there are 2^(12 + 2) starts.
+ticks 20
+grid g0 6 2
+input g0.6 at 6
+input g0.5 at 2
+maybe g0.0 at 0 every 16 times 3

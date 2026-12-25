@@ -1,0 +1,4 @@
+ticks 65536
+grid g 2 2
+column k 5
+input g.0 at 64001 every 1 times 700

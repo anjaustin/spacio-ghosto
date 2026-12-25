@@ -215,3 +215,44 @@ The file up to the end of the section above is as it was frozen: its 18,957 byte
 * **The first way does not look at cutting when it chooses delays.** A net it lays out and cannot cut may have delays that could be.
 * **The truth run is the tool's own run**, of an earlier build, with the delays written on. What does not share its code is the reviewer's simulator, and the trains, whose answer is known from how they are made.
 * The limits of the first section stand, but for three: two wires are now always gone through in full, three at 640 ticks or fewer, and the collisions' own trap is gone where every choice is run.
+
+## Second red team, 25 December 2026: the fixes reviewed, and a witness kept
+
+Post-hoc: nothing here was predicted. A reviewer was given the tool as of `a1f2ec4` and attacked what the two red-team commits
+changed; a second agent wrote `experiments/native/witness.py` from the rule alone, without reading the tool. The reviewer's sanitizer
+sweep and its check of searches with 3 to 5 free wires were not finished: the disk filled.
+
+### Found
+
+1. **The search did not count links in a run of 640 ticks or fewer.** A choice with more than 2,048 links in its one program was
+   graded as doing well, the search stopped there, and the net was turned away; with all choices run the tool said none could be
+   cut, which was false. `nets/one-link-too-many.net`: turned away before, laid out now with 2,048 links on its second run.
+2. **A run that ends with a pulse inside a grid printed "cut, and ended, where this run has no pulse inside a grid"**, and two lines
+   on that a pulse was still inside. `nets/own-run-ends-inside.net`. The sentences now say this start is not one of the good ones.
+   The answer is still `net ok`, exit 0, `end running`: whether it should be turned away is not decided.
+3. **Cutting cost.** Each tick a program could not start at was scanned again from the one before. `nets/busy-late.net`: 26.5 s
+   before, 0.36 s now. The cutting is now made in one pass from the end of the run, with the reach of each start for its links
+   found by two pointers.
+4. **A maybe pulse written past the end of the run was counted as a choice**, doubling the starts. Found by the witness on 17 of
+   340 nets; every count was the witness's times 2 for each such pulse. `nets/maybe-past-the-end.net`: 32,768 starts before,
+   16,384 now, as the witness has it.
+
+### Measured, with the tool as it now is
+
+- The cutting against the reviewer's own (`cuttest.c`, kept outside the repo): 240,000 drawn cases, no mismatch, slowest call
+  0.0014 s.
+- `search2.py nets DIR 20270102` (2,600 nets) and `cut.py nets DIR 1` (3,200 nets): no `--line` output or exit code differs from
+  `a1f2ec4`'s tool; on the 3,200, no `--starts` output differs. Wall time on 8 processes, 2,600 nets: 244.9 s before, 132.9 s now.
+- `check.py` (the tool against the witness, 429 nets, 271 with every start run, 45 with their own start alone): none fails. With
+  `a1f2ec4`'s tool: 1 fails, the maybe pulse. With the two wrong versions of the cut experiment, before the four nets above were
+  added: 7 and 6 of 425 fail.
+- Address and undefined-behaviour sanitizers, 66 runs over the kept nets and four of the reviewer's: no report. `make check`: exit 0.
+
+### Limits
+
+- `check.py` does not catch finding 1: the witness knows no limit of links, and a net wrongly turned away is passed over.
+- On one drawn net the tool's `flip-not-at-rest` count (8) matched neither reading of the witness's (0 or 128). The tool's counts
+  of what went wrong overlap and are not compared; only the count of good starts is. Not explained.
+- The reviewer could not break: the proof of rest (933 nets shaken), agreement between modes (480 nets), the search with one free
+  wire against all 64 delays (309 nets).
+- `make check` does not run `check.py`.

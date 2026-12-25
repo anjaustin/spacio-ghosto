@@ -768,10 +768,10 @@ static int timed(unsigned i) {
  * flip, the line of the first flip that came with something on its way. With halt the run stops at that flip; without, it goes on,
  * to see whether it collides. fated: at that flip the pulse was where no choice of delays reaches, so every run that gets so far has
  * it there.
- * What a run that will do says: slack, the fewest ticks of rest there were before a flip, or NONE with no flip; and inside, whether
- * a pulse was inside a grid when the run ended. */
+ * What a run that will do says: slack, the fewest ticks of rest there were before a flip, or NONE with no flip; inside, whether a
+ * pulse was inside a grid when the run ended; and links, how many pulses its wires delivered. */
 enum { NONE = ~0u };
-typedef struct { unsigned blame, flip, slack; int collided, fated, inside; } fault;
+typedef struct { unsigned blame, flip, slack, links; int collided, fated, inside; } fault;
 static uint64_t ACT[MAXT][MAXP];
 /* SWAYED has a bit for each grid that a pulse from a wire with a delay still to choose could get to, by that wire or on from it. A
  * grid without its bit takes the same pulses on the same ticks in every run. */
@@ -787,7 +787,7 @@ static void sway(void) {
 static int exact(int record, int halt, fault *why) {
     uint64_t st[MAXP], pend[MAXP] = {0};
     unsigned busy = 0; /* the tick after the last one a pulse was in a grid */
-    *why = (fault){NW, 0, NONE, 0, 0, 0};
+    *why = (fault){NW, 0, NONE, 0, 0, 0, 0};
     for (unsigned p = 0; p < NP; p++) st[p] = START[p];
     for (unsigned t = 0; t < T; t++) {
         uint64_t in[MAXP] = {0};
@@ -817,7 +817,7 @@ static int exact(int record, int halt, fault *why) {
                     why->collided = 1, why->blame = i;
                     return 0;
                 }
-                in[W[i].dp] |= 1ull << W[i].ds;
+                in[W[i].dp] |= 1ull << W[i].ds, why->links++;
                 if (record && !COULD[i][t]) { if (NWLOG == MAXEV) { why->collided = 1, why->blame = NW; return 0; } COULD[i][t] = 1, WLOG[NWLOG].w = (uint8_t)i, WLOG[NWLOG].t = (uint16_t)t, NWLOG++; }
             }
         for (unsigned p = 0; p < NP; p++) {
@@ -938,37 +938,56 @@ static void clear_ticks(void) {
     for (unsigned t = 0; t < T; t++) inside += more[t], CLEAR[t] = !inside;
 }
 /* The run cut into programs: each ends where rest says no pulse is inside a grid, is at least 2 ticks and at most SG_TICKS long and
- * has at most SG_WIRES links. rest is EMPTY, for the run just made, or CLEAR, for every run there could be. The end of the run ends
- * the last program whatever rest says: see ends_well. Each program is as long as it can be; where none can start at the end of one,
- * DEAD marks that tick and the one before ends sooner. stuck is the last tick no program could start at. */
-static uint32_t HEAD[MAXT + 2], ORDER[MAXEV], CUTS[MAXT + 2];
-static uint8_t DEAD[MAXT + 1];
+ * has at most SG_WIRES links, those delivered in it whose source is in it too; a flip comes where one program ends and the next
+ * starts. rest is EMPTY, for the run just made, or CLEAR, for every run there could be. The end of the run ends the last program
+ * whatever rest says: see ends_well. 0 if there is no such cutting, and stuck is then the tick the longest programs get to and no
+ * further. Else each program is as long as it can be with the rest of the run still to be cut after it.
+ * FAR[s]: the last tick a program from s could end on for its links. WAY[s]: whether the run from s on can be cut. NEXT[e]: the first
+ * tick from e on that a program could end on with the run still to be cut after it, or past T. */
+static uint32_t HEAD[MAXT + 2], ORDER[MAXEV], SHEAD[MAXT + 2], SORDER[MAXEV], CUTS[MAXT + 2], FAR[MAXT + 1], REACH[MAXT + 1], NEXT[MAXT + 3];
+static uint8_t WAY[MAXT + 1];
 static unsigned NCUTS;
+static inline int rests(const uint8_t *rest, unsigned e) { return rest[e - 1] && T - e >= 2; }
 static int cut_run(const uint8_t *rest, unsigned *stuck) {
-    memset(HEAD, 0, (T + 2) * sizeof *HEAD);
-    for (unsigned k = 0; k < NWLOG; k++) HEAD[WLOG[k].t + 1]++;
-    for (unsigned t = 0; t < T; t++) HEAD[t + 1] += HEAD[t];
-    for (unsigned k = 0; k < NWLOG; k++) ORDER[HEAD[WLOG[k].t]++] = k;
-    for (unsigned t = T; t > 0; t--) HEAD[t] = HEAD[t - 1];
-    memset(DEAD, 0, T + 1);
-    HEAD[0] = 0, NCUTS = 0, CUTS[0] = 0, *stuck = 0;
-    for (unsigned s = 0; s < T; s = CUTS[NCUTS]) {
-        unsigned best = 0, links = 0, must = T;
-        for (unsigned i = 0; i < NFL; i++) if (FL[i].t > s && FL[i].t < must) must = FL[i].t;
-        for (unsigned e = s + 1; e <= T && e <= s + SG_TICKS && e <= must; e++) {
-            for (unsigned k = HEAD[e - 1]; k < HEAD[e]; k++) links += WLOG[ORDER[k]].t >= W[WLOG[ORDER[k]].w].d + s;
-            if (links > SG_WIRES) break;
-            if (!DEAD[e] && (e == T || (rest[e - 1] && e - s >= 2 && T - e >= 2))) best = e;
+    unsigned flips[MAXFL], nf = 0;
+    memset(HEAD, 0, (T + 2) * sizeof *HEAD), memset(SHEAD, 0, (T + 2) * sizeof *SHEAD);
+    for (unsigned k = 0; k < NWLOG; k++) HEAD[WLOG[k].t + 1]++, SHEAD[WLOG[k].t - W[WLOG[k].w].d + 1]++;
+    for (unsigned t = 0; t < T; t++) HEAD[t + 1] += HEAD[t], SHEAD[t + 1] += SHEAD[t];
+    for (unsigned k = 0; k < NWLOG; k++) ORDER[HEAD[WLOG[k].t]++] = k, SORDER[SHEAD[WLOG[k].t - W[WLOG[k].w].d]++] = k;
+    for (unsigned t = T; t > 0; t--) HEAD[t] = HEAD[t - 1], SHEAD[t] = SHEAD[t - 1];
+    HEAD[0] = SHEAD[0] = 0;
+    /* links: those delivered before e whose source is at s or after */
+    for (unsigned s = 0, e = 0, links = 0; s < T; s++) {
+        if (e < s) e = s;
+        while (e < T) {
+            unsigned more = 0;
+            for (unsigned k = HEAD[e]; k < HEAD[e + 1]; k++) more += WLOG[ORDER[k]].t >= W[WLOG[ORDER[k]].w].d + s;
+            if (links + more > SG_WIRES) break;
+            links += more, e++;
         }
-        if (best) { CUTS[++NCUTS] = best; continue; }
-        if (s > *stuck) *stuck = s;
-        if (!NCUTS) return 0;
-        DEAD[s] = 1, NCUTS--;
+        FAR[s] = e;
+        for (unsigned k = SHEAD[s]; k < SHEAD[s + 1]; k++) links -= WLOG[SORDER[k]].t < e;
     }
-    for (unsigned i = 0; i < NFL; i++) {
-        unsigned k = 1;
-        while (k < NCUTS && CUTS[k] != FL[i].t) k++;
-        if (k >= NCUTS) { *stuck = FL[i].t; return 0; }
+    for (unsigned i = 0; i < NFL; i++) { /* the flips, the latest first */
+        unsigned j = nf++;
+        for (; j > 0 && flips[j - 1] < FL[i].t; j--) flips[j] = flips[j - 1];
+        flips[j] = FL[i].t;
+    }
+    NEXT[T] = NEXT[T + 1] = T + 1;
+    for (unsigned s = T, must = T, f = 0; s-- > 0;) {
+        while (f < nf && flips[f] > s) must = flips[f++];
+        unsigned reach = FAR[s] < must ? FAR[s] : must;
+        if (reach > s + SG_TICKS) reach = s + SG_TICKS;
+        REACH[s] = reach, WAY[s] = reach == T || NEXT[s + 2] <= reach;
+        NEXT[s] = s > 0 && WAY[s] && rests(rest, s) ? s : NEXT[s + 1];
+    }
+    NCUTS = 0, CUTS[0] = 0;
+    for (unsigned s = 0; s < T;) {
+        unsigned e = REACH[s];
+        if (WAY[0]) while (e < T && !(e >= s + 2 && WAY[e] && rests(rest, e))) e--;
+        else while (e > s && !(e == T || (e >= s + 2 && rests(rest, e)))) e--;
+        if (e == s) { *stuck = s; return 0; }
+        CUTS[++NCUTS] = e, s = e;
     }
     return 1;
 }
@@ -987,14 +1006,14 @@ typedef struct { int kept, fated; unsigned slack, flip, upto; unsigned long at; 
 static unsigned long RAN;
 static unsigned NFREE, FREE[MAXW], BEST[MAXW];
 /* How well a run that will do does, why being what it said: UNCUT if it cannot be cut into programs; INSIDE if it can and ends with
- * a pulse inside a grid, which the runtime keeps nothing of; else WELL. A run longer than one program is made again for its links,
- * which are left as its own. */
+ * a pulse inside a grid, which the runtime keeps nothing of; else WELL. A run that one program cannot hold, for its ticks or its
+ * links, is made again for its links, which are left as its own. */
 enum { UNCUT = 1, INSIDE = 2, WELL = 3 };
 static int grade(const fault *why) {
     static end run;
     unsigned stuck;
     fault again;
-    if (T <= SG_TICKS) return why->inside ? INSIDE : WELL;
+    if (T <= SG_TICKS && why->links <= SG_WIRES) return why->inside ? INSIDE : WELL;
     forget(), exact(1, 0, &again), clocked(&run);
     return !cut_run(EMPTY, &stuck) ? UNCUT : run.kind == PENDING ? INSIDE : WELL;
 }
@@ -1284,7 +1303,8 @@ int main(int argc, char **argv) {
     fclose(f);
     if (unread) return 2;
     for (unsigned p = 0; p < NP; p++) START[p] = P[p].start, shown += P[p].kind != INNER;
-    for (unsigned i = 0; i < NI; i++) if (IN[i].maybe) IN[i].nth = maybes, maybes += IN[i].count;
+    for (unsigned i = 0; i < NI; i++) /* a maybe pulse past the end of the run is no choice */
+        if (IN[i].maybe) { IN[i].nth = maybes; for (unsigned k = 0; k < IN[i].count && IN[i].first + k * IN[i].spacing < T; k++) maybes++; }
     if (starts && too_many(switches() + maybes)) { fprintf(stderr, "%s: more than %d switches and maybe pulses, or too long a run for so many: too many starts to run each one\n", FILE_NAME, MOSTSTARTS); return 2; }
     if (every && maybes > MOSTMAYBE) { fprintf(stderr, "%s: more than %d maybe pulses: too many choices to run each one\n", FILE_NAME, MOSTMAYBE); return 2; }
     shown += NWD;
@@ -1381,6 +1401,7 @@ int main(int argc, char **argv) {
         return 1;
     }
     const unsigned programs = NCUTS;
+    const int inside = a.kind == PENDING; /* this run ends with a pulse inside a grid */
     const int rests = !SINGLE && one_at_a_time(&ref), rest = a.kind == REST && !a.cut;
     const int same = rest && rests && !memcmp(a.state, ref.state, sizeof a.state) && !memcmp(a.exits, ref.exits, sizeof a.exits);
     const int scalar = through(SG_SCALAR, &a);
@@ -1415,8 +1436,8 @@ int main(int argc, char **argv) {
                                            "  The programs of two starts differ only in the pulses put in: those that may or may not come, and those a wire has on its way across a cut.\n");
         else if (proved) printf("  No pulse can be inside a grid when the run ends, whatever the switches hold: every start ends at rest.\n");
         if (cut_tried && cut_good == cut_starts) printf("  Cut, and ended, where this run has no pulse inside a grid. Every start there is%s, %lu of them, was run: each can be cut so, in places of its own, and ends at rest.\n", maybes ? ", counting each choice of the maybe pulses" : "", cut_starts);
-        else if (cut_tried) printf("  NOTE: cut, and ended, where this run has no pulse inside a grid. Of the %lu starts there are%s, %lu can be cut so and end at rest. The others cannot be run: they have no such place where a program must end.\n", cut_starts, maybes ? ", counting each choice of the maybe pulses" : "", cut_good);
-        else if (phase && !proved) printf("  NOTE: cut, and ended, where this run has no pulse inside a grid. With other switches there may be no such place where a program must end, and that start cannot be run.\n");
+        else if (cut_tried) printf("  NOTE: cut%s where this run has no pulse inside a grid. Of the %lu starts there are%s, %lu can be cut so and end at rest%s. The others cannot be run: they have no such place where a program must end.\n", inside ? "" : ", and ended,", cut_starts, maybes ? ", counting each choice of the maybe pulses" : "", cut_good, inside ? ", and this start is not one of them" : "");
+        else if (phase && !proved) printf("  NOTE: cut%s where this run has no pulse inside a grid. With other switches there may be no such place where a program must end, and that start cannot be run.\n", inside ? "" : ", and ended,");
         if (programs > 1) {
             printf("  The programs end on ticks");
             for (unsigned c = 1; c <= programs; c++) printf(" %u", (unsigned)CUTS[c]);
@@ -1424,7 +1445,7 @@ int main(int argc, char **argv) {
         }
         if (fit == NO_LAYOUT || fit == NO_ROOM) printf("  With these delays every start there is%s runs as safely, %lu of them, but %s: each needs links of its own.\n", maybes ? ", counting each choice of the maybe pulses" : "", all_starts,
                                                        fit == NO_LAYOUT ? "no one layout serves them all" : "with the links of them all some cannot be cut into programs");
-        else if (fit == SOME) printf("  With these delays, of the %lu starts there are%s, %lu run as safely: nothing collides, every flip comes at rest, and the run can be cut into programs and ends at rest.\n", all_starts, maybes ? ", counting each choice of the maybe pulses" : "", good_starts);
+        else if (fit == SOME) printf("  With these delays, of the %lu starts there are%s, %lu run as safely: nothing collides, every flip comes at rest, and the run can be cut into programs and ends at rest%s.\n", all_starts, maybes ? ", counting each choice of the maybe pulses" : "", good_starts, inside ? ". This start is not one of them" : "");
         if (fit || cut_tried) for (unsigned p = 0; p < NP; p++) if (P[p].kind != GRID) { printf("  NOTE: a start is the switches of the bare grids. A counter, a share, a governor and a clock start as they are written, and no other start of theirs was run.\n"); break; }
         if (barred.kind >= ODD) printf("  A governor's contract kept it from the first way: "), say(&barred);
         if (barred.kind == UNREST) printf("  A flip kept it from the first way: "), say(&barred);

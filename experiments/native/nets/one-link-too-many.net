@@ -1,0 +1,22 @@
+ticks 640
+column v 1
+column x1 1
+column x2 1
+column x3 1
+wire v.0 -> x1.0 delay 1
+wire v.0 -> x2.0 delay 1
+wire v.0 -> x3.0 delay 1
+input v.0 at 0 every 1 times 640
+column c 2
+column e 1
+wire c.1 -> e.0 delay 2
+input c.0 at 0 every 1 times 262
+input e.0 at 0 every 2 times 200
+column p 2
+column q 2
+input p.0 at 1 every 1 times 637
+input q.0 at 2 every 1 times 636
+column u 1
+column f 1
+wire u.0 -> f.0
+input u.0 at 638
