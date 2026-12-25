@@ -1,0 +1,8 @@
+ticks 2000
+grid g 2 1
+column c 3
+column e 3
+wire g.1 -> c.0
+wire c.0 -> c.0 delay 1
+wire c.0 -> e.0 delay 1
+input g.0 at 0

@@ -1,4 +1,4 @@
-/* For journal/native_net.md, native_work.md, native_contract.md, native_interface.md, native_count.md, native_flip.md, native_fallback.md, native_search.md and native_starts.md: a net laid out and run
+/* For journal/native_net.md, native_work.md, native_contract.md, native_interface.md, native_count.md, native_flip.md, native_fallback.md, native_search.md, native_starts.md and native_cut.md: a net laid out and run
  * with nothing refused.
  *
  *   net FILE              lay the net out, run it on the runtime, and say what happened
@@ -47,8 +47,12 @@
  * and a share its outputs for pulses a known number apart at least; the pulses in are a gap apart; so two carries, or two outputs,
  * closer than that many gaps are never both there, and none comes before the pulses it takes to bring the first have had time to go in.
  *
- * A run longer than one program of the runtime is cut where no pulse is inside any grid. The switches the runtime ends one program
- * with start the next, and a wire's pulse that is on its way across the cut is driven into the next program. */
+ * A run longer than one program of the runtime is cut where no pulse is inside any grid: the runtime takes no program that ends with
+ * one inside. The switches the runtime ends one program with start the next, and a wire's pulse that is on its way across the cut is
+ * driven into the next program. So a start that has a pulse inside a grid at every tick of some 640 cannot be run. The first way
+ * cuts where no pulse could be inside a grid whatever the switches hold, and then its programs serve every start. Where there are no
+ * such places it cuts the run from the net's own start where that is at rest, and says so; if the starts are few enough it runs each
+ * one first and says how many can be cut. */
 #include "sg.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -972,10 +976,31 @@ static int as_promised(unsigned w) {
     return k == n || out[k] >= T;
 }
 
-/* The run cut into programs: each ends where no pulse is inside a grid, is at most SG_TICKS long and has at most SG_WIRES links. */
+/* SURE: for each tick, whether after it no pulse can be inside any grid, whatever the switches hold and whichever pulses come. A pulse
+ * an input or a link could put in is counted as inside for as long as it could be. It needs the links of the first way, which are
+ * every delivery there could be. */
+static uint8_t SURE[MAXT];
+static void sure_rest(void) {
+    static int32_t more[MAXT + 1];
+    int32_t inside = 0;
+    memset(more, 0, (T + 1) * sizeof *more);
+    for (unsigned i = 0; i < NI; i++)
+        for (unsigned k = 0; k < IN[i].count && IN[i].first + k * IN[i].spacing < T; k++) {
+            const unsigned t = IN[i].first + k * IN[i].spacing, out = t + longest(&P[IN[i].p], IN[i].s);
+            more[t]++, more[out < T ? out : T]--;
+        }
+    for (unsigned k = 0; k < NWLOG; k++) {
+        const wire *w = &W[WLOG[k].w];
+        const unsigned t = WLOG[k].t, out = t + longest(&P[w->dp], w->ds);
+        more[t]++, more[out < T ? out : T]--;
+    }
+    for (unsigned t = 0; t < T; t++) inside += more[t], SURE[t] = !inside;
+}
+/* The run cut into programs: each ends where rest says no pulse is inside a grid, is at most SG_TICKS long and has at most SG_WIRES
+ * links. rest is EMPTY, for the run just made, or SURE, for every run there could be. */
 static uint32_t HEAD[MAXT + 2], ORDER[MAXEV], CUTS[MAXT + 2];
 static unsigned NCUTS;
-static int cut_run(unsigned *stuck) {
+static int cut_run(const uint8_t *rest, unsigned *stuck) {
     memset(HEAD, 0, (T + 2) * sizeof *HEAD);
     for (unsigned k = 0; k < NWLOG; k++) HEAD[WLOG[k].t + 1]++;
     for (unsigned t = 0; t < T; t++) HEAD[t + 1] += HEAD[t];
@@ -988,7 +1013,7 @@ static int cut_run(unsigned *stuck) {
         for (unsigned e = s + 1; e <= T && e <= s + SG_TICKS && e <= must; e++) {
             for (unsigned k = HEAD[e - 1]; k < HEAD[e]; k++) links += WLOG[ORDER[k]].t >= W[WLOG[ORDER[k]].w].d + s;
             if (links > SG_WIRES) break;
-            if (e == T || (EMPTY[e - 1] && e - s >= 2 && T - e >= 2)) best = e;
+            if (e == T || (rest[e - 1] && e - s >= 2 && T - e >= 2)) best = e;
         }
         if (!best) { *stuck = s; return 0; }
         CUTS[++NCUTS] = best, s = best;
@@ -1047,14 +1072,14 @@ static int every_start(unsigned maybes, unsigned long *runs, unsigned long *good
         fit = one_layout() ? ALL : NO_LAYOUT;
         for (unsigned long k = 0; fit == ALL && k < *runs; k++) {
             start_at(k, maybes), clocked(&run);
-            if (!cut_run(&stuck)) fit = NO_ROOM;
+            if (!cut_run(EMPTY, &stuck)) fit = NO_ROOM;
         }
     }
     if (fit != ALL) {
         *good = 0;
         for (unsigned long k = 0; k < *runs; k++) {
             start_at(k, maybes), forget();
-            if (exact(1, 0, &why)) clocked(&run), *good += (unsigned long)cut_run(&stuck);
+            if (exact(1, 0, &why)) clocked(&run), *good += (unsigned long)cut_run(EMPTY, &stuck);
         }
         if (*good < *runs) fit = SOME; /* safe, each one, but some cannot be cut even with links of their own */
         forget();
@@ -1063,6 +1088,19 @@ static int every_start(unsigned maybes, unsigned long *runs, unsigned long *good
     for (unsigned p = 0; p < NP; p++) START[p] = P[p].start;
     exact(1, 0, &why); /* the net's own start again, which is the run that is shown */
     return fit;
+}
+/* For a net of the first way that SURE gives no cut: every start run with its links and cut where that run is at rest. 0 if the
+ * starts are too many to run, or there is one. Else runs is how many there are and good how many can be cut. */
+static int every_cut(unsigned maybes, unsigned long *runs, unsigned long *good) {
+    static end run;
+    const unsigned bits = switches() + maybes;
+    unsigned stuck;
+    if (!bits || too_many(bits)) return 0;
+    *runs = 1ul << bits, *good = 0, EVERY = 1;
+    for (unsigned long k = 0; k < *runs; k++) start_at(k, maybes), clocked(&run), *good += (unsigned long)cut_run(EMPTY, &stuck);
+    EVERY = 0, CHOICE = 0;
+    for (unsigned p = 0; p < NP; p++) START[p] = P[p].start;
+    return 1;
 }
 static uint64_t bits_of(const sg_plane *plane, const part *g) {
     const unsigned at = g->base / 64, shift = g->base % 64;
@@ -1162,7 +1200,7 @@ static unsigned as_written(int *asked, int *scalar, int *neon) {
     *scalar = *neon = 1;
     for (unsigned stop = at > 1 ? at : at + 1; stop <= at + 1; stop++) {
         T = stop, clocked(&run);
-        if (!cut_run(&stuck)) { T = whole; return at; }
+        if (!cut_run(EMPTY, &stuck)) { T = whole; return at; }
         *scalar &= through(SG_SCALAR, &run);
 #ifdef __aarch64__
         *neon &= through(SG_NEON, &run);
@@ -1262,7 +1300,14 @@ int main(int argc, char **argv) {
         return dump(&a);
     }
     const int sure = phase || fit == ALL;
-    if (!cut_run(&stuck)) {
+    /* the first way cuts where no start can have a pulse inside a grid, so that its programs serve every start; if there are no such
+     * places it runs every start, where they are few enough, to see which can be cut where they are at rest, and cuts this run so */
+    if (phase) sure_rest();
+    const int whole = phase && cut_run(SURE, &stuck);
+    unsigned long cut_starts = 0, cut_good = 0;
+    const int cut_tried = phase && !whole && every_cut(maybes, &cut_starts, &cut_good);
+    if (cut_tried) clocked(&a);
+    if (!whole && !cut_run(EMPTY, &stuck)) {
         if (line || shaking) printf("net cannot-cut tick %u\n", stuck);
         else printf("Cannot be run in pieces: from tick %u there is no tick within %d at which no pulse is inside a grid%s.\nSpace the inputs further apart.\n", stuck, SG_TICKS,
                     NFL ? ", or a flip cannot be reached" : "");
@@ -1282,6 +1327,9 @@ int main(int argc, char **argv) {
         printf("net ok safe %s parts %u wires %u inputs %u ticks %u links %u tries %lu runs %lu end %s last-tick %u as-one-at-a-time %s scalar %s neon %s", phase ? "always" : sure ? "every-start" : "from-this-start", shown, NW, NI, T, a.links,
                TRIES > MOST_TRIES ? MOST_TRIES : TRIES, RAN, how, a.last, !rest || SINGLE ? "na" : same ? "yes" : "no", scalar ? "agrees" : "DIFFERS", neon ? "agrees" : "DIFFERS");
         if (programs > 1) printf(" programs %u", programs);
+        if (cut_tried && cut_good == cut_starts) printf(" cut every-start cut-starts %lu", cut_starts);
+        else if (cut_tried) printf(" cut this-start cut-starts %lu cut-good %lu", cut_starts, cut_good);
+        else if (phase && !whole) printf(" cut this-start");
         if (sure && a.unlinked) printf(" unlinked %u", a.unlinked);
         if (fit) printf(" starts %lu good %lu%s", all_starts, good_starts, fit == NO_LAYOUT ? " no-one-layout" : fit == NO_ROOM ? " no-room" : "");
         for (unsigned p = 0; p < NP; p++) {
@@ -1296,6 +1344,10 @@ int main(int argc, char **argv) {
         if (phase) printf("Timetable found without running it, in %lu tries: safe whatever the switches hold%s.\n", TRIES, maybes ? " and whichever of the maybe pulses come" : "");
         else if (sure) printf("Timetable found by running it, on run %lu, and then run from every start there is, %lu of them: safe whatever the switches of the bare grids hold%s.\n", RAN, all_starts, maybes ? " and whichever of the maybe pulses come" : "");
         else printf("Timetable found by running it, on run %lu: safe from this start and with these inputs%s.\n", RAN, maybes ? ", every maybe pulse coming.\n  NOTE: it is not known to be safe when some of them do not come" : "");
+        if (phase && whole && programs > 1) printf("  Cut where no pulse can be inside a grid, whatever the switches hold: the same programs serve every start.\n");
+        if (cut_tried && cut_good == cut_starts) printf("  Cut where this run has no pulse inside a grid. Every start there is, %lu of them, was run and can be cut so, each in its own places.\n", cut_starts);
+        else if (cut_tried) printf("  NOTE: cut where this run has no pulse inside a grid. Of the %lu starts there are, %lu can be cut so; the others have a pulse inside a grid at every tick of some %d, and cannot be run.\n", cut_starts, cut_good, SG_TICKS);
+        else if (phase && !whole) printf("  NOTE: cut where this run has no pulse inside a grid. With other switches there may be no such place within %d ticks, and that start cannot be run.\n", SG_TICKS);
         if (fit == NO_LAYOUT || fit == NO_ROOM) printf("  With these delays every start there is%s runs as safely, %lu of them, but %s: each needs links of its own.\n", maybes ? ", counting each choice of the maybe pulses" : "", all_starts,
                                                        fit == NO_LAYOUT ? "no one layout serves them all" : "with the links of them all some cannot be cut into programs");
         else if (fit == SOME) printf("  With these delays, of the %lu starts there are%s, %lu run as safely: nothing collides, every flip comes at rest and the run can be cut into programs.\n", all_starts, maybes ? ", counting each choice of the maybe pulses" : "", good_starts);
@@ -1365,7 +1417,7 @@ int main(int argc, char **argv) {
             if (b.kind == REFUSED) continue;
             unlinked += b.unlinked, unrest += b.unrest != 0;
             for (unsigned i = 0, stray = 0; i < NWD; i++) if (WD[i].kind == GOVERNOR && !stray && !as_promised(i)) stray = 1, strayed++;
-            if (!cut_run(&stuck)) { uncut++; continue; }
+            if (!cut_run(whole ? SURE : EMPTY, &stuck)) { uncut++; continue; }
             const unsigned long differed = differs;
             differs += !through(SG_SCALAR, &b);
 #ifdef __aarch64__
@@ -1378,7 +1430,7 @@ int main(int argc, char **argv) {
         if ((sure || starts) && unlinked) printf(" unlinked %lu", unlinked);
         if (NFL) printf(" flip-not-at-rest %lu", unrest);
         if (starts) printf(" good %lu", fine);
-        wrong |= (sure && (refused || met || differs || unlinked || unrest || (NFL && uncut))) || (phase && strayed) || (fit == ALL && uncut);
+        wrong |= (sure && (refused || met || differs || unlinked || unrest || (NFL && uncut))) || (phase && strayed) || ((fit == ALL || whole || (cut_tried && cut_good == cut_starts)) && uncut);
     }
     if (line || shaking) printf("\n");
     return wrong ? 3 : 0;
