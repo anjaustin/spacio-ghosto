@@ -98,3 +98,120 @@ For the 30 nets of forms V and Y not laid out, the truth run varies one wire onl
 * **With three wires or more, "not found" is still not "there is none".** Delays up to 58 are all run with three wires, up to 21 with four, up to 11 with five.
 * **The collisions' own trap was not looked at.** Before the first run in which nothing collides, the search still gives a new delay only to the wire blamed. Going through the short delays afterwards covers nets of 1 or 2 wires in full, and no more than that.
 * Not yet read by anyone else.
+
+## Red team, 25 December 2026: findings, a search built again, and its predictions
+
+**Written before any run of the tool on the nets of the test named below.** Nothing above this section is changed, and this section is not edited after the run; its results follow it.
+
+The entry was read by a reviewer given the code and not its conclusions. The reviewer's nets and counts are the reviewer's; what is measured here says so.
+
+### What held
+
+"Every choice was run and none works" was not broken. A simulator of the reviewer's own, sharing no code with the tool, went through every choice for 347 nets the tool does not lay out, 972,437 choices: none works. Written onto the wires and run by the tool: 98,624 choices for 92 nets with counters, shares, governors and clocks, and 82,816 for 34 with resets, none laid out. A model of the search agreed with the tool on the delays kept, the runs and how far it got for 1,351 nets. No net stopped as fated has a choice that works. 2,300 nets run twice give the same lines. No laid-out net was refused by the runtime.
+
+### What did not
+
+1. **A choice was kept that cannot be cut, and the net turned away.** "Will do" meant nothing collides and every flip is at rest. Whether the run can be cut into programs was looked at afterwards, with no way back. The reviewer's net: delays 2 and 1 kept, `net cannot-cut`, exit 1; delays 2 and 2, of the same round and with the same slack, lay it out.
+2. **A choice was kept that ends with a pulse inside a grid**, which the runtime keeps nothing of, where a later delay ends clean. 10 nets of the reviewer's draws; for 8 another choice ends at rest or with a wire's pulse past the end.
+3. **Two wires were not always gone through in full**, as the Limits above say they are. The limit of runs shrinks with the length of the run: at 31,251 ticks it is 4,095, one short of the 4,096 choices, and a net whose one working choice is 64 and 64 was turned away saying `delays-up-to 63`.
+4. **The first search could spend the whole limit on one wire.** It gave a new delay to the wire blamed and to no other: 200,000 runs over 64 choices at most. With three wires a net with a working choice at 58, 59, 59 was turned away after 395,112 runs, more than the 262,144 choices there are.
+5. **"With N choices of delays" counted runs**, repeats and all: 8,064 "choices" of 4,096.
+6. **"Found on run N" gave the last run made**, not the run the choice kept was made on: wrong for 47 of 59 nets of one draw.
+7. **Time went where nothing could be found**: 200,064 runs for a net with 64 choices.
+
+### What is built
+
+The search is built again, smaller.
+
+* **Graded.** A choice of delays is run from the start. It *will do* if nothing collides and every flip comes with nothing on its way, as before. It then does *well* if the run can be cut into programs and ends with no pulse inside a grid; less well if it can be cut and ends with one inside; least if it cannot be cut. A wire's pulse that falls past the end of the run is as it was, and no fault.
+* **Every choice, where they are few enough.** The limit of runs is 262,144, which is every choice for three wires, less in proportion for a run longer than 640 ticks, and never under 4,096, which is every choice for two. Where every choice can be run within it, the rounds of the short delays are the whole search and the first search is not made: no run is made twice.
+* **The walk, where they are not.** With more choices than the limit, the first search is made as it was, a new delay for the wire blamed, until a run in which nothing collides; if that does not do well, the rounds follow as far as the limit lets them.
+* **The best is kept.** The rounds stop after the first in which a choice does well. Of all the choices run, the one that does best is kept, of those the one with the most slack, of those the first.
+* **It says what it did.** "On run N of M" is the run the choice kept was made on, and how many were made. A net not laid out says how many runs and up to which delay every choice was run, and no longer calls runs choices. A net that cannot be cut says the same, so that it is seen that delays were gone through.
+
+### Exploration, with no credit
+
+Against the tool as committed (`a92f4b1`).
+
+* 20,150 nets a reviewer made for the entry on every start, and 2,602 this reviewer made: no net laid out before is turned away now; 1 is opened. Of those laid out both ways with other lines, 60 that ended with a pulse inside now end clean, and 4 still end so. The third way's answer moves both ways with the delays: 50 nets `safe every-start` before are `safe from-this-start` now, and 19 the other way.
+* A version with the rounds only and no walk lost 8 of the 20,150, nets with 5 to 10 wires to time. So the walk is kept for those.
+* The three draws of `native_starts.md`, 10,600 nets, with the rounds-only version: none lost, none opened.
+* `search2.py nets DIR 3`, 2,600 nets of the forms below: 1,960 laid out before and 2,281 now, 321 opened and none lost; 103 ended with a pulse inside before and none now; 141 said `cannot-cut` before and none now. Of the 600 nets with a train, each is laid out if and only if the train can pass.
+
+### The test
+
+`search2.py nets DIR 20270102` writes 2,600 nets. P and S are forms of the entry above: a wire, or two in a chain, into a column with a pulse of its own, and a flip. M is its chain of five or six, 4 or 5 wires. E is a short run in which a pulse a wire brings late can be inside a column at the end. L is a long run with a loop whose wire is the tool's to time. T is a chain of 2 or 3 wires into a site that takes a train of pulses of its own, one a tick, from the first tick the chain's pulse could come: the chain's pulse gets by only if the sum of its delays is past the train, so a train of 126 at most can be passed by 2 wires and of 189 by 3. W is T with 2 wires in a run of 20,000 to 65,536 ticks. E, L, T and W carry five lines that keep the first way out.
+
+`search2.sh BEFORE NOW` gives a line for each net: the line of each build, and what 20 shaken runs of NOW gave. `search2.py truth` writes every choice of delays onto the wires of a net, so that the tool makes one run and does not search, for each net with 1 or 2 wires to time and 2,400 ticks at most that NOW does not lay out or lays out less than well. It is run with the tool of `a92f4b1`.
+
+The wrong version is one substitution, passing over every choice with a delay of 2 on the first wire:
+
+    sed 's/            if (longest == most) {/            if (longest == most \&\& d[0] != 2) {/' net.c
+
+### Predictions
+
+Before is the tool of `a92f4b1`.
+
+1. **Opened, none lost.** Every net laid out before is laid out now. At least 100 are laid out now and not before.
+2. **Well.** No net that did well before does less than well now. At least 100 do well now that did not before.
+3. **Less than well means no choice does well.** For every net the truth run covers that is laid out less than well or says `cannot-cut`, no choice of delays does well.
+4. **Every choice means every choice.** Every net with wires to time, all of whose choices can be run within the limit, that is not laid out says `delays-up-to 64`, unless it says `fated` or that its inputs clash. For every one the truth run covers, no choice of delays is laid out.
+5. **The trains.** Every net of T and W whose train can pass is laid out, and no other is.
+6. **No run twice.** No net all of whose choices can be run reports more runs than it has choices.
+7. **Sound.** Every net laid out has both backends agreeing. No shaken run has the runtime differ, and no tool exits 3.
+8. **The test can tell.** With the wrong version, the truth run finds a choice that is laid out for at least one net not laid out, or a net of T or W whose train can pass is not laid out.
+9. **The earlier nets (a check).** For the 3,500 nets of `search.py nets DIR 20261228` and the 10,600 of the three draws of `native_starts.md`: none laid out before is turned away now, and every net laid out the first way has the same line. What else differs is reported.
+10. **Cost (reported).** The time for one `--line` of each net of the test, before and now. No prediction of how much.
+11. `make check` exits 0.
+
+### Decision rules
+
+* If a net is lost in 1 or 9, or 4, 5 or 7 fails, the change is not committed until that is understood.
+* If 3 fails, the grading is reported as not doing what it is for.
+* If 8 fails, 4 and 5 are reported as weaker than they read.
+
+### What this does not do
+
+* The answer for these nets is still the weaker one: safe from this start and with these inputs.
+* With four wires or more to time, "not found" is still not "there is none", and the walk can still spend its runs on one wire.
+* The delays are chosen for this start. They are not chosen for the third way, whose answer can go either way with them.
+* The first way still chooses its delays without looking at where the run can be cut.
+
+## Results of the red team, 25 December 2026
+
+The file up to the end of the section above is as it was frozen: its 18,957 bytes have SHA-256 `f14a30ccdd8b74d7eda0c7791cf30cb1ae825616d49fcf6f6d0124f692ccc683`, taken before the nets of the test were written. The first 6,260 bytes are still those of the first freeze.
+
+| | Prediction | Result |
+|---|---|---|
+| 1 | None lost; at least 100 opened | **Held.** 1,989 laid out before, all laid out now; 322 opened (L 138, T 106, W 78). |
+| 2 | None does less well; at least 100 do well that did not | **Held.** 420: the 322 opened, and 98 that ended with a pulse inside a grid (E 56, L 42). None the other way. |
+| 3 | Less than well means no choice does well | **Held, and the test could not have failed it.** No net of the test is laid out less than well, and none says `cannot-cut`: 98 and 138 before. See below for a check that could. |
+| 4 | Not laid out means every choice was run, and none is laid out | **Held.** Of the 2,200 nets whose choices can all be run, 278 are not laid out and every one says `delays-up-to 64`. The truth run covers 91 of them, 332,416 runs with the tool of `a92f4b1`: no choice is laid out for any. |
+| 5 | A train net is laid out if and only if its train can pass | **Held.** T: 226 can and 226 are laid out, no other. W: 112 and 112, no other. Before, 120 and 34. |
+| 6 | No more runs than choices | **Held.** None of the 2,200. |
+| 7 | Sound | **Held.** 2,311 nets laid out, both backends agreeing on each; 46,220 shaken runs, the runtime differing in none, none refused, none meeting; no exit 3. |
+| 8 | The test can tell | **Held.** The wrong version loses 8 nets that were laid out before, and the truth run finds a choice that is laid out for 8 of the 99 it covers. |
+| 9 | The earlier nets | **Held.** See below. |
+| 10 | Cost | See below. |
+| 11 | `make check` exits 0 | **Held.** |
+
+**Prediction 3, after the fact.** With no credit: the 20,150 nets of the earlier reviewer have 43 that the tool lays out the second way ending with a pulse inside a grid. For the 16 of them with 1 or 2 wires to time, every choice was written onto the wires and run with the tool of `a92f4b1`, 17,152 runs: none does well.
+
+**The earlier nets.** 14,100 nets, the tool of `a92f4b1` against the tool. None laid out before is turned away, none is opened, and no exit code moves. All 10,098 laid out the first way have the same line. Of the 682 laid out the second way by both with another line, 668 differ in the count of runs alone; the other 14, all of the draw with no flip, have other delays, and of those the count of good starts rose in 3 and fell in 4. The 672 not laid out by either differ in the count of runs alone, and in how far the delays went. The 3,200 nets of `native_cut.md`, run again as that entry ran them: 3,198 lines are the same, and the other 2 are nets not laid out that were run 65 times and are run 64 now.
+
+**Cost.** One `--line` for each of the 2,600 nets, 10 at a time, processor seconds by form, before and now: P 0.9 and 0.9; S 1.3 and 1.3; E 25.1 and 25.8; L 333.6 and 327.5; M 7.6 and 7.6; T 313.2 and 299.7; W 83.0 and 162.1. W costs more because 78 more of its nets are laid out: a net of 38,329 ticks turned away in 0.01 seconds before is laid out in 3.1 now, and one laid out by both takes 1.9 and 1.8. A net with 64 choices that was run 200,064 times before being turned away is run 64 times.
+
+**A departure, and the test run again.** The build that was tested made a whole run again each time a run of the rounds stopped at a flip, and graded choices that could not be kept. Form M took 42 seconds for it, not 7.6. Both were taken out; no answer depends on either. The test was run again with the build as it is now: its 2,600 lines are those of the first run, byte for byte. The kept files and the times above are of this build; the wrong version and the truth runs are of the build first tested.
+
+### What is kept
+
+`search2.py` draws the nets, makes the truth runs and counts; `search2.sh` makes the lines. `out-search2-nets.txt` has the tool of `a92f4b1` and the tool side by side with the shaken runs; `out-search2-truth.txt` the truth run; `out-search2-skips.txt` and `out-search2-skips-truth.txt` the same two for the wrong version; `out-search2-tally.txt` the counts. Four of the reviewer's nets are kept: `nets/delays-that-cut.net`, `nets/delays-that-end-clean.net`, `nets/two-wires-long-run.net` and `nets/three-wires-trapped.net`.
+
+### Limits, after the red team
+
+* **Four wires or more.** The walk is as it was and can still spend its runs on one wire; the rounds then go as far as 22 with four wires and 12 with five. "Not found" is not "there is none".
+* **"On run N of M" is checked by nothing here.** The reviewer's model of the search found the fault; no kept test would.
+* **The delays are for this start.** The 14 nets above show the third way's count moving both ways with them, and in the exploration 50 nets lost `safe every-start` and 19 gained it.
+* **The first way does not look at cutting when it chooses delays.** A net it lays out and cannot cut may have delays that could be.
+* **The truth run is the tool's own run**, of an earlier build, with the delays written on. What does not share its code is the reviewer's simulator, and the trains, whose answer is known from how they are made.
+* The limits of the first section stand, but for three: two wires are now always gone through in full, three at 640 ticks or fewer, and the collisions' own trap is gone where every choice is run.

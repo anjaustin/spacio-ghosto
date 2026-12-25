@@ -1,0 +1,13 @@
+ticks 31251
+column a 1
+column m 1
+column b 1
+wire a.0 -> m.0
+wire m.0 -> b.0
+input a.0 at 0
+input b.0 at 2 every 1 times 126
+grid g2 2 2
+column b2 3
+wire g2.1 -> b2.0 delay 2
+wire g2.2 -> b2.0 delay 2
+input g2.0 at 0

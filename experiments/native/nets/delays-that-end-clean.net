@@ -1,0 +1,13 @@
+ticks 24
+column x 1
+column y 3
+wire x.0 -> y.0
+input x.0 at 0
+input y.0 at 1
+flip x at 20
+input x.0 at 21
+grid g 2 2
+column b 3
+wire g.1 -> b.0 delay 2
+wire g.2 -> b.0 delay 2
+input g.0 at 0

@@ -1,0 +1,19 @@
+ticks 2000
+column x 1
+column y 1
+wire x.0 -> y.0
+input x.0 at 0
+input y.0 at 1
+flip x at 4
+grid g 2 1 start 1
+column c 3
+column e 3
+wire g.1 -> c.0 delay 1
+wire c.0 -> c.0
+wire c.0 -> e.0 delay 1
+input g.0 at 50
+grid g2 2 2
+column b2 3
+wire g2.1 -> b2.0 delay 2
+wire g2.2 -> b2.0 delay 2
+input g2.0 at 10
