@@ -19,7 +19,7 @@ Proved in Lean for a grid of any size, unless marked as measured. The proofs are
 | **A wire forgets exactly when it closes a loop** that the pulse put in can reach. One wire, one pulse | [`forgets_iff`, `wire_run_least`](experiments/native/ProofGrid.lean) |
 | **How much it forgets.** Put the pulse in where the wire delivers: a loop of n steps back to the source, a of them east, leaves C(n, a) / 2^n of all states out of reach. *Measured* on every grid of at most 10 sites | [When a wire forgets](journal/native_forget.md) |
 
-The rule is a two-state [rotor-router](https://arxiv.org/abs/0801.3306), and the counter and the freedom of order are known there. Here all pulses move at once, and two that meet become one.
+The rule is a two-state [rotor-router](https://arxiv.org/abs/0801.3306), and the counter and the freedom of order are known there. Walkers that [move in step](https://arxiv.org/abs/1407.3200), and that [become one where they meet](https://doi.org/10.1007/978-3-319-25258-2_31) (Cooper, Radzik, Rivera and Shiraga, 2015), have been studied on undirected graphs. Here the grid is directed and has open edges, and wires can send a pulse back in.
 
 ## Run it
 
