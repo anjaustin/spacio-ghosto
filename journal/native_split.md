@@ -59,3 +59,52 @@ Every total of C1 to C5 is checked: each destination has its exact share when th
 * The switches have a use here only if the column or the tree is less uneven than round-robin in more than half its lists, or waits less in more than half by over 5 in 100, or C2 is faster than C4 by more than 10 in 100 on eight threads.
 * If none of those holds, the first line of the results says that weighted round-robin does the job as well or better, and the use is struck off.
 * If only the speed rule holds, the claim is about a formula in place of a table, for the weights a column can have.
+
+## Results
+
+*Run 26 December 2026 on an Apple M4. The text above is as committed in `918cd40`: SHA-256 `961065462b9f61c77bdf9abc563eaae709ebd6ff4e6770c002ca4c66c4fcec51` over its first 4,974 bytes.*
+
+**Weighted round-robin does the job as well or better, and the use is struck off.** None of the three rules above holds: the column is less uneven in 53 of 200 lists and the tree in none, neither waits less by over 5 in 100 in any list, and the formula is not faster than the table.
+
+| | Prediction | Result |
+|---|---|---|
+| 1 | The three are exact | **Held.** 400 of 400 lists. |
+| 2 | Random at least 20 times as uneven | **Held.** 52 times at the least. |
+| 3 | Round-robin no more uneven in 90 of 100 lists | **Failed for the column, held for the tree.** Column: 147 of 200, that is 73 in 100. Tree: 200 of 200. |
+| 4 | All three wait less than random; column and tree within 5 in 100 of round-robin in 90 of 100 | **First half held**, 400 of 400. **Second held for the column**, 194 of 200, **and failed for the tree**, 56 of 200: the tree waits longer in the other 144. |
+| 5 | Formula and table within 20 in 100 | **Held** in the run kept. In a second run C2 was 21 in 100 slower than C4 on one thread and took 1.9 times as long on two. |
+| 6 | One shared counter is slower over all on eight threads | **Held.** 2.0 to 33.5 ns, and 1.9 to 27.0. |
+| 7 | Blocks at least 3 times as fast on eight threads as on one | **Failed.** 1.7 times, both. |
+| 8 | Live round-robin under a lock is the slowest | **Held.** 12.6 to 53.1 ns, against 0.7 to 1.4 with blocks. |
+| 9 | Blocks: never over 9 times the list's own unevenness | **Held.** 8.0 times at the most. |
+
+| Medians over 200 lists | Uneven | Mean wait | Uneven with 8 workers in blocks |
+|---|---|---|---|
+| Column | 1.31 | 3.83 | 6.59 |
+| Round-robin, same lists | 1.00 | 3.82 | 4.00 |
+| Random, same lists | 245.8 | 15.85 | |
+| Tree | 1.95 | 4.14 | 6.38 |
+| Round-robin, same lists | 1.33 | 3.71 | 4.80 |
+| Random, same lists | 255.5 | 20.51 | |
+
+| ns a request, over all threads | 1 | 2 | 4 | 8 |
+|---|---|---|---|---|
+| C1 column, shared counter | 2.03 | 5.66 | 15.90 | 33.52 |
+| C2 column, blocks | 1.40 | 0.79 | 0.92 | 0.84 |
+| C3 table, shared counter | 1.94 | 5.43 | 16.10 | 26.99 |
+| C4 table, blocks | 1.39 | 0.73 | 0.92 | 0.80 |
+| C5 live round-robin, lock | 12.61 | 53.11 | 42.55 | 34.59 |
+| C6 random | 1.65 | 0.84 | 0.67 | 0.40 |
+
+Outputs: [lists](../experiments/native/out-split-lists.txt), [speed](../experiments/native/out-split-speed.txt), [a second run of it](../experiments/native/out-split-speed-second.txt). Tools: [split.py](../experiments/native/split.py), whose `check` finds the column and the unevenness the same the long way in 300 of 300, and [split.c](../experiments/native/split.c).
+
+## What it says
+
+* **Being regular is what helps, and the switches are not alone in it.** Against random, any of the three cuts the mean wait to about a quarter or less. Round-robin does it for any weights.
+* **What did help is not the machine's.** Numbers handed out in blocks, and a table worked out once, are some 40 times as fast on eight threads as round-robin under a lock. That is so for the round-robin table as much as for the column.
+
+## Limits
+
+* One set of weights for the speeds, and one machine. Whole programs were not measured: a choice that takes 1 or 2 ns is lost in the cost of a request.
+* Waiting is a model: fixed service times, arrivals at random, nine tenths busy, and no destination that slows down or fails.
+* Nothing here is about hardware.

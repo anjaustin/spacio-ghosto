@@ -1,0 +1,24 @@
+C1 threads 1 ns 1.953 least 1.788 most 2.013 exact
+C1 threads 2 ns 5.096 least 4.591 most 6.237 exact
+C1 threads 4 ns 14.128 least 13.045 most 16.187 exact
+C1 threads 8 ns 23.702 least 23.081 most 27.222 exact
+C2 threads 1 ns 1.682 least 1.482 most 2.314 exact
+C2 threads 2 ns 1.404 least 1.003 most 1.721 exact
+C2 threads 4 ns 1.009 least 0.668 most 1.203 exact
+C2 threads 8 ns 0.877 least 0.850 most 0.907 exact
+C3 threads 1 ns 2.265 least 1.990 most 2.769 exact
+C3 threads 2 ns 7.126 least 5.484 most 8.417 exact
+C3 threads 4 ns 16.184 least 15.375 most 16.461 exact
+C3 threads 8 ns 25.752 least 22.617 most 27.990 exact
+C4 threads 1 ns 1.393 least 1.385 most 1.403 exact
+C4 threads 2 ns 0.723 least 0.717 most 0.762 exact
+C4 threads 4 ns 0.883 least 0.792 most 0.947 exact
+C4 threads 8 ns 0.804 least 0.785 most 0.848 exact
+C5 threads 1 ns 13.586 least 12.914 most 14.278 exact
+C5 threads 2 ns 58.591 least 51.238 most 68.283 exact
+C5 threads 4 ns 43.298 least 37.116 most 43.554 exact
+C5 threads 8 ns 34.678 least 34.481 most 35.745 exact
+C6 threads 1 ns 1.684 least 1.590 most 1.690
+C6 threads 2 ns 0.857 least 0.824 most 0.870
+C6 threads 4 ns 0.663 least 0.551 most 0.675
+C6 threads 8 ns 0.388 least 0.378 most 0.408
