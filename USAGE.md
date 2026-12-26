@@ -158,6 +158,8 @@ Set `.witness` to a full file path to keep the head elsewhere. It must not name 
 
 For a custom clock, `sg_program_new`, `sg_grid`, `sg_drive`, `sg_wire`, `sg_record` and `sg_freeze` build a program and `sg_execute` runs it once with a full trace. To run the same program from many starting states, or with pulses that differ between runs, call `sg_execute_lanes` with up to `SG_LANES` starts. Its return value covers the call. Each run reports its own code in `status`, and a failed run has no bit in a tap and zeros in `final`. Inputs must be sorted by tick, then site, and taps by tick. [How it runs](RUNTIME.md#many-runs-at-once).
 
+When only the totals matter, `sg_count` gives the pulses each site sees and the switches after, for any number of pulses at once. It takes the grids of a program and a list of standing wires, and no runtime. It is right for any timetable in which no two pulses arrive together, and it does not check yours. [How it works](RUNTIME.md#counting-without-running).
+
 `libsg.a` expects `memcpy`, `memmove`, `memset` and `memcmp` from the program that contains it, as every C compiler does, and [kernel calls](RUNTIME.md#what-it-stands-on) from the system. It exports the functions of the header and no other name, so it cannot collide with the program's own. The header compiles as C++ with C linkage, and `SG_VERSION_MAJOR`, `SG_VERSION_MINOR` and `SG_VERSION_PATCH` give its version, 0.2.0.
 
 ### Failure handling

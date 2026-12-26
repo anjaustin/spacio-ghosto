@@ -76,6 +76,12 @@ An explicitly requested backend never silently falls back. A missing OpenCL driv
 
 On NEON [the kernel](src/lanes.c) holds one 128-bit vector per site, one bit per run. A vectorized bit-matrix transpose turns the starting planes into that form and the final switches back. Each tick visits only the sites where some run has a pulse, and delivers only the links whose source fired in some run. The scalar backend calls `sg_execute` once per run on a copy of the program and serves as the independent path: [the test](tests/lanes.c) compares both against one run at a time. OpenCL and the AIE routes report `SG_UNAVAILABLE`. One run alone is faster through `sg_execute`. [Measurements and rejected variants](journal/native_lanes.md).
 
+### Counting without running
+
+A site that takes n pulses sends half of them each way, and the odd one where its switch points, whatever order they come in. So [`sg_count`](src/count.c) passes each site once for all the pulses that wait there. The time does not depend on how many there are. A wire that leads back leaves some for another sweep, and `SG_LIMIT` is the answer when 2^20 sweeps do not finish or a total passes 64 bits. [The test](tests/count.c) compares it with pulses sent one at a time, through the runtime and through a few lines of its own.
+
+It gives what a run gives when no two pulses meet, and only that: nothing of when a pulse came or which went where, no check of a timetable, no trace and no entry in a history log. [What the counts are good for](journal/native_odds.md).
+
 ### Reading the installed field
 
 The full reader uses two 11-tick probes per byte: the requested pins and their complement. Launching twice restores each working switch. Its first north departure is the sampled eligibility signal. Each 2 × 2 parent merges eligible children by OR. The two root taps encode `2 × exists_one + exists_zero`: `0` reject, `1` no, `2` yes, `3` defer. Only the installed working switches cross into query scratch space.

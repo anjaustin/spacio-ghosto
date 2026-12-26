@@ -89,6 +89,21 @@ sg_error sg_execute_lanes(sg_runtime *rt, const sg_program *p, const sg_plane *i
                           unsigned lanes, const sg_point *inputs, size_t ninputs,
                           sg_point *taps, size_t ntaps, sg_plane *final, sg_error *status);
 
+/* What any number of pulses does, without running them one by one: for each
+ * site the pulses it sees, and the switches after. Takes only the grids of
+ * `p`; its drives, links, records and freezes are not used. A standing wire
+ * puts a pulse in at `dest` whenever `site` sees one. `pulses` holds one
+ * number for every site, 0 except at open ports. The answer is that of a run
+ * in which no two pulses arrive together, at whatever ticks they come; it says
+ * nothing of when, or of which pulse went where. The time does not depend on
+ * how many there are, except through wires that lead back. SG_LIMIT: a total
+ * passes 64 bits, or pulses are still going round after 2^20 sweeps. Either
+ * output may be NULL, and `final` may be `initial`. A failure writes neither. */
+typedef struct { uint16_t site, dest; } sg_standing;
+sg_error sg_count(const sg_program *p, const sg_standing *wires, size_t nwires,
+                  const sg_plane *initial, const uint64_t *pulses,
+                  uint64_t *seen, sg_plane *final);
+
 /* Use only when every triplet has a reliable majority. This separate
  * interleaved service has no one-bad-round guarantee. */
 typedef enum { SG_KEEP_RECORDS, SG_WORKING_ONLY } sg_retention;

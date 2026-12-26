@@ -98,3 +98,19 @@ Outputs: [sizes](../experiments/native/out-odds-size.txt), [nets](../experiments
 * The nets have at most 5 parts and odds in sixteenths or coarser, with inputs 100 ticks apart.
 * The expected value is what is counted. Nothing is said about spread, or about questions where one pulse's fate depends on another's.
 * That rotor-routers do this is known. What is measured is this machine.
+
+## Added after: the same counts without the pulses
+
+*26 December 2026. Asked whether the 570 pulses of a program could go in parallel. Nothing here was predicted beforehand.*
+
+Up to 19 of them already are inside at once. But a site that takes n pulses sends half each way, whatever their order, so it can be passed once for all of them. [`sg_count`](../src/count.c) does that: every site's count and the switches after, for any number of pulses, with standing wires.
+
+| 6 by 64 grid, Apple M4 | Time |
+|---|---|
+| One program, 570 pulses, NEON | 7.0 to 8.6 microseconds |
+| `sg_count`, 570, a million or a thousand million pulses, bare or with one wire | 0.88 microseconds |
+| 128 runs at once with `sg_execute_lanes`, 72,960 pulses | 115 microseconds |
+
+The 128 runs make one long stream: `sg_count` gives the switches each has to start from, and in the one trial made each ended where the next started. [The test](../tests/count.c) finds `sg_count` the same as one pulse at a time in 4,000 drawn circuits, and as the runtime in 365 with a wire.
+
+This is arithmetic that gives the machine's answer, not the machine going faster. It says nothing of which pulse went where, and it holds only where no two pulses meet.

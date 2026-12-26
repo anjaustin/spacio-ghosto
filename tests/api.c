@@ -125,9 +125,26 @@ int main(int argc, char **argv) {
     NO(SG_COLLISION, sg_execute_lanes(rt, p, starts, 3, &(sg_point){0, 0, {{1, 0}}}, 1, &tap, 1, ends, status));
     NO(SG_UNAVAILABLE, sg_execute_lanes(device, p, starts, 3, &input, 1, &tap, 1, ends, status));
     IS(SG_OK, sg_execute_lanes(rt, p, starts, 3, &input, 1, &tap, 1, ends, status));
+
     CHECK(status[0] == SG_OK && status[1] == SG_INVALID && status[2] == SG_COLLISION);
     CHECK(tap.lanes.w[0] == 1 && !tap.lanes.w[1] && !memcmp(ends, &trace[3].bits, sizeof *ends));
     CHECK(!memcmp(ends+1, &none, sizeof none) && !memcmp(ends+2, &none, sizeof none));
+    /* The drive of `p` is not used. Site 8 is on the west edge of the 2 x 2 grid, 9 is its far corner. */
+    uint64_t pulses[10] = {3}, inner[10] = {0}, seen[10];
+    sg_standing on = {0, 8}, from = {10, 0}, to = {0, 10}, closed = {0, 9};
+    inner[9] = 1;
+    NO(SG_INVALID, sg_count(NULL, &on, 1, &none, pulses, seen, ends));
+    NO(SG_INVALID, sg_count(p, NULL, 1, &none, pulses, seen, ends));
+    NO(SG_INVALID, sg_count(p, &from, 1, &none, pulses, seen, ends));
+    NO(SG_INVALID, sg_count(p, &to, 1, &none, pulses, seen, ends));
+    NO(SG_INVALID, sg_count(p, &closed, 1, &none, pulses, seen, ends));
+    NO(SG_INVALID, sg_count(p, &on, 1, NULL, pulses, seen, ends));
+    NO(SG_INVALID, sg_count(p, &on, 1, &outside, pulses, seen, ends));
+    NO(SG_INVALID, sg_count(p, &on, 1, &none, NULL, seen, ends));
+    NO(SG_INVALID, sg_count(p, &on, 1, &none, inner, seen, ends));
+    NO(SG_LIMIT, sg_count(p, &on, SG_WIRES+1, &none, pulses, seen, ends));
+    IS(SG_OK, sg_count(p, &on, 1, &none, pulses, seen, ends));
+    CHECK(seen[0] == 3 && seen[1] == 1 && seen[8] == 3 && seen[9] == 1);
     sg_program_free(p);
     p = sg_program_new(SG_TICKS);
     IS(SG_OK, sg_grid(p, 6, 1));
