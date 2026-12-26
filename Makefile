@@ -1,5 +1,6 @@
 BUILD ?= build
 LEAN ?= lean
+PYTHON ?= python3
 CFLAGS ?= -O3
 # The source is C99. C11 also lets the compiler assume that loops end, which
 # measured 2% faster.
@@ -20,7 +21,7 @@ FLAGS_FILE = $(BUILD)/flags
 COMMAND := $(CC) $(FLAGS) $(LDFLAGS) $(LIBS) $(MEMORY)
 
 .PHONY: demo all test check replay proofs sanitize bench gpu clean android standalone
-.PHONY: standalone-check dist force exports imports header-check
+.PHONY: standalone-check dist force exports imports header-check evidence proofs-check
 demo: $(SG)
 	$(SG) demo
 
@@ -147,7 +148,26 @@ sanitize:
 	$(MAKE) BUILD=$(BUILD)/sanitize CFLAGS="-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all" MEMORY= check
 
 proofs:
-	@set -e; for f in research/ca_*/*.lean; do "$(LEAN)" "$$f"; done
+	@set -e; for f in $(wildcard research/ca_*/*.lean experiments/native/Proof*.lean); do "$(LEAN)" "$$f"; done
+
+# Theorem names and axioms, and changed proofs that Lean must refuse.
+proofs-check:
+	@set -e; for d in work redteam applications; do \
+	  PYTHONDONTWRITEBYTECODE=1 "$(PYTHON)" research/ca_$$d/check_lean.py --lean "$(LEAN)"; done
+
+$(BUILD)/net: experiments/native/net.c $(LIB) include/sg.h $(FLAGS_FILE)
+	$(CC) -std=c11 -Iinclude $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $< $(LIB) $(LIBS) -lpthread -o $@
+
+# The net tool against its witness, and the checks of the published research.
+# Python 3 and nothing else. Leaves no files in the pinned directories.
+evidence: export PYTHONDONTWRITEBYTECODE = 1
+evidence: $(BUILD)/net
+	$(PYTHON) experiments/native/witness_test.py
+	$(PYTHON) experiments/native/check.py $(BUILD)/net
+	@set -e; for d in ca_applications ca_redteam ca_routing ca_work aie_file_input; do \
+	  echo "research/$$d"; $(PYTHON) -S -m unittest discover -s research/$$d; done
+	$(PYTHON) -S research/ca_work/verify.py
+	$(PYTHON) -S research/ca_redteam/verify_redteam.py
 
 # This source kit can build and verify in a directory without the research
 # checkout. Include only the binary observations consumed by the C replays.

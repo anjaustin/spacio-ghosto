@@ -46,3 +46,27 @@ jobs:
       - run: make sanitize
       - run: make standalone-check
       - run: make header-check
+
+  evidence:
+    runs-on: macos-15
+    steps:
+      # Plain git, because actions/checkout cannot fetch SHA-256 object ids.
+      - name: checkout
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git clone --quiet --no-checkout --filter=blob:none "https://github.com/$GITHUB_REPOSITORY.git" .
+          git fetch --quiet --filter=blob:none origin "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+      - name: Lean 4.23.0
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLO https://github.com/leanprover/lean4/releases/download/v4.23.0/lean-4.23.0-darwin_aarch64.zip
+          echo "a3f77c02916871f2f0cccfbb41efd8f478f2fff239f6ef7ba9178105ca0faf58  lean-4.23.0-darwin_aarch64.zip" | shasum -a 256 -c
+          unzip -q lean-4.23.0-darwin_aarch64.zip
+          echo "LEAN=$RUNNER_TEMP/lean-4.23.0-darwin_aarch64/bin/lean" >>"$GITHUB_ENV"
+      - run: make evidence
+      - run: make proofs
+      - run: make proofs-check
