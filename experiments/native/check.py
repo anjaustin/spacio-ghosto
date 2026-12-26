@@ -8,17 +8,19 @@ Every NET, or with none: the nets of nets/ and two drawn sets, every 16th net of
 over, and so is one the tool does not lay out. For the rest the tool is asked for its delays and the ticks its programs end on, and
 witness.py runs every start with them, or the net's own start alone where the starts are more than 65,536. What is compared:
 
-  own      the net's own run: nothing collides, every flip at rest, the switches at the end, and whether a pulse is inside at the end
+  own      the net's own run: nothing collides, every flip at rest, the switches at the end, and whether a pulse is inside at the end;
+           each program is 2 to 640 ticks, every flip starts one, and no pulse is inside where one ends before the end of the run
   starts   how many starts there are
   always   `safe always`: no start collides or has a flip not at rest
   proved   `safe always` with no `cut` words: every start is at rest at every tick a program ends on, the last too
   cut      `cut every-start`: every start is good; `cut-good G`: G starts are good
   good     `starts N good G`, and the `good` of --starts: G starts are good; `safe every-start`: every start is
-  exit     the tool's exit code with --starts is 0
+  exit     the tool's exit code is never 3, and with --starts it is 0
+  laid-out a net with the line `# check: laid out` is laid out
 
 A start is good if nothing collides, every flip comes at rest, the run can be cut into programs and no pulse is inside a grid at the
-end. witness.py knows no limit of links to a program, so where the tool has more links than one program holds the counts of good
-starts are not compared. It prints a line of counts and a line for each net that fails, and exits 1 if any does.
+end. witness.py knows no limit of links to a program, so where the tool's run has more links than one program holds its counts of
+good starts are only required to be no more than the witness's. It prints a line of counts and a line for each net that fails, and exits 1 if any does.
 """
 import re
 import subprocess
@@ -43,16 +45,18 @@ def counts(text):
 def check(tool, net):
     """What was compared for one net, and what failed: (kind, [failures])."""
     text = net.read_text()
-    if said(WITNESS + [str(net), "--own", "--delays", ",".join("1" for l in text.splitlines() if l.split("#")[0].startswith("wire "))])[0] == 2:
+    wires = [i + 1 for i, l in enumerate(text.splitlines()) if l.split("#")[0].split()[:1] == ["wire"]]
+    if said(WITNESS + [str(net), "--own", "--delays", ",".join("1" for _ in wires)])[0] == 2:
         return "passed-over", []
     code, long = said([tool, str(net)])
+    if code == 3:
+        return "went-wrong", ["exit"]
     if code != 0:
-        return "not-laid-out", []
+        return "not-laid-out", ["laid-out"] if "# check: laid out" in text else []
     given = dict(re.findall(r"wire on line (\d+): delay (\d+)", long))
-    lines = [i + 1 for i, l in enumerate(text.splitlines()) if l.split("#")[0].startswith("wire ")]
-    if any(str(i) not in given for i in lines):
+    if any(str(i) not in given for i in wires):
         return "passed-over", []
-    delays = ["--delays", ",".join(given[str(i)] for i in lines)] if lines else []
+    delays = ["--delays", ",".join(given[str(i)] for i in wires)] if wires else []
     ends = re.search(r"The programs end on ticks ([\d ]+)\.", long)
     cuts = ["--cuts", ",".join(ends.group(1).split())] if ends else []
     fails = []
@@ -69,9 +73,14 @@ def check(tool, net):
     own = said(WITNESS + [str(net), "--own"] + delays + cuts)[1].splitlines()
     o = counts(own[0])
     must("own", o["collided"] == 0 and o["flip-not-at-rest"] == 0 and len(own) == 2)
+    must("own", o["inside-at-a-given-cut"] == 0)
+    ticks = counts(head)["ticks"]
+    marks = [0] + [int(x) for x in ends.group(1).split()] if ends else [0, ticks]
+    flips = [int(x) for x in re.findall(r"^\s*flip \S+ at (\d+)", text, re.M)]
+    must("own", marks[-1] == ticks and all(b - a <= 640 and (b - a >= 2 or ticks < 2) for a, b in zip(marks, marks[1:])) and all(f in marks for f in flips if f < ticks))
     must("own", (" end running " in head) == (o["ends-inside"] == 1))
     if len(own) == 2:
-        must("own", [int(x, 16) for x in own[1].split()[1:]] == [int(x, 16) for x in re.findall(r" \| \w+ state ([0-9a-f]+)", head)])
+        must("own", [int(x, 16) for x in own[1].split()[1:]] == [int(x, 16) for x in re.findall(r" \| \S+ state ([0-9a-f]+)", head)])
     if not every:
         return "own-start-only", fails
     must("exit", code == 0)
@@ -87,14 +96,16 @@ def check(tool, net):
         must("proved", w["inside-at-a-given-cut"] == 0 and w["ends-inside"] == 0 and good == n)
     if " cut every-start " in head:
         must("cut", good == n)
-    if (m := re.search(r" cut-starts (\d+) cut-good (\d+)", head)) and roomy:
-        must("cut", int(m.group(1)) == n and int(m.group(2)) == good)
-    if (m := re.search(r" starts (\d+) good (\d+)", head)) and roomy:
-        must("good", int(m.group(1)) == n and int(m.group(2)) == good)
+    def agrees(g):
+        return g == good if roomy else g <= good
+
+    if m := re.search(r" cut-starts (\d+) cut-good (\d+)", head):
+        must("cut", int(m.group(1)) == n and agrees(int(m.group(2))))
+    if m := re.search(r" starts (\d+) good (\d+)", head):
+        must("good", int(m.group(1)) == n and agrees(int(m.group(2))))
     if " safe every-start " in head:
         must("good", good == n)
-    if roomy:
-        must("good", t["good"] == good)
+    must("good", agrees(t["good"]))
     return "every-start", fails
 
 

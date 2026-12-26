@@ -1,0 +1,7 @@
+# A loop of two columns and a flip: the first way cannot show it safe; run from every start there is, it is.
+column a 2
+column c 2
+wire a.1 -> c.0
+wire c.1 -> a.0
+input a.0 at 3
+flip c at 40

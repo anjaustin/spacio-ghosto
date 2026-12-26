@@ -1,3 +1,5 @@
+# With delay 1 on the last wire the one program has 2,049 links; with delay 2 it has 2,048.
+# check: laid out
 ticks 640
 column v 1
 column x1 1

@@ -1435,9 +1435,11 @@ int main(int argc, char **argv) {
         if (proved && programs > 1) printf("  No pulse can be inside a grid where the run is cut or where it ends, whatever the switches hold: every start is cut in the same places and ends at rest.\n"
                                            "  The programs of two starts differ only in the pulses put in: those that may or may not come, and those a wire has on its way across a cut.\n");
         else if (proved) printf("  No pulse can be inside a grid when the run ends, whatever the switches hold: every start ends at rest.\n");
-        if (cut_tried && cut_good == cut_starts) printf("  Cut, and ended, where this run has no pulse inside a grid. Every start there is%s, %lu of them, was run: each can be cut so, in places of its own, and ends at rest.\n", maybes ? ", counting each choice of the maybe pulses" : "", cut_starts);
-        else if (cut_tried) printf("  NOTE: cut%s where this run has no pulse inside a grid. Of the %lu starts there are%s, %lu can be cut so and end at rest%s. The others cannot be run: they have no such place where a program must end.\n", inside ? "" : ", and ended,", cut_starts, maybes ? ", counting each choice of the maybe pulses" : "", cut_good, inside ? ", and this start is not one of them" : "");
-        else if (phase && !proved) printf("  NOTE: cut%s where this run has no pulse inside a grid. With other switches there may be no such place where a program must end, and that start cannot be run.\n", inside ? "" : ", and ended,");
+        const char *where = programs > 1 ? inside ? "cut where this run has no pulse inside a grid, and ended with one inside" : "cut, and ended, where this run has no pulse inside a grid"
+                                         : inside ? "this run ended with a pulse inside a grid" : "ended where this run has no pulse inside a grid";
+        if (cut_tried && cut_good == cut_starts) printf("  %c%s. Every start there is%s, %lu of them, was run: each can be cut into programs, in places of its own, and ends at rest.\n", where[0] - 'a' + 'A', where + 1, maybes ? ", counting each choice of the maybe pulses" : "", cut_starts);
+        else if (cut_tried) printf("  NOTE: %s. Of the %lu starts there are%s, %lu can be cut into programs and end at rest%s. The others cannot be run: they have no such place where a program must end.\n", where, cut_starts, maybes ? ", counting each choice of the maybe pulses" : "", cut_good, inside ? ", and this start is not one of them" : "");
+        else if (phase && !proved) printf("  NOTE: %s. With other switches there may be no place with none inside where a program must end, and that start cannot be run%s.\n", where, inside ? "; nor can this one" : "");
         if (programs > 1) {
             printf("  The programs end on ticks");
             for (unsigned c = 1; c <= programs; c++) printf(" %u", (unsigned)CUTS[c]);

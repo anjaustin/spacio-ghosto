@@ -256,3 +256,61 @@ sweep and its check of searches with 3 to 5 free wires were not finished: the di
 - The reviewer could not break: the proof of rest (933 nets shaken), agreement between modes (480 nets), the search with one free
   wire against all 64 delays (309 nets).
 - `make check` does not run `check.py`.
+
+## Red team of the second red team, 25 December 2026
+
+Post-hoc. A reviewer was given `8ccf4ee` and attacked the cutting, the grading by links, the maybe pulses, the sentences, `check.py`,
+`witness.py` and the section above.
+
+### Not broken
+
+- The cutting against the reviewer's own brute-force search over all cuttings: 2,500,000 cases with the limits shrunk to 7 ticks and
+  5 links, 6,200 with the real limits and runs up to 65,536 ticks, 600,620 under the sanitizers: no mismatch, no report.
+- Grading by links: of 829 runs of one program laid out, none has more than 2,048 links; on 70 nets with one free wire the answer
+  was the best of all 64 delays.
+- Maybe pulses: the counts of starts and pulses match the net's text on 1,008 nets with `--starts` and 389 with `--every`.
+- `witness.py`: seven cases worked by hand agree.
+- The tool against `a1f2ec4`'s on 2,800 drawn nets: every difference is a maybe pulse past the end or the grading by links.
+
+### Found, and what was done
+
+1. **`check.py` passed a tool that exits 3**: it was counted as not laid out. With a version in which a flip no longer forced a cut,
+   153 nets exited 3 and none failed. Now exit 3 fails.
+2. **`check.py` compared no count of good starts where the run had more than 2,048 links in all**, 15 of 271 nets. Now the tool's
+   count must there be no more than the witness's, which knows no limit of links.
+3. **The ticks the programs end on were compared only for proved nets.** Now, for every net: no pulse of the net's own run is
+   inside at one, each program is 2 to 640 ticks, and every flip starts one.
+4. **A wire line set in from the margin** passed the net over, and **a name with a hyphen** failed a net that was right. Both read now.
+5. **The sentence for too many starts to run** still said only other switches might have no place to end, of a run that itself
+   ended with a pulse inside; and a run of one program was said to be cut. `net.c` now says which of the four it is.
+6. **`safe every-start` was compared on no net**: none of the 429 was one. `nets/every-start-by-running.net` is.
+7. **Finding 1 of the section above was not caught by `check.py`.** A net with the line `# check: laid out` must now be laid out;
+   `nets/one-link-too-many.net` has it.
+
+The reviewer's wrong versions of the tool, with `check.py` as it now is, of 429 nets: maybe pulses past the end counted, 1 fails;
+no rest asked where a program ends, 40; no limit of links in the cutting, 2; flips not cut, 153; the runtime always said to
+differ, 308; an end with a pulse inside counted good, 50; cut ticks printed one early, 170; links not graded, 0 of 429 and, with the
+net of finding 7, 1.
+
+### Corrections to the section above
+
+- "No `--line` output differs" is of the 5,800 drawn nets. On `nets/busy-late.net` the line was `cannot-cut tick 64001` and is
+  `cannot-cut tick 64000`: the tick named when a run cannot be cut is now the one the longest programs get to and no further.
+- The wall times 244.9 s and 132.9 s were of one run each, with other work on the machine, and were not reproduced: the reviewer
+  measured 96.1 s before and 92.9 s now. Only the times of `nets/busy-late.net` were (26.1 s before; 0.28 to 0.32 s now).
+- The `flip-not-at-rest` count that matched neither reading is explained: with `--starts` each start is run with the links laid
+  out for the run shown, so a pulse with no link is not delivered and is counted under `unlinked`, never as good; the witness runs
+  the net itself.
+- "17 of 340 nets", the 240,000 cases and "7 and 6 of 425" rest on files kept outside the repo and cannot be made again from it.
+
+### Measured, with the tool and `check.py` as they now are
+
+- `check.py`: 430 nets, 272 with every start run, none fails.
+- The 5,800 drawn nets: no `--line` output or exit code differs from `8ccf4ee`'s.
+- Sanitizers, 147 runs over the kept nets and the reviewer's in three modes: no report. `make check`: exit 0.
+
+### Limits
+
+- Searches with three or more free wires near the limit of links were not checked against all choices.
+- `check.py` reads none of the long form's sentences but the delays and the ticks the programs end on.
+- `make check` does not run `check.py`.
