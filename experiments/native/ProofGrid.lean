@@ -1392,4 +1392,594 @@ theorem wire_run (w h : Nat) (bits act inj : Nat → Bits) (T L xi yi xs ys xd y
     rw [← load]
     exact timing_free w h bits act inj T run never rest x y hx hy
 
+
+/- WHEN A WIRE FORGETS. Statements frozen in journal/native_forget.md. -/
+
+-- The count a run takes: the least k that is what the source saw.
+def Fires (xi yi xs ys xd yd : Nat) (b : Bits) (k : Nat) : Prop :=
+  k = visits (wireLoad xi yi xd yd k) b xs ys ∧
+    ∀ j, j < k → j ≠ visits (wireLoad xi yi xd yd j) b xs ys
+
+-- A pulse sees only the bits at or east and at or north of where it goes in.
+theorem visits_ahead (p q : Nat) (B B' : Bits)
+    (same : ∀ i j, p ≤ i → q ≤ j → B i j = B' i j) :
+    ∀ x y, visits (unit p q) B x y = visits (unit p q) B' x y := by
+  have none : ∀ (C : Bits) x y, ¬(p ≤ x ∧ q ≤ y) → visits (unit p q) C x y = 0 := by
+    intro C x y off
+    apply visits_zero
+    intro i j hi hj
+    unfold unit
+    rw [if_neg]
+    omega
+  refine diag (fun x y => visits (unit p q) B x y = visits (unit p q) B' x y) ?_
+  intro x y ih
+  have eN : (if 0 < y then north (visits (unit p q) B x (y-1)) (B x (y-1)) else 0) =
+      (if 0 < y then north (visits (unit p q) B' x (y-1)) (B' x (y-1)) else 0) := by
+    split
+    · by_cases on : p ≤ x ∧ q ≤ y - 1
+      · rw [ih x (y-1) (by omega), same x (y-1) on.1 on.2]
+      · rw [none B _ _ on, none B' _ _ on, north_zero, north_zero]
+    · rfl
+  have eE : (if 0 < x then east (visits (unit p q) B (x-1) y) (B (x-1) y) else 0) =
+      (if 0 < x then east (visits (unit p q) B' (x-1) y) (B' (x-1) y) else 0) := by
+    split
+    · by_cases on : p ≤ x - 1 ∧ q ≤ y
+      · rw [ih (x-1) y (by omega), same (x-1) y on.1 on.2]
+      · rw [none B _ _ on, none B' _ _ on, east_zero, east_zero]
+    · rfl
+  rw [visits_eq _ B, visits_eq _ B', eN, eE]
+
+theorem unit_off (p q x y : Nat) (B : Bits) (off : ¬(p ≤ x ∧ q ≤ y)) :
+    visits (unit p q) B x y = 0 := by
+  apply visits_zero
+  intro i j hi hj
+  unfold unit
+  rw [if_neg]
+  omega
+
+theorem flip_other (B : Bits) (x y i j : Nat) (h : ¬(i = x ∧ j = y)) : flip B x y i j = B i j := by
+  unfold flip
+  rw [if_neg h]
+
+theorem step_north (B : Bits) (x y i j : Nat) (v : B x y = false) (other : ¬(i = x ∧ j = y)) :
+    visits (unit x y) B i j = visits (unit x (y+1)) B i j := by
+  rw [visits_unit B x y x (y+1) (Or.inr ⟨rfl, rfl, v⟩) i j]
+  have u : unit x y i j = 0 := by
+    unfold unit
+    rw [if_neg other]
+  rw [u, Nat.zero_add]
+  exact visits_ahead x (y+1) _ _ (fun a c _ hc => flip_other B x y a c (by omega)) i j
+
+theorem step_east (B : Bits) (x y i j : Nat) (v : B x y = true) (other : ¬(i = x ∧ j = y)) :
+    visits (unit x y) B i j = visits (unit (x+1) y) B i j := by
+  rw [visits_unit B x y (x+1) y (Or.inl ⟨rfl, rfl, v⟩) i j]
+  have u : unit x y i j = 0 := by
+    unfold unit
+    rw [if_neg other]
+  rw [u, Nat.zero_add]
+  exact visits_ahead (x+1) y _ _ (fun a c ha _ => flip_other B x y a c (by omega)) i j
+
+theorem visits_here (B : Bits) (x y : Nat) : visits (unit x y) B x y = 1 := by
+  have u : unit x y x y = 1 := by
+    unfold unit
+    rw [if_pos ⟨rfl, rfl⟩]
+  cases v : B x y with
+  | true =>
+    rw [visits_unit B x y (x+1) y (Or.inl ⟨rfl, rfl, v⟩) x y, u, unit_off _ _ _ _ _ (by omega)]
+  | false =>
+    rw [visits_unit B x y x (y+1) (Or.inr ⟨rfl, rfl, v⟩) x y, u, unit_off _ _ _ _ _ (by omega)]
+
+theorem north_run (B : Bits) (x i j : Nat) : ∀ n y,
+    (∀ t, y ≤ t → t < y + n → B x t = false) →
+    (∀ t, y ≤ t → t < y + n → ¬(i = x ∧ j = t)) →
+    visits (unit x y) B i j = visits (unit x (y+n)) B i j := by
+  intro n
+  induction n with
+  | zero =>
+    intros
+    rfl
+  | succ n ih =>
+    intro y v o
+    rw [step_north B x y i j (v y (by omega) (by omega)) (o y (by omega) (by omega)),
+      ih (y+1) (fun t h1 h2 => v t (by omega) (by omega)) (fun t h1 h2 => o t (by omega) (by omega))]
+    have e : y + 1 + n = y + (n + 1) := by omega
+    rw [e]
+
+theorem east_run (B : Bits) (y i j : Nat) : ∀ n x,
+    (∀ t, x ≤ t → t < x + n → B t y = true) →
+    (∀ t, x ≤ t → t < x + n → ¬(i = t ∧ j = y)) →
+    visits (unit x y) B i j = visits (unit (x+n) y) B i j := by
+  intro n
+  induction n with
+  | zero =>
+    intros
+    rfl
+  | succ n ih =>
+    intro x v o
+    rw [step_east B x y i j (v x (by omega) (by omega)) (o x (by omega) (by omega)),
+      ih (x+1) (fun t h1 h2 => v t (by omega) (by omega)) (fun t h1 h2 => o t (by omega) (by omega))]
+    have e : x + 1 + n = x + (n + 1) := by omega
+    rw [e]
+
+-- East along a row, then north up a column, to (mx, my). Nothing of it is (i, j).
+theorem corner_run (B : Bits) (x y mx my i j : Nat) (hx : x ≤ mx) (hy : y ≤ my)
+    (row : ∀ t, x ≤ t → t < mx → B t y = true) (col : ∀ t, y ≤ t → t < my → B mx t = false)
+    (oi : mx ≤ i) (oj : my ≤ j) :
+    visits (unit x y) B i j = visits (unit mx my) B i j := by
+  have e1 := east_run B y i j (mx - x) x (fun t h1 h2 => row t h1 (by omega)) (fun t _ h2 => by omega)
+  have e2 := north_run B mx i j (my - y) y (fun t h1 h2 => col t h1 (by omega)) (fun t _ h2 => by omega)
+  have a : x + (mx - x) = mx := by omega
+  have b : y + (my - y) = my := by omega
+  rw [a] at e1
+  rw [b] at e2
+  rw [e1, e2]
+
+theorem reach (B : Bits) (x y i j : Nat) (hx : x ≤ i) (hy : y ≤ j)
+    (row : ∀ t, x ≤ t → t < i → B t y = true) (col : ∀ t, y ≤ t → t < j → B i t = false) :
+    visits (unit x y) B i j = 1 := by
+  rw [corner_run B x y i j i j hx hy row col (Nat.le_refl i) (Nat.le_refl j), visits_here]
+
+theorem miss_north (B : Bits) (x y i j : Nat) (hx : x < i)
+    (col : ∀ t, y ≤ t → t ≤ j → B x t = false) : visits (unit x y) B i j = 0 := by
+  by_cases hy : y ≤ j
+  · rw [north_run B x i j (j + 1 - y) y (fun t h1 h2 => col t h1 (by omega)) (fun t _ _ => by omega)]
+    exact unit_off _ _ _ _ _ (by omega)
+  · exact unit_off _ _ _ _ _ (by omega)
+
+theorem miss_east (B : Bits) (x y j : Nat) (v : B x y = true) (hj : j ≠ y) :
+    visits (unit x y) B x j = 0 := by
+  rw [step_east B x y x j v (by omega)]
+  exact unit_off _ _ _ _ _ (by omega)
+
+theorem pulse_bit (w h : Nat) (b : Bits) (x y i j : Nat) (hin : i < w ∧ j < h) :
+    pulse w h b x y i j = (b i j ^^ odd (visits (unit x y) b i j)) := by
+  rw [pulse_is_batch, batch_in w h _ _ i j hin]
+
+theorem unit_le (B : Bits) (x y i j : Nat) : visits (unit x y) B i j ≤ 1 :=
+  visits_unit_le i j (i + j + 1) x y B (by omega)
+
+-- The state before the undoing pulse, seen from the front.
+theorem back (w h : Nat) (b : Bits) (x y i j : Nat) (hin : i < w ∧ j < h) :
+    visits (unit x y) (comp (pulse w h b x y)) i j = visits (unit x y) b i j := by
+  have p := back_parity w h b x y i j hin
+  have a := unit_le (comp (pulse w h b x y)) x y i j
+  have c := unit_le b x y i j
+  unfold odd at p
+  have a' : visits (unit x y) (comp (pulse w h b x y)) i j = 0 ∨
+    visits (unit x y) (comp (pulse w h b x y)) i j = 1 := by omega
+  have c' : visits (unit x y) b i j = 0 ∨ visits (unit x y) b i j = 1 := by omega
+  rcases a' with a' | a' <;> rcases c' with c' | c' <;> rw [a', c'] at p ⊢ <;> simp at p
+
+theorem count_first (w h xi yi xd yd k i j : Nat) (b : Bits) (hin : i < w ∧ j < h) :
+    visits (wireLoad xi yi xd yd k) b i j =
+      visits (unit xi yi) b i j + visits (fun x y => k * unit xd yd x y) (pulse w h b xi yi) i j := by
+  have e : visits (fun x y => k * unit xd yd x y) (pulse w h b xi yi) i j =
+      visits (fun x y => k * unit xd yd x y) (after (unit xi yi) b) i j := by
+    apply visits_congr
+    · intros
+      rfl
+    · intro p q hp hq
+      exact pulse_bit w h b xi yi p q (by omega)
+  rw [e]
+  exact visits_add (unit xi yi) (fun x y => k * unit xd yd x y) b i j
+
+theorem count_none (xd yd i j : Nat) (B : Bits) : visits (fun x y => 0 * unit xd yd x y) B i j = 0 := by
+  apply visits_zero
+  intros
+  exact Nat.zero_mul _
+
+theorem count_next (w h xd yd k i j : Nat) (B : Bits) (hin : i < w ∧ j < h) :
+    visits (fun x y => (k+1) * unit xd yd x y) B i j =
+      visits (unit xd yd) B i j + visits (fun x y => k * unit xd yd x y) (pulse w h B xd yd) i j := by
+  have e : (fun x y => (k+1) * unit xd yd x y) = wireLoad xd yd xd yd k := by
+    funext x y
+    show (k+1) * unit xd yd x y = unit xd yd x y + k * unit xd yd x y
+    rw [Nat.succ_mul, Nat.add_comm]
+  rw [e]
+  exact count_first w h xd yd xd yd k i j B hin
+
+theorem end_next (w h xd yd k : Nat) (B : Bits) :
+    batch w h (fun x y => (k+1) * unit xd yd x y) B =
+      batch w h (fun x y => k * unit xd yd x y) (pulse w h B xd yd) := by
+  have e : (fun x y => (k+1) * unit xd yd x y) = wireLoad xd yd xd yd k := by
+    funext x y
+    show (k+1) * unit xd yd x y = unit xd yd x y + k * unit xd yd x y
+    rw [Nat.succ_mul, Nat.add_comm]
+  rw [e]
+  exact wire_split w h xd yd xd yd k B
+
+theorem count_here (w h x y : Nat) (hin : x < w ∧ y < h) : ∀ k B,
+    visits (fun p q => k * unit x y p q) B x y = k := by
+  intro k
+  induction k with
+  | zero =>
+    intro B
+    exact count_none x y x y B
+  | succ k ih =>
+    intro B
+    rw [count_next w h x y k x y B hin, visits_here, ih]
+    omega
+
+theorem comp_pulse (w h : Nat) (c : Bits) (x y : Nat) :
+    pulse w h (comp (pulse w h c x y)) x y = comp c := undo w h c x y
+
+def Forgets (w h xi yi xs ys xd yd : Nat) : Prop :=
+  ∃ b c : Bits, ∃ kb kc : Nat, b ≠ c ∧
+    Fires xi yi xs ys xd yd b kb ∧ Fires xi yi xs ys xd yd c kc ∧
+    batch w h (wireLoad xi yi xd yd kb) b = batch w h (wireLoad xi yi xd yd kc) c
+
+/- STATEMENT 3 -/
+-- The pulse goes in where the wire delivers and passes the source: one step
+-- later the same run, so the same end.
+theorem one_step (w h xs ys xd yd k : Nat) (inside : xs < w ∧ ys < h) (b : Bits)
+    (pass : visits (unit xd yd) b xs ys = 1)
+    (f : Fires xd yd xs ys xd yd (pulse w h b xd yd) k) :
+    Fires xd yd xs ys xd yd b (k+1) ∧
+      batch w h (wireLoad xd yd xd yd (k+1)) b =
+        batch w h (wireLoad xd yd xd yd k) (pulse w h b xd yd) := by
+  have e : ∀ n, (fun x y => (n+1) * unit xd yd x y) = wireLoad xd yd xd yd n := by
+    intro n
+    funext x y
+    show (n+1) * unit xd yd x y = unit xd yd x y + n * unit xd yd x y
+    rw [Nat.succ_mul, Nat.add_comm]
+  have c : ∀ n, visits (wireLoad xd yd xd yd (n+1)) b xs ys =
+      1 + visits (wireLoad xd yd xd yd n) (pulse w h b xd yd) xs ys := by
+    intro n
+    rw [count_first w h xd yd xd yd (n+1) xs ys b inside, pass, e]
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · rw [c, ← f.1]
+    omega
+  · intro j hj
+    cases j with
+    | zero =>
+      rw [count_first w h xd yd xd yd 0 xs ys b inside, pass]
+      omega
+    | succ j =>
+      rw [c]
+      have q := f.2 j (by omega)
+      omega
+  · rw [wire_split, e]
+
+/- STATEMENT 1 -/
+-- The pulse from i misses in one state, and passes once D has gone before.
+theorem pair_once (w h xi yi xs ys xd yd : Nat) (inside : xs < w ∧ ys < h) (c : Bits)
+    (h1 : visits (unit xi yi) c xs ys = 0)
+    (h2 : visits (unit xi yi) (pulse w h c xd yd) xs ys = 1)
+    (h3 : visits (unit xd yd) c xs ys = 0) : Forgets w h xi yi xs ys xd yd := by
+  have p1 : visits (unit xi yi) (comp (pulse w h (pulse w h c xd yd) xi yi)) xs ys = 1 := by
+    rw [back w h _ xi yi xs ys inside, h2]
+  have p2 : visits (unit xi yi) (comp (pulse w h c xi yi)) xs ys = 0 := by
+    rw [back w h _ xi yi xs ys inside, h1]
+  refine ⟨comp (pulse w h (pulse w h c xd yd) xi yi), comp (pulse w h c xi yi), 1, 0, ?_, ⟨?_, ?_⟩,
+    ⟨?_, ?_⟩, ?_⟩
+  · intro e
+    rw [e, p2] at p1
+    omega
+  · rw [count_first w h _ _ _ _ _ _ _ _ inside, p1, comp_pulse, count_next w h _ _ _ _ _ _ inside,
+      back w h _ _ _ _ _ inside, h3, count_none]
+  · intro j hj
+    have j0 : j = 0 := by omega
+    rw [j0, count_first w h _ _ _ _ _ _ _ _ inside, p1]
+    omega
+  · rw [count_first w h _ _ _ _ _ _ _ _ inside, p2, count_none]
+  · intro j hj
+    omega
+  · rw [wire_split, wire_split, comp_pulse, comp_pulse, batch_once, batch_none, comp_pulse]
+
+-- The pulse from i passes with or without D before it.
+theorem pair_twice (w h xi yi xs ys xd yd : Nat) (inside : xs < w ∧ ys < h) (c : Bits)
+    (h1 : visits (unit xd yd) c xs ys = 1)
+    (h2 : visits (unit xi yi) c xs ys = 1)
+    (h3 : visits (unit xi yi) (pulse w h c xd yd) xs ys = 1)
+    (h4 : visits (unit xd yd) (comp c) xs ys = 0) : Forgets w h xi yi xs ys xd yd := by
+  have p1 : visits (unit xi yi) (comp (pulse w h (pulse w h c xd yd) xi yi)) xs ys = 1 := by
+    rw [back w h _ xi yi xs ys inside, h3]
+  have p2 : visits (unit xi yi) (comp (pulse w h c xi yi)) xs ys = 1 := by
+    rw [back w h _ xi yi xs ys inside, h2]
+  have d1 : visits (unit xd yd) (comp (pulse w h c xd yd)) xs ys = 1 := by
+    rw [back w h _ xd yd xs ys inside, h1]
+  refine ⟨comp (pulse w h (pulse w h c xd yd) xi yi), comp (pulse w h c xi yi), 2, 1, ?_, ⟨?_, ?_⟩,
+    ⟨?_, ?_⟩, ?_⟩
+  · intro e
+    have e' := congrArg (fun z => pulse w h z xi yi) e
+    simp only [comp_pulse] at e'
+    rw [e', h4] at d1
+    omega
+  · rw [count_first w h _ _ _ _ _ _ _ _ inside, p1, comp_pulse, count_next w h _ _ _ _ _ _ inside,
+      d1, comp_pulse, count_next w h _ _ _ _ _ _ inside, h4, count_none]
+  · intro j hj
+    have j01 : j = 0 ∨ j = 1 := by omega
+    rcases j01 with j0 | j0
+    · rw [j0, count_first w h _ _ _ _ _ _ _ _ inside, p1]
+      omega
+    · rw [j0, count_first w h _ _ _ _ _ _ _ _ inside, p1, comp_pulse,
+        count_next w h _ _ _ _ _ _ inside, d1]
+      omega
+  · rw [count_first w h _ _ _ _ _ _ _ _ inside, p2, comp_pulse, count_next w h _ _ _ _ _ _ inside,
+      h4, count_none]
+  · intro j hj
+    have j0 : j = 0 := by omega
+    rw [j0, count_first w h _ _ _ _ _ _ _ _ inside, p2]
+    omega
+  · rw [wire_split, wire_split, comp_pulse, comp_pulse, end_next, comp_pulse]
+
+theorem loop_forgets (w h xi yi xs ys xd yd : Nat) (inside : xs < w ∧ ys < h)
+    (hd : xd ≤ xs ∧ yd ≤ ys) (ne : ¬(xd = xs ∧ yd = ys)) (hi : xi ≤ xs ∧ yi ≤ ys) :
+    Forgets w h xi yi xs ys xd yd := by
+  -- where the ways from i and from d come together
+  obtain ⟨mx, hmx⟩ : ∃ mx, mx = max xi xd := ⟨_, rfl⟩
+  obtain ⟨my, hmy⟩ : ∃ my, my = max yi yd := ⟨_, rfl⟩
+  have a1 : xi ≤ mx := by omega
+  have a2 : xd ≤ mx := by omega
+  have a3 : yi ≤ my := by omega
+  have a4 : yd ≤ my := by omega
+  have a5 : mx ≤ xs := by omega
+  have a6 : my ≤ ys := by omega
+  -- the way from i touches nothing that a pulse from d passes before that
+  have clearRow : ∀ (C : Bits) t, xi ≤ t → t < mx → visits (unit xd yd) C t yi = 0 := by
+    intro C t h1 h2
+    exact unit_off _ _ _ _ _ (by omega)
+  have clearCol : ∀ (C : Bits) t, yi ≤ t → t < my → visits (unit xd yd) C mx t = 0 := by
+    intro C t h1 h2
+    exact unit_off _ _ _ _ _ (by omega)
+  by_cases hm : mx = xs ∧ my = ys
+  · obtain ⟨m1, m2⟩ := hm
+    subst m1
+    subst m2
+    let c : Bits := fun x _ => decide (x < mx)
+    have row : ∀ y t, t < mx → c t y = true := fun y t ht => decide_eq_true ht
+    have col : ∀ t, c mx t = false := fun t => decide_eq_false (by omega)
+    apply pair_twice w h xi yi mx my xd yd inside c
+    · exact reach c xd yd mx my a2 a4 (fun t _ h2 => row yd t h2) (fun t _ _ => col t)
+    · exact reach c xi yi mx my a1 a3 (fun t _ h2 => row yi t h2) (fun t _ _ => col t)
+    · apply reach _ xi yi mx my a1 a3
+      · intro t h1 h2
+        rw [pulse_bit w h c xd yd t yi (by omega), clearRow c t h1 h2, row yi t h2]
+        rfl
+      · intro t h1 h2
+        rw [pulse_bit w h c xd yd mx t (by omega), clearCol c t h1 h2, col t]
+        rfl
+    · by_cases x0 : xd < mx
+      · apply miss_north _ _ _ _ _ x0
+        intro t _ _
+        show (!c xd t) = false
+        rw [row t xd x0]
+        rfl
+      · have x1 : xd = mx := by omega
+        rw [x1]
+        apply miss_east
+        · show (!c mx yd) = true
+          rw [col yd]
+          rfl
+        · omega
+  · let c : Bits := fun x y => decide ((x < xs ∧ x ≠ mx) ∨ (x = xs ∧ x = mx ∧ y = my))
+    have row : ∀ y t, t < mx → c t y = true := fun y t ht => decide_eq_true (by omega)
+    have col : ∀ t, t ≠ my → c mx t = false := fun t ht => decide_eq_false (by omega)
+    have toM : ∀ x y i j, x ≤ mx → y ≤ my → mx ≤ i → my ≤ j →
+        visits (unit x y) c i j = visits (unit mx my) c i j := by
+      intro x y i j h1 h2 h3 h4
+      exact corner_run c x y mx my i j h1 h2 (fun t _ h => row y t h) (fun t _ h => col t (by omega)) h3 h4
+    have atM : visits (unit xd yd) c mx my = 1 := by
+      rw [toM xd yd mx my a2 a4 (Nat.le_refl _) (Nat.le_refl _), visits_here]
+    -- after D the pulse from i still comes to m
+    have toM' : visits (unit xi yi) (pulse w h c xd yd) xs ys =
+        visits (unit mx my) (pulse w h c xd yd) xs ys := by
+      apply corner_run _ _ _ _ _ _ _ a1 a3 _ _ a5 a6
+      · intro t h1 h2
+        rw [pulse_bit w h c xd yd t yi (by omega), clearRow c t h1 h2, row yi t h2]
+        rfl
+      · intro t h1 h2
+        rw [pulse_bit w h c xd yd mx t (by omega), clearCol c t h1 h2, col t (by omega)]
+        rfl
+    by_cases x0 : mx < xs
+    · have cm : ∀ t, c mx t = false := fun t => decide_eq_false (by omega)
+      have off : ∀ i j, mx < i → visits (unit mx my) c i j = 0 := fun i j hij =>
+        miss_north c mx my i j hij (fun t _ _ => cm t)
+      apply pair_once w h xi yi xs ys xd yd inside c
+      · rw [toM xi yi xs ys a1 a3 a5 a6]
+        exact off xs ys x0
+      · rw [toM']
+        apply reach _ mx my xs ys a5 a6
+        · intro t h1 h2
+          rw [pulse_bit w h c xd yd t my (by omega)]
+          by_cases tm : t = mx
+          · rw [tm, atM, cm my]
+            rfl
+          · have ct : c t my = true := decide_eq_true (by omega)
+            rw [toM xd yd t my a2 a4 h1 (Nat.le_refl _), off t my (by omega), ct]
+            rfl
+        · intro t h1 h2
+          have ct : c xs t = false := decide_eq_false (by omega)
+          rw [pulse_bit w h c xd yd xs t (by omega), toM xd yd xs t a2 a4 a5 h1, off xs t x0, ct]
+          rfl
+      · rw [toM xd yd xs ys a2 a4 a5 a6]
+        exact off xs ys x0
+    · have x1 : mx = xs := by omega
+      have cm : c mx my = true := decide_eq_true (by omega)
+      have off : ∀ j, j ≠ my → visits (unit mx my) c mx j = 0 := fun j hj => miss_east c mx my j cm hj
+      apply pair_once w h xi yi xs ys xd yd inside c
+      · rw [toM xi yi xs ys a1 a3 a5 a6, ← x1]
+        exact off ys (by omega)
+      · rw [toM']
+        apply reach _ mx my xs ys a5 a6
+        · intro t h1 h2
+          omega
+        · intro t h1 h2
+          rw [← x1, pulse_bit w h c xd yd mx t (by omega)]
+          by_cases tm : t = my
+          · rw [tm, atM, cm]
+            rfl
+          · rw [toM xd yd mx t a2 a4 (Nat.le_refl _) h1, off t tm, col t tm]
+            rfl
+      · rw [toM xd yd xs ys a2 a4 a5 a6, ← x1]
+        exact off ys (by omega)
+
+theorem silent (w h xi yi xs ys xd yd k : Nat) (inside : xs < w ∧ ys < h) (b : Bits)
+    (f : Fires xi yi xs ys xd yd b k) (z : visits (unit xi yi) b xs ys = 0) : k = 0 := by
+  by_cases k0 : k = 0
+  · exact k0
+  · exfalso
+    apply f.2 0 (by omega)
+    rw [count_first w h _ _ _ _ _ _ _ _ inside, z, count_none]
+
+theorem forgets_iff (w h xi yi xs ys xd yd : Nat) (inside : xs < w ∧ ys < h) :
+    Forgets w h xi yi xs ys xd yd ↔
+      (xd ≤ xs ∧ yd ≤ ys) ∧ ¬(xd = xs ∧ yd = ys) ∧ (xi ≤ xs ∧ yi ≤ ys) := by
+  constructor
+  · intro ⟨b, c, kb, kc, ne, fb, fc, same⟩
+    have both0 : kb = 0 → kc = 0 → False := by
+      intro e e'
+      rw [e, e', wire_split, wire_split, batch_none, batch_none] at same
+      exact ne ((pulse_one_to_one w h xi yi).1 _ _ same)
+    by_cases loop : xd ≤ xs ∧ yd ≤ ys
+    · refine ⟨loop, ?_, ?_⟩
+      · intro self
+        have z : ∀ b k, Fires xi yi xs ys xd yd b k → k = 0 := by
+          intro b k f
+          apply silent w h xi yi xs ys xd yd k inside b f
+          have p := f.1
+          rw [count_first w h _ _ _ _ _ _ _ _ inside, self.1, self.2,
+            count_here w h xs ys inside] at p
+          omega
+        exact both0 (z b kb fb) (z c kc fc)
+      · by_cases hi : xi ≤ xs ∧ yi ≤ ys
+        · exact hi
+        · exact (both0 (silent w h xi yi xs ys xd yd kb inside b fb (unit_off _ _ _ _ _ hi))
+            (silent w h xi yi xs ys xd yd kc inside c fc (unit_off _ _ _ _ _ hi))).elim
+    · exact (ne (wire_keeps w h xi yi xs ys xd yd inside loop b c kb kc fb.1 fc.1 same)).elim
+  · intro ⟨hd, ne, hi⟩
+    exact loop_forgets w h xi yi xs ys xd yd inside hd ne hi
+
+/- STATEMENT 2 -/
+theorem north_mono (k k' : Nat) (v : Bool) (h : k ≤ k') : north k v ≤ north k' v := by
+  cases v <;> simp [north] <;> omega
+
+theorem east_mono (k k' : Nat) (v : Bool) (h : k ≤ k') : east k v ≤ east k' v := by
+  cases v <;> simp [east] <;> omega
+
+theorem visits_mono (m m' : Load) (b : Bits) (le : ∀ i j, m i j ≤ m' i j) : ∀ x y,
+    visits m b x y ≤ visits m' b x y := by
+  refine diag (fun x y => visits m b x y ≤ visits m' b x y) ?_
+  intro x y ih
+  have eN : (if 0 < y then north (visits m b x (y-1)) (b x (y-1)) else 0) ≤
+      (if 0 < y then north (visits m' b x (y-1)) (b x (y-1)) else 0) := by
+    split
+    · exact north_mono _ _ _ (ih x (y-1) (by omega))
+    · exact Nat.le_refl 0
+  have eE : (if 0 < x then east (visits m b (x-1) y) (b (x-1) y) else 0) ≤
+      (if 0 < x then east (visits m' b (x-1) y) (b (x-1) y) else 0) := by
+    split
+    · exact east_mono _ _ _ (ih (x-1) y (by omega))
+    · exact Nat.le_refl 0
+  have p := le x y
+  rw [visits_eq m, visits_eq m']
+  omega
+
+theorem count_mono (a : Nat → Bool) (n : Nat) : ∀ m, n ≤ m → count a n ≤ count a m := by
+  intro m
+  induction m with
+  | zero =>
+    intro h
+    have e : n = 0 := by omega
+    rw [e]
+    exact Nat.le_refl _
+  | succ m ih =>
+    intro h
+    have c : count a (m+1) = count a m + (a m).toNat := rfl
+    by_cases e : n = m + 1
+    · rw [e]
+      exact Nat.le_refl _
+    · have p := ih (by omega)
+      omega
+
+theorem count_reach (a : Nat → Bool) (j : Nat) : ∀ n, j < count a n →
+    ∃ t, t < n ∧ count a (t+1) = j + 1 ∧ count a t = j := by
+  intro n
+  induction n with
+  | zero =>
+    intro h
+    exact (Nat.not_lt_zero j h).elim
+  | succ n ih =>
+    intro h
+    have c : count a (n+1) = count a n + (a n).toNat := rfl
+    have u : (a n).toNat ≤ 1 := by cases a n <;> decide
+    by_cases l : j < count a n
+    · obtain ⟨t, h1, h2, h3⟩ := ih l
+      exact ⟨t, by omega, h2, h3⟩
+    · exact ⟨n, by omega, by omega, by omega⟩
+
+-- At any tick a site has seen no more than what is put in by then would show it.
+theorem seen_le (w h : Nat) (bits act inj : Nat → Bits) (T : Nat)
+    (run : IsRun w h bits act inj)
+    (never : ∀ t x y, t < T → x < w → y < h →
+      apart (south w h (bits t) (act t) x y) (west w h (bits t) (act t) x y)
+        (inj (t+1) x y) = true) (t : Nat) (ht : t ≤ T) :
+    ∀ x y, x < w → y < h → count (fun τ => act τ x y) (t+1) ≤
+      visits (fun i j => count (fun τ => inj τ i j) (t+1)) (bits 0) x y := by
+  refine diag (fun x y => x < w → y < h → count (fun τ => act τ x y) (t+1) ≤
+    visits (fun i j => count (fun τ => inj τ i j) (t+1)) (bits 0) x y) ?_
+  intro x y ih hx hy
+  have s := seen_step w h bits act inj T run never t ht x y hx hy
+  have eN : (if 0 < y then north (count (fun τ => act τ x (y-1)) t) (bits 0 x (y-1)) else 0) ≤
+      (if 0 < y then north (visits (fun i j => count (fun τ => inj τ i j) (t+1)) (bits 0) x (y-1))
+        (bits 0 x (y-1)) else 0) := by
+    split
+    · exact north_mono _ _ _ (Nat.le_trans (count_mono _ t (t+1) (by omega))
+        (ih x (y-1) (by omega) hx (by omega)))
+    · exact Nat.le_refl 0
+  have eE : (if 0 < x then east (count (fun τ => act τ (x-1) y) t) (bits 0 (x-1) y) else 0) ≤
+      (if 0 < x then east (visits (fun i j => count (fun τ => inj τ i j) (t+1)) (bits 0) (x-1) y)
+        (bits 0 (x-1) y) else 0) := by
+    split
+    · exact east_mono _ _ _ (Nat.le_trans (count_mono _ t (t+1) (by omega))
+        (ih (x-1) y (by omega) (by omega) hy))
+    · exact Nat.le_refl 0
+  rw [visits_eq]
+  omega
+
+-- As wire_run, and the count is the least there is.
+theorem wire_run_least (w h : Nat) (bits act inj : Nat → Bits) (T L xi yi xs ys xd yd : Nat)
+    (run : IsRun w h bits act inj) (pos : 0 < L) (inside : xs < w ∧ ys < h)
+    (wire : ∀ t x y, inj t x y =
+      (decide (t = 0 ∧ x = xi ∧ y = yi) ||
+        (decide ((x = xd ∧ y = yd) ∧ L ≤ t) && act (t - L) xs ys)))
+    (never : ∀ t x y, t < T → x < w → y < h →
+      apart (south w h (bits t) (act t) x y) (west w h (bits t) (act t) x y)
+        (inj (t+1) x y) = true)
+    (rest : ∀ x y, x < w → y < h → act T x y = false)
+    (quiet : ∀ t, T < t + L → t < T → act t xs ys = false) :
+    ∃ k, Fires xi yi xs ys xd yd (bits 0) k ∧
+      ∀ x y, x < w → y < h → bits T x y = batch w h (wireLoad xi yi xd yd k) (bits 0) x y := by
+  have load : ∀ n, (fun i j => count (fun t => inj t i j) (n+1)) =
+      wireLoad xi yi xd yd (count (fun t => act t xs ys) (n + 1 - L)) := by
+    intro n
+    funext i j
+    have e : (fun t => inj t i j) = (fun t => decide (t = 0 ∧ (i = xi ∧ j = yi)) ||
+        (decide ((i = xd ∧ j = yd) ∧ L ≤ t) && (fun t => act t xs ys) (t - L))) := by
+      funext t
+      rw [wire]
+    have cw := count_wire (i = xi ∧ j = yi) (i = xd ∧ j = yd) L pos (fun t => act t xs ys) n
+    rw [e]
+    refine cw.trans ?_
+    unfold wireLoad unit
+    by_cases hd : i = xd ∧ j = yd <;> simp [hd]
+  have kq : count (fun t => act t xs ys) T = count (fun t => act t xs ys) (T + 1 - L) :=
+    count_quiet _ (T + 1 - L) T (by omega) (fun t h1 h2 => quiet t (by omega) h2)
+  refine ⟨count (fun t => act t xs ys) (T + 1 - L), ⟨?_, ?_⟩, ?_⟩
+  · rw [← load, ← kq]
+    exact seen_is_visits w h bits act inj T run never rest xs ys inside.1 inside.2
+  · intro j hj self
+    obtain ⟨t, h1, h2, h3⟩ := count_reach (fun t => act t xs ys) j T (by omega)
+    have s := seen_le w h bits act inj T run never t (by omega) xs ys inside.1 inside.2
+    rw [load t, h2] at s
+    have d := count_mono (fun t => act t xs ys) (t + 1 - L) t (by omega)
+    rw [h3] at d
+    have m := visits_mono (wireLoad xi yi xd yd (count (fun t => act t xs ys) (t + 1 - L)))
+      (wireLoad xi yi xd yd j) (bits 0)
+      (fun a c => Nat.add_le_add_left (Nat.mul_le_mul_right _ d) _) xs ys
+    omega
+  · intro x y hx hy
+    rw [← load]
+    exact timing_free w h bits act inj T run never rest x y hx hy
+
 end NativeGrid

@@ -1,0 +1,2 @@
+pairs 183648 starts-the-same 0 end-as-one 183648 ticks-with-two-pulses 0 end-as-one-without-the-wire 0
+pairs 183648 starts-the-same 0 end-as-one 183648 ticks-with-two-pulses 0 end-as-one-without-the-wire 0
