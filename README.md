@@ -6,6 +6,21 @@ A cellular computer built from switches and pulses. A pulse travels north or eas
 
 The native runtime learns which bit of an eight-bit input a fixed output copies. It can keep answering after a restart and recover from one bad calibration round. The underlying circuit API also runs custom grids, timed pulses and feedback connections.
 
+## What the rule does
+
+Proved in Lean for a grid of any size, unless marked as measured. The proofs are about [the model](journal/native_proof.md#the-models) of the rule; the C runtime is tested against it, not proved.
+
+| | |
+|---|---|
+| **A pulse can be undone** by the same rule: complement every switch, send the pulse again, complement again | [`pulse_inverse`](experiments/native/ProofGrid.lean) |
+| **A column of n sites counts.** A pulse at site i adds 2^i, modulo 2^n | [`column_adds`](experiments/native/ProofGrid.lean) |
+| **Order and timing do not matter** until two pulses meet | [`order`, `timing_free`](experiments/native/ProofGrid.lean) |
+| **No grid can be fully reset.** The bit of its north-east corner never changes what happens anywhere else | [`no_full_reset`](experiments/native/ProofCorner.lean) |
+| **A wire forgets exactly when it closes a loop** that the pulse put in can reach. One wire, one pulse | [`forgets_iff`, `wire_run_least`](experiments/native/ProofGrid.lean) |
+| **How much it forgets.** Put the pulse in where the wire delivers: a loop of n steps back to the source, a of them east, leaves C(n, a) / 2^n of all states out of reach. *Measured* on every grid of at most 10 sites | [When a wire forgets](journal/native_forget.md) |
+
+The rule is a two-state [rotor-router](https://arxiv.org/abs/0801.3306), and the counter and the freedom of order are known there. Here all pulses move at once, and two that meet become one.
+
 ## Run it
 
 From a checkout, with a C compiler and Make:
