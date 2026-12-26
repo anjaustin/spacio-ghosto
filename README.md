@@ -71,13 +71,15 @@ make sanitize   # repeat check with address and undefined-behavior sanitizers
 make header-check # build a C++ program against the header and library
 make gpu        # explicit local OpenCL GPU tests, requires an available GPU
 make bench      # paired ARM64 timing observations
-make proofs     # run the original Lean sources directly, with Lean 4.23.0
+make evidence   # the net tool against its witness, and the checks of the published research, with Python 3
+make proofs     # run the original Lean sources and those of the native experiments directly, with Lean 4.23.0
+make proofs-check # theorem names, axioms and changed proofs that must fail, with Lean 4.23.0 and Python 3
 make dist       # independent native source archive under build/
 make standalone # Linux only: build/sg-standalone, one static file without a C library
 make standalone-check # Linux only: build it, then run the history and command tests with it
 ```
 
-Use `make proofs LEAN=/path/to/lean` if Lean is outside `PATH`. These are proofs about the published models. The C implementation is checked by differential and exhaustive tests. The native targets do not run the historical proof-mutation harnesses. No Make target submits a job to a phone. `make android ANDROID_CC=/path/to/aarch64-linux-android34-clang` cross-compiles the executable and the original one-frame client.
+Use `make proofs LEAN=/path/to/lean` if Lean is outside `PATH`. These are proofs about the published models. The C implementation is checked by differential and exhaustive tests. `make proofs-check` runs three of the historical proof-mutation harnesses. No Make target submits a job to a phone. `make android ANDROID_CC=/path/to/aarch64-linux-android34-clang` cross-compiles the executable and the original one-frame client.
 
 The [activity](research/ca_work/README.md) and [red-team](research/ca_redteam/README.md) verifiers check exact source and capture digests. Keep new experiments and build outputs outside the pinned research directories. The red-team check also covers the original activity report and its five journal entries.
 

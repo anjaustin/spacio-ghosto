@@ -14,7 +14,8 @@ The host build uses Clang or GCC, Make, `ar` and the system headers. The source 
 | `make sanitize` | A compiler and runtimes supporting AddressSanitizer and UndefinedBehaviorSanitizer. |
 | `make header-check` | A C++ compiler. Builds and runs [a C++ program](tests/header.cpp) against the header and `libsg.a`. |
 | `make bench` | ARM64 NEON. Prints paired monotonic-clock observations; `make -s bench` suppresses build command lines. |
-| `make proofs` | Lean 4.23.0 with `Std`. Set `LEAN` to the executable path if needed. |
+| `make evidence` | Python 3 and the full repository, not the native kit. Compares the net tool with [its witness](experiments/native/witness.py) and runs the tests and verifiers of the published research. |
+| `make proofs` | Lean 4.23.0 with `Std`. Set `LEAN` to the executable path if needed. `make proofs-check` also needs Python 3 and the full repository. |
 | `make standalone` | Linux on ARM64 or x86-64. Produces `build/sg-standalone`, a static file that links no library. It has every command and executor except OpenCL. Cross-compile with `CC=x86_64-linux-gnu-gcc`. `make standalone-check` also runs the history and command tests with it. |
 | `make android` | Android NDK. Set `ANDROID_CC` to `aarch64-linux-android34-clang`. Produces `build/sg-android` and `build/devonn` without deployment. |
 | `make dist` | `tar` with gzip support. Produces `build/spacio-ghosto-native.tar.gz`. Extract it into a fresh directory and run `make check` inside `spacio-ghosto-native/`. |
