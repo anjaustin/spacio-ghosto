@@ -23,6 +23,47 @@ static sg_error never(void *user, const uint8_t packet[SG_PACKET], uint8_t tenso
 }
 static uint64_t no_clock(void *user) { (void)user; return 0; }
 
+static uint32_t below(uint32_t n) {
+    static uint32_t x = 2463534242u;
+    x ^= x << 13, x ^= x >> 17, x ^= x << 5;
+    return x % n;
+}
+
+/* One program used again and again, longer and shorter, against a new one for each circuit. */
+static void reuse(sg_runtime *rt) {
+    static sg_step a[SG_TICKS], b[SG_TICKS];
+    static const unsigned widths[] = {1, 2, 3, 6};
+    unsigned ran = 0;
+    sg_program *kept = sg_program_new(1);
+    CHECK(kept);
+    for (unsigned c = 0; c < 2000; ++c) {
+        unsigned ticks = 1+below(c % 8 ? 40 : SG_TICKS), w = widths[below(4)], h = 1+below(20);
+        sg_program *p[2] = {kept, sg_program_new(ticks)};
+        CHECK(p[1]);
+        IS(SG_OK, sg_program_reset(kept, ticks));
+        for (unsigned g = 1+below(2); g; --g) for (unsigned k = 0; k < 2; ++k) IS(SG_OK, sg_grid(p[k], w, h));
+        for (unsigned n = below(12); n; --n) {
+            unsigned kind = below(8), t = below(ticks), i = below(w*h), later = below(ticks), d = below(w*h);
+            sg_error rc[2];
+            for (unsigned k = 0; k < 2; ++k)
+                rc[k] = kind < 4 ? sg_drive(p[k], t, i) : kind < 6 ? sg_wire(p[k], t, i, later, d) :
+                        kind < 7 ? sg_record(p[k], i) : sg_freeze(p[k], t, i, 1);
+            CHECK(rc[0] == rc[1]);
+        }
+        sg_plane start = {{0}};
+        sg_stats s[2];
+        sg_error x = sg_execute(rt, p[0], &start, a, SG_TICKS, &s[0]);
+        IS(x, sg_execute(rt, p[1], &start, b, SG_TICKS, &s[1]));
+        if (!x) {
+            CHECK(!memcmp(a, b, ticks * sizeof *a) && !memcmp(&s[0], &s[1], sizeof *s));
+            ++ran;
+        }
+        sg_program_free(p[1]);
+    }
+    CHECK(ran > 200 && ran < 2000);
+    sg_program_free(kept);
+}
+
 int main(int argc, char **argv) {
     CHECK(argc == 1);
     char dir[1024], path[1100], log[1100], longest[5000];
@@ -68,8 +109,12 @@ int main(int argc, char **argv) {
 
     CHECK(!sg_program_new(0) && !sg_program_new(SG_TICKS+1));
     sg_program_free(NULL);
+    reuse(rt);
     sg_program *p = sg_program_new(4);
     CHECK(p);
+    NO(SG_INVALID, sg_program_reset(NULL, 1));
+    NO(SG_INVALID, sg_program_reset(p, 0));
+    NO(SG_INVALID, sg_program_reset(p, SG_TICKS+1));
     NO(SG_INVALID, sg_grid(NULL, 1, 1));
     NO(SG_INVALID, sg_grid(p, 1, 0));
     NO(SG_INVALID, sg_grid(p, 0, 1));

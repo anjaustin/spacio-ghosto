@@ -1,0 +1,5 @@
+run, a new program each time               us 21.94  quarter to three quarters 21.51 to 24.06
+run, one program emptied and built again   us 13.64  quarter to three quarters 13.53 to 14.83
+run, the same program as it is             us 9.77  quarter to three quarters 9.73 to 10.68
+totals only, a new program each time       us 7.15  quarter to three quarters 6.89 to 7.64
+totals only, one program kept              us 1.21  quarter to three quarters 1.20 to 1.32

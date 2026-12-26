@@ -63,6 +63,9 @@ sg_error sg_devonn_submit(void *user, const uint8_t packet[SG_PACKET],
 
 /* Checked synchronous circuit API. Builders return the first error on failure. */
 sg_program *sg_program_new(unsigned ticks);
+/* Empties a program, to build another in the same memory: as a new one, of any
+ * length up to SG_TICKS, and quicker. A failure leaves it as it was. */
+sg_error sg_program_reset(sg_program *p, unsigned ticks);
 void sg_program_free(sg_program *p);
 sg_error sg_grid(sg_program *p, unsigned width, unsigned height);
 sg_error sg_drive(sg_program *p, unsigned tick, unsigned site);

@@ -66,6 +66,11 @@ sg_program *sg_program_new(unsigned ticks) {
     if (p) sg_reset(p, ticks);
     return p;
 }
+sg_error sg_program_reset(sg_program *p, unsigned ticks) {
+    if (!p || !ticks || ticks > SG_TICKS) return SG_INVALID;
+    sg_reset(p, ticks);
+    return SG_OK;
+}
 void sg_program_free(sg_program *p) { sg_unmap(p, sizeof *p); }
 
 sg_error sg_grid(sg_program *p, unsigned w, unsigned h) {
