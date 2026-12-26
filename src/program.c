@@ -221,15 +221,16 @@ sg_error sg_execute(sg_runtime *rt, const sg_program *p, const sg_plane *initial
                     sg_step *trace, size_t capacity, sg_stats *stats) {
     if (!rt || !trace || !p || capacity < p->ticks) return SG_INVALID;
     TRY(sg_check_start(p, initial));
+    const sg_plane start = *initial; /* which may be in the trace, to go on from its end */
     if (stats) *stats = (sg_stats){0};
     switch (rt->backend) {
     case SG_SCALAR:
-    case SG_NEON: TRY(sg_run_cpu(p, initial, trace, rt->backend == SG_NEON)); break;
-    case SG_OPENCL: TRY(sg_cl_run(rt, p, initial, NULL, 1, trace)); break;
+    case SG_NEON: TRY(sg_run_cpu(p, &start, trace, rt->backend == SG_NEON)); break;
+    case SG_OPENCL: TRY(sg_cl_run(rt, p, &start, NULL, 1, trace)); break;
     case SG_AIE_DEVICE:
-    case SG_AIE_MODEL: TRY(sg_aie_run(rt, p, initial, trace, stats)); break;
+    case SG_AIE_MODEL: TRY(sg_aie_run(rt, p, &start, trace, stats)); break;
     default: return SG_UNAVAILABLE;
     }
-    TRY(sg_audit(p, initial, trace, stats));
+    TRY(sg_audit(p, &start, trace, stats));
     return rt->tape ? sg_tape_add(rt->tape, p, trace) : SG_OK;
 }

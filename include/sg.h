@@ -69,7 +69,8 @@ sg_error sg_drive(sg_program *p, unsigned tick, unsigned site);
 sg_error sg_wire(sg_program *p, unsigned tick, unsigned site, unsigned later, unsigned dest);
 sg_error sg_record(sg_program *p, unsigned site);
 sg_error sg_freeze(sg_program *p, unsigned from, unsigned first, unsigned count);
-/* Supply at least `ticks` steps. Discard the entire trace on failure. */
+/* Supply at least `ticks` steps. Discard the entire trace on failure.
+ * `initial` may be a field of the trace, to go on from where a run ended. */
 sg_error sg_execute(sg_runtime *rt, const sg_program *p, const sg_plane *initial,
                     sg_step *trace, size_t capacity, sg_stats *stats);
 

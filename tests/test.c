@@ -466,6 +466,19 @@ static void faults(sg_runtime *rt) {
             CHECK(has(&trace[1].active, k-1+w));
         }
     }
+    /* A start that is in the trace itself, as when a run goes on from its end. */
+    sg_reset(p, 2);
+    OK(sg_grid(p, 1, 2));
+    OK(sg_drive(p, 0, 0));
+    for (unsigned k = 0; k < 2; ++k) {
+        sg_step want[2];
+        OK(sg_execute(rt, p, &blank, trace, 2, NULL));
+        const sg_plane *in = k ? &trace[0].active : &trace[1].bits, start = *in;
+        CHECK(start.w[0] == (k ? 1 : 3));
+        OK(sg_execute(rt, p, &start, want, 2, NULL));
+        OK(sg_execute(rt, p, in, trace, 2, NULL));
+        CHECK(!memcmp(want, trace, sizeof want));
+    }
     sg_program_free(p);
     sg_session s;
     sg_start(&s, SG_LOW_FIRST);
@@ -481,9 +494,47 @@ static void faults(sg_runtime *rt) {
     for (unsigned i = 0; i < 2; ++i)
         for (unsigned j = 0; j < 3; ++j) s.field.w[(SG_FINAL+5*i+j)/64] ^= bit(SG_FINAL+5*i+j);
     CHECK(sg_validate(&s) == SG_CORRUPT);
-    printf("faults on %s: ports, bounds, collision, drain, repeated write, freeze, invalid raw, "
-           "field mutations\n", sg_backend_name(rt->backend));
+    printf("faults on %s: ports, bounds, collision, drain, repeated write, freeze, a start in the trace, "
+           "invalid raw, field mutations\n", sg_backend_name(rt->backend));
 }
+
+#ifdef __aarch64__
+/* Scalar and NEON agree on every program, so equal answers do not show that
+ * both ran. Each reads tables that the other does not: spoil one's, and only
+ * that one may go wrong. Only scalar needs the program of its runtime for a
+ * batch of runs or of questions. */
+static void two_paths(void) {
+    sg_runtime *neon;
+    OK(sg_open(&neon, SG_NEON));
+    sg_program *p = sg_program_new(2), *spoiled = sg_program_new(2);
+    CHECK(p && spoiled);
+    OK(sg_grid(p, 1, 2));
+    OK(sg_drive(p, 0, 0));
+    for (unsigned n = 0; n < 2; ++n) {
+        sg_runtime *rt = n ? neon : scalar;
+        for (unsigned masks = 0; masks < 2; ++masks) {
+            sg_step tr[2];
+            *spoiled = *p;
+            if (masks) memset(spoiled->north, 0, sizeof spoiled->north);
+            else spoiled->neighbor[0][0] = SG_SITES;
+            OK(sg_execute(rt, spoiled, &(sg_plane){{0}}, tr, 2, NULL));
+            CHECK(has(&tr[1].active, 1) == (n != masks)); /* the pulse went north */
+        }
+        sg_error status;
+        uint8_t y;
+        rt->program.ticks = 0;
+        OK(sg_execute_lanes(rt, p, &(sg_plane){{0}}, 1, NULL, 0, NULL, 0, NULL, &status));
+        CHECK(!status && (rt->program.ticks == 0) == n);
+        rt->program.ticks = 0;
+        OK(sg_read(rt, 1, SG_LOW_FIRST, questions, &y, 1));
+        CHECK((rt->program.ticks == 0) == n);
+    }
+    sg_program_free(p);
+    sg_program_free(spoiled);
+    sg_close(neon);
+    puts("two paths: scalar and NEON each go wrong with their own tables only");
+}
+#endif
 
 static pid_t start(const char *exe, const char *mode, const char *path, const char *arg,
                    const char *output) {
@@ -565,6 +616,9 @@ int main(int argc, char **argv) {
     raw(host);
     recovery(host);
     if (!gpu) {
+#ifdef __aarch64__
+        two_paths();
+#endif
         storage(argv[1]);
         model(argv[0]);
     } else {

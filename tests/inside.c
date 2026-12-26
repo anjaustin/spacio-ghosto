@@ -49,7 +49,7 @@ sg_error sg_execute(sg_runtime *rt, const sg_program *p, const sg_plane *initial
 sg_error sg_rebuild(sg_session *s) { return hurt(real_rebuild(s)); }
 
 /* Layouts as history.c and aie.c write them, for forging. */
-enum { ROUNDS = 5, EPOCH = 20, BODY = 104 };                                  /* an entry */
+enum { ROUNDS = 5, EPOCH = 20, SEQ = 24, BODY = 104 };                        /* an entry */
 enum { PENDING = 4, TURN = 8, ENTRIES = 16, HEAD = 24, NEXT = 56, SEAL = 88, SLOT = SEAL+32 };
 enum { MIX = 2*SG_PIXELS, FILTERS = MIX+16 };                                 /* a packet */
 
@@ -188,7 +188,7 @@ static void fresh_log(unsigned n, bool renew) {
 
 /* Consistent forgeries that only reading the rules exposes. */
 static unsigned forgeries(void) {
-    uint8_t log[4*SG_LOG_ENTRY], again[4*SG_LOG_ENTRY];
+    uint8_t log[7*SG_LOG_ENTRY], again[7*SG_LOG_ENTRY];
     sg_log_info info;
     /* The last epoch a log can number, then one more. */
     fresh_log(2, true);
@@ -217,6 +217,20 @@ static unsigned forgeries(void) {
         CHECK(sg_log_append(rt, &here, SG_LOG_HEAD, SG_LOW_FIRST, false, r+2, 1, NULL, NULL, &e, NULL) == SG_WITNESS);
         CHECK(slurp(path, again, sizeof again) == n && !memcmp(log, again, n));
     }
+    /* An epoch without a beginning in reach, under a witness that vouches for it:
+     * the last entry again and again. An append must not go on from it. */
+    fresh_log(2, false);
+    CHECK(slurp(path, log, sizeof log) == 2*SG_LOG_ENTRY);
+    for (unsigned i = 2; i < 6; ++i) {
+        memcpy(log+i*SG_LOG_ENTRY, log+SG_LOG_ENTRY, SG_LOG_ENTRY);
+        put_le(log+i*SG_LOG_ENTRY+SEQ, i, 8);
+    }
+    rehash(log, 2, 6);
+    n = 6*SG_LOG_ENTRY;
+    spill(path, log, n);
+    testify(6, log+5*SG_LOG_ENTRY+BODY, false, none);
+    CHECK(sg_log_append(rt, &here, SG_LOG_HEAD, SG_LOW_FIRST, true, r, 1, NULL, NULL, &e, NULL) == SG_CORRUPT);
+    CHECK(slurp(path, again, sizeof again) == n && !memcmp(log, again, n));
     /* A state file whose checksum was made to fit a decision it does not hold. */
     char state[1200];
     snprintf(state, sizeof state, "%s/state", dir);
@@ -232,7 +246,7 @@ static unsigned forgeries(void) {
     char lock[1300];
     snprintf(lock, sizeof lock, "%s.lock", state);
     CHECK(!unlink(state) && !unlink(lock));
-    return 4;
+    return 5;
 }
 
 /* The audit's counts against a count of every site of every tick, on traces
