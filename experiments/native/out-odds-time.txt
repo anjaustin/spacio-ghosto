@@ -1,0 +1,2 @@
+time 6 64 direct-ns 936 program-ns 7222 pulses-a-program 570
+witness cases 30 the-same 30

@@ -58,3 +58,43 @@ A pulse is **lost** when two arrive together and become one: pulses put in, by h
 * "The error does not grow" may be said only as far as 1 allows: it is bounded. That it stays near one count may be said only of the cases run.
 * If 8 or 9 holds, "many at once" is claimed only for timetables in which no two pulses meet.
 * If 10 holds, no claim of speed is made for the simulation of this machine, and none for hardware, which is not measured.
+
+## Results
+
+*Run 26 December 2026 on an Apple M4. The text above is as committed in `e6576e9`: SHA-256 `aee1f9307c801ce5bb59a0d1b62b4292a08cc2ece3c916d2714e80618dfc6b34` over its first 5,817 bytes.*
+
+**The machine works out odds by counting, and the error does not build up: at most 3.98 counts after a million pulses, in every case run, up to the full 384 sites.** Coins on the same grids were 232 to 3,521 counts out. Uneven odds and "try again" work. Many pulses at once work exactly as one at a time does, so long as no two meet.
+
+| | Prediction | Result |
+|---|---|---|
+| 1 | No error over its bound | **Held.** 0 of 240 cases. The bounds run from 1.0 to 15.2. |
+| 2 | The largest error from 20,000 pulses on is no more than the largest before | **Failed.** In 10 of 240 it is more, by up to 11%: 0.812 before and 0.905 after is the largest rise. Nine of the ten are the row of 384. All are within their bounds. |
+| 3 | Under 3 in bare grids, under 10 with wires | **Held.** 2.93 and 3.98. |
+| 4 | Coins at least 50 times worse at a million pulses | **Held.** 247 times at the least, against the larger error of the switches from 20,000 pulses on. |
+| 5 | At least 60 in 100 nets laid out, none refused | **Held.** 900 of 900 runs, 483 of them with a part that tries again. Scalar and NEON agree on all. |
+| 6 | Every output within 5 | **Held.** 2.43, 2.71 and 2.14 at the worst for 50, 200 and 600 pulses. |
+| 7 | A pulse on every tick is as one at a time | **Held.** 3 of 3 grids, every site, none lost. |
+| 8 | Same ticks: lost and over the bound. Alternate ticks: neither | **Held.** 867 to 2,052 of 6,000 pulses lost, and errors of 562 to 1,500. On alternate ticks none lost and at most 1.5. |
+| 9 | A clean run with a wire is within its bound; none is clean at g = 1 | **First half held, second failed.** 399 clean runs, 0 over the bound, and every count as one at a time. At g = 1, 13 of 80 were clean: in 9 the wire does not close a loop, and in 4 it does. |
+| 10 | The plain way is faster | **Held.** 0.94 microseconds for every exact count, against 7.2 for one program of 570 pulses, in the run kept; 7.0 to 7.2 in five runs. |
+
+By gap, clean runs of 80: 13, 26, 53, 71, 78, 79 and 79 for g = 1, 2, 4, 8, 16, 32 and 64.
+
+The frozen text says "40 drawn cases in 6 by 6 and 6 by 20". 40 in each were run, 80 in all. The witness repeats 30 of 30 cases. NEON and scalar give the same lines in all of part C.
+
+Outputs: [sizes](../experiments/native/out-odds-size.txt), [nets](../experiments/native/out-odds-nets.txt), [many at once](../experiments/native/out-odds-many.txt), [time and witness](../experiments/native/out-odds-time.txt). Tools: [odds.c](../experiments/native/odds.c), [odds.py](../experiments/native/odds.py).
+
+## What it says
+
+* **More pulses buy precision at the full rate.** The error in a share is a few counts over N. With coins it falls only as the square root of N.
+* **It solves linear equations.** The counts settle to the solution of "what goes in is what comes out", loops and all, for a grid with wires and for a net of shares.
+* **Meeting is the one thing that spoils it**, and it does so without a sign: nothing is refused when two pulses become one inside a grid. The `net` tool chooses delays so that none do.
+* **A gap does not always help.** One wire of the 80 still lost pulses at a gap of 64.
+
+## Limits
+
+* The bound is an argument in this entry, checked against runs. It is not proved in Lean.
+* **As software this is not a fast way to get the numbers.** The direct sum is exact and takes less time than one program. What could favour the machine is hardware, or a stream that is there anyway and has to be split. Neither is measured.
+* The nets have at most 5 parts and odds in sixteenths or coarser, with inputs 100 ticks apart.
+* The expected value is what is counted. Nothing is said about spread, or about questions where one pulse's fate depends on another's.
+* That rotor-routers do this is known. What is measured is this machine.

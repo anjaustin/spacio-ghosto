@@ -1,0 +1,240 @@
+size 4 4 wires 0 case 0 visits-a-pulse 5.81 bound 2.375 before 1.250 after 0.000 coins 994.0
+size 4 4 wires 0 case 1 visits-a-pulse 5.81 bound 2.375 before 1.250 after 0.000 coins 897.0
+size 4 4 wires 0 case 2 visits-a-pulse 5.81 bound 2.375 before 1.250 after 1.000 coins 560.0
+size 4 4 wires 0 case 3 visits-a-pulse 5.81 bound 2.375 before 1.562 after 0.000 coins 801.0
+size 4 4 wires 0 case 4 visits-a-pulse 5.81 bound 2.375 before 1.562 after 1.000 coins 581.0
+size 4 4 wires 0 case 5 visits-a-pulse 5.81 bound 2.375 before 1.188 after 1.000 coins 919.0
+size 4 4 wires 0 case 6 visits-a-pulse 5.81 bound 2.375 before 1.500 after 1.000 coins 733.0
+size 4 4 wires 0 case 7 visits-a-pulse 5.81 bound 2.375 before 1.562 after 1.000 coins 437.0
+size 4 4 wires 0 case 8 visits-a-pulse 5.81 bound 2.375 before 1.500 after 1.000 coins 766.0
+size 4 4 wires 0 case 9 visits-a-pulse 5.81 bound 2.375 before 1.250 after 0.000 coins 692.0
+size 4 4 wires 1 case 0 7>4 visits-a-pulse 7.19 bound 2.616 before 1.571 after 1.143 coins 861.1
+size 4 4 wires 1 case 1 15>14 visits-a-pulse 6.75 bound 6.812 before 2.312 after 1.000 coins 795.0
+size 4 4 wires 1 case 2 11>4 visits-a-pulse 7.82 bound 3.234 before 1.583 after 1.333 coins 937.7
+size 4 4 wires 1 case 3 15>6 visits-a-pulse 7.38 bound 5.175 before 1.875 after 1.000 coins 1440.0
+size 4 4 wires 1 case 4 14>5 visits-a-pulse 7.88 bound 4.300 before 2.000 after 0.000 coins 799.0
+size 4 4 wires 1 case 5 0>6 visits-a-pulse 8.94 bound 2.375 before 1.562 after 1.000 coins 844.0
+size 4 4 wires 1 case 6 10>1 visits-a-pulse 8.70 bound 3.300 before 1.987 after 1.000 coins 1989.0
+size 4 4 wires 1 case 7 5>9 visits-a-pulse 7.38 bound 2.750 before 1.500 after 1.000 coins 1161.0
+size 4 4 wires 1 case 8 15>0 visits-a-pulse 8.45 bound 3.455 before 1.636 after 1.182 coins 1635.5
+size 4 4 wires 1 case 9 9>10 visits-a-pulse 6.75 bound 3.125 before 1.500 after 0.000 coins 961.0
+size 4 4 wires 2 case 0 9>11 1>12 visits-a-pulse 7.31 bound 3.062 before 1.562 after 1.000 coins 702.0
+size 4 4 wires 2 case 1 13>10 1>10 visits-a-pulse 7.69 bound 2.938 before 1.375 after 1.000 coins 766.0
+size 4 4 wires 2 case 2 1>4 14>13 visits-a-pulse 9.97 bound 5.812 before 2.438 after 1.000 coins 3521.0
+size 4 4 wires 2 case 3 0>13 5>3 visits-a-pulse 8.50 bound 2.500 before 1.500 after 0.000 coins 1550.0
+size 4 4 wires 2 case 4 5>6 2>4 visits-a-pulse 8.97 bound 2.625 before 2.250 after 1.000 coins 795.0
+size 4 4 wires 2 case 5 13>2 11>14 visits-a-pulse 7.30 bound 3.383 before 1.516 after 0.500 coins 579.0
+size 4 4 wires 2 case 6 1>6 11>0 visits-a-pulse 16.86 bound 6.500 before 2.000 after 2.000 coins 913.4
+size 4 4 wires 2 case 7 5>3 1>10 visits-a-pulse 8.00 bound 2.750 before 1.250 after 0.000 coins 742.0
+size 4 4 wires 2 case 8 6>9 5>1 visits-a-pulse 13.36 bound 3.891 before 1.688 after 0.500 coins 1322.0
+size 4 4 wires 2 case 9 1>11 14>2 visits-a-pulse 7.81 bound 3.179 before 1.696 after 1.286 coins 1091.4
+size 8 8 wires 0 case 0 visits-a-pulse 12.86 bound 4.284 before 2.141 after 1.750 coins 816.7
+size 8 8 wires 0 case 1 visits-a-pulse 12.86 bound 4.284 before 1.931 after 1.734 coins 1068.0
+size 8 8 wires 0 case 2 visits-a-pulse 12.86 bound 4.284 before 2.271 after 1.344 coins 1063.0
+size 8 8 wires 0 case 3 visits-a-pulse 12.86 bound 4.284 before 2.158 after 1.672 coins 1071.0
+size 8 8 wires 0 case 4 visits-a-pulse 12.86 bound 4.284 before 2.021 after 1.562 coins 1104.1
+size 8 8 wires 0 case 5 visits-a-pulse 12.86 bound 4.284 before 2.137 after 1.688 coins 949.0
+size 8 8 wires 0 case 6 visits-a-pulse 12.86 bound 4.284 before 1.965 after 1.656 coins 1087.0
+size 8 8 wires 0 case 7 visits-a-pulse 12.86 bound 4.284 before 1.924 after 1.438 coins 962.5
+size 8 8 wires 0 case 8 visits-a-pulse 12.86 bound 4.284 before 2.222 after 1.750 coins 953.0
+size 8 8 wires 0 case 9 visits-a-pulse 12.86 bound 4.284 before 2.219 after 1.500 coins 680.9
+size 8 8 wires 1 case 0 0>44 visits-a-pulse 17.67 bound 4.284 before 2.209 after 1.594 coins 1493.8
+size 8 8 wires 1 case 1 36>3 visits-a-pulse 15.85 bound 4.842 before 2.625 after 1.368 coins 1012.0
+size 8 8 wires 1 case 2 2>22 visits-a-pulse 13.82 bound 4.322 before 2.150 after 1.312 coins 1332.0
+size 8 8 wires 1 case 3 11>17 visits-a-pulse 15.37 bound 4.578 before 2.443 after 1.875 coins 1178.6
+size 8 8 wires 1 case 4 53>21 visits-a-pulse 14.19 bound 5.320 before 2.544 after 1.750 coins 859.5
+size 8 8 wires 1 case 5 62>27 visits-a-pulse 15.03 bound 7.983 before 2.390 after 1.560 coins 1530.0
+size 8 8 wires 1 case 6 36>18 visits-a-pulse 16.92 bound 6.425 before 2.066 after 1.500 coins 1521.0
+size 8 8 wires 1 case 7 41>7 visits-a-pulse 13.04 bound 4.280 before 2.097 after 1.250 coins 1100.0
+size 8 8 wires 1 case 8 6>63 visits-a-pulse 12.87 bound 4.912 before 2.273 after 1.719 coins 1359.0
+size 8 8 wires 1 case 9 24>8 visits-a-pulse 14.83 bound 4.432 before 2.383 after 2.125 coins 1048.7
+size 8 8 wires 2 case 0 2>46 48>5 visits-a-pulse 13.73 bound 4.464 before 2.651 after 1.984 coins 1344.1
+size 8 8 wires 2 case 1 54>43 39>44 visits-a-pulse 15.64 bound 7.624 before 2.928 after 2.164 coins 2249.3
+size 8 8 wires 2 case 2 28>54 24>0 visits-a-pulse 15.48 bound 6.468 before 2.734 after 1.750 coins 1318.0
+size 8 8 wires 2 case 3 59>13 43>60 visits-a-pulse 13.94 bound 6.401 before 2.246 after 1.750 coins 985.5
+size 8 8 wires 2 case 4 15>35 15>21 visits-a-pulse 13.24 bound 4.422 before 2.328 after 1.797 coins 1070.9
+size 8 8 wires 2 case 5 28>63 45>37 visits-a-pulse 15.50 bound 9.996 before 3.891 after 1.500 coins 2154.8
+size 8 8 wires 2 case 6 56>21 22>37 visits-a-pulse 13.45 bound 4.916 before 2.369 after 1.781 coins 1090.9
+size 8 8 wires 2 case 7 9>25 23>47 visits-a-pulse 17.40 bound 5.700 before 2.291 after 1.125 coins 1407.5
+size 8 8 wires 2 case 8 34>13 30>41 visits-a-pulse 15.65 bound 4.519 before 2.426 after 1.875 coins 1133.0
+size 8 8 wires 2 case 9 20>18 62>11 visits-a-pulse 22.17 bound 9.106 before 3.496 after 1.747 coins 1618.2
+size 16 16 wires 0 case 0 visits-a-pulse 27.52 bound 6.957 before 2.628 after 2.059 coins 1041.4
+size 16 16 wires 0 case 1 visits-a-pulse 27.52 bound 6.957 before 2.589 after 2.102 coins 1064.5
+size 16 16 wires 0 case 2 visits-a-pulse 27.52 bound 6.957 before 2.565 after 2.256 coins 1379.0
+size 16 16 wires 0 case 3 visits-a-pulse 27.52 bound 6.957 before 2.261 after 1.841 coins 1433.0
+size 16 16 wires 0 case 4 visits-a-pulse 27.52 bound 6.957 before 2.387 after 2.142 coins 1090.0
+size 16 16 wires 0 case 5 visits-a-pulse 27.52 bound 6.957 before 2.601 after 1.822 coins 873.8
+size 16 16 wires 0 case 6 visits-a-pulse 27.52 bound 6.957 before 2.404 after 2.139 coins 955.9
+size 16 16 wires 0 case 7 visits-a-pulse 27.52 bound 6.957 before 2.460 after 1.762 coins 1028.2
+size 16 16 wires 0 case 8 visits-a-pulse 27.52 bound 6.957 before 2.582 after 1.778 coins 800.8
+size 16 16 wires 0 case 9 visits-a-pulse 27.52 bound 6.957 before 2.719 after 2.203 coins 1065.2
+size 16 16 wires 1 case 0 153>93 visits-a-pulse 28.63 bound 7.316 before 2.549 after 2.069 coins 781.9
+size 16 16 wires 1 case 1 53>192 visits-a-pulse 29.27 bound 6.961 before 2.754 after 2.374 coins 1006.0
+size 16 16 wires 1 case 2 159>69 visits-a-pulse 29.16 bound 9.098 before 2.631 after 2.114 coins 1265.2
+size 16 16 wires 1 case 3 9>141 visits-a-pulse 27.53 bound 6.928 before 2.602 after 2.094 coins 1049.6
+size 16 16 wires 1 case 4 247>13 visits-a-pulse 27.77 bound 6.956 before 2.380 after 1.775 coins 961.0
+size 16 16 wires 1 case 5 179>121 visits-a-pulse 27.80 bound 7.029 before 2.744 after 1.979 coins 971.0
+size 16 16 wires 1 case 6 235>240 visits-a-pulse 27.79 bound 7.035 before 2.427 after 1.961 coins 1236.0
+size 16 16 wires 1 case 7 250>240 visits-a-pulse 27.72 bound 6.957 before 2.559 after 2.379 coins 1108.4
+size 16 16 wires 1 case 8 77>252 visits-a-pulse 27.56 bound 9.331 before 2.553 after 2.246 coins 1088.0
+size 16 16 wires 1 case 9 236>145 visits-a-pulse 29.66 bound 8.389 before 2.551 after 1.989 coins 1008.1
+size 16 16 wires 2 case 0 225>189 66>42 visits-a-pulse 30.31 bound 7.875 before 2.453 after 1.904 coins 1031.0
+size 16 16 wires 2 case 1 216>163 67>125 visits-a-pulse 30.61 bound 10.020 before 2.693 after 2.024 coins 1323.0
+size 16 16 wires 2 case 2 225>156 66>181 visits-a-pulse 29.82 bound 7.427 before 2.653 after 1.837 coins 998.7
+size 16 16 wires 2 case 3 68>217 121>198 visits-a-pulse 30.46 bound 8.559 before 2.395 after 2.012 coins 1212.6
+size 16 16 wires 2 case 4 4>204 135>77 visits-a-pulse 29.06 bound 7.358 before 2.680 after 1.992 coins 1118.4
+size 16 16 wires 2 case 5 173>248 39>108 visits-a-pulse 28.37 bound 9.294 before 3.060 after 2.057 coins 1135.9
+size 16 16 wires 2 case 6 254>156 90>76 visits-a-pulse 29.46 bound 11.956 before 2.406 after 1.975 coins 907.5
+size 16 16 wires 2 case 7 2>247 151>162 visits-a-pulse 30.10 bound 7.061 before 2.636 after 2.092 coins 1130.5
+size 16 16 wires 2 case 8 150>102 102>64 visits-a-pulse 47.41 bound 12.963 before 3.532 after 2.488 coins 1565.0
+size 16 16 wires 2 case 9 41>118 19>163 visits-a-pulse 30.89 bound 7.072 before 2.733 after 2.088 coins 1325.1
+size 19 20 wires 0 case 0 visits-a-pulse 33.99 bound 7.901 before 2.786 after 2.044 coins 852.9
+size 19 20 wires 0 case 1 visits-a-pulse 33.99 bound 7.901 before 2.625 after 2.066 coins 1106.8
+size 19 20 wires 0 case 2 visits-a-pulse 33.99 bound 7.901 before 2.471 after 2.233 coins 959.9
+size 19 20 wires 0 case 3 visits-a-pulse 33.99 bound 7.901 before 2.570 after 2.087 coins 1111.0
+size 19 20 wires 0 case 4 visits-a-pulse 33.99 bound 7.901 before 2.515 after 2.036 coins 950.5
+size 19 20 wires 0 case 5 visits-a-pulse 33.99 bound 7.901 before 2.678 after 1.997 coins 1235.0
+size 19 20 wires 0 case 6 visits-a-pulse 33.99 bound 7.901 before 2.775 after 2.224 coins 1490.0
+size 19 20 wires 0 case 7 visits-a-pulse 33.99 bound 7.901 before 2.587 after 1.898 coins 793.4
+size 19 20 wires 0 case 8 visits-a-pulse 33.99 bound 7.901 before 2.753 after 2.110 coins 683.2
+size 19 20 wires 0 case 9 visits-a-pulse 33.99 bound 7.901 before 2.492 after 2.143 coins 896.7
+size 19 20 wires 1 case 0 138>1 visits-a-pulse 41.56 bound 8.473 before 2.740 after 1.884 coins 1429.1
+size 19 20 wires 1 case 1 325>119 visits-a-pulse 33.99 bound 8.130 before 2.561 after 2.239 coins 1113.0
+size 19 20 wires 1 case 2 305>166 visits-a-pulse 33.99 bound 7.920 before 2.532 after 1.779 coins 1128.1
+size 19 20 wires 1 case 3 48>97 visits-a-pulse 34.42 bound 7.921 before 2.675 after 1.896 coins 869.9
+size 19 20 wires 1 case 4 57>79 visits-a-pulse 37.43 bound 8.020 before 3.015 after 2.206 coins 948.6
+size 19 20 wires 1 case 5 299>323 visits-a-pulse 34.85 bound 7.902 before 2.632 after 2.334 coins 812.2
+size 19 20 wires 1 case 6 134>13 visits-a-pulse 34.36 bound 7.899 before 2.669 after 1.957 coins 931.6
+size 19 20 wires 1 case 7 1>167 visits-a-pulse 37.96 bound 7.905 before 2.702 after 1.990 coins 1135.6
+size 19 20 wires 1 case 8 267>336 visits-a-pulse 33.99 bound 8.354 before 2.781 after 2.009 coins 966.0
+size 19 20 wires 1 case 9 134>378 visits-a-pulse 34.03 bound 9.625 before 2.670 after 2.504 coins 902.4
+size 19 20 wires 2 case 0 260>122 309>330 visits-a-pulse 37.95 bound 11.979 before 2.774 after 2.435 coins 1054.5
+size 19 20 wires 2 case 1 366>113 162>306 visits-a-pulse 35.43 bound 9.662 before 2.669 after 1.955 coins 1287.0
+size 19 20 wires 2 case 2 55>155 318>321 visits-a-pulse 34.47 bound 13.386 before 3.152 after 2.724 coins 1355.0
+size 19 20 wires 2 case 3 119>350 304>102 visits-a-pulse 34.89 bound 8.691 before 2.500 after 2.102 coins 1121.0
+size 19 20 wires 2 case 4 376>13 368>279 visits-a-pulse 35.39 bound 9.920 before 2.574 after 2.130 coins 882.5
+size 19 20 wires 2 case 5 331>119 125>240 visits-a-pulse 35.90 bound 9.708 before 2.808 after 2.177 coins 880.0
+size 19 20 wires 2 case 6 292>362 333>345 visits-a-pulse 34.32 bound 8.195 before 2.514 after 2.092 coins 942.8
+size 19 20 wires 2 case 7 187>229 253>330 visits-a-pulse 35.30 bound 10.707 before 3.165 after 1.863 coins 921.5
+size 19 20 wires 2 case 8 263>126 176>146 visits-a-pulse 37.83 bound 12.312 before 3.984 after 2.687 coins 1178.7
+size 19 20 wires 2 case 9 371>111 294>226 visits-a-pulse 34.52 bound 10.583 before 3.120 after 2.809 coins 1189.9
+size 6 64 wires 0 case 0 visits-a-pulse 12.00 bound 4.414 before 2.127 after 1.926 coins 866.5
+size 6 64 wires 0 case 1 visits-a-pulse 12.00 bound 4.414 before 2.442 after 1.775 coins 926.2
+size 6 64 wires 0 case 2 visits-a-pulse 12.00 bound 4.414 before 2.744 after 1.945 coins 945.0
+size 6 64 wires 0 case 3 visits-a-pulse 12.00 bound 4.414 before 2.302 after 1.656 coins 1115.2
+size 6 64 wires 0 case 4 visits-a-pulse 12.00 bound 4.414 before 2.221 after 1.906 coins 1095.0
+size 6 64 wires 0 case 5 visits-a-pulse 12.00 bound 4.414 before 2.303 after 1.656 coins 1216.8
+size 6 64 wires 0 case 6 visits-a-pulse 12.00 bound 4.414 before 2.208 after 1.880 coins 1089.0
+size 6 64 wires 0 case 7 visits-a-pulse 12.00 bound 4.414 before 2.518 after 1.932 coins 969.0
+size 6 64 wires 0 case 8 visits-a-pulse 12.00 bound 4.414 before 2.152 after 1.592 coins 996.0
+size 6 64 wires 0 case 9 visits-a-pulse 12.00 bound 4.414 before 2.218 after 1.856 coins 1148.8
+size 6 64 wires 1 case 0 275>278 visits-a-pulse 12.00 bound 5.828 before 2.174 after 1.703 coins 713.5
+size 6 64 wires 1 case 1 98>290 visits-a-pulse 12.00 bound 5.499 before 2.339 after 1.841 coins 1217.5
+size 6 64 wires 1 case 2 227>348 visits-a-pulse 12.00 bound 5.500 before 1.986 after 1.727 coins 965.8
+size 6 64 wires 1 case 3 160>56 visits-a-pulse 12.00 bound 6.627 before 2.024 after 2.005 coins 1289.0
+size 6 64 wires 1 case 4 89>84 visits-a-pulse 12.27 bound 5.070 before 2.893 after 2.008 coins 1274.0
+size 6 64 wires 1 case 5 324>56 visits-a-pulse 12.00 bound 4.630 before 2.261 after 2.159 coins 1442.0
+size 6 64 wires 1 case 6 157>75 visits-a-pulse 12.00 bound 5.352 before 2.052 after 1.936 coins 1127.0
+size 6 64 wires 1 case 7 141>342 visits-a-pulse 12.00 bound 5.245 before 2.094 after 1.754 coins 796.0
+size 6 64 wires 1 case 8 38>178 visits-a-pulse 12.44 bound 6.492 before 2.270 after 1.898 coins 795.5
+size 6 64 wires 1 case 9 193>366 visits-a-pulse 12.00 bound 4.742 before 2.125 after 1.922 coins 1127.0
+size 6 64 wires 2 case 0 65>372 197>213 visits-a-pulse 12.35 bound 6.000 before 2.071 after 1.750 coins 1037.0
+size 6 64 wires 2 case 1 380>170 335>105 visits-a-pulse 12.00 bound 7.788 before 2.415 after 1.684 coins 1304.0
+size 6 64 wires 2 case 2 54>233 157>267 visits-a-pulse 12.00 bound 5.412 before 2.344 after 1.809 coins 882.5
+size 6 64 wires 2 case 3 232>123 231>350 visits-a-pulse 12.00 bound 7.291 before 2.319 after 1.677 coins 1151.0
+size 6 64 wires 2 case 4 186>201 174>86 visits-a-pulse 12.00 bound 4.789 before 2.150 after 1.974 coins 1035.8
+size 6 64 wires 2 case 5 59>267 158>326 visits-a-pulse 12.73 bound 7.487 before 2.164 after 1.645 coins 875.0
+size 6 64 wires 2 case 6 308>276 24>324 visits-a-pulse 12.71 bound 5.050 before 2.222 after 1.728 coins 1102.0
+size 6 64 wires 2 case 7 99>4 336>378 visits-a-pulse 12.01 bound 4.445 before 2.165 after 1.769 coins 943.0
+size 6 64 wires 2 case 8 364>351 281>96 visits-a-pulse 12.00 bound 9.650 before 2.532 after 2.139 coins 1019.5
+size 6 64 wires 2 case 9 287>58 356>331 visits-a-pulse 12.00 bound 8.156 before 2.300 after 1.873 coins 704.0
+size 64 6 wires 0 case 0 visits-a-pulse 12.00 bound 4.414 before 1.992 after 1.880 coins 886.0
+size 64 6 wires 0 case 1 visits-a-pulse 12.00 bound 4.414 before 2.528 after 1.709 coins 1035.5
+size 64 6 wires 0 case 2 visits-a-pulse 12.00 bound 4.414 before 2.306 after 1.925 coins 682.5
+size 64 6 wires 0 case 3 visits-a-pulse 12.00 bound 4.414 before 2.263 after 1.811 coins 994.0
+size 64 6 wires 0 case 4 visits-a-pulse 12.00 bound 4.414 before 2.105 after 1.672 coins 1059.0
+size 64 6 wires 0 case 5 visits-a-pulse 12.00 bound 4.414 before 2.205 after 1.926 coins 1178.0
+size 64 6 wires 0 case 6 visits-a-pulse 12.00 bound 4.414 before 1.925 after 1.619 coins 1071.0
+size 64 6 wires 0 case 7 visits-a-pulse 12.00 bound 4.414 before 2.205 after 1.968 coins 694.8
+size 64 6 wires 0 case 8 visits-a-pulse 12.00 bound 4.414 before 2.180 after 1.902 coins 929.0
+size 64 6 wires 0 case 9 visits-a-pulse 12.00 bound 4.414 before 2.187 after 1.599 coins 929.8
+size 64 6 wires 1 case 0 136>340 visits-a-pulse 12.09 bound 7.000 before 2.370 after 1.754 coins 990.0
+size 64 6 wires 1 case 1 257>96 visits-a-pulse 13.56 bound 4.901 before 2.305 after 1.855 coins 725.5
+size 64 6 wires 1 case 2 51>273 visits-a-pulse 12.00 bound 4.918 before 1.978 after 1.898 coins 1122.0
+size 64 6 wires 1 case 3 282>131 visits-a-pulse 12.00 bound 5.984 before 2.313 after 1.808 coins 981.0
+size 64 6 wires 1 case 4 242>248 visits-a-pulse 12.00 bound 6.208 before 2.312 after 2.078 coins 819.2
+size 64 6 wires 1 case 5 67>241 visits-a-pulse 13.50 bound 5.023 before 2.156 after 1.812 coins 970.0
+size 64 6 wires 1 case 6 120>279 visits-a-pulse 12.00 bound 5.922 before 2.137 after 2.020 coins 1132.5
+size 64 6 wires 1 case 7 78>17 visits-a-pulse 12.01 bound 4.840 before 1.896 after 1.828 coins 640.5
+size 64 6 wires 1 case 8 96>343 visits-a-pulse 12.00 bound 6.373 before 2.353 after 1.799 coins 848.4
+size 64 6 wires 1 case 9 68>359 visits-a-pulse 12.31 bound 6.195 before 1.907 after 1.730 coins 756.5
+size 64 6 wires 2 case 0 225>103 129>102 visits-a-pulse 15.75 bound 5.863 before 2.109 after 1.623 coins 694.2
+size 64 6 wires 2 case 1 174>126 250>123 visits-a-pulse 12.00 bound 5.434 before 2.297 after 1.809 coins 938.5
+size 64 6 wires 2 case 2 311>74 300>381 visits-a-pulse 12.00 bound 8.310 before 2.152 after 2.099 coins 942.5
+size 64 6 wires 2 case 3 253>39 284>312 visits-a-pulse 12.00 bound 7.851 before 2.167 after 1.594 coins 880.9
+size 64 6 wires 2 case 4 234>188 296>51 visits-a-pulse 12.00 bound 6.166 before 2.183 after 1.636 coins 1007.0
+size 64 6 wires 2 case 5 85>15 344>369 visits-a-pulse 12.00 bound 9.086 before 2.048 after 1.703 coins 1042.0
+size 64 6 wires 2 case 6 373>212 123>365 visits-a-pulse 12.00 bound 7.796 before 2.230 after 1.841 coins 984.0
+size 64 6 wires 2 case 7 147>346 308>247 visits-a-pulse 12.00 bound 6.939 before 2.177 after 1.843 coins 830.5
+size 64 6 wires 2 case 8 34>221 329>36 visits-a-pulse 13.47 bound 5.436 before 1.987 after 1.783 coins 992.0
+size 64 6 wires 2 case 9 212>333 294>96 visits-a-pulse 12.00 bound 7.173 before 2.079 after 2.228 coins 1036.0
+size 24 16 wires 0 case 0 visits-a-pulse 31.40 bound 7.757 before 2.779 after 2.125 coins 1596.0
+size 24 16 wires 0 case 1 visits-a-pulse 31.40 bound 7.757 before 2.928 after 2.109 coins 1123.3
+size 24 16 wires 0 case 2 visits-a-pulse 31.40 bound 7.757 before 2.396 after 2.170 coins 1441.0
+size 24 16 wires 0 case 3 visits-a-pulse 31.40 bound 7.757 before 2.528 after 1.952 coins 1385.0
+size 24 16 wires 0 case 4 visits-a-pulse 31.40 bound 7.757 before 2.560 after 2.351 coins 950.9
+size 24 16 wires 0 case 5 visits-a-pulse 31.40 bound 7.757 before 2.340 after 1.983 coins 1160.0
+size 24 16 wires 0 case 6 visits-a-pulse 31.40 bound 7.757 before 2.739 after 2.056 coins 923.0
+size 24 16 wires 0 case 7 visits-a-pulse 31.40 bound 7.757 before 2.864 after 2.631 coins 850.0
+size 24 16 wires 0 case 8 visits-a-pulse 31.40 bound 7.757 before 2.588 after 1.934 coins 1068.0
+size 24 16 wires 0 case 9 visits-a-pulse 31.40 bound 7.757 before 2.538 after 2.029 coins 978.0
+size 24 16 wires 1 case 0 148>305 visits-a-pulse 32.92 bound 9.372 before 2.824 after 2.100 coins 1103.0
+size 24 16 wires 1 case 1 316>42 visits-a-pulse 31.62 bound 7.781 before 2.729 after 2.085 coins 1014.4
+size 24 16 wires 1 case 2 99>119 visits-a-pulse 31.95 bound 7.757 before 2.512 after 2.417 coins 893.8
+size 24 16 wires 1 case 3 381>207 visits-a-pulse 32.80 bound 15.181 before 3.033 after 2.144 coins 817.5
+size 24 16 wires 1 case 4 237>360 visits-a-pulse 31.43 bound 7.757 before 2.677 after 2.062 coins 1162.0
+size 24 16 wires 1 case 5 101>290 visits-a-pulse 33.37 bound 7.757 before 2.616 after 2.025 coins 800.8
+size 24 16 wires 1 case 6 21>261 visits-a-pulse 31.40 bound 7.853 before 2.591 after 2.091 coins 1171.0
+size 24 16 wires 1 case 7 131>372 visits-a-pulse 31.53 bound 9.138 before 2.725 after 2.041 coins 1105.5
+size 24 16 wires 1 case 8 37>308 visits-a-pulse 31.41 bound 8.720 before 2.637 after 1.973 coins 1044.9
+size 24 16 wires 1 case 9 195>30 visits-a-pulse 33.64 bound 7.874 before 2.639 after 2.090 coins 1179.8
+size 24 16 wires 2 case 0 278>325 372>30 visits-a-pulse 36.07 bound 11.396 before 2.787 after 2.028 coins 1028.8
+size 24 16 wires 2 case 1 128>14 164>181 visits-a-pulse 35.08 bound 8.885 before 2.530 after 2.156 coins 1066.5
+size 24 16 wires 2 case 2 128>320 323>114 visits-a-pulse 34.32 bound 9.609 before 2.498 after 2.193 coins 1133.5
+size 24 16 wires 2 case 3 306>23 120>74 visits-a-pulse 32.37 bound 7.752 before 2.339 after 2.087 coins 1362.0
+size 24 16 wires 2 case 4 18>368 208>259 visits-a-pulse 31.77 bound 11.871 before 3.943 after 3.289 coins 1040.0
+size 24 16 wires 2 case 5 164>214 106>91 visits-a-pulse 32.08 bound 11.534 before 3.321 after 1.955 coins 1051.5
+size 24 16 wires 2 case 6 257>169 326>188 visits-a-pulse 33.72 bound 10.189 before 3.000 after 2.167 coins 1239.9
+size 24 16 wires 2 case 7 344>327 331>293 visits-a-pulse 32.71 bound 10.811 before 2.490 after 2.246 coins 1204.0
+size 24 16 wires 2 case 8 135>32 329>45 visits-a-pulse 32.55 bound 8.786 before 2.388 after 1.875 coins 837.3
+size 24 16 wires 2 case 9 23>330 159>32 visits-a-pulse 32.25 bound 8.748 before 2.686 after 2.286 coins 929.0
+size 1 384 wires 0 case 0 visits-a-pulse 2.00 bound 1.000 before 0.940 after 0.905 coins 345.0
+size 1 384 wires 0 case 1 visits-a-pulse 2.00 bound 1.000 before 0.952 after 0.954 coins 511.0
+size 1 384 wires 0 case 2 visits-a-pulse 2.00 bound 1.000 before 0.831 after 0.907 coins 371.0
+size 1 384 wires 0 case 3 visits-a-pulse 2.00 bound 1.000 before 0.982 after 0.965 coins 1262.0
+size 1 384 wires 0 case 4 visits-a-pulse 2.00 bound 1.000 before 0.984 after 0.954 coins 331.0
+size 1 384 wires 0 case 5 visits-a-pulse 2.00 bound 1.000 before 0.977 after 0.990 coins 355.0
+size 1 384 wires 0 case 6 visits-a-pulse 2.00 bound 1.000 before 0.883 after 0.970 coins 434.0
+size 1 384 wires 0 case 7 visits-a-pulse 2.00 bound 1.000 before 0.812 after 0.905 coins 835.0
+size 1 384 wires 0 case 8 visits-a-pulse 2.00 bound 1.000 before 0.959 after 0.875 coins 611.0
+size 1 384 wires 0 case 9 visits-a-pulse 2.00 bound 1.000 before 0.891 after 0.766 coins 325.0
+size 1 384 wires 1 case 0 196>86 visits-a-pulse 2.00 bound 2.000 before 0.938 after 0.815 coins 1440.0
+size 1 384 wires 1 case 1 37>120 visits-a-pulse 2.00 bound 2.000 before 0.901 after 0.896 coins 877.0
+size 1 384 wires 1 case 2 102>221 visits-a-pulse 2.00 bound 2.000 before 0.969 after 0.859 coins 235.0
+size 1 384 wires 1 case 3 249>178 visits-a-pulse 2.00 bound 2.000 before 0.898 after 0.815 coins 735.0
+size 1 384 wires 1 case 4 0>77 visits-a-pulse 4.00 bound 1.000 before 0.953 after 0.970 coins 542.0
+size 1 384 wires 1 case 5 329>212 visits-a-pulse 2.00 bound 2.000 before 0.980 after 0.965 coins 600.0
+size 1 384 wires 1 case 6 304>92 visits-a-pulse 2.00 bound 2.000 before 0.990 after 0.962 coins 297.0
+size 1 384 wires 1 case 7 128>44 visits-a-pulse 2.00 bound 2.000 before 0.875 after 0.815 coins 705.0
+size 1 384 wires 1 case 8 98>78 visits-a-pulse 2.00 bound 2.000 before 0.969 after 0.828 coins 991.0
+size 1 384 wires 1 case 9 199>271 visits-a-pulse 2.00 bound 2.000 before 0.847 after 0.905 coins 667.0
+size 1 384 wires 2 case 0 352>121 322>226 visits-a-pulse 2.00 bound 2.000 before 0.930 after 0.883 coins 841.0
+size 1 384 wires 2 case 1 280>226 195>29 visits-a-pulse 2.00 bound 2.000 before 0.984 after 0.883 coins 615.0
+size 1 384 wires 2 case 2 6>197 33>147 visits-a-pulse 2.03 bound 2.000 before 0.916 after 0.940 coins 232.0
+size 1 384 wires 2 case 3 164>14 106>49 visits-a-pulse 2.00 bound 2.000 before 1.000 after 0.938 coins 767.0
+size 1 384 wires 2 case 4 106>221 97>109 visits-a-pulse 2.00 bound 2.000 before 0.837 after 0.828 coins 503.0
+size 1 384 wires 2 case 5 104>325 58>245 visits-a-pulse 2.00 bound 2.000 before 0.908 after 0.815 coins 747.0
+size 1 384 wires 2 case 6 90>242 225>192 visits-a-pulse 2.00 bound 2.000 before 0.957 after 0.988 coins 460.0
+size 1 384 wires 2 case 7 257>193 249>63 visits-a-pulse 2.00 bound 2.000 before 0.833 after 0.815 coins 489.0
+size 1 384 wires 2 case 8 182>150 334>80 visits-a-pulse 2.00 bound 2.000 before 0.875 after 0.815 coins 1185.0
+size 1 384 wires 2 case 9 161>55 376>259 visits-a-pulse 2.00 bound 2.000 before 0.996 after 0.907 coins 990.0

@@ -1,0 +1,569 @@
+every-tick 6 6 pulses 6000 lost 0 error 1.625 bound 3.414 as-one-at-a-time yes
+two-ports-same-ticks 6 6 pulses 6000 lost 2052 error 1500.000 bound 3.414 as-one-at-a-time no
+two-ports-alternate 6 6 pulses 6000 lost 0 error 0.625 bound 3.414 as-one-at-a-time yes
+every-tick 6 20 pulses 6000 lost 0 error 1.375 bound 4.410 as-one-at-a-time yes
+two-ports-same-ticks 6 20 pulses 6000 lost 1831 error 1500.000 bound 4.410 as-one-at-a-time no
+two-ports-alternate 6 20 pulses 6000 lost 0 error 1.375 bound 4.410 as-one-at-a-time yes
+every-tick 6 64 pulses 6000 lost 0 error 1.398 bound 4.414 as-one-at-a-time yes
+two-ports-same-ticks 6 64 pulses 6000 lost 867 error 562.000 bound 4.414 as-one-at-a-time no
+two-ports-alternate 6 64 pulses 6000 lost 0 error 1.500 bound 4.414 as-one-at-a-time yes
+wire 6 6 case 0 29>12 delay 11 gap 1 refused occupied injection
+wire 6 6 case 0 29>12 delay 11 gap 2 refused occupied injection
+wire 6 6 case 0 29>12 delay 11 gap 4 refused occupied injection
+wire 6 6 case 0 29>12 delay 11 gap 8 pulses 800 lost 0 error 1.514 bound 4.343 as-one-at-a-time yes
+wire 6 6 case 0 29>12 delay 11 gap 16 pulses 400 lost 0 error 1.197 bound 4.343 as-one-at-a-time yes
+wire 6 6 case 0 29>12 delay 11 gap 32 pulses 200 lost 0 error 1.113 bound 4.343 as-one-at-a-time yes
+wire 6 6 case 0 29>12 delay 11 gap 64 pulses 100 lost 0 error 1.390 bound 4.343 as-one-at-a-time yes
+wire 6 6 case 1 4>5 delay 7 gap 1 pulses 6400 lost 0 error 0.500 bound 3.389 as-one-at-a-time yes
+wire 6 6 case 1 4>5 delay 7 gap 2 pulses 3200 lost 0 error 1.000 bound 3.389 as-one-at-a-time yes
+wire 6 6 case 1 4>5 delay 7 gap 4 pulses 1600 lost 0 error 1.000 bound 3.389 as-one-at-a-time yes
+wire 6 6 case 1 4>5 delay 7 gap 8 pulses 800 lost 0 error 1.250 bound 3.389 as-one-at-a-time yes
+wire 6 6 case 1 4>5 delay 7 gap 16 pulses 400 lost 0 error 1.000 bound 3.389 as-one-at-a-time yes
+wire 6 6 case 1 4>5 delay 7 gap 32 pulses 200 lost 0 error 1.312 bound 3.389 as-one-at-a-time yes
+wire 6 6 case 1 4>5 delay 7 gap 64 pulses 100 lost 0 error 1.656 bound 3.389 as-one-at-a-time yes
+wire 6 6 case 2 5>3 delay 4 gap 1 pulses 6400 lost 145 error 63.667 bound 3.310 as-one-at-a-time no
+wire 6 6 case 2 5>3 delay 4 gap 2 pulses 3200 lost 23 error 16.667 bound 3.310 as-one-at-a-time no
+wire 6 6 case 2 5>3 delay 4 gap 4 pulses 1600 lost 0 error 1.000 bound 3.310 as-one-at-a-time yes
+wire 6 6 case 2 5>3 delay 4 gap 8 pulses 800 lost 0 error 1.000 bound 3.310 as-one-at-a-time yes
+wire 6 6 case 2 5>3 delay 4 gap 16 pulses 400 lost 0 error 1.250 bound 3.310 as-one-at-a-time yes
+wire 6 6 case 2 5>3 delay 4 gap 32 pulses 200 lost 0 error 1.000 bound 3.310 as-one-at-a-time yes
+wire 6 6 case 2 5>3 delay 4 gap 64 pulses 100 lost 0 error 1.000 bound 3.310 as-one-at-a-time yes
+wire 6 6 case 3 17>4 delay 11 gap 1 refused occupied injection
+wire 6 6 case 3 17>4 delay 11 gap 2 refused occupied injection
+wire 6 6 case 3 17>4 delay 11 gap 4 pulses 1600 lost 24 error 28.000 bound 4.875 as-one-at-a-time no
+wire 6 6 case 3 17>4 delay 11 gap 8 pulses 800 lost 0 error 1.500 bound 4.875 as-one-at-a-time yes
+wire 6 6 case 3 17>4 delay 11 gap 16 pulses 400 lost 0 error 1.000 bound 4.875 as-one-at-a-time yes
+wire 6 6 case 3 17>4 delay 11 gap 32 pulses 200 lost 0 error 1.875 bound 4.875 as-one-at-a-time yes
+wire 6 6 case 3 17>4 delay 11 gap 64 pulses 100 lost 0 error 1.344 bound 4.875 as-one-at-a-time yes
+wire 6 6 case 4 26>3 delay 9 gap 1 pulses 6400 lost 272 error 120.094 bound 3.604 as-one-at-a-time no
+wire 6 6 case 4 26>3 delay 9 gap 2 pulses 3200 lost 123 error 57.547 bound 3.604 as-one-at-a-time no
+wire 6 6 case 4 26>3 delay 9 gap 4 refused occupied injection
+wire 6 6 case 4 26>3 delay 9 gap 8 pulses 800 lost 0 error 1.047 bound 3.604 as-one-at-a-time yes
+wire 6 6 case 4 26>3 delay 9 gap 16 pulses 400 lost 0 error 1.410 bound 3.604 as-one-at-a-time yes
+wire 6 6 case 4 26>3 delay 9 gap 32 pulses 200 lost 0 error 1.205 bound 3.604 as-one-at-a-time yes
+wire 6 6 case 4 26>3 delay 9 gap 64 pulses 100 lost 0 error 1.164 bound 3.604 as-one-at-a-time yes
+wire 6 6 case 5 10>1 delay 3 gap 1 refused occupied injection
+wire 6 6 case 5 10>1 delay 3 gap 2 refused occupied injection
+wire 6 6 case 5 10>1 delay 3 gap 4 pulses 1600 lost 0 error 1.354 bound 3.627 as-one-at-a-time yes
+wire 6 6 case 5 10>1 delay 3 gap 8 pulses 800 lost 0 error 1.552 bound 3.627 as-one-at-a-time yes
+wire 6 6 case 5 10>1 delay 3 gap 16 pulses 400 lost 0 error 1.104 bound 3.627 as-one-at-a-time yes
+wire 6 6 case 5 10>1 delay 3 gap 32 pulses 200 lost 0 error 1.479 bound 3.627 as-one-at-a-time yes
+wire 6 6 case 5 10>1 delay 3 gap 64 pulses 100 lost 0 error 1.264 bound 3.627 as-one-at-a-time yes
+wire 6 6 case 6 11>2 delay 11 gap 1 pulses 6400 lost 501 error 400.000 bound 3.354 as-one-at-a-time no
+wire 6 6 case 6 11>2 delay 11 gap 2 pulses 3200 lost 31 error 20.000 bound 3.354 as-one-at-a-time no
+wire 6 6 case 6 11>2 delay 11 gap 4 pulses 1600 lost 0 error 1.000 bound 3.354 as-one-at-a-time yes
+wire 6 6 case 6 11>2 delay 11 gap 8 pulses 800 lost 0 error 1.000 bound 3.354 as-one-at-a-time yes
+wire 6 6 case 6 11>2 delay 11 gap 16 pulses 400 lost 0 error 1.125 bound 3.354 as-one-at-a-time yes
+wire 6 6 case 6 11>2 delay 11 gap 32 pulses 200 lost 0 error 1.406 bound 3.354 as-one-at-a-time yes
+wire 6 6 case 6 11>2 delay 11 gap 64 pulses 100 lost 0 error 0.953 bound 3.354 as-one-at-a-time yes
+wire 6 6 case 7 10>5 delay 2 gap 1 refused occupied injection
+wire 6 6 case 7 10>5 delay 2 gap 2 pulses 3200 lost 25 error 25.000 bound 3.407 as-one-at-a-time no
+wire 6 6 case 7 10>5 delay 2 gap 4 pulses 1600 lost 0 error 0.750 bound 3.407 as-one-at-a-time yes
+wire 6 6 case 7 10>5 delay 2 gap 8 pulses 800 lost 0 error 1.000 bound 3.407 as-one-at-a-time yes
+wire 6 6 case 7 10>5 delay 2 gap 16 pulses 400 lost 0 error 1.250 bound 3.407 as-one-at-a-time yes
+wire 6 6 case 7 10>5 delay 2 gap 32 pulses 200 lost 0 error 1.344 bound 3.407 as-one-at-a-time yes
+wire 6 6 case 7 10>5 delay 2 gap 64 pulses 100 lost 0 error 1.250 bound 3.407 as-one-at-a-time yes
+wire 6 6 case 8 8>2 delay 8 gap 1 refused occupied injection
+wire 6 6 case 8 8>2 delay 8 gap 2 refused occupied injection
+wire 6 6 case 8 8>2 delay 8 gap 4 pulses 1600 lost 15 error 11.000 bound 4.016 as-one-at-a-time no
+wire 6 6 case 8 8>2 delay 8 gap 8 pulses 800 lost 0 error 1.000 bound 4.016 as-one-at-a-time yes
+wire 6 6 case 8 8>2 delay 8 gap 16 pulses 400 lost 0 error 1.469 bound 4.016 as-one-at-a-time yes
+wire 6 6 case 8 8>2 delay 8 gap 32 pulses 200 lost 0 error 1.562 bound 4.016 as-one-at-a-time yes
+wire 6 6 case 8 8>2 delay 8 gap 64 pulses 100 lost 0 error 1.562 bound 4.016 as-one-at-a-time yes
+wire 6 6 case 9 17>4 delay 12 gap 1 refused occupied injection
+wire 6 6 case 9 17>4 delay 12 gap 2 pulses 3200 lost 12 error 7.250 bound 4.875 as-one-at-a-time no
+wire 6 6 case 9 17>4 delay 12 gap 4 pulses 1600 lost 0 error 1.125 bound 4.875 as-one-at-a-time yes
+wire 6 6 case 9 17>4 delay 12 gap 8 pulses 800 lost 0 error 1.500 bound 4.875 as-one-at-a-time yes
+wire 6 6 case 9 17>4 delay 12 gap 16 pulses 400 lost 0 error 1.000 bound 4.875 as-one-at-a-time yes
+wire 6 6 case 9 17>4 delay 12 gap 32 pulses 200 lost 0 error 1.188 bound 4.875 as-one-at-a-time yes
+wire 6 6 case 9 17>4 delay 12 gap 64 pulses 100 lost 0 error 1.500 bound 4.875 as-one-at-a-time yes
+wire 6 6 case 10 0>12 delay 6 gap 1 refused occupied injection
+wire 6 6 case 10 0>12 delay 6 gap 2 refused occupied injection
+wire 6 6 case 10 0>12 delay 6 gap 4 refused occupied injection
+wire 6 6 case 10 0>12 delay 6 gap 8 pulses 800 lost 0 error 0.500 bound 3.414 as-one-at-a-time yes
+wire 6 6 case 10 0>12 delay 6 gap 16 pulses 400 lost 0 error 1.000 bound 3.414 as-one-at-a-time yes
+wire 6 6 case 10 0>12 delay 6 gap 32 pulses 200 lost 0 error 1.125 bound 3.414 as-one-at-a-time yes
+wire 6 6 case 10 0>12 delay 6 gap 64 pulses 100 lost 0 error 1.000 bound 3.414 as-one-at-a-time yes
+wire 6 6 case 11 1>18 delay 11 gap 1 refused occupied injection
+wire 6 6 case 11 1>18 delay 11 gap 2 pulses 3200 lost 0 error 1.500 bound 3.496 as-one-at-a-time yes
+wire 6 6 case 11 1>18 delay 11 gap 4 pulses 1600 lost 0 error 1.000 bound 3.496 as-one-at-a-time yes
+wire 6 6 case 11 1>18 delay 11 gap 8 pulses 800 lost 0 error 1.500 bound 3.496 as-one-at-a-time yes
+wire 6 6 case 11 1>18 delay 11 gap 16 pulses 400 lost 0 error 1.250 bound 3.496 as-one-at-a-time yes
+wire 6 6 case 11 1>18 delay 11 gap 32 pulses 200 lost 0 error 1.125 bound 3.496 as-one-at-a-time yes
+wire 6 6 case 11 1>18 delay 11 gap 64 pulses 100 lost 0 error 1.375 bound 3.496 as-one-at-a-time yes
+wire 6 6 case 12 26>24 delay 8 gap 1 refused occupied injection
+wire 6 6 case 12 26>24 delay 8 gap 2 refused occupied injection
+wire 6 6 case 12 26>24 delay 8 gap 4 pulses 1600 lost 3 error 3.875 bound 3.667 as-one-at-a-time no
+wire 6 6 case 12 26>24 delay 8 gap 8 pulses 800 lost 0 error 1.000 bound 3.667 as-one-at-a-time yes
+wire 6 6 case 12 26>24 delay 8 gap 16 pulses 400 lost 0 error 1.000 bound 3.667 as-one-at-a-time yes
+wire 6 6 case 12 26>24 delay 8 gap 32 pulses 200 lost 0 error 1.078 bound 3.667 as-one-at-a-time yes
+wire 6 6 case 12 26>24 delay 8 gap 64 pulses 100 lost 0 error 1.375 bound 3.667 as-one-at-a-time yes
+wire 6 6 case 13 19>12 delay 10 gap 1 refused occupied injection
+wire 6 6 case 13 19>12 delay 10 gap 2 refused occupied injection
+wire 6 6 case 13 19>12 delay 10 gap 4 refused occupied injection
+wire 6 6 case 13 19>12 delay 10 gap 8 pulses 800 lost 13 error 9.000 bound 4.057 as-one-at-a-time no
+wire 6 6 case 13 19>12 delay 10 gap 16 pulses 400 lost 0 error 1.125 bound 4.057 as-one-at-a-time yes
+wire 6 6 case 13 19>12 delay 10 gap 32 pulses 200 lost 0 error 1.375 bound 4.057 as-one-at-a-time yes
+wire 6 6 case 13 19>12 delay 10 gap 64 pulses 100 lost 0 error 1.500 bound 4.057 as-one-at-a-time yes
+wire 6 6 case 14 22>12 delay 4 gap 1 refused occupied injection
+wire 6 6 case 14 22>12 delay 4 gap 2 refused occupied injection
+wire 6 6 case 14 22>12 delay 4 gap 4 pulses 1600 lost 0 error 1.819 bound 4.101 as-one-at-a-time yes
+wire 6 6 case 14 22>12 delay 4 gap 8 pulses 800 lost 0 error 1.486 bound 4.101 as-one-at-a-time yes
+wire 6 6 case 14 22>12 delay 4 gap 16 pulses 400 lost 0 error 1.324 bound 4.101 as-one-at-a-time yes
+wire 6 6 case 14 22>12 delay 4 gap 32 pulses 200 lost 0 error 1.815 bound 4.101 as-one-at-a-time yes
+wire 6 6 case 14 22>12 delay 4 gap 64 pulses 100 lost 0 error 1.000 bound 4.101 as-one-at-a-time yes
+wire 6 6 case 15 25>30 delay 4 gap 1 pulses 6400 lost 147 error 100.000 bound 3.407 as-one-at-a-time no
+wire 6 6 case 15 25>30 delay 4 gap 2 pulses 3200 lost 38 error 25.500 bound 3.407 as-one-at-a-time no
+wire 6 6 case 15 25>30 delay 4 gap 4 pulses 1600 lost 31 error 25.000 bound 3.407 as-one-at-a-time no
+wire 6 6 case 15 25>30 delay 4 gap 8 pulses 800 lost 0 error 0.781 bound 3.407 as-one-at-a-time yes
+wire 6 6 case 15 25>30 delay 4 gap 16 pulses 400 lost 0 error 1.000 bound 3.407 as-one-at-a-time yes
+wire 6 6 case 15 25>30 delay 4 gap 32 pulses 200 lost 0 error 1.500 bound 3.407 as-one-at-a-time yes
+wire 6 6 case 15 25>30 delay 4 gap 64 pulses 100 lost 0 error 0.750 bound 3.407 as-one-at-a-time yes
+wire 6 6 case 16 8>18 delay 12 gap 1 pulses 6400 lost 622 error 252.750 bound 3.640 as-one-at-a-time no
+wire 6 6 case 16 8>18 delay 12 gap 2 pulses 3200 lost 329 error 125.000 bound 3.640 as-one-at-a-time no
+wire 6 6 case 16 8>18 delay 12 gap 4 pulses 1600 lost 239 error 97.500 bound 3.640 as-one-at-a-time no
+wire 6 6 case 16 8>18 delay 12 gap 8 pulses 800 lost 0 error 1.000 bound 3.640 as-one-at-a-time yes
+wire 6 6 case 16 8>18 delay 12 gap 16 pulses 400 lost 0 error 0.953 bound 3.640 as-one-at-a-time yes
+wire 6 6 case 16 8>18 delay 12 gap 32 pulses 200 lost 0 error 1.062 bound 3.640 as-one-at-a-time yes
+wire 6 6 case 16 8>18 delay 12 gap 64 pulses 100 lost 0 error 1.047 bound 3.640 as-one-at-a-time yes
+wire 6 6 case 17 12>6 delay 5 gap 1 refused occupied injection
+wire 6 6 case 17 12>6 delay 5 gap 2 refused occupied injection
+wire 6 6 case 17 12>6 delay 5 gap 4 pulses 1600 lost 0 error 0.750 bound 3.729 as-one-at-a-time yes
+wire 6 6 case 17 12>6 delay 5 gap 8 pulses 800 lost 0 error 1.375 bound 3.729 as-one-at-a-time yes
+wire 6 6 case 17 12>6 delay 5 gap 16 pulses 400 lost 0 error 1.344 bound 3.729 as-one-at-a-time yes
+wire 6 6 case 17 12>6 delay 5 gap 32 pulses 200 lost 0 error 0.750 bound 3.729 as-one-at-a-time yes
+wire 6 6 case 17 12>6 delay 5 gap 64 pulses 100 lost 0 error 1.016 bound 3.729 as-one-at-a-time yes
+wire 6 6 case 18 27>18 delay 3 gap 1 refused occupied injection
+wire 6 6 case 18 27>18 delay 3 gap 2 pulses 3200 lost 55 error 35.333 bound 4.240 as-one-at-a-time no
+wire 6 6 case 18 27>18 delay 3 gap 4 pulses 1600 lost 0 error 1.354 bound 4.240 as-one-at-a-time yes
+wire 6 6 case 18 27>18 delay 3 gap 8 pulses 800 lost 0 error 1.146 bound 4.240 as-one-at-a-time yes
+wire 6 6 case 18 27>18 delay 3 gap 16 pulses 400 lost 0 error 0.927 bound 4.240 as-one-at-a-time yes
+wire 6 6 case 18 27>18 delay 3 gap 32 pulses 200 lost 0 error 1.385 bound 4.240 as-one-at-a-time yes
+wire 6 6 case 18 27>18 delay 3 gap 64 pulses 100 lost 0 error 1.378 bound 4.240 as-one-at-a-time yes
+wire 6 6 case 19 34>12 delay 7 gap 1 refused occupied injection
+wire 6 6 case 19 34>12 delay 7 gap 2 refused occupied injection
+wire 6 6 case 19 34>12 delay 7 gap 4 refused occupied injection
+wire 6 6 case 19 34>12 delay 7 gap 8 pulses 800 lost 0 error 1.677 bound 5.110 as-one-at-a-time yes
+wire 6 6 case 19 34>12 delay 7 gap 16 pulses 400 lost 0 error 1.839 bound 5.110 as-one-at-a-time yes
+wire 6 6 case 19 34>12 delay 7 gap 32 pulses 200 lost 0 error 1.435 bound 5.110 as-one-at-a-time yes
+wire 6 6 case 19 34>12 delay 7 gap 64 pulses 100 lost 0 error 1.952 bound 5.110 as-one-at-a-time yes
+wire 6 6 case 20 25>18 delay 9 gap 1 refused occupied injection
+wire 6 6 case 20 25>18 delay 9 gap 2 refused occupied injection
+wire 6 6 case 20 25>18 delay 9 gap 4 pulses 1600 lost 0 error 1.250 bound 4.438 as-one-at-a-time yes
+wire 6 6 case 20 25>18 delay 9 gap 8 pulses 800 lost 0 error 1.250 bound 4.438 as-one-at-a-time yes
+wire 6 6 case 20 25>18 delay 9 gap 16 pulses 400 lost 0 error 1.000 bound 4.438 as-one-at-a-time yes
+wire 6 6 case 20 25>18 delay 9 gap 32 pulses 200 lost 0 error 1.406 bound 4.438 as-one-at-a-time yes
+wire 6 6 case 20 25>18 delay 9 gap 64 pulses 100 lost 0 error 1.250 bound 4.438 as-one-at-a-time yes
+wire 6 6 case 21 0>12 delay 12 gap 1 refused occupied injection
+wire 6 6 case 21 0>12 delay 12 gap 2 refused occupied injection
+wire 6 6 case 21 0>12 delay 12 gap 4 pulses 1600 lost 0 error 0.500 bound 3.414 as-one-at-a-time yes
+wire 6 6 case 21 0>12 delay 12 gap 8 pulses 800 lost 0 error 1.000 bound 3.414 as-one-at-a-time yes
+wire 6 6 case 21 0>12 delay 12 gap 16 pulses 400 lost 0 error 1.062 bound 3.414 as-one-at-a-time yes
+wire 6 6 case 21 0>12 delay 12 gap 32 pulses 200 lost 0 error 1.500 bound 3.414 as-one-at-a-time yes
+wire 6 6 case 21 0>12 delay 12 gap 64 pulses 100 lost 0 error 1.594 bound 3.414 as-one-at-a-time yes
+wire 6 6 case 22 19>24 delay 3 gap 1 pulses 6400 lost 207 error 125.000 bound 3.465 as-one-at-a-time no
+wire 6 6 case 22 19>24 delay 3 gap 2 pulses 3200 lost 0 error 1.000 bound 3.465 as-one-at-a-time yes
+wire 6 6 case 22 19>24 delay 3 gap 4 pulses 1600 lost 0 error 0.750 bound 3.465 as-one-at-a-time yes
+wire 6 6 case 22 19>24 delay 3 gap 8 pulses 800 lost 0 error 1.250 bound 3.465 as-one-at-a-time yes
+wire 6 6 case 22 19>24 delay 3 gap 16 pulses 400 lost 0 error 1.500 bound 3.465 as-one-at-a-time yes
+wire 6 6 case 22 19>24 delay 3 gap 32 pulses 200 lost 0 error 1.250 bound 3.465 as-one-at-a-time yes
+wire 6 6 case 22 19>24 delay 3 gap 64 pulses 100 lost 0 error 1.875 bound 3.465 as-one-at-a-time yes
+wire 6 6 case 23 32>2 delay 3 gap 1 refused occupied injection
+wire 6 6 case 23 32>2 delay 3 gap 2 refused occupied injection
+wire 6 6 case 23 32>2 delay 3 gap 4 refused occupied injection
+wire 6 6 case 23 32>2 delay 3 gap 8 refused occupied injection
+wire 6 6 case 23 32>2 delay 3 gap 16 pulses 400 lost 0 error 1.258 bound 3.455 as-one-at-a-time yes
+wire 6 6 case 23 32>2 delay 3 gap 32 pulses 200 lost 0 error 1.048 bound 3.455 as-one-at-a-time yes
+wire 6 6 case 23 32>2 delay 3 gap 64 pulses 100 lost 0 error 1.375 bound 3.455 as-one-at-a-time yes
+wire 6 6 case 24 14>12 delay 2 gap 1 refused occupied injection
+wire 6 6 case 24 14>12 delay 2 gap 2 refused occupied injection
+wire 6 6 case 24 14>12 delay 2 gap 4 refused occupied injection
+wire 6 6 case 24 14>12 delay 2 gap 8 pulses 800 lost 0 error 1.750 bound 3.924 as-one-at-a-time yes
+wire 6 6 case 24 14>12 delay 2 gap 16 pulses 400 lost 0 error 1.875 bound 3.924 as-one-at-a-time yes
+wire 6 6 case 24 14>12 delay 2 gap 32 pulses 200 lost 0 error 1.125 bound 3.924 as-one-at-a-time yes
+wire 6 6 case 24 14>12 delay 2 gap 64 pulses 100 lost 0 error 1.062 bound 3.924 as-one-at-a-time yes
+wire 6 6 case 25 17>6 delay 12 gap 1 refused occupied injection
+wire 6 6 case 25 17>6 delay 12 gap 2 refused occupied injection
+wire 6 6 case 25 17>6 delay 12 gap 4 refused occupied injection
+wire 6 6 case 25 17>6 delay 12 gap 8 pulses 800 lost 0 error 1.476 bound 3.495 as-one-at-a-time yes
+wire 6 6 case 25 17>6 delay 12 gap 16 pulses 400 lost 0 error 1.620 bound 3.495 as-one-at-a-time yes
+wire 6 6 case 25 17>6 delay 12 gap 32 pulses 200 lost 0 error 1.593 bound 3.495 as-one-at-a-time yes
+wire 6 6 case 25 17>6 delay 12 gap 64 pulses 100 lost 0 error 1.155 bound 3.495 as-one-at-a-time yes
+wire 6 6 case 26 32>2 delay 1 gap 1 refused occupied injection
+wire 6 6 case 26 32>2 delay 1 gap 2 refused occupied injection
+wire 6 6 case 26 32>2 delay 1 gap 4 pulses 1600 lost 0 error 0.976 bound 3.455 as-one-at-a-time yes
+wire 6 6 case 26 32>2 delay 1 gap 8 pulses 800 lost 0 error 0.871 bound 3.455 as-one-at-a-time yes
+wire 6 6 case 26 32>2 delay 1 gap 16 pulses 400 lost 0 error 0.961 bound 3.455 as-one-at-a-time yes
+wire 6 6 case 26 32>2 delay 1 gap 32 pulses 200 lost 0 error 1.423 bound 3.455 as-one-at-a-time yes
+wire 6 6 case 26 32>2 delay 1 gap 64 pulses 100 lost 0 error 0.833 bound 3.455 as-one-at-a-time yes
+wire 6 6 case 27 15>5 delay 6 gap 1 pulses 6400 lost 75 error 50.000 bound 3.479 as-one-at-a-time no
+wire 6 6 case 27 15>5 delay 6 gap 2 refused occupied injection
+wire 6 6 case 27 15>5 delay 6 gap 4 pulses 1600 lost 0 error 1.500 bound 3.479 as-one-at-a-time yes
+wire 6 6 case 27 15>5 delay 6 gap 8 pulses 800 lost 0 error 1.250 bound 3.479 as-one-at-a-time yes
+wire 6 6 case 27 15>5 delay 6 gap 16 pulses 400 lost 0 error 1.375 bound 3.479 as-one-at-a-time yes
+wire 6 6 case 27 15>5 delay 6 gap 32 pulses 200 lost 0 error 1.188 bound 3.479 as-one-at-a-time yes
+wire 6 6 case 27 15>5 delay 6 gap 64 pulses 100 lost 0 error 1.625 bound 3.479 as-one-at-a-time yes
+wire 6 6 case 28 14>1 delay 1 gap 1 refused occupied injection
+wire 6 6 case 28 14>1 delay 1 gap 2 refused occupied injection
+wire 6 6 case 28 14>1 delay 1 gap 4 refused occupied injection
+wire 6 6 case 28 14>1 delay 1 gap 8 refused occupied injection
+wire 6 6 case 28 14>1 delay 1 gap 16 pulses 400 lost 0 error 1.500 bound 4.103 as-one-at-a-time yes
+wire 6 6 case 28 14>1 delay 1 gap 32 pulses 200 lost 0 error 1.031 bound 4.103 as-one-at-a-time yes
+wire 6 6 case 28 14>1 delay 1 gap 64 pulses 100 lost 0 error 1.031 bound 4.103 as-one-at-a-time yes
+wire 6 6 case 29 29>30 delay 10 gap 1 refused occupied injection
+wire 6 6 case 29 29>30 delay 10 gap 2 refused occupied injection
+wire 6 6 case 29 29>30 delay 10 gap 4 pulses 1600 lost 0 error 0.500 bound 3.645 as-one-at-a-time yes
+wire 6 6 case 29 29>30 delay 10 gap 8 pulses 800 lost 0 error 1.562 bound 3.645 as-one-at-a-time yes
+wire 6 6 case 29 29>30 delay 10 gap 16 pulses 400 lost 0 error 1.281 bound 3.645 as-one-at-a-time yes
+wire 6 6 case 29 29>30 delay 10 gap 32 pulses 200 lost 0 error 1.500 bound 3.645 as-one-at-a-time yes
+wire 6 6 case 29 29>30 delay 10 gap 64 pulses 100 lost 0 error 0.750 bound 3.645 as-one-at-a-time yes
+wire 6 6 case 30 15>3 delay 9 gap 1 refused occupied injection
+wire 6 6 case 30 15>3 delay 9 gap 2 refused occupied injection
+wire 6 6 case 30 15>3 delay 9 gap 4 pulses 1600 lost 0 error 0.833 bound 3.865 as-one-at-a-time yes
+wire 6 6 case 30 15>3 delay 9 gap 8 pulses 800 lost 0 error 1.250 bound 3.865 as-one-at-a-time yes
+wire 6 6 case 30 15>3 delay 9 gap 16 pulses 400 lost 0 error 1.062 bound 3.865 as-one-at-a-time yes
+wire 6 6 case 30 15>3 delay 9 gap 32 pulses 200 lost 0 error 1.109 bound 3.865 as-one-at-a-time yes
+wire 6 6 case 30 15>3 delay 9 gap 64 pulses 100 lost 0 error 1.406 bound 3.865 as-one-at-a-time yes
+wire 6 6 case 31 14>18 delay 9 gap 1 refused occupied injection
+wire 6 6 case 31 14>18 delay 9 gap 2 refused occupied injection
+wire 6 6 case 31 14>18 delay 9 gap 4 pulses 1600 lost 0 error 0.812 bound 3.701 as-one-at-a-time yes
+wire 6 6 case 31 14>18 delay 9 gap 8 pulses 800 lost 0 error 0.812 bound 3.701 as-one-at-a-time yes
+wire 6 6 case 31 14>18 delay 9 gap 16 pulses 400 lost 0 error 0.750 bound 3.701 as-one-at-a-time yes
+wire 6 6 case 31 14>18 delay 9 gap 32 pulses 200 lost 0 error 1.094 bound 3.701 as-one-at-a-time yes
+wire 6 6 case 31 14>18 delay 9 gap 64 pulses 100 lost 0 error 1.594 bound 3.701 as-one-at-a-time yes
+wire 6 6 case 32 20>2 delay 1 gap 1 refused occupied injection
+wire 6 6 case 32 20>2 delay 1 gap 2 refused occupied injection
+wire 6 6 case 32 20>2 delay 1 gap 4 refused occupied injection
+wire 6 6 case 32 20>2 delay 1 gap 8 refused occupied injection
+wire 6 6 case 32 20>2 delay 1 gap 16 pulses 400 lost 0 error 1.107 bound 3.930 as-one-at-a-time yes
+wire 6 6 case 32 20>2 delay 1 gap 32 pulses 200 lost 0 error 1.429 bound 3.930 as-one-at-a-time yes
+wire 6 6 case 32 20>2 delay 1 gap 64 pulses 100 lost 0 error 0.982 bound 3.930 as-one-at-a-time yes
+wire 6 6 case 33 18>5 delay 11 gap 1 pulses 6400 lost 150 error 100.000 bound 3.395 as-one-at-a-time no
+wire 6 6 case 33 18>5 delay 11 gap 2 pulses 3200 lost 0 error 1.000 bound 3.395 as-one-at-a-time yes
+wire 6 6 case 33 18>5 delay 11 gap 4 pulses 1600 lost 0 error 1.000 bound 3.395 as-one-at-a-time yes
+wire 6 6 case 33 18>5 delay 11 gap 8 pulses 800 lost 0 error 1.500 bound 3.395 as-one-at-a-time yes
+wire 6 6 case 33 18>5 delay 11 gap 16 pulses 400 lost 0 error 1.250 bound 3.395 as-one-at-a-time yes
+wire 6 6 case 33 18>5 delay 11 gap 32 pulses 200 lost 0 error 1.250 bound 3.395 as-one-at-a-time yes
+wire 6 6 case 33 18>5 delay 11 gap 64 pulses 100 lost 0 error 1.250 bound 3.395 as-one-at-a-time yes
+wire 6 6 case 34 17>1 delay 3 gap 1 refused occupied injection
+wire 6 6 case 34 17>1 delay 3 gap 2 refused occupied injection
+wire 6 6 case 34 17>1 delay 3 gap 4 pulses 1600 lost 0 error 1.286 bound 3.746 as-one-at-a-time yes
+wire 6 6 case 34 17>1 delay 3 gap 8 pulses 800 lost 0 error 1.286 bound 3.746 as-one-at-a-time yes
+wire 6 6 case 34 17>1 delay 3 gap 16 pulses 400 lost 0 error 0.857 bound 3.746 as-one-at-a-time yes
+wire 6 6 case 34 17>1 delay 3 gap 32 pulses 200 lost 0 error 0.911 bound 3.746 as-one-at-a-time yes
+wire 6 6 case 34 17>1 delay 3 gap 64 pulses 100 lost 0 error 1.143 bound 3.746 as-one-at-a-time yes
+wire 6 6 case 35 34>18 delay 8 gap 1 refused occupied injection
+wire 6 6 case 35 34>18 delay 8 gap 2 refused occupied injection
+wire 6 6 case 35 34>18 delay 8 gap 4 refused occupied injection
+wire 6 6 case 35 34>18 delay 8 gap 8 pulses 800 lost 0 error 1.071 bound 4.911 as-one-at-a-time yes
+wire 6 6 case 35 34>18 delay 8 gap 16 pulses 400 lost 0 error 0.929 bound 4.911 as-one-at-a-time yes
+wire 6 6 case 35 34>18 delay 8 gap 32 pulses 200 lost 0 error 1.250 bound 4.911 as-one-at-a-time yes
+wire 6 6 case 35 34>18 delay 8 gap 64 pulses 100 lost 0 error 1.379 bound 4.911 as-one-at-a-time yes
+wire 6 6 case 36 19>4 delay 4 gap 1 pulses 6400 lost 364 error 200.000 bound 3.465 as-one-at-a-time no
+wire 6 6 case 36 19>4 delay 4 gap 2 refused occupied injection
+wire 6 6 case 36 19>4 delay 4 gap 4 pulses 1600 lost 108 error 75.000 bound 3.465 as-one-at-a-time no
+wire 6 6 case 36 19>4 delay 4 gap 8 pulses 800 lost 0 error 1.000 bound 3.465 as-one-at-a-time yes
+wire 6 6 case 36 19>4 delay 4 gap 16 pulses 400 lost 0 error 1.250 bound 3.465 as-one-at-a-time yes
+wire 6 6 case 36 19>4 delay 4 gap 32 pulses 200 lost 0 error 1.625 bound 3.465 as-one-at-a-time yes
+wire 6 6 case 36 19>4 delay 4 gap 64 pulses 100 lost 0 error 1.531 bound 3.465 as-one-at-a-time yes
+wire 6 6 case 37 13>12 delay 12 gap 1 refused occupied injection
+wire 6 6 case 37 13>12 delay 12 gap 2 pulses 3200 lost 371 error 170.000 bound 4.016 as-one-at-a-time no
+wire 6 6 case 37 13>12 delay 12 gap 4 pulses 1600 lost 0 error 1.125 bound 4.016 as-one-at-a-time yes
+wire 6 6 case 37 13>12 delay 12 gap 8 pulses 800 lost 0 error 1.312 bound 4.016 as-one-at-a-time yes
+wire 6 6 case 37 13>12 delay 12 gap 16 pulses 400 lost 0 error 1.000 bound 4.016 as-one-at-a-time yes
+wire 6 6 case 37 13>12 delay 12 gap 32 pulses 200 lost 0 error 0.844 bound 4.016 as-one-at-a-time yes
+wire 6 6 case 37 13>12 delay 12 gap 64 pulses 100 lost 0 error 1.375 bound 4.016 as-one-at-a-time yes
+wire 6 6 case 38 29>1 delay 3 gap 1 refused occupied injection
+wire 6 6 case 38 29>1 delay 3 gap 2 refused occupied injection
+wire 6 6 case 38 29>1 delay 3 gap 4 refused occupied injection
+wire 6 6 case 38 29>1 delay 3 gap 8 pulses 800 lost 0 error 1.468 bound 4.860 as-one-at-a-time yes
+wire 6 6 case 38 29>1 delay 3 gap 16 pulses 400 lost 0 error 1.129 bound 4.860 as-one-at-a-time yes
+wire 6 6 case 38 29>1 delay 3 gap 32 pulses 200 lost 0 error 1.484 bound 4.860 as-one-at-a-time yes
+wire 6 6 case 38 29>1 delay 3 gap 64 pulses 100 lost 0 error 1.655 bound 4.860 as-one-at-a-time yes
+wire 6 6 case 39 13>3 delay 4 gap 1 pulses 6400 lost 299 error 149.500 bound 3.640 as-one-at-a-time no
+wire 6 6 case 39 13>3 delay 4 gap 2 pulses 3200 lost 178 error 81.375 bound 3.640 as-one-at-a-time no
+wire 6 6 case 39 13>3 delay 4 gap 4 pulses 1600 lost 409 error 200.000 bound 3.640 as-one-at-a-time no
+wire 6 6 case 39 13>3 delay 4 gap 8 pulses 800 lost 0 error 1.000 bound 3.640 as-one-at-a-time yes
+wire 6 6 case 39 13>3 delay 4 gap 16 pulses 400 lost 0 error 1.188 bound 3.640 as-one-at-a-time yes
+wire 6 6 case 39 13>3 delay 4 gap 32 pulses 200 lost 0 error 1.188 bound 3.640 as-one-at-a-time yes
+wire 6 6 case 39 13>3 delay 4 gap 64 pulses 100 lost 0 error 0.762 bound 3.640 as-one-at-a-time yes
+wire 6 20 case 0 99>12 delay 8 gap 1 refused occupied injection
+wire 6 20 case 0 99>12 delay 8 gap 2 pulses 3200 lost 0 error 1.182 bound 4.666 as-one-at-a-time yes
+wire 6 20 case 0 99>12 delay 8 gap 4 pulses 1600 lost 0 error 1.279 bound 4.666 as-one-at-a-time yes
+wire 6 20 case 0 99>12 delay 8 gap 8 pulses 800 lost 0 error 1.697 bound 4.666 as-one-at-a-time yes
+wire 6 20 case 0 99>12 delay 8 gap 16 pulses 400 lost 0 error 1.361 bound 4.666 as-one-at-a-time yes
+wire 6 20 case 0 99>12 delay 8 gap 32 pulses 200 lost 0 error 1.454 bound 4.666 as-one-at-a-time yes
+wire 6 20 case 0 99>12 delay 8 gap 64 pulses 100 lost 0 error 1.442 bound 4.666 as-one-at-a-time yes
+wire 6 20 case 1 75>96 delay 6 gap 1 pulses 6400 lost 0 error 1.170 bound 4.771 as-one-at-a-time yes
+wire 6 20 case 1 75>96 delay 6 gap 2 pulses 3200 lost 0 error 1.531 bound 4.771 as-one-at-a-time yes
+wire 6 20 case 1 75>96 delay 6 gap 4 pulses 1600 lost 0 error 1.266 bound 4.771 as-one-at-a-time yes
+wire 6 20 case 1 75>96 delay 6 gap 8 pulses 800 lost 0 error 1.094 bound 4.771 as-one-at-a-time yes
+wire 6 20 case 1 75>96 delay 6 gap 16 pulses 400 lost 0 error 1.660 bound 4.771 as-one-at-a-time yes
+wire 6 20 case 1 75>96 delay 6 gap 32 pulses 200 lost 0 error 1.442 bound 4.771 as-one-at-a-time yes
+wire 6 20 case 1 75>96 delay 6 gap 64 pulses 100 lost 0 error 1.469 bound 4.771 as-one-at-a-time yes
+wire 6 20 case 2 59>18 delay 9 gap 1 refused occupied injection
+wire 6 20 case 2 59>18 delay 9 gap 2 refused occupied injection
+wire 6 20 case 2 59>18 delay 9 gap 4 refused occupied injection
+wire 6 20 case 2 59>18 delay 9 gap 8 pulses 800 lost 4 error 3.115 bound 6.185 as-one-at-a-time no
+wire 6 20 case 2 59>18 delay 9 gap 16 pulses 400 lost 0 error 1.418 bound 6.185 as-one-at-a-time yes
+wire 6 20 case 2 59>18 delay 9 gap 32 pulses 200 lost 0 error 2.187 bound 6.185 as-one-at-a-time yes
+wire 6 20 case 2 59>18 delay 9 gap 64 pulses 100 lost 0 error 1.593 bound 6.185 as-one-at-a-time yes
+wire 6 20 case 3 70>6 delay 9 gap 1 refused occupied injection
+wire 6 20 case 3 70>6 delay 9 gap 2 refused occupied injection
+wire 6 20 case 3 70>6 delay 9 gap 4 pulses 1600 lost 0 error 1.425 bound 4.646 as-one-at-a-time yes
+wire 6 20 case 3 70>6 delay 9 gap 8 pulses 800 lost 0 error 1.815 bound 4.646 as-one-at-a-time yes
+wire 6 20 case 3 70>6 delay 9 gap 16 pulses 400 lost 0 error 1.907 bound 4.646 as-one-at-a-time yes
+wire 6 20 case 3 70>6 delay 9 gap 32 pulses 200 lost 0 error 1.137 bound 4.646 as-one-at-a-time yes
+wire 6 20 case 3 70>6 delay 9 gap 64 pulses 100 lost 0 error 1.364 bound 4.646 as-one-at-a-time yes
+wire 6 20 case 4 60>90 delay 3 gap 1 pulses 6400 lost 0 error 1.941 bound 4.656 as-one-at-a-time yes
+wire 6 20 case 4 60>90 delay 3 gap 2 pulses 3200 lost 0 error 1.994 bound 4.656 as-one-at-a-time yes
+wire 6 20 case 4 60>90 delay 3 gap 4 pulses 1600 lost 0 error 1.859 bound 4.656 as-one-at-a-time yes
+wire 6 20 case 4 60>90 delay 3 gap 8 pulses 800 lost 0 error 1.877 bound 4.656 as-one-at-a-time yes
+wire 6 20 case 4 60>90 delay 3 gap 16 pulses 400 lost 0 error 1.778 bound 4.656 as-one-at-a-time yes
+wire 6 20 case 4 60>90 delay 3 gap 32 pulses 200 lost 0 error 1.500 bound 4.656 as-one-at-a-time yes
+wire 6 20 case 4 60>90 delay 3 gap 64 pulses 100 lost 0 error 1.491 bound 4.656 as-one-at-a-time yes
+wire 6 20 case 5 52>18 delay 12 gap 1 refused occupied injection
+wire 6 20 case 5 52>18 delay 12 gap 2 refused occupied injection
+wire 6 20 case 5 52>18 delay 12 gap 4 pulses 1600 lost 1 error 1.196 bound 5.723 as-one-at-a-time no
+wire 6 20 case 5 52>18 delay 12 gap 8 pulses 800 lost 0 error 1.881 bound 5.723 as-one-at-a-time yes
+wire 6 20 case 5 52>18 delay 12 gap 16 pulses 400 lost 0 error 1.504 bound 5.723 as-one-at-a-time yes
+wire 6 20 case 5 52>18 delay 12 gap 32 pulses 200 lost 0 error 1.720 bound 5.723 as-one-at-a-time yes
+wire 6 20 case 5 52>18 delay 12 gap 64 pulses 100 lost 0 error 1.504 bound 5.723 as-one-at-a-time yes
+wire 6 20 case 6 16>5 delay 8 gap 1 pulses 6400 lost 89 error 50.000 bound 4.410 as-one-at-a-time no
+wire 6 20 case 6 16>5 delay 8 gap 2 pulses 3200 lost 0 error 1.663 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 6 16>5 delay 8 gap 4 pulses 1600 lost 0 error 1.413 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 6 16>5 delay 8 gap 8 pulses 800 lost 0 error 1.562 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 6 16>5 delay 8 gap 16 pulses 400 lost 0 error 1.516 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 6 16>5 delay 8 gap 32 pulses 200 lost 0 error 1.391 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 6 16>5 delay 8 gap 64 pulses 100 lost 0 error 1.500 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 7 25>84 delay 6 gap 1 pulses 6400 lost 0 error 1.531 bound 4.834 as-one-at-a-time yes
+wire 6 20 case 7 25>84 delay 6 gap 2 pulses 3200 lost 0 error 1.590 bound 4.834 as-one-at-a-time yes
+wire 6 20 case 7 25>84 delay 6 gap 4 pulses 1600 lost 0 error 1.295 bound 4.834 as-one-at-a-time yes
+wire 6 20 case 7 25>84 delay 6 gap 8 pulses 800 lost 0 error 1.547 bound 4.834 as-one-at-a-time yes
+wire 6 20 case 7 25>84 delay 6 gap 16 pulses 400 lost 0 error 1.663 bound 4.834 as-one-at-a-time yes
+wire 6 20 case 7 25>84 delay 6 gap 32 pulses 200 lost 0 error 1.812 bound 4.834 as-one-at-a-time yes
+wire 6 20 case 7 25>84 delay 6 gap 64 pulses 100 lost 0 error 1.491 bound 4.834 as-one-at-a-time yes
+wire 6 20 case 8 62>48 delay 11 gap 1 pulses 6400 lost 3 error 1.754 bound 5.424 as-one-at-a-time no
+wire 6 20 case 8 62>48 delay 11 gap 2 pulses 3200 lost 0 error 1.828 bound 5.424 as-one-at-a-time yes
+wire 6 20 case 8 62>48 delay 11 gap 4 pulses 1600 lost 0 error 1.204 bound 5.424 as-one-at-a-time yes
+wire 6 20 case 8 62>48 delay 11 gap 8 pulses 800 lost 0 error 1.602 bound 5.424 as-one-at-a-time yes
+wire 6 20 case 8 62>48 delay 11 gap 16 pulses 400 lost 0 error 1.801 bound 5.424 as-one-at-a-time yes
+wire 6 20 case 8 62>48 delay 11 gap 32 pulses 200 lost 0 error 1.781 bound 5.424 as-one-at-a-time yes
+wire 6 20 case 8 62>48 delay 11 gap 64 pulses 100 lost 0 error 1.696 bound 5.424 as-one-at-a-time yes
+wire 6 20 case 9 21>102 delay 9 gap 1 pulses 6400 lost 0 error 1.312 bound 4.766 as-one-at-a-time yes
+wire 6 20 case 9 21>102 delay 9 gap 2 pulses 3200 lost 2 error 1.586 bound 4.766 as-one-at-a-time no
+wire 6 20 case 9 21>102 delay 9 gap 4 pulses 1600 lost 0 error 1.947 bound 4.766 as-one-at-a-time yes
+wire 6 20 case 9 21>102 delay 9 gap 8 pulses 800 lost 0 error 1.500 bound 4.766 as-one-at-a-time yes
+wire 6 20 case 9 21>102 delay 9 gap 16 pulses 400 lost 0 error 1.375 bound 4.766 as-one-at-a-time yes
+wire 6 20 case 9 21>102 delay 9 gap 32 pulses 200 lost 0 error 1.672 bound 4.766 as-one-at-a-time yes
+wire 6 20 case 9 21>102 delay 9 gap 64 pulses 100 lost 0 error 1.609 bound 4.766 as-one-at-a-time yes
+wire 6 20 case 10 34>2 delay 5 gap 1 refused occupied injection
+wire 6 20 case 10 34>2 delay 5 gap 2 refused occupied injection
+wire 6 20 case 10 34>2 delay 5 gap 4 refused occupied injection
+wire 6 20 case 10 34>2 delay 5 gap 8 refused occupied injection
+wire 6 20 case 10 34>2 delay 5 gap 16 pulses 400 lost 0 error 1.366 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 10 34>2 delay 5 gap 32 pulses 200 lost 0 error 1.460 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 10 34>2 delay 5 gap 64 pulses 100 lost 0 error 1.710 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 11 103>18 delay 1 gap 1 pulses 6400 lost 0 error 1.238 bound 4.565 as-one-at-a-time yes
+wire 6 20 case 11 103>18 delay 1 gap 2 pulses 3200 lost 0 error 1.923 bound 4.565 as-one-at-a-time yes
+wire 6 20 case 11 103>18 delay 1 gap 4 pulses 1600 lost 0 error 1.962 bound 4.565 as-one-at-a-time yes
+wire 6 20 case 11 103>18 delay 1 gap 8 pulses 800 lost 0 error 1.481 bound 4.565 as-one-at-a-time yes
+wire 6 20 case 11 103>18 delay 1 gap 16 pulses 400 lost 0 error 1.395 bound 4.565 as-one-at-a-time yes
+wire 6 20 case 11 103>18 delay 1 gap 32 pulses 200 lost 0 error 1.538 bound 4.565 as-one-at-a-time yes
+wire 6 20 case 11 103>18 delay 1 gap 64 pulses 100 lost 0 error 1.388 bound 4.565 as-one-at-a-time yes
+wire 6 20 case 12 51>42 delay 1 gap 1 pulses 6400 lost 76 error 44.750 bound 5.330 as-one-at-a-time no
+wire 6 20 case 12 51>42 delay 1 gap 2 pulses 3200 lost 3 error 1.844 bound 5.330 as-one-at-a-time no
+wire 6 20 case 12 51>42 delay 1 gap 4 pulses 1600 lost 0 error 1.233 bound 5.330 as-one-at-a-time yes
+wire 6 20 case 12 51>42 delay 1 gap 8 pulses 800 lost 0 error 1.221 bound 5.330 as-one-at-a-time yes
+wire 6 20 case 12 51>42 delay 1 gap 16 pulses 400 lost 0 error 1.516 bound 5.330 as-one-at-a-time yes
+wire 6 20 case 12 51>42 delay 1 gap 32 pulses 200 lost 0 error 1.590 bound 5.330 as-one-at-a-time yes
+wire 6 20 case 12 51>42 delay 1 gap 64 pulses 100 lost 0 error 2.129 bound 5.330 as-one-at-a-time yes
+wire 6 20 case 13 100>114 delay 8 gap 1 pulses 6400 lost 0 error 1.469 bound 4.571 as-one-at-a-time yes
+wire 6 20 case 13 100>114 delay 8 gap 2 pulses 3200 lost 0 error 1.566 bound 4.571 as-one-at-a-time yes
+wire 6 20 case 13 100>114 delay 8 gap 4 pulses 1600 lost 0 error 1.151 bound 4.571 as-one-at-a-time yes
+wire 6 20 case 13 100>114 delay 8 gap 8 pulses 800 lost 0 error 1.469 bound 4.571 as-one-at-a-time yes
+wire 6 20 case 13 100>114 delay 8 gap 16 pulses 400 lost 0 error 1.438 bound 4.571 as-one-at-a-time yes
+wire 6 20 case 13 100>114 delay 8 gap 32 pulses 200 lost 0 error 1.219 bound 4.571 as-one-at-a-time yes
+wire 6 20 case 13 100>114 delay 8 gap 64 pulses 100 lost 0 error 1.609 bound 4.571 as-one-at-a-time yes
+wire 6 20 case 14 95>78 delay 12 gap 1 pulses 6400 lost 1 error 2.020 bound 6.052 as-one-at-a-time no
+wire 6 20 case 14 95>78 delay 12 gap 2 pulses 3200 lost 0 error 1.500 bound 6.052 as-one-at-a-time yes
+wire 6 20 case 14 95>78 delay 12 gap 4 pulses 1600 lost 0 error 1.312 bound 6.052 as-one-at-a-time yes
+wire 6 20 case 14 95>78 delay 12 gap 8 pulses 800 lost 0 error 1.557 bound 6.052 as-one-at-a-time yes
+wire 6 20 case 14 95>78 delay 12 gap 16 pulses 400 lost 0 error 1.535 bound 6.052 as-one-at-a-time yes
+wire 6 20 case 14 95>78 delay 12 gap 32 pulses 200 lost 0 error 1.500 bound 6.052 as-one-at-a-time yes
+wire 6 20 case 14 95>78 delay 12 gap 64 pulses 100 lost 0 error 1.444 bound 6.052 as-one-at-a-time yes
+wire 6 20 case 15 94>66 delay 7 gap 1 pulses 6400 lost 1 error 1.328 bound 6.381 as-one-at-a-time no
+wire 6 20 case 15 94>66 delay 7 gap 2 pulses 3200 lost 2 error 2.127 bound 6.381 as-one-at-a-time no
+wire 6 20 case 15 94>66 delay 7 gap 4 pulses 1600 lost 0 error 1.612 bound 6.381 as-one-at-a-time yes
+wire 6 20 case 15 94>66 delay 7 gap 8 pulses 800 lost 0 error 2.469 bound 6.381 as-one-at-a-time yes
+wire 6 20 case 15 94>66 delay 7 gap 16 pulses 400 lost 0 error 1.525 bound 6.381 as-one-at-a-time yes
+wire 6 20 case 15 94>66 delay 7 gap 32 pulses 200 lost 0 error 1.542 bound 6.381 as-one-at-a-time yes
+wire 6 20 case 15 94>66 delay 7 gap 64 pulses 100 lost 0 error 1.064 bound 6.381 as-one-at-a-time yes
+wire 6 20 case 16 16>78 delay 11 gap 1 pulses 6400 lost 14 error 4.225 bound 4.935 as-one-at-a-time no
+wire 6 20 case 16 16>78 delay 11 gap 2 pulses 3200 lost 11 error 3.438 bound 4.935 as-one-at-a-time no
+wire 6 20 case 16 16>78 delay 11 gap 4 pulses 1600 lost 11 error 5.181 bound 4.935 as-one-at-a-time no
+wire 6 20 case 16 16>78 delay 11 gap 8 pulses 800 lost 0 error 1.516 bound 4.935 as-one-at-a-time yes
+wire 6 20 case 16 16>78 delay 11 gap 16 pulses 400 lost 0 error 1.446 bound 4.935 as-one-at-a-time yes
+wire 6 20 case 16 16>78 delay 11 gap 32 pulses 200 lost 0 error 1.535 bound 4.935 as-one-at-a-time yes
+wire 6 20 case 16 16>78 delay 11 gap 64 pulses 100 lost 0 error 1.728 bound 4.935 as-one-at-a-time yes
+wire 6 20 case 17 110>78 delay 7 gap 1 pulses 6400 lost 0 error 1.438 bound 4.926 as-one-at-a-time yes
+wire 6 20 case 17 110>78 delay 7 gap 2 pulses 3200 lost 0 error 1.322 bound 4.926 as-one-at-a-time yes
+wire 6 20 case 17 110>78 delay 7 gap 4 pulses 1600 lost 0 error 1.512 bound 4.926 as-one-at-a-time yes
+wire 6 20 case 17 110>78 delay 7 gap 8 pulses 800 lost 0 error 1.250 bound 4.926 as-one-at-a-time yes
+wire 6 20 case 17 110>78 delay 7 gap 16 pulses 400 lost 0 error 1.337 bound 4.926 as-one-at-a-time yes
+wire 6 20 case 17 110>78 delay 7 gap 32 pulses 200 lost 0 error 1.312 bound 4.926 as-one-at-a-time yes
+wire 6 20 case 17 110>78 delay 7 gap 64 pulses 100 lost 0 error 1.406 bound 4.926 as-one-at-a-time yes
+wire 6 20 case 18 3>72 delay 3 gap 1 pulses 6400 lost 9 error 3.629 bound 4.607 as-one-at-a-time no
+wire 6 20 case 18 3>72 delay 3 gap 2 pulses 3200 lost 17 error 7.597 bound 4.607 as-one-at-a-time no
+wire 6 20 case 18 3>72 delay 3 gap 4 pulses 1600 lost 0 error 1.516 bound 4.607 as-one-at-a-time yes
+wire 6 20 case 18 3>72 delay 3 gap 8 pulses 800 lost 0 error 1.316 bound 4.607 as-one-at-a-time yes
+wire 6 20 case 18 3>72 delay 3 gap 16 pulses 400 lost 0 error 1.547 bound 4.607 as-one-at-a-time yes
+wire 6 20 case 18 3>72 delay 3 gap 32 pulses 200 lost 0 error 1.760 bound 4.607 as-one-at-a-time yes
+wire 6 20 case 18 3>72 delay 3 gap 64 pulses 100 lost 0 error 1.492 bound 4.607 as-one-at-a-time yes
+wire 6 20 case 19 104>18 delay 7 gap 1 pulses 6400 lost 0 error 1.627 bound 4.689 as-one-at-a-time yes
+wire 6 20 case 19 104>18 delay 7 gap 2 pulses 3200 lost 0 error 1.397 bound 4.689 as-one-at-a-time yes
+wire 6 20 case 19 104>18 delay 7 gap 4 pulses 1600 lost 0 error 1.589 bound 4.689 as-one-at-a-time yes
+wire 6 20 case 19 104>18 delay 7 gap 8 pulses 800 lost 0 error 1.506 bound 4.689 as-one-at-a-time yes
+wire 6 20 case 19 104>18 delay 7 gap 16 pulses 400 lost 0 error 1.674 bound 4.689 as-one-at-a-time yes
+wire 6 20 case 19 104>18 delay 7 gap 32 pulses 200 lost 0 error 1.622 bound 4.689 as-one-at-a-time yes
+wire 6 20 case 19 104>18 delay 7 gap 64 pulses 100 lost 0 error 1.688 bound 4.689 as-one-at-a-time yes
+wire 6 20 case 20 112>48 delay 12 gap 1 pulses 6400 lost 0 error 1.451 bound 5.170 as-one-at-a-time yes
+wire 6 20 case 20 112>48 delay 12 gap 2 pulses 3200 lost 0 error 1.074 bound 5.170 as-one-at-a-time yes
+wire 6 20 case 20 112>48 delay 12 gap 4 pulses 1600 lost 0 error 1.354 bound 5.170 as-one-at-a-time yes
+wire 6 20 case 20 112>48 delay 12 gap 8 pulses 800 lost 0 error 1.250 bound 5.170 as-one-at-a-time yes
+wire 6 20 case 20 112>48 delay 12 gap 16 pulses 400 lost 0 error 1.398 bound 5.170 as-one-at-a-time yes
+wire 6 20 case 20 112>48 delay 12 gap 32 pulses 200 lost 0 error 1.312 bound 5.170 as-one-at-a-time yes
+wire 6 20 case 20 112>48 delay 12 gap 64 pulses 100 lost 0 error 1.784 bound 5.170 as-one-at-a-time yes
+wire 6 20 case 21 2>24 delay 2 gap 1 pulses 6400 lost 178 error 66.500 bound 4.418 as-one-at-a-time no
+wire 6 20 case 21 2>24 delay 2 gap 2 pulses 3200 lost 85 error 32.750 bound 4.418 as-one-at-a-time no
+wire 6 20 case 21 2>24 delay 2 gap 4 pulses 1600 lost 42 error 16.875 bound 4.418 as-one-at-a-time no
+wire 6 20 case 21 2>24 delay 2 gap 8 pulses 800 lost 22 error 8.438 bound 4.418 as-one-at-a-time no
+wire 6 20 case 21 2>24 delay 2 gap 16 pulses 400 lost 10 error 5.219 bound 4.418 as-one-at-a-time no
+wire 6 20 case 21 2>24 delay 2 gap 32 pulses 200 lost 5 error 3.609 bound 4.418 as-one-at-a-time no
+wire 6 20 case 21 2>24 delay 2 gap 64 pulses 100 lost 2 error 1.805 bound 4.418 as-one-at-a-time no
+wire 6 20 case 22 68>24 delay 9 gap 1 refused occupied injection
+wire 6 20 case 22 68>24 delay 9 gap 2 pulses 3200 lost 3 error 1.919 bound 4.710 as-one-at-a-time no
+wire 6 20 case 22 68>24 delay 9 gap 4 pulses 1600 lost 0 error 0.909 bound 4.710 as-one-at-a-time yes
+wire 6 20 case 22 68>24 delay 9 gap 8 pulses 800 lost 0 error 1.357 bound 4.710 as-one-at-a-time yes
+wire 6 20 case 22 68>24 delay 9 gap 16 pulses 400 lost 0 error 1.178 bound 4.710 as-one-at-a-time yes
+wire 6 20 case 22 68>24 delay 9 gap 32 pulses 200 lost 0 error 1.377 bound 4.710 as-one-at-a-time yes
+wire 6 20 case 22 68>24 delay 9 gap 64 pulses 100 lost 0 error 1.394 bound 4.710 as-one-at-a-time yes
+wire 6 20 case 23 7>84 delay 7 gap 1 refused occupied injection
+wire 6 20 case 23 7>84 delay 7 gap 2 pulses 3200 lost 0 error 1.250 bound 4.652 as-one-at-a-time yes
+wire 6 20 case 23 7>84 delay 7 gap 4 pulses 1600 lost 0 error 1.609 bound 4.652 as-one-at-a-time yes
+wire 6 20 case 23 7>84 delay 7 gap 8 pulses 800 lost 0 error 1.754 bound 4.652 as-one-at-a-time yes
+wire 6 20 case 23 7>84 delay 7 gap 16 pulses 400 lost 0 error 1.438 bound 4.652 as-one-at-a-time yes
+wire 6 20 case 23 7>84 delay 7 gap 32 pulses 200 lost 0 error 1.359 bound 4.652 as-one-at-a-time yes
+wire 6 20 case 23 7>84 delay 7 gap 64 pulses 100 lost 0 error 1.680 bound 4.652 as-one-at-a-time yes
+wire 6 20 case 24 99>5 delay 7 gap 1 pulses 6400 lost 3 error 2.479 bound 4.410 as-one-at-a-time no
+wire 6 20 case 24 99>5 delay 7 gap 2 pulses 3200 lost 0 error 1.375 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 24 99>5 delay 7 gap 4 pulses 1600 lost 0 error 1.434 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 24 99>5 delay 7 gap 8 pulses 800 lost 0 error 1.683 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 24 99>5 delay 7 gap 16 pulses 400 lost 0 error 1.375 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 24 99>5 delay 7 gap 32 pulses 200 lost 0 error 1.325 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 24 99>5 delay 7 gap 64 pulses 100 lost 0 error 1.835 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 25 75>84 delay 5 gap 1 pulses 6400 lost 1 error 1.508 bound 4.850 as-one-at-a-time no
+wire 6 20 case 25 75>84 delay 5 gap 2 pulses 3200 lost 0 error 1.600 bound 4.850 as-one-at-a-time yes
+wire 6 20 case 25 75>84 delay 5 gap 4 pulses 1600 lost 0 error 1.359 bound 4.850 as-one-at-a-time yes
+wire 6 20 case 25 75>84 delay 5 gap 8 pulses 800 lost 0 error 1.547 bound 4.850 as-one-at-a-time yes
+wire 6 20 case 25 75>84 delay 5 gap 16 pulses 400 lost 0 error 1.625 bound 4.850 as-one-at-a-time yes
+wire 6 20 case 25 75>84 delay 5 gap 32 pulses 200 lost 0 error 1.781 bound 4.850 as-one-at-a-time yes
+wire 6 20 case 25 75>84 delay 5 gap 64 pulses 100 lost 0 error 1.609 bound 4.850 as-one-at-a-time yes
+wire 6 20 case 26 29>48 delay 11 gap 1 refused occupied injection
+wire 6 20 case 26 29>48 delay 11 gap 2 refused occupied injection
+wire 6 20 case 26 29>48 delay 11 gap 4 refused occupied injection
+wire 6 20 case 26 29>48 delay 11 gap 8 pulses 800 lost 0 error 1.489 bound 4.742 as-one-at-a-time yes
+wire 6 20 case 26 29>48 delay 11 gap 16 pulses 400 lost 0 error 1.434 bound 4.742 as-one-at-a-time yes
+wire 6 20 case 26 29>48 delay 11 gap 32 pulses 200 lost 0 error 1.215 bound 4.742 as-one-at-a-time yes
+wire 6 20 case 26 29>48 delay 11 gap 64 pulses 100 lost 0 error 1.805 bound 4.742 as-one-at-a-time yes
+wire 6 20 case 27 2>90 delay 2 gap 1 pulses 6400 lost 2 error 1.852 bound 4.590 as-one-at-a-time no
+wire 6 20 case 27 2>90 delay 2 gap 2 pulses 3200 lost 0 error 1.521 bound 4.590 as-one-at-a-time yes
+wire 6 20 case 27 2>90 delay 2 gap 4 pulses 1600 lost 0 error 1.260 bound 4.590 as-one-at-a-time yes
+wire 6 20 case 27 2>90 delay 2 gap 8 pulses 800 lost 0 error 1.250 bound 4.590 as-one-at-a-time yes
+wire 6 20 case 27 2>90 delay 2 gap 16 pulses 400 lost 0 error 1.340 bound 4.590 as-one-at-a-time yes
+wire 6 20 case 27 2>90 delay 2 gap 32 pulses 200 lost 0 error 1.456 bound 4.590 as-one-at-a-time yes
+wire 6 20 case 27 2>90 delay 2 gap 64 pulses 100 lost 0 error 1.492 bound 4.590 as-one-at-a-time yes
+wire 6 20 case 28 25>48 delay 8 gap 1 pulses 6400 lost 60 error 22.586 bound 4.719 as-one-at-a-time no
+wire 6 20 case 28 25>48 delay 8 gap 2 pulses 3200 lost 0 error 1.602 bound 4.719 as-one-at-a-time yes
+wire 6 20 case 28 25>48 delay 8 gap 4 pulses 1600 lost 0 error 1.801 bound 4.719 as-one-at-a-time yes
+wire 6 20 case 28 25>48 delay 8 gap 8 pulses 800 lost 0 error 1.401 bound 4.719 as-one-at-a-time yes
+wire 6 20 case 28 25>48 delay 8 gap 16 pulses 400 lost 0 error 1.700 bound 4.719 as-one-at-a-time yes
+wire 6 20 case 28 25>48 delay 8 gap 32 pulses 200 lost 0 error 1.850 bound 4.719 as-one-at-a-time yes
+wire 6 20 case 28 25>48 delay 8 gap 64 pulses 100 lost 0 error 1.743 bound 4.719 as-one-at-a-time yes
+wire 6 20 case 29 7>24 delay 10 gap 1 pulses 6400 lost 970 error 304.969 bound 4.435 as-one-at-a-time no
+wire 6 20 case 29 7>24 delay 10 gap 2 pulses 3200 lost 690 error 250.000 bound 4.435 as-one-at-a-time no
+wire 6 20 case 29 7>24 delay 10 gap 4 refused occupied injection
+wire 6 20 case 29 7>24 delay 10 gap 8 pulses 800 lost 63 error 22.188 bound 4.435 as-one-at-a-time no
+wire 6 20 case 29 7>24 delay 10 gap 16 pulses 400 lost 0 error 1.488 bound 4.435 as-one-at-a-time yes
+wire 6 20 case 29 7>24 delay 10 gap 32 pulses 200 lost 0 error 1.500 bound 4.435 as-one-at-a-time yes
+wire 6 20 case 29 7>24 delay 10 gap 64 pulses 100 lost 0 error 1.444 bound 4.435 as-one-at-a-time yes
+wire 6 20 case 30 76>90 delay 12 gap 1 pulses 6400 lost 0 error 1.761 bound 4.841 as-one-at-a-time yes
+wire 6 20 case 30 76>90 delay 12 gap 2 pulses 3200 lost 0 error 1.434 bound 4.841 as-one-at-a-time yes
+wire 6 20 case 30 76>90 delay 12 gap 4 pulses 1600 lost 0 error 1.500 bound 4.841 as-one-at-a-time yes
+wire 6 20 case 30 76>90 delay 12 gap 8 pulses 800 lost 0 error 1.470 bound 4.841 as-one-at-a-time yes
+wire 6 20 case 30 76>90 delay 12 gap 16 pulses 400 lost 0 error 1.516 bound 4.841 as-one-at-a-time yes
+wire 6 20 case 30 76>90 delay 12 gap 32 pulses 200 lost 0 error 1.250 bound 4.841 as-one-at-a-time yes
+wire 6 20 case 30 76>90 delay 12 gap 64 pulses 100 lost 0 error 1.402 bound 4.841 as-one-at-a-time yes
+wire 6 20 case 31 57>30 delay 6 gap 1 refused occupied injection
+wire 6 20 case 31 57>30 delay 6 gap 2 pulses 3200 lost 9 error 3.069 bound 5.487 as-one-at-a-time no
+wire 6 20 case 31 57>30 delay 6 gap 4 pulses 1600 lost 0 error 1.346 bound 5.487 as-one-at-a-time yes
+wire 6 20 case 31 57>30 delay 6 gap 8 pulses 800 lost 0 error 1.363 bound 5.487 as-one-at-a-time yes
+wire 6 20 case 31 57>30 delay 6 gap 16 pulses 400 lost 0 error 1.625 bound 5.487 as-one-at-a-time yes
+wire 6 20 case 31 57>30 delay 6 gap 32 pulses 200 lost 0 error 1.715 bound 5.487 as-one-at-a-time yes
+wire 6 20 case 31 57>30 delay 6 gap 64 pulses 100 lost 0 error 2.295 bound 5.487 as-one-at-a-time yes
+wire 6 20 case 32 19>4 delay 2 gap 1 pulses 6400 lost 466 error 250.000 bound 4.410 as-one-at-a-time no
+wire 6 20 case 32 19>4 delay 2 gap 2 refused occupied injection
+wire 6 20 case 32 19>4 delay 2 gap 4 pulses 1600 lost 0 error 1.188 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 32 19>4 delay 2 gap 8 pulses 800 lost 0 error 1.547 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 32 19>4 delay 2 gap 16 pulses 400 lost 0 error 1.400 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 32 19>4 delay 2 gap 32 pulses 200 lost 0 error 1.562 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 32 19>4 delay 2 gap 64 pulses 100 lost 0 error 1.500 bound 4.410 as-one-at-a-time yes
+wire 6 20 case 33 8>114 delay 2 gap 1 pulses 6400 lost 0 error 1.203 bound 4.443 as-one-at-a-time yes
+wire 6 20 case 33 8>114 delay 2 gap 2 pulses 3200 lost 0 error 1.562 bound 4.443 as-one-at-a-time yes
+wire 6 20 case 33 8>114 delay 2 gap 4 pulses 1600 lost 0 error 1.340 bound 4.443 as-one-at-a-time yes
+wire 6 20 case 33 8>114 delay 2 gap 8 pulses 800 lost 0 error 1.000 bound 4.443 as-one-at-a-time yes
+wire 6 20 case 33 8>114 delay 2 gap 16 pulses 400 lost 0 error 1.075 bound 4.443 as-one-at-a-time yes
+wire 6 20 case 33 8>114 delay 2 gap 32 pulses 200 lost 0 error 1.250 bound 4.443 as-one-at-a-time yes
+wire 6 20 case 33 8>114 delay 2 gap 64 pulses 100 lost 0 error 1.575 bound 4.443 as-one-at-a-time yes
+wire 6 20 case 34 87>12 delay 1 gap 1 refused occupied injection
+wire 6 20 case 34 87>12 delay 1 gap 2 refused occupied injection
+wire 6 20 case 34 87>12 delay 1 gap 4 refused occupied injection
+wire 6 20 case 34 87>12 delay 1 gap 8 pulses 800 lost 3 error 2.052 bound 4.568 as-one-at-a-time no
+wire 6 20 case 34 87>12 delay 1 gap 16 pulses 400 lost 3 error 1.539 bound 4.568 as-one-at-a-time no
+wire 6 20 case 34 87>12 delay 1 gap 32 pulses 200 lost 0 error 1.642 bound 4.568 as-one-at-a-time yes
+wire 6 20 case 34 87>12 delay 1 gap 64 pulses 100 lost 0 error 1.436 bound 4.568 as-one-at-a-time yes
+wire 6 20 case 35 43>96 delay 7 gap 1 pulses 6400 lost 2 error 1.500 bound 4.800 as-one-at-a-time no
+wire 6 20 case 35 43>96 delay 7 gap 2 pulses 3200 lost 0 error 1.656 bound 4.800 as-one-at-a-time yes
+wire 6 20 case 35 43>96 delay 7 gap 4 pulses 1600 lost 0 error 1.461 bound 4.800 as-one-at-a-time yes
+wire 6 20 case 35 43>96 delay 7 gap 8 pulses 800 lost 0 error 1.367 bound 4.800 as-one-at-a-time yes
+wire 6 20 case 35 43>96 delay 7 gap 16 pulses 400 lost 0 error 1.422 bound 4.800 as-one-at-a-time yes
+wire 6 20 case 35 43>96 delay 7 gap 32 pulses 200 lost 0 error 1.500 bound 4.800 as-one-at-a-time yes
+wire 6 20 case 35 43>96 delay 7 gap 64 pulses 100 lost 0 error 1.721 bound 4.800 as-one-at-a-time yes
+wire 6 20 case 36 89>108 delay 7 gap 1 pulses 6400 lost 0 error 1.438 bound 5.193 as-one-at-a-time yes
+wire 6 20 case 36 89>108 delay 7 gap 2 pulses 3200 lost 0 error 1.398 bound 5.193 as-one-at-a-time yes
+wire 6 20 case 36 89>108 delay 7 gap 4 pulses 1600 lost 0 error 1.525 bound 5.193 as-one-at-a-time yes
+wire 6 20 case 36 89>108 delay 7 gap 8 pulses 800 lost 0 error 1.763 bound 5.193 as-one-at-a-time yes
+wire 6 20 case 36 89>108 delay 7 gap 16 pulses 400 lost 0 error 1.375 bound 5.193 as-one-at-a-time yes
+wire 6 20 case 36 89>108 delay 7 gap 32 pulses 200 lost 0 error 1.442 bound 5.193 as-one-at-a-time yes
+wire 6 20 case 36 89>108 delay 7 gap 64 pulses 100 lost 0 error 1.492 bound 5.193 as-one-at-a-time yes
+wire 6 20 case 37 38>72 delay 11 gap 1 pulses 6400 lost 10 error 2.787 bound 4.908 as-one-at-a-time no
+wire 6 20 case 37 38>72 delay 11 gap 2 pulses 3200 lost 0 error 1.781 bound 4.908 as-one-at-a-time yes
+wire 6 20 case 37 38>72 delay 11 gap 4 pulses 1600 lost 0 error 1.299 bound 4.908 as-one-at-a-time yes
+wire 6 20 case 37 38>72 delay 11 gap 8 pulses 800 lost 0 error 1.649 bound 4.908 as-one-at-a-time yes
+wire 6 20 case 37 38>72 delay 11 gap 16 pulses 400 lost 0 error 1.625 bound 4.908 as-one-at-a-time yes
+wire 6 20 case 37 38>72 delay 11 gap 32 pulses 200 lost 0 error 1.312 bound 4.908 as-one-at-a-time yes
+wire 6 20 case 37 38>72 delay 11 gap 64 pulses 100 lost 0 error 1.453 bound 4.908 as-one-at-a-time yes
+wire 6 20 case 38 21>60 delay 10 gap 1 pulses 6400 lost 64 error 25.273 bound 4.825 as-one-at-a-time no
+wire 6 20 case 38 21>60 delay 10 gap 2 pulses 3200 lost 32 error 12.137 bound 4.825 as-one-at-a-time no
+wire 6 20 case 38 21>60 delay 10 gap 4 pulses 1600 lost 0 error 1.256 bound 4.825 as-one-at-a-time yes
+wire 6 20 case 38 21>60 delay 10 gap 8 pulses 800 lost 0 error 1.114 bound 4.825 as-one-at-a-time yes
+wire 6 20 case 38 21>60 delay 10 gap 16 pulses 400 lost 0 error 1.863 bound 4.825 as-one-at-a-time yes
+wire 6 20 case 38 21>60 delay 10 gap 32 pulses 200 lost 0 error 1.548 bound 4.825 as-one-at-a-time yes
+wire 6 20 case 38 21>60 delay 10 gap 64 pulses 100 lost 0 error 1.639 bound 4.825 as-one-at-a-time yes
+wire 6 20 case 39 59>36 delay 11 gap 1 refused occupied injection
+wire 6 20 case 39 59>36 delay 11 gap 2 pulses 3200 lost 9 error 5.250 bound 6.178 as-one-at-a-time no
+wire 6 20 case 39 59>36 delay 11 gap 4 pulses 1600 lost 0 error 1.683 bound 6.178 as-one-at-a-time yes
+wire 6 20 case 39 59>36 delay 11 gap 8 pulses 800 lost 0 error 1.962 bound 6.178 as-one-at-a-time yes
+wire 6 20 case 39 59>36 delay 11 gap 16 pulses 400 lost 0 error 1.946 bound 6.178 as-one-at-a-time yes
+wire 6 20 case 39 59>36 delay 11 gap 32 pulses 200 lost 0 error 1.286 bound 6.178 as-one-at-a-time yes
+wire 6 20 case 39 59>36 delay 11 gap 64 pulses 100 lost 0 error 1.987 bound 6.178 as-one-at-a-time yes
