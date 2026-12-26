@@ -110,6 +110,9 @@ Up to 19 of them already are inside at once. But a site that takes n pulses send
 | One program, 570 pulses, NEON | 7.0 to 8.6 microseconds |
 | `sg_count`, 570, a million or a thousand million pulses, bare or with one wire | 0.88 microseconds |
 | 128 runs at once with `sg_execute_lanes`, 72,960 pulses | 115 microseconds |
+| The exact expected counts, bare grid, plain C written with care | 0.09 microseconds |
+
+The last line is new too. The 0.94 microseconds of part D were for C that nobody had tuned. For the expected counts alone plain C is some 9 times faster than `sg_count`, and exact. What `sg_count` adds is the machine's own whole counts and switches, wires, and its checks.
 
 The 128 runs make one long stream: `sg_count` gives the switches each has to start from, and in the one trial made each ended where the next started. [The test](../tests/count.c) finds `sg_count` the same as one pulse at a time in 4,000 drawn circuits, and as the runtime in 365 with a wire.
 
