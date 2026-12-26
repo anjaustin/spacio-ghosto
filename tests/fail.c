@@ -65,6 +65,8 @@ static void overtake(void) {
 }
 static unsigned zeroth, returned; /* which open is to get descriptor 0; whether it came back */
 static int stale; /* the errno it leaves, as a call that succeeds may */
+static int fresh = -1; /* the new state file while it is open */
+static bool lost; /* closing it failed: what was written may be gone */
 static int w_open(const char *path, int flags, ...) {
     if (moment == CREATING && flags & O_CREAT) overtake();
     va_list args;
@@ -74,8 +76,12 @@ static int w_open(const char *path, int flags, ...) {
     if (fails()) return refuse();
     int fd = real.open(path, flags, permissions);
     held += fd >= 0;
+    size_t n = strlen(path);
+    bool new = fd >= 0 && n > 7 && !strcmp(path+n-7, ".tmp.sg");
+    if (new) fresh = fd;
     if (fd > 0 && zeroth && !--zeroth) {
         CHECK(!dup2(fd, 0) && !real.close(fd));
+        if (new) fresh = 0;
         errno = stale;
         return 0;
     }
@@ -83,6 +89,10 @@ static int w_open(const char *path, int flags, ...) {
 }
 static int w_close(int fd) {
     bool failed = fails();
+    if (fd == fresh) {
+        lost |= failed;
+        fresh = -1;
+    }
     int rc = real.close(fd);
     CHECK(!rc); /* it was open */
     held -= !rc;
@@ -489,7 +499,7 @@ static unsigned sweep(const operation *o) {
             if (o->setup) o->setup();
             long h = held, m = mapped, g = objects;
             calls = 0;
-            struck = moving = false;
+            struck = moving = lost = false;
             target = at;
             alarm(60); /* a lock that is never released ends the test */
             sg_error rc = o->act();
@@ -555,6 +565,7 @@ static sg_error add_round(void) {
     sg_session s;
     sg_error rc = sg_update(rt, state, SG_LOG_HEAD, SG_LOW_FIRST, r+before, 1, &s, NULL);
     CHECK(rc || s.rounds == before+1);
+    CHECK(rc == SG_IO || !lost);
     return rc;
 }
 static void created(sg_error rc) {
@@ -792,8 +803,15 @@ enum { BODY = 1717200, HEADER = 256*1024 }; /* what the library reads after a he
 static int misbehave(const char *how) {
     static uint8_t reply[BODY+HEADER+1], input[65536];
     signal(SIGPIPE, SIG_IGN);
+    bool hasty = !strcmp(how, "hasty"); /* a perfect reply, whatever follows the request's id */
+    char id[33] = {0};
+    if (hasty) CHECK(read(0, id, 32) == 32);
     while (read(0, input, sizeof input) > 0) {}
     size_t n = !strcmp(how, "short") ? BODY+1 : !strcmp(how, "long") ? sizeof reply : BODY+3;
+    if (hasty) n = BODY+(size_t)snprintf((char *)reply, HEADER,
+        "{\"target_build\":\"motorola/devonn_g_sys/devonn:14/U1TO34.1-157-5/2804ae-5eee1:user/release-keys\","
+        "\"request_id\":\"%s\",\"wait\":1,\"dequeued\":1,\"buffers_matched\":true,\"released\":true,"
+        "\"total\":0}\n", id);
     if (!strcmp(how, "nul")) memcpy(reply, "a\0\n", 3);
     for (size_t at = 0; at < n; ) {
         ssize_t sent = write(1, reply+at, n-at);
@@ -801,6 +819,13 @@ static int misbehave(const char *how) {
         at += (size_t)sent;
     }
     return 0;
+}
+/* The request's id goes out, and nothing after it. */
+static ssize_t cut_off;
+static ssize_t id_only(int fd, const void *p, size_t n, int flags) {
+    if (n == 32) return w_send(fd, p, n, flags);
+    errno = EIO;
+    return cut_off;
 }
 static sg_error refusing(void *user, const uint8_t packet[SG_PACKET], uint8_t out[SG_TENSOR]) {
     (void)user; (void)packet; (void)out;
@@ -828,6 +853,18 @@ static unsigned devices(void) {
         client = (sg_devonn){self, 1};
         CHECK(sg_execute(device, small, &(sg_plane){{0}}, trace, 2, NULL) == SG_DEVICE_ERROR);
     }
+    /* A reply to a request that was not sent whole counts for nothing. */
+    static uint8_t packet[SG_PACKET], tensor[SG_TENSOR];
+    CHECK(!setenv("SG_FAIL_PEER", "hasty", 1));
+    client = (sg_devonn){self, 2};
+    OK(sg_devonn_submit(&client, packet, tensor));
+    CHECK(client.frames_left == 1);
+    sg_client.send = id_only;
+    for (cut_off = -1; cut_off <= 0; ++cut_off, ++cases) {
+        client = (sg_devonn){self, 2};
+        CHECK(sg_devonn_submit(&client, packet, tensor) == SG_DEVICE_ERROR && !client.frames_left);
+    }
+    sg_client.send = w_send;
     int error = dup(2);
     CHECK(error > 2 && !close(2));
     for (unsigned k = 0; k < 2; ++k, ++cases) {
