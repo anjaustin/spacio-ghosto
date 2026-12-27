@@ -14,7 +14,9 @@ The host build uses Clang or GCC, Make, `ar` and the system headers. The source 
 | `make sanitize` | A compiler and runtimes supporting AddressSanitizer and UndefinedBehaviorSanitizer. |
 | `make header-check` | A C++ compiler. Builds and runs [a C++ program](tests/header.cpp) against the header and `libsg.a`. |
 | `make bench` | ARM64 NEON. Prints paired monotonic-clock observations; `make -s bench` suppresses build command lines. |
-| `make evidence` | Python 3 and the full repository, not the native kit. Compares the net tool with [its witness](experiments/native/witness.py) and runs the tests and verifiers of the published research. |
+| `make temporal` | Full checkout. Checks [packed-time execution](journal/native_temporal.md), including feedback, error precedence and the alignment circuit. `make temporal-bench` measures it. |
+| `make wavefront` | Full checkout. Checks [individual alignment ticks](#inspect-an-alignment-tick), complete traces, match flags and the bare-rectangle cut. `make wavefront-bench` adds timings. |
+| `make evidence` | Python 3 and the full checkout. Includes `temporal` and `wavefront`, compares the net tool with [its witness](experiments/native/witness.py) and runs the tests and verifiers of the published research. |
 | `make proofs` | Lean 4.23.0 with `Std`. Set `LEAN` to the executable path if needed. `make proofs-check` also needs Python 3 and the full repository. |
 | `make standalone` | Linux on ARM64 or x86-64. Produces `build/sg-standalone`, a static file that links no library. It has every command and executor except OpenCL. Cross-compile with `CC=x86_64-linux-gnu-gcc`. `make standalone-check` also runs the history and command tests with it. |
 | `make android` | Android NDK. Set `ANDROID_CC` to `aarch64-linux-android34-clang`. Produces `build/sg-android` and `build/devonn` without deployment. |
@@ -174,3 +176,93 @@ When only the totals matter, `sg_count` gives the pulses each site sees and the 
 * `SG_COLLISION`, `SG_FROZEN`, `SG_PENDING` or `SG_MISMATCH`: discard the outputs. For custom clocks check the injection times, delayed destinations, protections and final drain. `SG_LIMIT` can also indicate an exhausted frame budget.
 
 `aie-model` is a local CPU calculation. The physical Devonn adapter is accessible only by an explicit library attachment. The original client can wait indefinitely on unconfirmed hardware completion. No physical launch is part of these instructions.
+
+## Inspect an alignment tick
+
+The [wavefront experiment](experiments/native/wavefront.h) is a separate C implementation of one fixed circuit. It uses the `sg_step` layout from `sg.h`. The example below compiles it directly from the full checkout. The public `sg` commands and `libsg.a` remain unchanged.
+
+### Run the example
+
+This reproduces the three queries in [Skipping ticks in a switch grid](reports/Skipping%20ticks%20in%20a%20switch%20grid.md). It asks for tick 150 first, then 7, 149 and 199. It prints strip 13 of each snapshot. Only **after** making the requests does it run a sequential clock and compare every site of each requested step.
+
+```sh
+make -s wavefront
+cc -std=c11 -O3 -Wall -Wextra -Werror -Iinclude -Iexperiments/native \
+   experiments/native/wavefront.c -x c - -o build/inspect-tick <<'C'
+#include "wavefront.h"
+#include <inttypes.h>
+#include <stdio.h>
+#include <string.h>
+
+static unsigned strip(const sg_plane *p, unsigned j) {
+    return (p->w[j/4] >> (16*(j%4))) & 0xffff;
+}
+
+int main(void) {
+    static wf_plan plan;
+    static wf_clock clock;
+    static sg_step trace[WF_TICKS];
+    const uint64_t base = UINT64_C(0xd6e8feb86659fd93);
+    uint64_t ref[WF_STRIPS];
+    for (unsigned j = 0; j < WF_STRIPS; ++j) {
+        unsigned r = (56+j)%64;  /* rotate left by j-8, modulo 64 */
+        ref[j] = (base << r) | (base >> ((64-r)%64));
+    }
+    if (wf_compile(&plan, ref, 13) || wf_clock_init(&clock, ref, 13)) return 1;
+    uint64_t q[] = {ref[13] ^ 7, ref[13] ^ (UINT64_C(7) << 12),
+                    ref[13] ^ (UINT64_C(7) << 61)};
+    unsigned mask[3], ticks[] = {150, 7, 149, 199};
+    wf_batch(&plan, q, 3, mask);
+    puts("query            flags tick active bits pending");
+    for (unsigned i = 0; i < 3; ++i) {
+        sg_step snap[4];
+        for (unsigned k = 0; k < 4; ++k) {
+            sg_step *s = &snap[k];
+            if (wf_step(&plan, q[i], ticks[k], s)) return 1;
+            printf("%016" PRIx64 " %05x %4u   %04x %04x    %04x\n", q[i], mask[i],
+                   ticks[k], strip(&s->active, 13), strip(&s->bits, 13), strip(&s->pending, 13));
+        }
+        if (wf_clock_trace(&clock, q[i], trace)) return 1;
+        for (unsigned k = 0; k < 4; ++k)
+            if (memcmp(&snap[k], &trace[ticks[k]], sizeof(sg_step))) return 2;
+    }
+    puts("All 12 snapshots match the sequential clock.");
+    return 0;
+}
+C
+build/inspect-tick
+```
+
+The first four rows should read:
+
+```text
+query            flags tick active bits pending
+dd1fd70ccb3fb27d 02000  150   010e 3b54    0410
+dd1fd70ccb3fb27d 02000    7   0434 0748    1028
+dd1fd70ccb3fb27d 02000  149   0046 3a5a    0108
+dd1fd70ccb3fb27d 02000  199   0000 8224    0000
+```
+
+### Read the output
+
+* `flags` describes the **whole query**. Bit `j` is the final top switch of strip `j`. Here `02000` in hexadecimal means bit 13, a rotation by `13−8 = +5`. The same mask appears on all four lines. At a particular tick, read the top switch from bit 15 of that strip's `bits` instead.
+* `active`, `bits` and `pending` describe **one tick**, numbered 0 through 199. They give the sites visited, the switches after those visits and the local arrivals already scheduled for the next tick. Future external drives and timed copies are separate from `pending`.
+* Each strip occupies 16 consecutive sites. Site `(x,y)` in strip `j` has global index `16*j + 2*y + x`, starting at the bottom left. The helper extracts one strip from any plane. For example `010e` has bits 1, 2, 3 and 8 set.
+
+### Choose the call
+
+| Need | Prepare once | Call |
+|---|---|---|
+| One mask or many masks with the same templates | `wf_compile` | `wf_flags` or `wf_batch` |
+| Same masks with all 17 comparisons tabulated | `wf_compile` | `wf_table_flags` or `wf_table_batch` |
+| One tick, in any order | `wf_compile` | `wf_step`; `wf_step_words` forces the one-strip-at-a-time calculation |
+| Every tick in sequence | `wf_clock_init` | `wf_clock_trace` with room for `WF_TICKS` steps |
+| Sequential comparison stopped at one tick | `wf_clock_init` | `wf_clock_step` |
+
+Both initializers take 17 packed `uint64_t` templates and one bias from 0 through 127. Bit 0 arrives first. Supply the rotations yourself if you want offsets; unrelated or repeated templates are legal too. For biases below 64, bit `j` is set exactly when the query differs from `ref[j]` in at most `bias` positions. Multiple bits or none may be set. Larger biases use the [seven-bit register's wraparound](journal/native_wavefront.md#an-exact-formula-for-the-alignment-circuit).
+
+Use initialized objects and valid buffers. The mask functions return an unsigned value directly; batch calls write one `unsigned` per query, in input order. Keep input and output arrays separate. The other calls return `sg_error`; check for `SG_OK` before using their results.
+
+The initializers copy or encode the templates. To replace them at a fixed bias, call `wf_retarget` on an initialized `wf_plan`. A separate `wf_clock` keeps its previous schedule until you call `wf_clock_init` again. Changing the bias requires reinitialization. Wait for all readers to finish before modifying a plan or clock.
+
+These calls assume the exact alignment circuit. They generate no history log or statistics. For a custom program, arbitrary timed links, injection errors or the runtime's protection checks, use [`sg_execute`](include/sg.h). For performance comparisons, the [measurement notes](journal/native_wavefront.md#measurements) separate setup, changing templates, one tick and full audited traces.

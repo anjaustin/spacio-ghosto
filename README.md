@@ -36,7 +36,7 @@ These results have mathematical arguments and executable checks. The [applicatio
 
 **Computing a switch's history.** A prefix XOR gives all 64 switch states in a word of arrival times. The [packed-time experiment](journal/native_temporal.md) handles scheduled feedback and reconstructs every tick. For the alignment circuit, one bit per symbol suffices between successive rows. This specialization returned the flags about 12.5× faster than the batched NEON grid on an Apple M4. Direct XOR and population count were still about 16× faster. Run `make temporal` in the full checkout.
 
-**Jumping to a tick.** In the [follow-up experiment](journal/native_wavefront.md), one count per template and at most four nearby symbols recover a complete alignment snapshot. On the M4 this was 26.7× faster than running a specialized clock to the requested tick. For flags alone, a table of merger counts beat vectorized arithmetic by 1.48× with reused templates. Changing them frequently reversed the result. Run `make wavefront` in the full checkout.
+**Jumping to a tick.** [Ask for tick 150 first, then tick 7](reports/Skipping%20ticks%20in%20a%20switch%20grid.md). One count per template and at most four nearby symbols recover all 272 switches, active pulses and pending pulses. On the M4 this was 26.7× faster than running a specialized clock to a randomly requested tick. For all 200 ticks the sequential clock won. For flags alone, a table of merger counts and one population count beat vectorized direct comparisons by 1.48× with reused templates. Changing them frequently reversed the result. [Runnable C example](USAGE.md#inspect-an-alignment-tick) · [Derivation, checks and timings](journal/native_wavefront.md)
 
 ## What it is good for
 
@@ -118,6 +118,9 @@ make sanitize   # repeat check with address and undefined-behavior sanitizers
 make header-check # build a C++ program against the header and library
 make gpu        # explicit local OpenCL GPU tests, requires an available GPU
 make bench      # paired ARM64 timing observations
+make temporal   # full checkout: packed histories and feedback
+make wavefront  # full checkout: individual ticks, full alignment traces and match flags
+make wavefront-bench # compare the three outputs and the cost of changing templates
 make evidence   # the net tool against its witness, and the checks of the published research, with Python 3
 make proofs     # run the original Lean sources and those of the native experiments directly, with Lean 4.23.0
 make proofs-check # theorem names, axioms and changed proofs that must fail, with Lean 4.23.0 and Python 3

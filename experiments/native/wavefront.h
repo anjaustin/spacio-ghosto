@@ -1,9 +1,11 @@
 #ifndef SG_WAVEFRONT_H
 #define SG_WAVEFRONT_H
 
-/* Exact shortcuts for the alignment bank in possibility.c. A query is a
- * packed word. The 17 templates may repeat; each strip has the same bias.
- * The first strip launches immediately, the other 16 one tick later. */
+/* Exact shortcuts for the alignment bank in possibility.c. Bit 0 of each
+ * 64-bit input arrives first. The 17 templates may repeat; each strip has
+ * the same bias. Strip 0 launches immediately, the others one tick later.
+ * Read site (x,y) of strip j at bit 16*j + 2*y + x in each sg_step plane.
+ * The first tick is 0. See USAGE.md for a complete example. */
 #include "sg.h"
 
 enum { WF_STRIPS = 17, WF_TICKS = 200 };
@@ -26,12 +28,17 @@ typedef struct {
     wf_frame frame[WF_TICKS+1]; /* time relative to strip start, -1 to 199 */
 } wf_plan;
 
-/* Bias 0..127. For bias < 64 the flags mean Hamming distance <= bias.
- * Above that the same physical register wraps modulo 128. */
+/* The plan owns its copy of the templates. Bias is 0..127. Flag j is
+ * bit 6 of (bias + 64 - Hamming distance to ref[j]) modulo 128. For
+ * bias < 64 this is exactly distance <= bias. */
 sg_error wf_compile(wf_plan *plan, const uint64_t ref[WF_STRIPS], unsigned bias);
 /* Replace only the templates in an already compiled plan. The geometry,
  * bias and correction tables stay fixed. */
 sg_error wf_retarget(wf_plan *plan, const uint64_t ref[WF_STRIPS]);
+/* Pass a successfully compiled plan. Bit j in the result is flag j;
+ * multiple flags or none can be set. Batch calls take n query words and
+ * write n unsigned masks in order to a separate output buffer. The table
+ * variants also use lookups for template 16, saving one population count. */
 unsigned wf_flags(const wf_plan *plan, uint64_t query);
 unsigned wf_table_flags(const wf_plan *plan, uint64_t query);
 void wf_batch(const wf_plan *plan, const uint64_t *queries, size_t n, unsigned *out);
@@ -41,9 +48,10 @@ void wf_table_batch(const wf_plan *plan, const uint64_t *queries, size_t n, unsi
 sg_error wf_step_words(const wf_plan *plan, uint64_t query, unsigned tick, sg_step *out);
 sg_error wf_step(const wf_plan *plan, uint64_t query, unsigned tick, sg_step *out);
 
-/* Sequential control for the same circuit. The clock has its own smaller
- * schedule. It can stop at one tick or write all WF_TICKS steps. These
- * experiments return the planes only; the caller can audit a full trace. */
+/* Sequential control for the same circuit. The clock owns an independent
+ * schedule. Reinitialize it after changing templates or bias. It can stop
+ * at one tick or write all WF_TICKS steps. These experiments return the
+ * planes only; the caller can audit a full trace. */
 typedef struct {
     uint16_t initial;
     uint16_t drive[WF_TICKS][WF_STRIPS];

@@ -80,13 +80,23 @@ On NEON [the kernel](src/lanes.c) holds one 128-bit vector per site, one bit per
 
 The full checkout includes an [experimental executor](experiments/native/temporal.h) with one bit per tick. It compiles a fixed schedule into windows of up to 64 ticks and splits them where a delayed copy must return to a site already processed. It can return the final switches, the history of every site, or both. `time_unpack` converts that history to ordinary `sg_step` records. The experiment links against `parts.a` and runs outside the public backend and history interfaces. [Derivation, checks and measurements](journal/native_temporal.md).
 
-For the 17-strip alignment circuit, [a separate experiment](experiments/native/wavefront.h) returns just the flags, jumps to a requested `sg_step` or runs a specialized clock for all 200 steps. `make wavefront` checks these operations and a way to combine `sg_count` and `sg_execute` on bare rectangles. [When earlier pulses can be counted in bulk](journal/native_wavefront.md).
+### One tick of the alignment circuit
+
+The [wavefront experiment](experiments/native/wavefront.h) fixes the geometry, the two entry codes and the one-tick delay of the 16 copies. It accepts 17 templates, a common starting value and a packed query. There is no backend selection. Three requests have different execution paths:
+
+* `wf_flags` computes the final 17 acceptance bits from tabulated merger counts and one population count. It produces no trace.
+* `wf_step` returns one ordinary `sg_step` at a tick from 0 through 199. It uses the query, templates and starting value to reconstruct the earlier disagreement totals and the recent pulse timings. It needs no saved trace. `pending` contains local departures at their destination sites; scheduled copies enter through the next tick's drives.
+* `wf_clock_trace` runs a separate sequential implementation with one 16-bit word per strip. It writes all 200 steps. The [benchmark](experiments/native/wavefront_test.c) calls the common audit on complete traces. The experimental calls themselves neither run that audit nor record a log.
+
+`make wavefront` checks the results against the scalar runtime. The [example](USAGE.md#inspect-an-alignment-tick) shows how to call the experiment. For general programs and earlier protected visits, use `sg_execute` with the original schedule.
 
 ### Counting without running
 
 A site that takes n pulses sends half of them each way, and the odd one where its switch points, whatever order they come in. So [`sg_count`](src/count.c) passes each site once for all the pulses that wait there. The time does not depend on how many there are. A wire that leads back leaves some for another sweep, and `SG_LIMIT` is the answer when 2^20 sweeps do not finish or a total passes 64 bits. [The test](tests/count.c) compares it with pulses sent one at a time, through the runtime and through a few lines of its own.
 
 It gives what a run gives when no two pulses meet, and only that: nothing of when a pulse came or which went where, no check of a timetable, no trace and no entry in a history log. [What the counts are good for](journal/native_odds.md).
+
+On a bare rectangle, `sg_count` can supply a starting field for a shorter `sg_execute` run. Label each launch by `tick − x − y`, which stays fixed along a path. With at most one launch per label below a cutoff `c`, count those launches by port and pass the totals to `sg_count`. Start the remaining launches from the returned field, subtracting `c` from their ticks. On a `w × h` rectangle, shortened tick `k` agrees with original tick `c+k` for `k ≥ w+h−2`, even if the later pulses merge. The shortened program must still drain. [Proof, limitations and checks on all 768 supported rectangle sizes](journal/native_wavefront.md#the-cut-that-works-on-a-bare-rectangle).
 
 ### Reading a bare grid after a run
 
