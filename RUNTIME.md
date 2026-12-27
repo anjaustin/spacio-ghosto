@@ -88,7 +88,7 @@ Two calculations in the full research checkout use the settled switches. The [co
 
 The [merger decoder](journal/native_mergers.md) needs the initial switches, the final switches and the accepted input totals at each port of a bare grid. For `sg_execute` take `trace[ticks-1].bits` only on `SG_OK`; for `sg_execute_lanes` use the requested `final` plane of a successful lane, including that lane's extra inputs in the totals. An internal merger is a legal update. An occupied injection (`SG_COLLISION`) makes the run unusable. `sg_count` alone cannot supply the observed final field of a run with mergers.
 
-If each site merged at most once, the decoded map and visit counts are exact. At most one pulse per distinct boundary port across the frame guarantees the bound. With repeated mergers at a site even an empty decoded map can hide losses. The calculation does not establish tick-level safety, so the runtime's trace audit and protection checks remain necessary.
+If each site merged at most once, the decoded map and visit counts are exact. At most one pulse per distinct boundary port across the frame guarantees the bound. In that case a [second decoder](journal/native_possibility_reflect.md#1-remove-the-input-log) can also infer which ports fired from the two switch fields alone. With repeated mergers at a site even an empty decoded map can hide losses. The calculation does not establish tick-level safety, so the runtime's trace audit and protection checks remain necessary.
 
 ### Reading the installed field
 

@@ -1,0 +1,26 @@
+Apple M4, macOS 26.7.3, Apple Clang 21, -O3
+build/possibility neon bench
+
+First run, before extending the separate score tests to all truth tables:
+ns per query, 16384 queries per pair, direct and grid
+13.49 2134.89
+8.73 2055.91
+8.12 1648.44
+10.19 1551.15
+12.21 1686.95
+8.67 1839.23
+6.10 1723.33
+6.41 1904.24
+11.05 1798.71
+
+After rebuilding with the truth-table tests:
+ns per query, 16384 queries per pair, direct and grid
+6.16 1302.49
+6.04 1066.96
+5.25 964.17
+4.64 1024.78
+6.96 1370.48
+6.84 1428.59
+8.18 1539.61
+8.06 1716.06
+7.93 1745.67
