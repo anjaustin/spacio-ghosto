@@ -15,9 +15,9 @@ The [integer calculation](../../journal/xi_integers.md) produces a signed intege
 
 There is no known winning round number for a positive run. If RH fails, our argument predicts that the numbers eventually stay negative, but it gives no universal deadline. Finding a bug in one of the derivations would invalidate the corresponding inference.
 
-Round 95 is the last round covered by [our estimate](../../journal/xi_signs.md#what-a-verified-finite-height-buys) using Platt and Trudgian's published verification through height three trillion. We calculated the integers directly through round 8 and checked their signs with interval arithmetic through round 10. The round number is neither a zero count nor a height.
+Round 95 is the last round covered by [our estimate](../../journal/xi_signs.md#what-a-verified-finite-height-buys) using Platt and Trudgian's published verification through height three trillion. We calculated the full integers through round 8, then [bounded the rounding errors](../../journal/xi_scale.md) to certify their signs directly through round 13. A round number tells you the size of our calculation. The height tells you how far up the complex plane the zeros were checked.
 
-The [Clay Mathematics Institute rules](https://www.claymath.org/millennium-problems/rules/) require publication in a qualifying outlet, at least two years after publication, and general acceptance in the global mathematics community before CMI will consider a solution. Its [23 December 2026 update](https://www.claymath.org/news/millennium-prize-problems-update-2/) discusses the announced proof and the work of understanding it. A successful computation or a repository release does not establish eligibility for the prize.
+The [Clay Mathematics Institute rules](https://www.claymath.org/millennium-problems/rules/) require publication in a qualifying outlet, a wait of at least two years after publication, and general acceptance in the global mathematics community before CMI will consider a solution. CMI does not accept direct submissions. Its [23 December 2026 update](https://www.claymath.org/news/millennium-prize-problems-update-2/) discusses the announced proof and the work of understanding it. A successful computation or a repository release does not establish eligibility for the prize.
 
 ## What can be discarded?
 
@@ -37,8 +37,9 @@ uv run --no-project experiments/xi/thin.py
 
 The scripts pin `python-flint` in their headers. Compare with [the saved output](out-signs.txt), or run the [two-precision reproduction](../../journal/xi_integers.md#reproduce). These experiments are separate from the switch runtime and its tests.
 
-| Earlier work | Calculation | Output |
+| Question | Calculation | Output |
 |---|---|---|
+| [How close is the scaled integer to one?](../../journal/xi_scale.md#reproduce) | [enclose.py](enclose.py), [scale.py](scale.py) | [direct](out-enclose.txt), [finite-height](out-scale.txt) |
 | [Hankel matrices and planted zeros](../../journal/xi.md) | [check.py](check.py), [verify.py](verify.py) | [out.txt](out.txt) |
 | [Moving the expansion point](../../journal/xi_primes.md) | [primes.py](primes.py) | [out-primes.txt](out-primes.txt) |
 | [Direct positivity bounds and a failed shortcut](../../journal/xi_bounds.md) | [bounds.py](bounds.py) | [out-bounds.txt](out-bounds.txt) |

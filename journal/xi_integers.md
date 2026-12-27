@@ -12,6 +12,8 @@ $$
 
 **RH is equivalent to $J_k>0$ for infinitely many $k$.** Under RH it is positive at every round. An exception would make it negative at every sufficiently late round. The equivalence is a hand argument. Finding a direct reason why these integers must keep coming out positive remains open in our approach.
 
+**Follow-up:** [How close to one is the integer test?](xi_scale.md) gives a shorter way to certify the sign, a prediction for the rate of convergence, and a sufficient condition for the next round beyond our finite-height bound.
+
 ## The exact calculation
 
 Use $k\ge4$, $n=2^k$, $h=4k+2$, $m=n+h+1$, $L=\lceil m/2\rceil+12$ and $B=2^{3L}$. The version with [extra averaging](xi_signs.md#how-much-averaging-changes-the-answer) increases $h$ first. Two lists of integers of length $L$ suffice.
