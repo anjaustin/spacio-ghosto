@@ -120,6 +120,36 @@ $$
 
 Cauchy–Schwarz and $\int(1+t^2/n^2)^{-1}dt=\pi n$ give $\|g\|_1+\|g'\|_1=O(\sqrt n)$. On each unit interval the supremum of $|g|$ is bounded by the integral of $|g|+|g'|$ there. Apply (2) on translated unit intervals and sum: the integrals in (3) are $O(\sqrt n)$ uniformly in the shift. Summing the geometric weights proves $|J_0|=O(\sqrt n)$. The [integer approximation](xi_integers.md#propagating-the-error-through-the-cancellations) costs less than $0.003$ for each of the four readings divided by $Q$. This proves (1).
 
+## How much can the missing upper bound grow?
+
+The bounded-above hypothesis in (2) is stronger than the inversion needs. The same argument works if for some fixed $C$ and $K$,
+
+$$
+D(t)\le C(1+t)^K\qquad(t\ge0). \tag{7}
+$$
+
+Indeed $D(t)=-c e^{t/2}<0$ for $t<0$, since $x=e^t<1$ and no prime power $r\ge2$ contributes to $S(x)$. Convolving (7) with the nonnegative kernel $B$ gives $B*D_+(t)=O((1+t)^K)$. Since $B*D$ is bounded, $B*D_-$ has the same bound, and hence $B*|D|(t)=2B*D_+(t)-B*D(t)=O((1+t)^K)$. Since $B\ge1/\sqrt2$ on $[0,\log2)$, two translates of this interval cover every unit interval. Thus
+
+$$
+\int_t^{t+1}|D(u)|\,du=O((1+|t|)^K). \tag{8}
+$$
+
+The kernel $g$ also depends on $n$, so (8) cannot be inserted into (3) without a bound on its moments. For fixed $m$, Cauchy–Schwarz and Plancherel reduce $\int(1+|u|)^m(|g(u)|+|g'(u)|)\,du$ to the $L^2$ norms of the first $m$ derivatives of $\widehat g$. In the formula before (3), each derivative of the two power factors brings a factor bounded by a constant multiple of $h+j=O(n)$. So, requiring $h$ large enough for the endpoint integrals to converge,
+
+$$
+\int (1+|u|)^m\bigl(|g(u)|+|g'(u)|\bigr)\,du=O_m(n^{C_m}). \tag{9}
+$$
+
+Split the integral $\int g(u)D(u+r\log2)\,du$ into unit intervals in $u$. By (8) and (9), its magnitude is at most $C(1+|r|)^K n^{C'}$ for every integer $r$. Equation (3) and the weights $2^{-|r|/2}$ therefore give
+
+$$
+|J_0|\le C n^{C'}\sum_{r\in\mathbb Z}(1+|r|)^K2^{-|r|/2}=O_{C,K}(n^{C'}).
+$$
+
+The boundary terms still tend to zero at fixed $n$ by the prime number theorem argument after (3). Hence the four readings divided by $Q$ are bounded by a fixed power of $n$, not only by $O(\sqrt n)$. In the last step an off-line zero still gives a factor $|w|^{n}$ times a polynomial, which beats every fixed power of $n$. Thus (7) would also prove RH.
+
+This does not make the missing estimate accessible. The classical prime number theorem error gives $D(t)=O(\exp(t/2-a\sqrt t))$, whose exponential rate tends to $1/2$, not $0$; the finite-height zero estimate has the same order $M/H^2$ after $M=e^{t/2}$. In the weighted-moment argument, allowing a positive exponential rate $\lambda$ would evaluate the power factor at $p-\lambda<3/2$, where $|1-3/(p-\lambda)|>1$; raised to the $j$-th power it costs $\exp(c_\lambda n)$ and cancels the gain. The polynomial bound (7) is therefore a substantially weaker sufficient target, but it is still out of reach of the estimates used here.
+
 ## From the cap to 23
 
 If there is an off-line zero, the [dominant conjugate pair](xi_locate.md#which-zero-do-we-see) has $|w|>1$. Its contribution gives
@@ -167,4 +197,4 @@ S(x)\le l(x+1)+3\sqrt2\,w_0\sqrt x
       < l(x+1)+0.398\sqrt x .
 $$
 
-The [interval check](../experiments/xi/out-lcm.txt) verifies the numerical constant. This upper bound on $D$ suffices directly for (2) and (3). It also gives (1)'s hypothesis by the coarse counting estimate. **The missing independent step is an upper bound of this order with any fixed constant.** The exact constant 0.398 is too large to beat the [quarter from rounding](xi_lcm.md#the-prime-powers-counted-by-a-row) by direct comparison. The route through the four readings only needs boundedness.
+The [interval check](../experiments/xi/out-lcm.txt) verifies the numerical constant. This upper bound on $D$ suffices directly for (2) and (3). It also gives (1)'s hypothesis by the coarse counting estimate. **The missing independent step is an upper bound of this order with any fixed constant.** The exact constant 0.398 is too large to beat the [quarter from rounding](xi_lcm.md#the-prime-powers-counted-by-a-row) by direct comparison. The route through the four readings needs only boundedness, and in fact tolerates any fixed polynomial growth as shown above.
