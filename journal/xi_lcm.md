@@ -30,6 +30,8 @@ The difference is between **how long wins can last** and **how long losses can l
 
 The proof below identifies the bias from moving one position, gives its exact margin under RH and proves the two interval statements. The [companion calculation](xi_bridge.md) explains how an upper bound on these products controls the four integer readings directly.
 
+**Follow-up:** [How long can the losing streaks be?](xi_gaps.md) improves the guaranteed runs even along the hundredth powers. Counting unused bits as well as excess bits gives a test that only needs to pass on arbitrarily late blocks.
+
 ## What divisibility gives
 
 The closest familiar benchmark for $P_N^2$ is the central binomial coefficient $C_N=\binom{2N^3}{N^3}$. It lies between $4^{N^3}/(2N^3+1)$ and $4^{N^3}$ by the binomial theorem. Our [checks](../experiments/xi/out-lcm.txt) give $P_N^2<C_N$ throughout $4\le N\le1000$; at 2 and 3 the comparison goes the other way. The difference between the two benchmarks is only $O(\log N)$ bits, so the eventual comparison is again equivalent to RH by the margin below.

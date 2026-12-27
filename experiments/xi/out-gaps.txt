@@ -1,0 +1,15 @@
+Bit lengths certified for 2..1000, with exact integer agreement through 32.
+  power   complete blocks   last base range   sum of unused bits / sum of N^2
+      1               799     800..1000      60676109 / 163486700
+      2                22      23..30        1427586 / 4122596
+      3                 7       8..10        731527 / 1793585
+Altered weights: fits 161..361, misses 362..778, fits 779..1000.
+Every altered index in the block 800..1000 fits with > N^2 unused bits.
+Signed shifts: 512 evaluations across < 0.002; target recovered to relative error < 1e-60 before reflections, < 1e-30 with them.
+Positive shifts: 32 evaluations across < 0.5; right modes average to < 1e-50 in magnitude, both signs present.
+Quartet at 0.6+24i, crossing 1000: 35942109442421317067077 model straddles; width prediction within 1e-8 relative.
+Infinite model, no rightmost zero: j, log2(start), lower bound on run length
+   1         192  2^174 - 1 indices of each sign
+   4        1536  2^1470 - 1 indices of each sign
+  10       98304  2^98142 - 1 indices of each sign
+  20   100663296  2^100662974 - 1 indices of each sign

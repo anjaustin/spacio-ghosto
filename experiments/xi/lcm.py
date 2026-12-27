@@ -222,15 +222,22 @@ def bridge():
           "dropping boundaries fails.")
 
 
-def controls():
-    """Change the arithmetic weights, then change the zero model separately."""
-    scale = 1 << 80
-    weights = prime_logs(2*100**2, scale)
+def perturb(weights):
+    """Alter the log weights in place. Each term loses less than 2.5 grid units."""
     for r in range(2, len(weights)):
         if weights[r]:
             log_r = arb(r).log()
             factor = 1+(2*log_r).cos()/(2*arb(r).sqrt().sqrt())
-            weights[r] = int((weights[r]*factor).floor().unique_fmpz())
+            value = (weights[r]*factor).floor().unique_fmpz()
+            require(value is not None, f"ambiguous altered weight at {r}")
+            weights[r] = int(value)
+
+
+def controls():
+    """Change the arithmetic weights, then change the zero model separately."""
+    scale = 1 << 80
+    weights = prime_logs(2*100**2, scale)
+    perturb(weights)
     total, _ = prefix(weights)
     misses = []
     for n in range(2, 101):
