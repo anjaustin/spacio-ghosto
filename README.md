@@ -2,6 +2,8 @@
 
 A cellular computer built from switches and pulses. A pulse travels north or east according to the switch it encounters, then flips that switch. All sites update together. Two arriving pulses merge into one. The switch directions persist between inputs.
 
+Each site is a half adder: the flipped switch is the sum and the way east is the carry. So a site sends half of its pulses each way and keeps the odd one as its bit. The grid is a field of them that splits a flow evenly and drops no remainder, as long as no two pulses meet.
+
 **[CLI and C examples](USAGE.md) · [Execution path](RUNTIME.md) · [Public header](include/sg.h) · [Verification record](journal/native_turbo.md)**
 
 The native runtime learns which bit of an eight-bit input a fixed output copies. It can keep answering after a restart and recover from one bad calibration round. The underlying circuit API also runs custom grids, timed pulses and feedback connections.
@@ -21,6 +23,21 @@ Proved in Lean for a grid of any size, unless marked as measured. The proofs are
 | **Counts answer questions about chance.** Send in N pulses, and each site sees what N walkers turning at random would be expected to show, to within a bound that does not depend on N. *Measured* at up to 384 sites and a million pulses: at most 4 counts out. Pulses that meet spoil it | [Working out odds by counting](journal/native_odds.md) |
 
 The rule is a two-state [rotor-router](https://arxiv.org/abs/0801.3306), and the counter and the freedom of order are known there. Walkers that [move in step](https://arxiv.org/abs/1407.3200), and that [become one where they meet](https://doi.org/10.1007/978-3-319-25258-2_31) (Cooper, Radzik, Rivera and Shiraga, 2015), have been studied on undirected graphs. Here the grid is directed and has open edges, and wires can send a pulse back in.
+
+## What it is good for
+
+Each use below was tried against ordinary methods, with predictions committed before the test. Where the grid led, stronger rivals were added. One use came through, and it is narrow.
+
+| Use | Result |
+|---|---|
+| **An accurate picture of how things spread through a space that changes with every pulse** | **About twice as quick** as the best arithmetic of the same accuracy, on 64 by 64 cells with a wall moving after each pulse. Behind from 4 pulses to a change, and at 256 by 256. The same with [two ways](journal/native_walls.md) out of a cell and with [four](journal/native_four.md) |
+| Working out odds | Exact and repeatable, but plain C gets the expected counts [about 9 times as quickly](journal/native_odds.md) |
+| Splitting live traffic | [Weighted round-robin](journal/native_split.md) is as good or better, for any weights |
+| A circuit | A counter with the same outputs takes [less area](journal/native_gates.md) and [less energy](journal/native_awake.md), by estimates from synthesis. The grid has the shortest paths |
+| Routing in a network whose links drop | [Shortest paths](journal/native_network.md) cost at most a fifth as much, messages counted |
+| Patrolling a space that is rearranged | Going to the neighbour [visited longest ago](journal/native_cover.md) is better everywhere |
+
+The tests with walls, and the last two, are simulations of the rule: the library has no walls. Those with four ways use a cell of two bits, a known relative of this one. A site knows whether it has seen an odd or an even number of pulses. It does not know where a pulse is going or when the last one came, and that is where it lost.
 
 ## Run it
 
