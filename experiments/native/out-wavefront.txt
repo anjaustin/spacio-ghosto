@@ -1,0 +1,10 @@
+host neon, plan 58920 bytes, fixed clock 6802 bytes
+768 rectangle sizes x 64 exact suffix ticks, 48590 late old launches, 5824 new mergers at (1,1)
+34816 byte scores verified from both physical mergers and changes of field
+14161 clean or burst-corrupted queries and the ambiguous midpoint passed
+1024 queries x 200 out-of-order ticks: every active, switch and pending bit matches scalar
+all 128 biases, including wrap, repeated templates and simultaneous flags
+64 retargeted banks agree; all round-robin and changing-template masks match
+65536 masks agree across 5 methods
+4096 random snapshots agree across 5 methods
+64 complete audited traces agree across 3 methods

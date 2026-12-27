@@ -80,6 +80,8 @@ On NEON [the kernel](src/lanes.c) holds one 128-bit vector per site, one bit per
 
 The full checkout includes an [experimental executor](experiments/native/temporal.h) with one bit per tick. It compiles a fixed schedule into windows of up to 64 ticks and splits them where a delayed copy must return to a site already processed. It can return the final switches, the history of every site, or both. `time_unpack` converts that history to ordinary `sg_step` records. The experiment links against `parts.a` and runs outside the public backend and history interfaces. [Derivation, checks and measurements](journal/native_temporal.md).
 
+For the 17-strip alignment circuit, [a separate experiment](experiments/native/wavefront.h) returns just the flags, jumps to a requested `sg_step` or runs a specialized clock for all 200 steps. `make wavefront` checks these operations and a way to combine `sg_count` and `sg_execute` on bare rectangles. [When earlier pulses can be counted in bulk](journal/native_wavefront.md).
+
 ### Counting without running
 
 A site that takes n pulses sends half of them each way, and the odd one where its switch points, whatever order they come in. So [`sg_count`](src/count.c) passes each site once for all the pulses that wait there. The time does not depend on how many there are. A wire that leads back leaves some for another sweep, and `SG_LIMIT` is the answer when 2^20 sweeps do not finish or a total passes 64 bits. [The test](tests/count.c) compares it with pulses sent one at a time, through the runtime and through a few lines of its own.

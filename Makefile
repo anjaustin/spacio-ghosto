@@ -22,7 +22,7 @@ COMMAND := $(CC) $(FLAGS) $(LDFLAGS) $(LIBS) $(MEMORY)
 
 .PHONY: demo all test check replay proofs sanitize bench gpu clean android standalone
 .PHONY: standalone-check dist force exports imports header-check evidence proofs-check
-.PHONY: temporal temporal-bench
+.PHONY: temporal temporal-bench wavefront wavefront-bench
 demo: $(SG)
 	$(SG) demo
 
@@ -173,10 +173,21 @@ temporal: $(BUILD)/temporal_test $(BUILD)/temporal_bench
 temporal-bench: $(BUILD)/temporal_bench
 	$(BUILD)/temporal_bench bench
 
+$(BUILD)/wavefront: experiments/native/wavefront_test.c experiments/native/wavefront.c \
+                    experiments/native/temporal.c experiments/native/wavefront.h \
+                    experiments/native/temporal.h tests/check.h $(PARTS) $(FLAGS_FILE)
+	$(CC) $(FLAGS) -Itests $(LDFLAGS) $(filter %.c %.a,$^) $(LIBS) -o $@
+
+wavefront: $(BUILD)/wavefront
+	$(BUILD)/wavefront check
+
+wavefront-bench: $(BUILD)/wavefront
+	$(BUILD)/wavefront bench
+
 # The net tool against its witness, and the checks of the published research.
 # Python 3 and nothing else. Leaves no files in the pinned directories.
 evidence: export PYTHONDONTWRITEBYTECODE = 1
-evidence: $(BUILD)/net temporal
+evidence: $(BUILD)/net temporal wavefront
 	$(PYTHON) experiments/native/witness_test.py
 	$(PYTHON) experiments/native/check.py $(BUILD)/net
 	@set -e; for d in ca_applications ca_redteam ca_routing ca_work aie_file_input; do \
