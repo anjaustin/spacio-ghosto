@@ -45,6 +45,8 @@ For $d=1$, $I_{800}$ runs from 800 to 1000. The two integers were **60,676,109**
 
 **Status.** These are hand deductions using the classical explicit formula and Ingham's zero density estimate. They do not use a recent RH proof, its arithmetic inputs, or a verified height. We have not independently proved that (1) keeps passing. By the [four-reading criterion](xi_locate.md), doing so would force $23V>E$ at arbitrarily late rounds.
 
+**Follow-up.** [Adding the bit errors](xi_budget.md) bounds the rounding in mean square at all scales. With published finite-height and density estimates it gives (1) for $d=1$ and **every** $2\le m\le2^{64}$. A [table built from three ranges of primes](xi_bands.md) retains enough signed averages to detect the same growth exponent.
+
 ## The size of the worst possible displacement
 
 Use the [tent calculation](xi_lcm.md#the-prime-powers-counted-by-a-row). Write $c=\log 2$, $z=\rho-1/2$ for a nontrivial zero, $a_z=\operatorname{Re}z$, $\gamma_z=\operatorname{Im}z$, and

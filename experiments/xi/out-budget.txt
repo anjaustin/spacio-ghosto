@@ -1,0 +1,20 @@
+All m >= 10^14: centered rounding RMS < 0.00042 by the elementary bound.
+Rounding majorant certified over 2048 cells, including both jump limits.
+Block starts            rounding + cell   low + trivial     high      score cap
+  8192..32767:
+                          0.52911946    0.15328369  1.1693863e-6    0.98450133
+  32768..2147483647:
+                          0.49240862    0.18759695  1.1693863e-6    0.98104236
+  2147483648..99999999999999:
+                          0.45298263    0.18759695  1.1693863e-6    0.92416267
+  100000000000000..18446744073709551616:
+                          0.25059504    0.18759695    0.16055761    0.86381308
+All starts 8192..2^64 pass the bound. Doubling the last cutoff exhausts it.
+  Starts 10^14..10^17: fraction missing a straddle < 0.001.
+  Starts 10^14..10^18: fraction missing a straddle < 0.04.
+Model quartet at 0.95+i(H+1): < 1e-6 through the last block; mean absolute contribution > 100 at 10^33.
+Direct sieve: 0 <= B_N < N^2 for 2..10240; two enclosures agree on 800..1000.
+  B_10240 in [25541066, 30323146]; sieve limit 209715200.
+  original block 800 RMS: tent 0.050058834, centered rounding 0.0010838185.
+  altered block 800 RMS: tent 5.1151119, centered rounding 0.0010759479.
+Altered weights: block 800 fails, 1162937165 > 163486700.

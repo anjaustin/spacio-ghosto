@@ -1,0 +1,16 @@
+  k   primes   counters   max over all columns    index
+  2       14         7           0.2294769764        4
+  3       43         9           0.1614727196        6
+  4      141        11           0.1001700702        8
+  5      467        13           0.0902925225       10
+  6     1591        15           0.0662558993       11
+  7     5514        17           0.0542848493       11
+  8    19488        19           0.0449404526       11
+  9    69774        21           0.0383536279       10
+Direct rational integration agrees within the rounding bound for k=2..4.
+Doubling the completed table makes the middle column fail at k=9.
+Paired bit lengths 512..724: all 5 middle columns within 0.001 after restoring the prime powers; all off by > 0.01 without them.
+All columns for k=9..64: analytic cap < 0.921 (overlaps the sieve at 9).
+k=64: 131 signed counters, <= 597 bits each, <= 9776 packed bytes.
+11 middle columns at k=256 preserve one power and remove five others to < 1e-32.
+Rotated pair at k=1024: middle column vanishes, adjacent magnitude > 1e40.

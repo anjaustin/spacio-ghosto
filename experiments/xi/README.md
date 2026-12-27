@@ -17,9 +17,13 @@ There is no known winning round number for a positive run. If RH fails, our argu
 
 **A numerical cutoff: 23.** Using [four neighboring readings](../../journal/xi_locate.md), we get two integers $E$ and $V$. We can show that $22V$ eventually falls short of $E$. Proving that $23V$ beats $E$ at arbitrarily late rounds would prove RH. The ratio $E/V$ would tend to about $22.449$ under RH. In a model with a deliberately misplaced zero, it was near that value at round 95 and exceeded $10^{24}$ at 96.
 
-**A bit budget.** A [product of least common multiples](../../journal/xi_lcm.md) fits in $N^3$ binary digits for every $N$ checked through 1,000. We [derived a bound on all four readings](../../journal/xi_bridge.md) from the bit budget and separately obtained a sufficient estimate from an external arithmetic theorem.
+**A bit budget.** A [product of least common multiples](../../journal/xi_lcm.md) fits in $N^3$ binary digits for every $N$ checked through 10,240. We [derived a bound on all four readings](../../journal/xi_bridge.md) from the bit budget and separately obtained a sufficient estimate from an external arithmetic theorem.
 
 **How long can losses last?** We can show [long winning streaks are guaranteed](../../journal/xi_gaps.md), even if we look only at the hundredth powers. If RH fails, equally long losing streaks must also recur. Counting both spare and excess bits gives a test on short blocks: proving it passes at arbitrarily large starting points would suffice.
+
+**Adding the errors.** We [bounded the total absolute bit error](../../journal/xi_budget.md) for every ordinary block starting from 2 through $2^{64}$. We used a sieve at the small end and published estimates on primes and zeros for the rest. This is a finite result. The part controlling how the row entries round holds at every scale.
+
+**How small can the table be?** At scale $2^k$, [three ranges of ordinary primes](../../journal/xi_bands.md) give a test with $2k+3$ signed counters. At $k=64$ the counters fit in 9,776 bytes. Collecting them would involve primes up to $2^{130}$. We constructed the tables through 9 and bounded the comparisons analytically through 64.
 
 Round 95 is the last round covered by [our estimate](../../journal/xi_signs.md#what-a-verified-finite-height-buys) using Platt and Trudgian's published verification through height three trillion. We calculated the full integers through round 8, then [bounded the rounding errors](../../journal/xi_scale.md) to certify their signs directly through round 13. A round number tells you the size of our calculation. The height tells you how far up the complex plane the zeros were checked.
 
@@ -45,6 +49,8 @@ The scripts pin `python-flint` in their headers. Compare with [the saved output]
 
 | Question | Calculation | Output |
 |---|---|---|
+| [Can we keep just a few signed sums?](../../journal/xi_bands.md#reproduce) | [bands.py](bands.py) | [integer tables and controls](out-bands.txt) |
+| [How large is the total absolute error?](../../journal/xi_budget.md#reproduce) | [budget.py](budget.py) | [sieve and block bounds](out-budget.txt) |
 | [How long can losses last?](../../journal/xi_gaps.md#reproduce) | [gaps.py](gaps.py) | [bit counts and models](out-gaps.txt) |
 | [How often does the product fit?](../../journal/xi_lcm.md#checks-credit-and-reproduction) | [lcm.py](lcm.py) | [two products and four readings](out-lcm.txt) |
 | [Why does 23 work as a cutoff?](../../journal/xi_locate.md#reproduce) | [locate.py](locate.py) | [four readings](out-locate.txt) |
