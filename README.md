@@ -34,6 +34,8 @@ These results have mathematical arguments and executable checks. The [applicatio
 
 **Event recording and comparison.** With at most one pulse per port, the two switch fields also reveal **which ports fired**, even without the input totals. A 2 × 192 strip records one of 191 arrival times. A 2 × 8 counts how many positions in two 64-bit streams satisfy a chosen Boolean condition. [Try the alignment example](journal/native_possibility_synth.md#try-a-noisy-alignment) · [Proofs](journal/native_possibility_reflect.md) · [Checks and CPU comparison](journal/native_possibility_turbo.md)
 
+**Computing a switch's history.** A prefix XOR gives all 64 switch states in a word of arrival times. The [packed-time experiment](journal/native_temporal.md) handles scheduled feedback and reconstructs every tick. For the alignment circuit, one bit per symbol suffices between successive rows. This specialization returned the flags about 12.5× faster than the batched NEON grid on an Apple M4. Direct XOR and population count were still about 16× faster. Run `make temporal` in the full checkout.
+
 ## What it is good for
 
 Each use below was tried against ordinary methods, with predictions committed before the test. Where the grid led, stronger rivals were added. One use came through, and it is narrow.

@@ -22,6 +22,7 @@ COMMAND := $(CC) $(FLAGS) $(LDFLAGS) $(LIBS) $(MEMORY)
 
 .PHONY: demo all test check replay proofs sanitize bench gpu clean android standalone
 .PHONY: standalone-check dist force exports imports header-check evidence proofs-check
+.PHONY: temporal temporal-bench
 demo: $(SG)
 	$(SG) demo
 
@@ -159,10 +160,23 @@ proofs-check:
 $(BUILD)/net: experiments/native/net.c $(LIB) include/sg.h $(FLAGS_FILE)
 	$(CC) -std=c11 -Iinclude $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $< $(LIB) $(LIBS) -lpthread -o $@
 
+# Packed-time experiment (full checkout). The reference uses the library's
+# ordinary program builders, audit and scalar scatterer.
+$(BUILD)/temporal_%: experiments/native/temporal_%.c experiments/native/temporal.c \
+                     experiments/native/temporal.h tests/check.h $(PARTS) $(FLAGS_FILE)
+	$(CC) $(FLAGS) -Itests $(LDFLAGS) $< experiments/native/temporal.c $(PARTS) $(LIBS) -o $@
+
+temporal: $(BUILD)/temporal_test $(BUILD)/temporal_bench
+	$(BUILD)/temporal_test
+	$(BUILD)/temporal_bench check
+
+temporal-bench: $(BUILD)/temporal_bench
+	$(BUILD)/temporal_bench bench
+
 # The net tool against its witness, and the checks of the published research.
 # Python 3 and nothing else. Leaves no files in the pinned directories.
 evidence: export PYTHONDONTWRITEBYTECODE = 1
-evidence: $(BUILD)/net
+evidence: $(BUILD)/net temporal
 	$(PYTHON) experiments/native/witness_test.py
 	$(PYTHON) experiments/native/check.py $(BUILD)/net
 	@set -e; for d in ca_applications ca_redteam ca_routing ca_work aie_file_input; do \

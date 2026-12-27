@@ -1,0 +1,14 @@
+prefix: PMULL
+2x2: 27648 accepted, 37888 collisions, 8640 internal mergers
+recovery: 356 sites, 616 ticks, 1960 links, 56 windows, 1072 copy masks
+scalar agreement: 33581 ok (3325033 ticks, all planes and stats), 1 invalid, 39246 collided, 1056 protected, 878 undrained
+host: neon, prefix: PMULL
+stream: 16 sites 640 ticks 0 links 10 windows 0 copy masks
+sparse: 384 sites 640 ticks 0 links 10 windows 0 copy masks
+corner: 384 sites 640 ticks 0 links 10 windows 0 copy masks
+feedback: 1 sites 640 ticks 639 links 640 windows 19 copy masks
+recovery: 356 sites 616 ticks 1960 links 56 windows 1072 copy masks
+alignment: 272 sites 200 ticks 2048 links 4 windows 80 copy masks
+4096 strip histories agree across 128 starting values
+512 scalar traces match all three packed methods, all sites and ticks
+16384 masks agree across all five methods
