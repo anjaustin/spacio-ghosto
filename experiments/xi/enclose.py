@@ -92,8 +92,8 @@ def log_coefficients(weights, exponents, m, bits, log_bits):
     return out, 2*m*(m+1)**2*cost
 
 
-def enclose(k, guard=256, compare=False):
-    """Return three integer centers, a common denominator, error radius and bit precision."""
+def enclose(k, guard=256, compare=False, *, four=False):
+    """Return integer centers, a common denominator, error radius and bit precision."""
     n, h, m, length = sizes(k)
     weights, exponents = fast_inputs(length)
     if compare:
@@ -109,7 +109,7 @@ def enclose(k, guard=256, compare=False):
     require(error << guard < den, "reading error budget")
     values = [scale-top[r]+bottom[r] for r in range(h, m+1)]
     centers = []
-    for j in (n-1, n, n+1):
+    for j in range(n-2 if four else n-1, n+2):
         total = fmpz(0)
         weight = fmpz(1)
         for i in range(j+1):
@@ -117,8 +117,8 @@ def enclose(k, guard=256, compare=False):
             weight = (-3*(j-i)*weight)//(i+1)
         centers.append((-1)**j*den+factor*total)
     if compare:
-        exact, q = readings(k)
-        require(all(abs(x*q-y*den) <= error*q for x, y in zip(centers, exact)),
+        exact, q = readings(k, four=four)
+        require(all(abs(x*q-y*den) <= error*q for x, y in zip(centers, exact, strict=True)),
                 "exact integer reading outside enclosure")
     return centers, den, error, bits
 

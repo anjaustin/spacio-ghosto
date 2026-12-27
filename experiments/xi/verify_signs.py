@@ -36,12 +36,12 @@ def constants():
     print(f"Integer approximation bound at m=35,36: <= {error.str(9)}")
 
 
-def transform(g, n, h):
+def transform(g, n, h, *, four=False):
     """Unanchored readings from the Taylor series g(z) about 2-z."""
     require(g.prec > h+n+1, "insufficient Taylor order")
     coeff = [1-r*g[r] for r in range(h, h+n+2)]
     return [2*(arb(3)/2)**h*sum(comb(j, r)*(-3)**r*coeff[r] for r in range(j+1))
-            for j in (n-1, n, n+1)]
+            for j in range(n-2 if four else n-1, n+2)]
 
 
 def prime_series(s, m, split):

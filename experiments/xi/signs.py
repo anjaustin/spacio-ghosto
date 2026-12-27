@@ -62,8 +62,8 @@ def log_derivatives(weights, exponents, m):
     return zero, derivatives
 
 
-def readings(k, extra=0):
-    """Return three signed integers and their common positive denominator."""
+def readings(k, extra=0, *, four=False):
+    """Return the signed integers and Q. Optionally prepend the reading at n-2."""
     n, h, m, length = sizes(k, extra)
     weights, exponents, scale = inputs(length)
     zero, top = log_derivatives(weights, exponents, m)
@@ -79,7 +79,7 @@ def readings(k, extra=0):
     values.reverse()
     denominator <<= h-1
     sums = []
-    for j in (n-1, n, n+1):
+    for j in range(n-2 if four else n-1, n+2):
         total = sum(comb(j, r)*(-3)**r*values[r] for r in range(j+1))
         sums.append((-1)**j*denominator + 3**h*total)
     return sums, denominator

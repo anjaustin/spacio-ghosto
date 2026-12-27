@@ -17,14 +17,15 @@ from verify_signs import compression_error
 HEIGHT = 3*10**12
 
 
-def remainder(k):
+def remainder(k, *, four=False):
     n, h, m, length = sizes(k)
     a = arb(3)/2
     # Beyond the verified height we allow Re(rho) all the way up to 1.
     high = (a/HEIGHT)**(h-2)*(3*arb(n+1)/(2*HEIGHT**2)).exp()
     verified = (a/20)**(h-2)
     require(high < verified, f"high zeros at round {k}")
-    trivial = arb(9)/8*((h-2)/(2*arb(1).exp()*(n-1)))**(h-2)
+    first = n-2 if four else n-1
+    trivial = arb(9)/8*((h-2)/(2*arb(1).exp()*first))**(h-2)
     return arb(9)/40*verified + trivial + compression_error(m, length)
 
 

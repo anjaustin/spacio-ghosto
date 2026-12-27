@@ -13,6 +13,8 @@ $$
 
 Our method still leaves open which case holds. We worked on two ways to measure the difference from 1. One bounds the rounding errors of an integer recurrence. The other uses the first zero and a published theorem about zeros through a finite height. They agree where we compared them.
 
+**Follow-up:** [Why 23 is the cutoff for four readings](xi_locate.md) uses one additional reading to recover the location of the dominant zero in the limit.
+
 **Results.** The [direct calculation](../experiments/xi/out-enclose.txt) certifies $J_k>0$ for rounds 4–13. The [finite-height calculation](../experiments/xi/out-scale.txt) determines which side of 1 the scaled answer falls on at rounds 11–95. In all three overlapping rounds the two methods agree on the sign of $D_k$ and the two consecutive powers of two that bracket its magnitude.
 
 | Round | Terms $L$ | Bits in the original $Q_k$ | Fractional bits used | Certified range for $D_k$ |
