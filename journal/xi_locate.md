@@ -20,6 +20,8 @@ At round 13 the [direct calculation](../experiments/xi/out-locate.txt) gave $E/V
 
 The number 23 depends on our choice of scale. It is the smallest whole multiplier that would work under RH. **There is no winning round number.** The goal is to prove that for every stopping point there is a later win. Even the much weaker inequality $E<10^{24}V$ at arbitrarily late rounds would suffice with the published verification.
 
+**Follow-up:** [A product of least common multiples](xi_lcm.md) gives an arithmetic target with an exact bit budget. A one-sided bound on the product [limits growth of all four readings](xi_bridge.md). The last section there supplies the bound using an external theorem; the independent attempt remains open.
+
 ## Two integers from the same input
 
 Use the [exact recurrence](xi_integers.md#the-exact-calculation) at $n=2^k$, $h=4k+2$. Its last step computes $I_j$ for $j=n-1,n,n+1$. Include $j=n-2$ using the same coefficients, then remove the alternating term:

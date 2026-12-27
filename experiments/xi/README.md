@@ -17,6 +17,8 @@ There is no known winning round number for a positive run. If RH fails, our argu
 
 **A numerical cutoff: 23.** Using [four neighboring readings](../../journal/xi_locate.md), we get two integers $E$ and $V$. We can show that $22V$ eventually falls short of $E$. Proving that $23V$ beats $E$ at arbitrarily late rounds would prove RH. The ratio $E/V$ would tend to about $22.449$ under RH. In a model with a deliberately misplaced zero, it was near that value at round 95 and exceeded $10^{24}$ at 96.
 
+**A bit budget.** A [product of least common multiples](../../journal/xi_lcm.md) fits in $N^3$ binary digits for every $N$ checked through 1,000. We can prove there are arbitrarily long runs of successes. To force 23 to win by this route, we need a stronger bound on the gaps between successes. We [derived a bound on all four readings](../../journal/xi_bridge.md) from the bit budget and separately obtained a sufficient estimate from an external arithmetic theorem.
+
 Round 95 is the last round covered by [our estimate](../../journal/xi_signs.md#what-a-verified-finite-height-buys) using Platt and Trudgian's published verification through height three trillion. We calculated the full integers through round 8, then [bounded the rounding errors](../../journal/xi_scale.md) to certify their signs directly through round 13. A round number tells you the size of our calculation. The height tells you how far up the complex plane the zeros were checked.
 
 The [Clay Mathematics Institute rules](https://www.claymath.org/millennium-problems/rules/) require publication in a qualifying outlet, a wait of at least two years after publication, and general acceptance in the global mathematics community before CMI will consider a solution. CMI does not accept direct submissions. Its [23 December 2026 update](https://www.claymath.org/news/millennium-prize-problems-update-2/) discusses the announced proof and the work of understanding it. A successful computation or a repository release does not establish eligibility for the prize.
@@ -41,6 +43,7 @@ The scripts pin `python-flint` in their headers. Compare with [the saved output]
 
 | Question | Calculation | Output |
 |---|---|---|
+| [How often does the product fit?](../../journal/xi_lcm.md#checks-credit-and-reproduction) | [lcm.py](lcm.py) | [two products and four readings](out-lcm.txt) |
 | [Why does 23 work as a cutoff?](../../journal/xi_locate.md#reproduce) | [locate.py](locate.py) | [four readings](out-locate.txt) |
 | [How close is the scaled integer to one?](../../journal/xi_scale.md#reproduce) | [enclose.py](enclose.py), [scale.py](scale.py) | [direct](out-enclose.txt), [finite-height](out-scale.txt) |
 | [Hankel matrices and planted zeros](../../journal/xi.md) | [check.py](check.py), [verify.py](verify.py) | [out.txt](out.txt) |

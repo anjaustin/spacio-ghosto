@@ -1,0 +1,15 @@
+Exact gcd/lcm products, rounding identities and factorial check: 1..32.
+   N   bits below (right)   bits above (left)   D(2 log N)    right bias    left bias
+   2       0.508146903670       3.03617361255   -0.051691719   -0.036363430   0.57782051
+  10        32.5265448793       64.9139656688   0.052858255   -0.27831508   0.39709107
+ 100        3521.41437312       3616.57469070   -0.0015324445   -0.24255340   0.25221430
+ 500        103895.281147       76269.9401674   -0.036651437   -0.25140745   0.24811661
+1000        439286.670189       283583.107171   -0.054558364   -0.24993195   0.25112320
+Certified P_N < 2^(N^3) < P'_N throughout 2..1000; P_1=1, P'_1=2.
+Squared right product below central binomial throughout 4..1000; above at 2 and 3.
+Tent mass [0.187596954133505421 +/- 3.99e-19]; margin to 1/4 [0.06240304586649458 +/- 6.02e-19].
+External comparison: sqrt(x) coefficient [0.397953235193230 +/- 2.29e-16].
+Four readings on prime powers <= 32: integral inversion agrees with Taylor to 1e-25; dropping boundaries fails.
+Altered prime-power weights: first right product failure at 4 (45 failures through 100).
+Model with 1 quartet(s): E/V > 23, fit 0.6+24i; tent changes of both signs beyond 100 (leading beta 0.60).
+Model with 2 quartet(s): E/V > 23, fit 0.6+24i; tent changes of both signs beyond 100 (leading beta 0.90).
