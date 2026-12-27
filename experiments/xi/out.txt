@@ -1,0 +1,42 @@
+rational: on line, leading determinant signs ++0
+rational: one quartet, leading determinant signs ++-0
+rational: same quartet twice, leading determinant signs ++-0
+rational: two distinct quartets, leading determinant signs ++--+0
+rational: raw derivatives pass 1..8 on the one-quartet example
+Arb: 3072 bits, xi through degree 256 about 1/2
+xi: n= 1, pivot [3.71725992853e-5 +/- 3.04e-17], determinant [3.71725992853e-5 +/- 3.04e-17]
+xi: n= 2, pivot [1.03853067638e-10 +/- 4.73e-22], determinant [3.86048846787e-15 +/- 9.39e-28]
+xi: n= 4, pivot [2.96226172772e-23 +/- 2.32e-35], determinant [9.24213895905e-54 +/- 4.59e-66]
+xi: n= 8, pivot [1.05051815741e-50 +/- 2.94e-62], determinant [1.81699304261e-211 +/- 4.12e-223]
+xi: n=16, pivot [7.10261006194e-111 +/- 4.09e-123], determinant [6.36068101936e-878 +/- 4.77e-890]
+xi: n=32, pivot [4.34599352475e-243 +/- 2.55e-255], determinant [2.91674702727e-3748 +/- 2.16e-3760]
+xi: n=64, pivot [3.69355639081e-533 +/- 2.07e-545], determinant [1.84144224149e-16222 +/- 4.56e-16234]
+xi: all 64 pivots strictly positive
+added: T= 40, delta=0/1000, positive through 64
+added: T= 10, delta=250/1000, first negative at 4
+added: T= 20, delta=250/1000, first negative at 8
+added: T= 40, delta=250/1000, first negative at 18
+added: T= 60, delta=250/1000, first negative at 33
+added: T= 80, delta=250/1000, first negative at 46
+added: T=100, delta=250/1000, first negative at 62
+added: T=160, delta=250/1000, positive through 64
+added: T=108, delta=499/1000, positive through 64
+added: T=110, delta=499/1000, first negative at 64
+added: T=112, delta=499/1000, positive through 64
+T >= 112, top edge: max Bernstein coefficient [0.4721441990 +/- 3.10e-11]
+T >= 112, right edge: max Bernstein coefficient [0.4721441990 +/- 3.10e-11]
+T >= 112: up to 2 added quartets preserve positivity through 64
+T >= 128, top edge: max Bernstein coefficient [0.07286747533 +/- 3.32e-13]
+T >= 128, right edge: max Bernstein coefficient [0.06864233326 +/- 2.58e-12]
+T >= 128: up to 13 added quartets preserve positivity through 64
+replacement: 10 bracketed on-line pairs, new quartet at T=[83.8175965706 +/- 9.23e-12]
+replacement: matches through x^8, first negative at 41, pivot [-2.111422309e-322 +/- 2.11e-332]
+s=1024.5: primes 2,3; coefficient tail bound [3.210186153e-346 +/- 3.61e-356]
+s=1024.5: xi and the T=10, delta=1/4 addition both positive through 64
+xi from log terms: all 64 leading determinants positive
+T >= 112: top edge, 512 coefficients below 0.480
+T >= 128: top edge, 512 coefficients below 0.0740
+T >= 112: right edge, 512 coefficients below 0.480
+T >= 128: right edge, 512 coefficients below 0.0740
+prime sums: 4874 coefficients within the tail bounds at cutoffs 3..32
+k=16 integer witness: original [1.663801273 +/- 1.59e-10], T=10 addition [-0.2099657877 +/- 1.07e-11]

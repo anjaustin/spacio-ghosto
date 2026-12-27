@@ -1,0 +1,45 @@
+# How much data would reveal a misplaced zeta zero?
+
+The Riemann hypothesis (RH) says that every nontrivial zero of the Riemann zeta function has real part exactly **½**. Our question is whether a small part of the arithmetic data could still expose even one exception.
+
+**We have a reduction and finite checks. We have no independent proof of RH.** The mathematical arguments here are by hand. A [separate experiment](../../journal/xi_proof.md) replays an existing formal proof.
+
+## What would settle it?
+
+The [integer calculation](../../journal/xi_integers.md) produces a signed integer $J_k$ at each round $k$ starting at 4. There are two different targets:
+
+| Goal | What the argument requires |
+|---|---|
+| Prove RH | Prove that for **every** proposed stopping point $K$ there is a round $k>K$ with $J_k\ge1$. |
+| Disprove RH | Exhibit **one** round with $J_k\le0$ and verify the calculation and the implication from RH. |
+
+There is no known winning round number for a positive run. If RH fails, our argument predicts that the numbers eventually stay negative, but it gives no universal deadline. Finding a bug in one of the derivations would invalidate the corresponding inference.
+
+Round 95 is the last round covered by [our estimate](../../journal/xi_signs.md#what-a-verified-finite-height-buys) using Platt and Trudgian's published verification through height three trillion. We calculated the integers directly through round 8 and checked their signs with interval arithmetic through round 10. The round number is neither a zero count nor a height.
+
+The [Clay Mathematics Institute rules](https://www.claymath.org/millennium-problems/rules/) require publication in a qualifying outlet, at least two years after publication, and general acceptance in the global mathematics community before CMI will consider a solution. Its [23 December 2026 update](https://www.claymath.org/news/millennium-prize-problems-update-2/) discusses the announced proof and the work of understanding it. A successful computation or a repository release does not establish eligibility for the prize.
+
+## What can be discarded?
+
+* **Keep three signs.** In the [ordinary prime calculation](../../journal/xi_signs.md), the pattern **−, +, −** at arbitrarily late rounds is equivalent to RH. A planted quartet showed why the third sign matters.
+* **Keep one prime in each block of 1, 3, 5, … primes.** If we use a size bound instead of the signs, [one representative per block](../../journal/xi_signs.md#keeping-only-the-square-indexed-primes) suffices. The finite check used 280 of the 78,498 primes through one million. The full cutoff grows quickly; finding the representatives can be expensive.
+* **Use only integers and fractions.** The [integer recurrence](../../journal/xi_integers.md#the-exact-calculation) replaces a prime cutoff of $2^{210}$ at round 4 by 30 weighted terms. The integers themselves grow large. [A rounding control](../../journal/xi_integers.md#an-obstacle-to-reusing-rounded-coefficients) shows how a tiny change in one coefficient can create a false alarm.
+
+## Run the experiments
+
+From the repository root with `uv` installed:
+
+```sh
+uv run --no-project experiments/xi/signs.py
+uv run --no-project experiments/xi/verify_signs.py
+uv run --no-project experiments/xi/thin.py
+```
+
+The scripts pin `python-flint` in their headers. Compare with [the saved output](out-signs.txt), or run the [two-precision reproduction](../../journal/xi_integers.md#reproduce). These experiments are separate from the switch runtime and its tests.
+
+| Earlier work | Calculation | Output |
+|---|---|---|
+| [Hankel matrices and planted zeros](../../journal/xi.md) | [check.py](check.py), [verify.py](verify.py) | [out.txt](out.txt) |
+| [Moving the expansion point](../../journal/xi_primes.md) | [primes.py](primes.py) | [out-primes.txt](out-primes.txt) |
+| [Direct positivity bounds and a failed shortcut](../../journal/xi_bounds.md) | [bounds.py](bounds.py) | [out-bounds.txt](out-bounds.txt) |
+| [External proof replay and statement control](../../journal/xi_proof.md#reproduce-the-proof-check) | [replay.py](replay.py), separate downloads and Lean checkers | [out-replay.txt](out-replay.txt) |

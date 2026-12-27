@@ -1,0 +1,31 @@
+ k    n    L  denominator bits  signs  integer > 0
+ 4   16   30              8796  -+-    True
+ 5   32   40             18130  -+-    True
+ 6   64   58             43660  -+-    True
+ 7  128   92            122888  -+-    True
+ 8  256  158            388086  -+-    True
+Prime bound: odd powers [0.439174494 +/- 2.41e-10], cutoff [1.05869759e-5 +/- 3.14e-14]
+Integer approximation bound at m=35,36: <= [0.00296791880 +/- 2.45e-12]
+Using the published height 3e12: rate bound [5.884256333e-27 +/- 3.15e-37], rounds 4..95
+k=95 toy quartet, middle contribution: [2.9636102e-1889 +/- 4.44e-1898]; after 238 averages: [-6.7093757e-4817 +/- 1.15e-4825]
+k=96 toy quartet, middle contribution: [2.2820780e+870 +/- 4.26e+862]; after 476 averages: [1.1696409e-4985 +/- 4.40e-4994]
+Adding 2^-34200 to v_762: largest shift through k=94 [3.3535178e-7 +/- 4.98e-15], smallest at k=95 [7178.2561 +/- 3.88e-5]
+k=4 finite primes: [-1.00354918 +/- 3.31e-9]  [1.00283588 +/- 3.73e-9]  [-1.00226611 +/- 2.00e-9]
+k=4 max change from log zeta to integer approximation: [7.3698236e-18 +/- 7.52e-27]
+k=5 finite primes: [-1.000065040 +/- 1.98e-10]  [1.000052029 +/- 2.45e-10]  [-1.000041622 +/- 4.17e-10]
+k=5 max change from log zeta to integer approximation: [6.8286667e-21 +/- 4.86e-29]
+k=6 finite primes: [-1.000000034 +/- 2.03e-10]  [1.000000027 +/- 3.78e-11]  [-1.000000022 +/- 3.70e-10]
+k=6 max change from log zeta to integer approximation: [3.6997332e-27 +/- 6.68e-36]
+k=7 finite primes: [-1.000000000 +/- 3e-14]  [1.000000000 +/- 3e-14]  [-1.000000000 +/- 2e-14]
+k=4..7 weights 1+1/sqrt(p): all +-+
+k=7 weights 1+cos(2 log p)/(2 p^(1/4)): [-5.85888836 +/- 4.21e-9]  [-0.999609953 +/- 1.95e-10]  [3.86603380 +/- 3.46e-9]
+k=7 max change from log zeta to integer approximation: [2.6540891e-37 +/- 4.28e-45]
+k=8 max change from log zeta to integer approximation: [3.5797610e-57 +/- 6.83e-66]
+k=8 after adding a quartet at 2.37: [-227.94778 +/- 3.87e-6]  [154.15511 +/- 3.49e-6]  [419.68011 +/- 1.26e-6]
+k=9 max change from log zeta to integer approximation: [5.4788840e-97 +/- 3.06e-106]
+k=10 max change from log zeta to integer approximation: [1.7347447e-174 +/- 2.76e-182]
+Square-index bound: [45.3921673 +/- 1.75e-8] n^2 < 50 n^2
+k=4 prefix through 10^6, last of each block (280 of 78498), shifts:
+[-9.52372883e-5 +/- 1.80e-14]  [0.000517209690 +/- 4.78e-13]  [0.000185723186 +/- 3.67e-14]
+k=4 prefix through 10^6, first of each block (280 of 78498), shifts:
+[0.000570009844 +/- 4.56e-13]  [-0.000993863864 +/- 3.51e-13]  [-0.000529146009 +/- 1.25e-13]

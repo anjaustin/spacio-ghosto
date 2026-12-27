@@ -1,0 +1,5 @@
+degree <= k/23: gamma [0.0127021251805 +/- 2.53e-14], prime cost <= [0.00367252236159 +/- 9.90e-16]
+margin [0.00902960281889 +/- 4.29e-15]
+exponent gaps: subspace [0.0112299757489 +/- 3.03e-14], shortened sum [0.0676680417736 +/- 4.88e-14]
+k=16, original allowance: powers <= 16 [3.34220310274 +/- 4.34e-12], <= 4 [-1.28758350645 +/- 3.79e-12]
+All 10 prime-power terms agree by Taylor expansion and Fourier transform.

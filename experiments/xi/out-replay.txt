@@ -1,0 +1,19 @@
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  challenge.ndjson
+baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1  readable-solution.ndjson
+con-ron: accepted 52173 declarations, 5 axioms justified by the solution readable-solution.ndjson (216571 declarations accepted) (--verified)
+con-ron: theorem riemannHypothesis justified by the solution
+con-ron: theorem riemannZeta_eq_zero_re justified by the solution
+con-ron: theorem LFunction_ne_zero_of_half_lt_re justified by the solution
+con-ron: theorem LFunction_eq_zero_re justified by the solution
+con-ron: theorem LFunction_eq_zero_re_of_isPrimitive justified by the solution
+exit 0
+con-leche: accepted 52173 declarations, 5 axioms justified by the solution readable-solution.ndjson (216571 declarations accepted) (--verified)
+con-leche: theorem riemannHypothesis justified by the solution
+con-leche: theorem riemannZeta_eq_zero_re justified by the solution
+con-leche: theorem LFunction_ne_zero_of_half_lt_re justified by the solution
+con-leche: theorem LFunction_eq_zero_re justified by the solution
+con-leche: theorem LFunction_eq_zero_re_of_isPrimitive justified by the solution
+exit 0
+90d691f2f354aa82512d2a44d33437be68f4ef013084b5507d839e2c911f22c1  wrong-line.ndjson
+con-ron: rejected: axiom riemannHypothesis is not justified by the solution: its type reads RiemannHypothesis, which the solution does not declare alike [at axiom riemannHypothesis, fold position 51679] (--verified)
+exit 1
