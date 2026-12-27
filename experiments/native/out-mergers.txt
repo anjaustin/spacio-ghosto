@@ -1,0 +1,16 @@
+2x2 start 4 masks 6 0 0 0 end 10 lost 1 decoded 1
+2x2 start 4 masks 2 4 0 0 end 2 lost 0 decoded 0
+2x2 start 4 masks 4 2 0 0 end 2 lost 0 decoded 0
+2x2 start 4 masks 6 6 6 0 end 2 lost 2 decoded 0
+2x2 start 4 masks 2 6 6 4 end 2 lost 0 decoded 0
+pairs shapes 24 cases 18480820 refused 130812 clean 18306620 merged 43388
+6x64 scalar runs 100000 ports 69 clean 15847 merged 84153 multiple 30888 losses 117595
+runs by number of mergers: 0:15847 1:53265 2:28367 3:2488 4:33 5:0
+2x2 start 4 masks 6 0 0 0 end 10 lost 1 decoded 1
+2x2 start 4 masks 2 4 0 0 end 2 lost 0 decoded 0
+2x2 start 4 masks 4 2 0 0 end 2 lost 0 decoded 0
+2x2 start 4 masks 6 6 6 0 end 2 lost 2 decoded 0
+2x2 start 4 masks 2 6 6 4 end 2 lost 0 decoded 0
+pairs shapes 24 cases 18480820 refused 130812 clean 18306620 merged 43388
+6x64 neon runs 100000 ports 69 clean 15847 merged 84153 multiple 30888 losses 117595
+runs by number of mergers: 0:15847 1:53265 2:28367 3:2488 4:33 5:0

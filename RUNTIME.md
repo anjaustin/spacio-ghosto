@@ -82,6 +82,14 @@ A site that takes n pulses sends half of them each way, and the odd one where it
 
 It gives what a run gives when no two pulses meet, and only that: nothing of when a pulse came or which went where, no check of a timetable, no trace and no entry in a history log. [What the counts are good for](journal/native_odds.md).
 
+### Reading a bare grid after a run
+
+Two calculations in the full research checkout use the settled switches. The [counter calculation](journal/native_counters.md) gives the independent moduli for the rectangle. For example, on 6 × 64 the six 64-bit counter values are weighted sums of switches. The six words of `sg_plane` pack consecutive physical sites; extracting the counters requires that change of coordinates.
+
+The [merger decoder](journal/native_mergers.md) needs the initial switches, the final switches and the accepted input totals at each port of a bare grid. For `sg_execute` take `trace[ticks-1].bits` only on `SG_OK`; for `sg_execute_lanes` use the requested `final` plane of a successful lane, including that lane's extra inputs in the totals. An internal merger is a legal update. An occupied injection (`SG_COLLISION`) makes the run unusable. `sg_count` alone cannot supply the observed final field of a run with mergers.
+
+If each site merged at most once, the decoded map and visit counts are exact. At most one pulse per distinct boundary port across the frame guarantees the bound. With repeated mergers at a site even an empty decoded map can hide losses. The calculation does not establish tick-level safety, so the runtime's trace audit and protection checks remain necessary.
+
 ### Reading the installed field
 
 The full reader uses two 11-tick probes per byte: the requested pins and their complement. Launching twice restores each working switch. Its first north departure is the sampled eligibility signal. Each 2 × 2 parent merges eligible children by OR. The two root taps encode `2 × exists_one + exists_zero`: `0` reject, `1` no, `2` yes, `3` defer. Only the installed working switches cross into query scratch space.

@@ -1,0 +1,6 @@
+6x64: 64 distinct half-turn subsets; all 64 return to zero on repetition
+6x64: 10000 fields written back exactly; 10000 six-word additions agree
+widths 3 and 6: both complete periods agree; squares and adjacent sides through 64 agree
+480 rectangles: sizes, period shifts, equal widths and even-side pairs agree
+out-rect-bare.txt: 103 shapes agree
+single pulses: 66 shapes, 9751690 states, 70605150 south-port edges agree

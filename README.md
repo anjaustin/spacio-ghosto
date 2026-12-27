@@ -4,7 +4,7 @@ A cellular computer built from switches and pulses. A pulse travels north or eas
 
 Each site is a half adder: the flipped switch is the sum and the way east is the carry. So a site sends half of its pulses each way and keeps the odd one as its bit. The grid is a field of them that splits a flow evenly and drops no remainder, as long as no two pulses meet.
 
-**[CLI and C examples](USAGE.md) · [Execution path](RUNTIME.md) · [Public header](include/sg.h) · [Verification record](journal/native_turbo.md)**
+**[CLI and C examples](USAGE.md) · [Execution path](RUNTIME.md) · [Public header](include/sg.h) · [Verification record](journal/native_turbo.md) · [What a switch grid remembers](reports/What%20a%20switch%20grid%20remembers.md)**
 
 The native runtime learns which bit of an eight-bit input a fixed output copies. It can keep answering after a restart and recover from one bad calibration round. The underlying circuit API also runs custom grids, timed pulses and feedback connections.
 
@@ -23,6 +23,14 @@ Proved in Lean for a grid of any size, unless marked as measured. The proofs are
 | **Counts answer questions about chance.** Send in N pulses, and each site sees what N walkers turning at random would be expected to show, to within a bound that does not depend on N. *Measured* at up to 384 sites and a million pulses: at most 4 counts out. Pulses that meet spoil it | [Working out odds by counting](journal/native_odds.md) |
 
 The rule is a two-state [rotor-router](https://arxiv.org/abs/0801.3306), and the counter and the freedom of order are known there. Walkers that [move in step](https://arxiv.org/abs/1407.3200), and that [become one where they meet](https://doi.org/10.1007/978-3-319-25258-2_31) (Cooper, Radzik, Rivera and Shiraga, 2015), have been studied on undirected graphs. Here the grid is directed and has open edges, and wires can send a pulse back in.
+
+## What a bare grid remembers
+
+**Counts.** When every arrival is preserved, a bare `W × H` rectangle holds `min(W,H)` independent binary counters using all `W × H` bits. At 6 × 64 each south port advances its own 64-bit counter. To add two fields, keep the odd bit at each site and carry one north and one east for each pair of ones. [Counter sizes, proofs and calculator](journal/native_counters.md)
+
+**Meetings.** Given the starting switches, the settled switches and the number of accepted inputs at each port, one pass locates every internal merger if no site merged twice. One pulse per boundary port over the entire frame suffices to guarantee this. On 100,000 starts of a 6 × 64 grid with all 69 ports driven together, the decoder located all 117,595 mergers. Repeated losses at one site can disappear from the reading. [Recovery rule, counterexample and checks](journal/native_mergers.md)
+
+These results have mathematical arguments and executable checks. The [applications report](reports/What%20a%20switch%20grid%20remembers.md) shows a six-switch test for a one-tick delay, what the final field cannot reveal and which comparisons would establish a practical advantage.
 
 ## What it is good for
 
