@@ -1,0 +1,10 @@
+feedback: 147456 programs, minimum windows 1..4: 1920 57792 73664 14080
+feedback: 350312 accepted, 497216 collisions, 233912 protected, 98208 undrained
+strip induction: 510464 extensions, 380928 matching joins, 2048 drained classes
+alignment: 32768 periodic pairs and biases, 8320 distances and biases, 8217600 full steps
+tick 12, queries 1/2/17: first strip active 0096/0096/0094, delayed 00a6/80a6/00a6
+common audit rejects wrong flips and failed drain; full comparison catches wrong query with identical end and wrong intermediate pending
+widths: 62848 exact minors, all 768 supported shapes agree
+cuts: 1792 exact, 2908986 late old launches, 1322 with losses, 1130 with repeated losses
+cuts: 1047 reduced maps differ from local parities, 1291 wrong fields ignoring losses
+controls: cutting by launch tick leaves 10 instead of 42; one tick before c+D can differ

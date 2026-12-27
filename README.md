@@ -36,7 +36,9 @@ These results have mathematical arguments and executable checks. The [applicatio
 
 **Computing a switch's history.** A prefix XOR gives all 64 switch states in a word of arrival times. The [packed-time experiment](journal/native_temporal.md) handles scheduled feedback and reconstructs every tick. For the alignment circuit, one bit per symbol suffices between successive rows. This specialization returned the flags about 12.5× faster than the batched NEON grid on an Apple M4. Direct XOR and population count were still about 16× faster. Run `make temporal` in the full checkout.
 
-**Jumping to a tick.** [Ask for tick 150 first, then tick 7](reports/Skipping%20ticks%20in%20a%20switch%20grid.md). One count per template and at most four nearby symbols recover all 272 switches, active pulses and pending pulses. On the M4 this was 26.7× faster than running a specialized clock to a randomly requested tick. For all 200 ticks the sequential clock won. For flags alone, a table of merger counts and one population count beat vectorized direct comparisons by 1.48× with reused templates. Changing them frequently reversed the result. [Runnable C example](USAGE.md#inspect-an-alignment-tick) · [Derivation, checks and timings](journal/native_wavefront.md)
+**Jumping to a tick.** [Ask for tick 150 first, then tick 7](reports/Skipping%20ticks%20in%20a%20switch%20grid.md). One count per template and at most four nearby symbols recover all 272 switches, active pulses and pending pulses. The [independent checks](journal/native_redteam.md) narrowed this to three pairs per strip. With a prepared plan on the M4, jumping to a random tick was 26.7× faster than stopping a specialized clock there in the [first run](journal/native_wavefront.md), 13.7× in a repeat and 14–16× in three follow-ups. The clock won for tick zero, for all 200 ticks and when building a plan for a single request. [Runnable C example](USAGE.md#inspect-an-alignment-tick)
+
+**Just the final match.** A table of merger counts beat vectorized direct comparisons with reused templates. When [ordinary Hamming distances got a table too](journal/native_redteam.md#give-both-sides-a-table), they won 47 of 48 prepared-bank rounds. With frequent changes to the templates, direct comparisons usually won.
 
 ## What it is good for
 
@@ -121,6 +123,8 @@ make bench      # paired ARM64 timing observations
 make temporal   # full checkout: packed histories and feedback
 make wavefront  # full checkout: individual ticks, full alignment traces and match flags
 make wavefront-bench # compare the three outputs and the cost of changing templates
+make redteam    # independent clocks, loss corrections and counter widths, with Python 3
+make redteam-bench # ARM64: Hamming tables, setup costs and repeated tick requests
 make evidence   # the net tool against its witness, and the checks of the published research, with Python 3
 make proofs     # run the original Lean sources and those of the native experiments directly, with Lean 4.23.0
 make proofs-check # theorem names, axioms and changed proofs that must fail, with Lean 4.23.0 and Python 3

@@ -8,6 +8,8 @@ Ask for tick 150 first. Then tick 7. Then tick 149. For a pattern matcher made o
 
 The shortcut comes from **how little of the past we need to keep**. Each comparison needs the exact timing of at most four nearby pairs of bits. For all earlier pairs we need only the number of disagreements. Later pairs have yet to affect the result.
 
+**What survived a second look?** A [separate clock](../journal/native_redteam.md) confirmed every switch and pulse in over eight million snapshots. Three nearby pairs suffice for any one strip. Because the strips start a tick apart, they can need four positions between them. For the final match alone, an ordinary table of bit differences was faster in 47 of 48 rounds with the templates prepared.
+
 ## Three queries with the same answer
 
 The machine compares a 64-bit query with 17 rotations of a reference word, from eight places right to eight places left. Each rotation gets a strip of 16 switches. We set the strips to accept up to 13 differences. For this reference the closest two rotations differ in 28 places, so at most one strip can accept.
@@ -85,6 +87,8 @@ The same pattern matcher has three useful outputs. Each rewards a different way 
 The [first comparison](../journal/native_possibility_turbo.md#cost-on-the-host) found that simulating the grid cost about 200 times as much as direct arithmetic for those 17 flags. [Packing time into bits](../journal/native_temporal.md#packed-64-bit-query-to-17-flags) sped up the simulation 12.5×. The latest flag calculation goes further: it evaluates a formula derived from the grid and skips the evolution of the switches entirely. The program that reconstructs a tick is a separate calculation. The three studies used separate timing runs; multiplying their ratios would give a misleading speedup.
 
 The flag result depends on reuse. Preparing the whole plan took about 4.75 microseconds. Replacing just its templates took about 0.79 microseconds. When the templates changed every 64 queries, direct arithmetic took 1.83 ns per query and the lookup took 13.64 ns including preparation. At 16,384 queries per change the lookup led again. Cycling through many prepared tables also cost time. These measurements concern CPU software; they tell us nothing about the energy cost or speed of a physical switch array.
+
+The [follow-up measurements](../journal/native_redteam.md#what-happened-to-the-speedups) put limits on the jump too. A prepared jump beat a clock stopped at a randomly chosen tick in every round, by 14–16× across three runs. At tick zero the clock won every time. For a single request with new templates, preparing the plan cost more than the jump saved. And if we ask many questions about the same query, saving the whole run becomes useful again: jumps won at 16 requests per query, while saving and reading the trace had the lower median at 64.
 
 ## What carries over to other grids?
 

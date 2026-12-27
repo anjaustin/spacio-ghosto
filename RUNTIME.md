@@ -34,7 +34,9 @@ Use one `sg_runtime` per concurrent caller. A runtime owns scratch storage. An `
 
 Each tick merges the scheduled drives with arriving local traffic. Injection over an arrival is an error. Two local arrivals at a destination merge by OR. A zero switch routes north and a one routes east. Every occupied switch flips by XOR after routing. A delayed copy samples the source's occupancy before departure. The last pending plane must be empty.
 
-The audit checks each transition and forbids even temporary visits to a retired site or an already written record. Logical visits count occupied sites summed over ticks. Footprint counts distinct occupied sites over the execution. Scheduled links include zero sources; fired links count only active sources. An idle tick has no occupied site. Protection counters sum explicit hold masks and previously written records separately; the sets can overlap. These quantities are independent of the processor's instruction count and elapsed time.
+The [common audit](src/program.c) checks `new bits = old bits XOR active` at every tick, forbids even temporary visits to a retired site or an already written record, and requires the last pending plane to be empty. The executor is responsible for deriving the active sites from the drives, copies and local routes. The audit alone can accept a trace for a different query or an incorrect intermediate pending plane. The [independent clock tests](journal/native_redteam.md#what-the-audit-establishes) compare all three planes with the specified inputs.
+
+Logical visits count occupied sites summed over ticks. Footprint counts distinct occupied sites over the execution. Scheduled links include zero sources; fired links count only active sources. An idle tick has no occupied site. Protection counters sum explicit hold masks and previously written records separately; the sets can overlap. These quantities are independent of the processor's instruction count and elapsed time.
 
 ## Learning and authorization
 

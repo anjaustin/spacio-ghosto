@@ -4,6 +4,8 @@
 
 [Illustrated example](../reports/Skipping%20ticks%20in%20a%20switch%20grid.md) · [Run it in C](../USAGE.md#inspect-an-alignment-tick) · [Reproduce the small enumeration](#reproduce-the-small-enumeration) · [Recompute the timing tables](#recompute-the-timing-tables)
 
+**Follow-up:** the [independent checks](native_redteam.md) tighten the bound to three pairs per individual strip, show why a shared window can still need four, and add a conventional table of Hamming distances to the timing controls. The measurements below are the original run.
+
 **A snapshot of the [alignment circuit](native_possibility_synth.md#execution-protocol) needs the exact timing of at most four nearby symbols.** Everything earlier contributes one disagreement count per template. From those counts and the nearby pairs we can recover the active pulses, switches and pending pulses at any one of the 200 ticks, in any order. There is no saved run.
 
 On an Apple M4, the cost depended on the requested output:
