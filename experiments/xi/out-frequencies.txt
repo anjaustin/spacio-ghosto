@@ -1,0 +1,15 @@
+Maxima at b=0.732050807569: variation 0.215390309173, cells 0.116025403784.
+Raw unit intervals marked before padding; thresholds 3 and 4 times T^-beta.
+T   beta=.6  .7  .8  .9
+32  17  8  0  0
+64  28  0  0  0
+128  17  0  0  0
+256  3  0  0  0
+T=32, [40,41], beta=.8: clear, then marked with one or two inserted zeros.
+Y=64, exact half-step slopes and energy; variation on [Y,2Y] 5.11143666.
+H   upper allowance for variation of all omitted modes on [Y,2Y] (rounded up)
+16   4.82106602
+64   2.51487696
+256   1.12455772
+X=1024, cells 9..16, H=256: weighted residual oscillations sum between 0.335901 and 2.673648.
+No largest growth exponent: at X=2^(2^20) a peak exceeds X^.749.

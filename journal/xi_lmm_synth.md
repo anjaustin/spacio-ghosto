@@ -32,6 +32,8 @@ The lower bound applies to every finite balanced choice of real coefficients. Th
 
 **Decision.** Stop optimizing positive products. Keep the signed construction for exact comparisons. In [equation (5)](xi_lmm_signed.md#the-arithmetic-estimate-that-remains) the contribution through $\sqrt X$ already fits the budget, with $X=N^2$. The unpaid part is the integral of the absolute value of a difference of two neighboring Möbius sums above $\sqrt X$. Substituting a bound with exponent $\Theta$ leaves the same dependence as in the [Liouville variation](xi_streaks.md#how-much-can-the-tally-swing).
 
+**Follow-up.** The [frequency estimate](xi_frequencies.md) bounds the accumulated absolute errors outside a list chosen by finite sums. It leaves fewer terms for the actual quotient than for the full variation. The [altered arithmetic](xi_perturb.md) tests why positivity and close agreement with the prime weights alone leave the sizes of those terms open.
+
 ## What changed for the square tests
 
 If a zero of multiplicity $m$ has real part $\beta>1/2$, our [two-sided estimate](xi_lmm_mass.md#a-common-estimate-for-three-sums) gives, for each sign of the Liouville tally $A$, at every sufficiently large cutoff,

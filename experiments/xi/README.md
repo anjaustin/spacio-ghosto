@@ -21,6 +21,8 @@ There is no known winning round number for a positive run. If RH fails, our argu
 
 **Can factorials prove the bound?** In a [Lincoln Manifold Method pass](../../journal/xi_lmm_synth.md) we proved that a broad class of binomial products spends at least 35.64% too many bits. A signed factorial quotient removes the fixed percentage loss. We determined the best exponent for the continuous absolute error and the [actual extra bits of this quotient](../../journal/xi_lmm_mass.md). Both still depend on the unknown real parts of the zeros.
 
+**How much signed cancellation is proved?** At each scale $X=N^2$ we can set aside $O(X^{0.216})$ oscillations and [bound the remaining absolute variation](../../journal/xi_frequencies.md) by $O_\epsilon(X^{1/2+\epsilon})$. For the actual quotient charge, $O(X^{0.117})$ oscillations suffice. Their sizes remain uncontrolled. [Changing the prime weights](../../journal/xi_perturb.md) can force a large error while preserving every Möbius sign and making the mean squared change as small as desired.
+
 **How long can losses last?** We can show [long winning streaks are guaranteed](../../journal/xi_gaps.md), even if we look only at the hundredth powers. If RH fails, equally long losing streaks must also recur. Counting both spare and excess bits gives a test on short blocks: proving it passes at arbitrarily large starting points would suffice.
 
 **Adding the errors.** We [bounded the total absolute bit error](../../journal/xi_budget.md) for every ordinary block starting from 2 through $2^{64}$. We used a sieve at the small end and published estimates on primes and zeros for the rest. This is a finite result. The part controlling how the row entries round holds at every scale.
@@ -57,6 +59,8 @@ The scripts pin `python-flint` in their headers. Compare with [the saved output]
 
 | Question | Calculation | Output |
 |---|---|---|
+| [Which frequencies can still matter?](../../journal/xi_frequencies.md) | [frequencies.py](frequencies.py) | [intervals and absolute errors](out-frequencies.txt) |
+| [How sensitive is the cancellation?](../../journal/xi_perturb.md) | [perturb.py](perturb.py) | [altered weights and signs](out-perturb.txt) |
 | [Can entries share prime factors?](../../journal/xi_lmm_reflect.md) | [carries.py](carries.py) | [exact multiples and constants](out-carries.txt) |
 | [What if we can divide out factors?](../../journal/xi_lmm_signed.md) | [signed_carries.py](signed_carries.py) | [signed multiples and controls](out-signed-carries.txt) |
 | [What does the quotient actually cost?](../../journal/xi_lmm_mass.md) | [mass.py](mass.py) | [both signs and multiple zeros](out-mass.txt) |

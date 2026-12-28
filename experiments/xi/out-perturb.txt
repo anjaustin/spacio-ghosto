@@ -1,0 +1,8 @@
+N=32, unchanged through 512, relative changes < 1/2; original S=711.63065505.
+case   altered S   nonnegative charge   |detector| at each distinct target
+simple  708.11038180  8256.04501556  0.000233826538
+double  704.59010855  8265.70209654  0.000014365065
+tied  710.85537072  8247.35874556  0.000232115658  0.000176421925
+Summed inverse error, price error and alternating identity error each < 1e-50.
+Sign-preserving inverse through 2048; correction at 521^2 through 521^5.
+With cutoff 2^120 the mean squared change is < 5e-11 at every scale.
