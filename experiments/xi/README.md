@@ -21,7 +21,11 @@ There is no known winning round number for a positive run. If RH fails, our argu
 
 **Can factorials prove the bound?** In a [Lincoln Manifold Method pass](../../journal/xi_lmm_synth.md) we proved that a broad class of binomial products spends at least 35.64% too many bits. A signed factorial quotient removes the fixed percentage loss. We determined the best exponent for the continuous absolute error and the [actual extra bits of this quotient](../../journal/xi_lmm_mass.md). Both still depend on the unknown real parts of the zeros.
 
-**How much signed cancellation is proved?** At each scale $X=N^2$ we can set aside $O(X^{0.216})$ oscillations and [bound the remaining absolute variation](../../journal/xi_frequencies.md) by $O_\epsilon(X^{1/2+\epsilon})$. For the actual quotient charge, $O(X^{0.117})$ oscillations suffice. Their sizes remain uncontrolled. [Changing the prime weights](../../journal/xi_perturb.md) can force a large error while preserving every Möbius sign and making the mean squared change as small as desired.
+**How much signed cancellation is proved?** At each scale $X=N^2$ we can set aside $O(X^{0.216})$ oscillations and [bound the remaining absolute variation](../../journal/xi_frequencies.md) by $O_\epsilon(X^{1/2+\epsilon})$. For the actual quotient charge, $O(X^{0.117})$ oscillations suffice. [Changing the prime weights](../../journal/xi_perturb.md) can force a large error while preserving every Möbius sign and making the mean squared change as small as desired.
+
+**How large can one oscillation be?** We [bound each possible zero contribution separately](../../journal/xi_twists.md). For the prime error the sum of their absolute sizes is at most $O_\epsilon(X^{1/2+\epsilon}K^{10})$, where $K$ measures how far the first $X^{1/10}$ Möbius steps travel at the selected frequencies, relative to square-root distance. One persistent frequency could still make $K$ grow as a power. The [bound we derive for the original coefficients](../../journal/xi_amplitudes.md) uses [classical exponential sum arguments](../../journal/xi_differences.md) and falls short of the required cancellation.
+
+**What if we use the ordinary signs without turning the steps?** The [two- and three-list calculations](../../journal/xi_transfer.md) bound the prime error by the sizes of swings of the ordinary Möbius tally. At $X=16{,}384$ the three-list calculation recovers the error using 32 Möbius values, along with ordinary integer sums and integrals. Shortening the list raises the power on its cost.
 
 **How long can losses last?** We can show [long winning streaks are guaranteed](../../journal/xi_gaps.md), even if we look only at the hundredth powers. If RH fails, equally long losing streaks must also recur. Counting both spare and excess bits gives a test on short blocks: proving it passes at arbitrarily large starting points would suffice.
 
@@ -59,6 +63,8 @@ The scripts pin `python-flint` in their headers. Compare with [the saved output]
 
 | Question | Calculation | Output |
 |---|---|---|
+| [What can one surviving frequency contribute?](../../journal/xi_twists.md) | [twists.py](twists.py) | [short sums and planted zeros](out-twists.txt) |
+| [How short can the Möbius list be?](../../journal/xi_transfer.md) | [transfer.py](transfer.py) | [pairs, triples and exact inversions](out-transfer.txt) |
 | [Which frequencies can still matter?](../../journal/xi_frequencies.md) | [frequencies.py](frequencies.py) | [intervals and absolute errors](out-frequencies.txt) |
 | [How sensitive is the cancellation?](../../journal/xi_perturb.md) | [perturb.py](perturb.py) | [altered weights and signs](out-perturb.txt) |
 | [Can entries share prime factors?](../../journal/xi_lmm_reflect.md) | [carries.py](carries.py) | [exact multiples and constants](out-carries.txt) |

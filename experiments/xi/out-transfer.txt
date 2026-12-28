@@ -1,0 +1,18 @@
+X   cutoff   squared variation   S(X)-Xlog2   linear   sum|linear|   quadratic
+256  22  29  0.74847299  -0.13289432  0.59245674  0.88136731
+1024  45  65  1.84794216  0.08294056  0.76957060  1.76500160
+4096  90  122  0.35739938  0.11518882  0.77190461  0.24221056
+16384  181  334  -4.14460512  -0.03788335  0.86945357  -4.10672177
+3 copies through 32: exact through 35936, first error -275157361159186040027078821633/224488618448646644236943981000.
+Exact Mobius tents; quadratic, mixed and cubic prime errors total < 1e-55.
+Flipping mu(2) in one copy fails; doubling Lambda(1009) leaves both short rows unchanged.
+Cutoff 1024, squared variation 2328; mean grid costs at T=1,2,4,...,1024:
+130.6159 103.1717 362.1473 580.0463 617.9126 611.8492 578.3796 553.4980 578.4232 620.0025 624.0000
+Maximum sums of powers 2, 3, 6 at 1024: 2328 27582 114318948
+Cutoffs (13, 19): exact through 279, first omitted coefficient error 58375456/693527835.
+Cutoffs (7, 10, 13): exact through 1231, first omitted coefficient error -712/23648625.
+Cutoffs (5, 6, 7, 8): exact through 3023, first omitted coefficient error -32/91875.
+5 copies through 2: exact through 242, first error 1/32.
+8 copies through 2: exact through 6560, first error 1/256.
+10 copies through 2: exact through 59048, first error 1/1024.
+Four continuous corrections vanish at 1; subset identity error < 1e-50 at three points.

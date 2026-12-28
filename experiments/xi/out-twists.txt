@@ -1,0 +1,14 @@
+Three shifted-square expansions: sum of absolute errors < 1e-55.
+h=   0   maximum 1.00000000   |Q(1/2+i(h+1/3))| 0.80901182
+h=   4   maximum 1.39021116   |Q(1/2+i(h+1/3))| 1.45705587
+h=  13   maximum 1.61373202   |Q(1/2+i(h+1/3))| 2.25803967
+h=  14   maximum 2.75286122   |Q(1/2+i(h+1/3))| 7.03340310
+h=  24   maximum 1.32861603   |Q(1/2+i(h+1/3))| 2.43064313
+h= 101   maximum 1.10514323   |Q(1/2+i(h+1/3))| 2.36827593
+h=1009   maximum 1.86773654   |Q(1/2+i(h+1/3))| 2.25926803
+Twists through 256: sum of absolute Abel errors < 1e-55.
+Order 0, height 4.532360: line -0.98957602 -0.01701021i, absolute residue 1.03028535.
+Order 1, height 4.532360: line 0.04056890 0.00000000i, absolute residue 0.00000000.
+Order 1, height 13.597080: line 0.04056890 0.00000000i, absolute residue 0.00000000.
+Order 2, height 4.532360: line 0.04056890 0.00000000i, absolute residue 0.00000000.
+Four vertical integrals: accumulated absolute error including tails < 1e-15.

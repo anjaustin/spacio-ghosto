@@ -4,6 +4,8 @@
 
 We can pay the full square-root allowance for part of the signed calculation at **every** scale. The part left over is a short list of oscillations. We can choose the list using finite sums of $n^{-s}$, before computing the Möbius sums. We have no bound of the required strength for the amplitudes on that list. One fixed oscillation could matter at every later scale.
 
+**Follow-up:** [Bounding the amplitudes](xi_twists.md) uses the same lists and shorter Möbius sums to control the absolute sizes of the individual prime contributions, the factorial cell oscillations and the weighted variation.
+
 The distinction between two costs matters here. If a graph rises and falls ten times inside one cell, its variation pays for all ten trips. The factorial quotient uses just the highest point in the cell. Exploiting that distinction reduces the number of frequencies left to handle.
 
 | Cost | Largest frequency kept, up to a constant | Exponent for the number kept, up to $+\epsilon$ |
