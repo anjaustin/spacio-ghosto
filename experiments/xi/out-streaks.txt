@@ -1,0 +1,29 @@
+M indexes squares. Miss = empty window or negative half-drop.
+Outside = |tally at m^2| > m D_m. Charge = squared swings from preceding passes.
+walk  M  misses  longest  outside  charge  maximum squared variation
+actual  128  9  7  0  110  97690
+actual  512  9  7  0  110  1727134
+actual  1024  9  7  0  110  7606606
+actual  2048  44  18  0  402348  30789764
+actual  3072  44  18  0  402348  68272110
+actual  4096  44  18  0  402348  126799652
+actual  8192  44  18  0  402348  499572010
+actual  16384  44  18  0  402348  2109048118
+actual  32768  44  18  0  402348  8916057128
+slow  128  68  31  0  273017  1870056
+slow  512  285  136  0  24164827  118787082
+slow  1024  582  286  286  132881012  874582726
+slow  2048  1179  581  1275  806956131  7588721282
+slow  3072  1349  603  1424  6600846497  55912626422
+fast  128  23  7  0  1391282  11906690
+fast  512  112  14  0  252447247  1610906740
+fast  1024  339  24  43  5646285826  21147642556
+fast  2048  820  31  299  51655713053  210684730820
+fast  3072  1255  45  350  256227908544  964466129604
+Empty at m = 2..8
+Increases at m = 29, 106, 1451..1468, 1827..1832, 1863..1873
+Ties at eligible primes: 0
+Positive at m = 30103..30107 with values [75, 366, 707, 586, 571]
+Largest |tally|/m = 689/513 at m = 3591.
+Tanaka through 10^9; first primes throughout; all cuts through 64^2 on each walk.
+Rechecked 3064 earlier drops and four more via divisor sums through 32768^2.

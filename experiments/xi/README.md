@@ -27,7 +27,9 @@ There is no known winning round number for a positive run. If RH fails, our argu
 
 **What happens when groups merge?** In a [walk based on prime-factor parity](../../journal/xi_liouville.md), each step is $+1$ or $-1$. We [checked all 629,664 merges at round 9](../../journal/xi_merges.md). Using published short-interval estimates, we showed that just before the largest fractional drop among the late primes the score is asymptotic to three times its final value. The location of this drop depends on the unknown final score.
 
-**Can we just count increases?** Choose [one merge near each square](../../journal/xi_directions.md). Count an increase or an empty prime window as a miss. Through $M=3{,}072$ we counted 44 misses. A bound of $M^{0.99}$ at arbitrarily large $M$ would suffice for RH. Proving such a bound remains open in this investigation.
+**How many misses in a row?** Choose [one merge near each square](../../journal/xi_directions.md). Count an increase or an empty prime window as a miss. Through $M=32{,}768$ we counted 44 misses. The [longest run](../../journal/xi_streaks.md) was 18. Proving that the longest run is at most $M^{0.99}$ at arbitrarily large $M$ would suffice for RH. We can bound it by a fixed fraction of $M$ eventually. The power saving remains open in this investigation.
+
+**Can we skip the prime search?** Just check whether the tally of prime-factor signs stays within a prescribed distance of zero. The [short-block argument](../../journal/xi_windows.md) lets us sample at any fixed even power, including the 200th. The integer experiment checks the squares.
 
 Round 95 is the last round covered by [our estimate](../../journal/xi_signs.md#what-a-verified-finite-height-buys) using Platt and Trudgian's published verification through height three trillion. We calculated the full integers through round 8, then [bounded the rounding errors](../../journal/xi_scale.md) to certify their signs directly through round 13. A round number tells you the size of our calculation. The height tells you how far up the complex plane the zeros were checked.
 
@@ -53,6 +55,8 @@ The scripts pin `python-flint` in their headers. Compare with [the saved output]
 
 | Question | Calculation | Output |
 |---|---|---|
+| [What limits a streak of misses?](../../journal/xi_streaks.md#checks-and-reproduction) | [streaks.cpp](streaks.cpp), [streaks.py](streaks.py) | [squares through 32,768²](out-streaks.txt) |
+| [What can a short block detect?](../../journal/xi_windows.md#checks-and-reproduction) | [windows.py](windows.py) | [multiple poles and no rightmost pair](out-windows.txt) |
 | [Which way does one merge go?](../../journal/xi_directions.md#checks-and-reproduction) | [directions.py](directions.py) | [counts and controls](out-directions.txt) |
 | [Where is the largest late drop?](../../journal/xi_merges.md#how-we-checked-the-merges) | [merges.cpp](merges.cpp), [merges.py](merges.py) | [all merges through 9](out-merges.txt) |
 | [Can the prime-factor signs reinforce each other?](../../journal/xi_liouville.md#checks-and-reproduction) | [liouville.py](liouville.py) | [group sums and controls](out-liouville.txt) |

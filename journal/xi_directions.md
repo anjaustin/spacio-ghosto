@@ -11,6 +11,8 @@ Here is the distinction we obtain for the number $F(M)$ of misses through square
 
 In particular, proving $F(M)\le\lfloor\sqrt M\rfloor$ at arbitrarily large $M$ would prove RH. **We have no independent proof of this upper bound.** Through $M=3{,}072$ we counted 37 increases and seven missing primes, for **44 misses** against an allowance of 55. This finite comparison says nothing about how late the distinction becomes visible.
 
+**Follow-up.** The [extended calculation](xi_streaks.md) found no further misses through $M=32{,}768$. A bound of $M^{0.99}$ at arbitrarily large $M$ now suffices for the **longest run** of misses alone. We also have a [short-block test](xi_windows.md) that uses the tally directly.
+
 We can prove that **strict decreases** number more than $M^{1-\delta}$ eventually for every fixed $\delta>0$, including in the case of an off-line zero. Simply counting a large number of wins cannot distinguish the two cases.
 
 The implication from the square-root allowance to RH below uses an elementary parity identity, a smoothed divisor sum and the classical facts about zeta in and around the strip. The stronger exponent statement uses a complex analysis estimate proved below. We identify the additional literature inputs separately.

@@ -1,0 +1,5 @@
+Double pole: 1024 translates in width < 0.00055; relative error < 1e-100, < 1e-45 with reflections.
+Positive shifts: one copy for the double pole fails; two copies remove it.
+Controls include equal real parts, equal heights, a 2^-16 gap and height 3*10^12+1.
+No rightmost pair: full higher tail changes the target multiplier by < 0.000096
+  for j = 1, 4, 10, 20, with every higher pair included twice.
