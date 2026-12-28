@@ -97,6 +97,8 @@ $$
 
 **A sufficient next estimate:** prove $\sum_{y<p\le X}r_p\ge -\sqrt{k}$ at arbitrarily large $k$. Indeed $\sqrt{k}=o(\log X)$. This particular bound is a proposed target only. The exact product retains more information.
 
+**Follow-up.** We [computed every merge through round 9](xi_merges.md) and bounded the total absolute error in a positive approximation for the primes above $X/2$. The remaining unknown is the location of the largest fractional drop. A [second test](xi_directions.md) uses only the direction of one merge near each square.
+
 ### Why we must keep the decreases
 
 At threshold $X/2$, the only steps outside group 1 are the primes above $X/2$, each alone with sign $-1$. Write $P(t)$ for their count through $t$, zero up to $X/2$. We have the exact identity and **unconditional** asymptotic
@@ -230,7 +232,7 @@ At $k=9$, $N=262{,}144$ and $X=9{,}437{,}184$. The [exact results](../experiment
 | Final, actual signs | 0.67944 |
 | Final, large primes changed to $+1$ | 5,349.48 |
 
-The $X/2$ column at 9 uses the singleton identity directly. The calculation does not visit every intermediate threshold at 9. The ratios are finite examples.
+The $X/2$ column at 9 uses the singleton identity directly. This first script skips intermediate thresholds at 9; the [full calculation](xi_merges.md#how-we-checked-the-merges) checks them separately. The ratios are finite examples.
 
 For (3) we used the exact formula
 

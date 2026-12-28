@@ -1,0 +1,14 @@
+First eligible prime at each endpoint m^2, reset at m; ties count as passes.
+M  empty windows  decreases or ties  increases  all misses  floor(sqrt(M))
+128  7  118  2  9  11
+256  7  246  2  9  16
+512  7  502  2  9  22
+1024  7  1014  2  9  32
+2048  7  2003  37  44  45
+3072  7  3027  37  44  55
+Increases at m = 29, 106, 1451..1468, 1827..1832, 1863..1873.
+Direct before/after square sums at 121 endpoints.
+Second sieve: 3071 alternating divisor sums and 3064 weighted drops.
+Last endpoint: p = 9240601; drop = 1588510552; L_0(m^2) = -1696.
+Drift -1 times t^(3/4): 3064 increases in 3064 tests; final balance -170268.
+Drift +1 times t^(3/4): 0 increases in 3064 tests; final balance 170266.

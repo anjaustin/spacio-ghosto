@@ -25,7 +25,9 @@ There is no known winning round number for a positive run. If RH fails, our argu
 
 **How small can the table be?** At scale $2^k$, [three ranges of ordinary primes](../../journal/xi_bands.md) give a test with $2k+3$ signed counters. At $k=64$ the counters fit in 9,776 bytes. Collecting them would involve primes up to $2^{130}$. We constructed the tables through 9 and bounded the comparisons analytically through 64.
 
-**What happens when groups merge?** In a [walk based on prime-factor parity](../../journal/xi_liouville.md), each step is $+1$ or $-1$. We can bound the sum of squared balances in separate groups. We found a sufficient estimate for the correlations as we merge those groups, and proved why discarding the decreases cannot work. The signed estimate remains open in this investigation.
+**What happens when groups merge?** In a [walk based on prime-factor parity](../../journal/xi_liouville.md), each step is $+1$ or $-1$. We [checked all 629,664 merges at round 9](../../journal/xi_merges.md). Using published short-interval estimates, we showed that just before the largest fractional drop among the late primes the score is asymptotic to three times its final value. The location of this drop depends on the unknown final score.
+
+**Can we just count increases?** Choose [one merge near each square](../../journal/xi_directions.md). Count an increase or an empty prime window as a miss. Through $M=3{,}072$ we counted 44 misses. A bound of $M^{0.99}$ at arbitrarily large $M$ would suffice for RH. Proving such a bound remains open in this investigation.
 
 Round 95 is the last round covered by [our estimate](../../journal/xi_signs.md#what-a-verified-finite-height-buys) using Platt and Trudgian's published verification through height three trillion. We calculated the full integers through round 8, then [bounded the rounding errors](../../journal/xi_scale.md) to certify their signs directly through round 13. A round number tells you the size of our calculation. The height tells you how far up the complex plane the zeros were checked.
 
@@ -51,6 +53,8 @@ The scripts pin `python-flint` in their headers. Compare with [the saved output]
 
 | Question | Calculation | Output |
 |---|---|---|
+| [Which way does one merge go?](../../journal/xi_directions.md#checks-and-reproduction) | [directions.py](directions.py) | [counts and controls](out-directions.txt) |
+| [Where is the largest late drop?](../../journal/xi_merges.md#how-we-checked-the-merges) | [merges.cpp](merges.cpp), [merges.py](merges.py) | [all merges through 9](out-merges.txt) |
 | [Can the prime-factor signs reinforce each other?](../../journal/xi_liouville.md#checks-and-reproduction) | [liouville.py](liouville.py) | [group sums and controls](out-liouville.txt) |
 | [Can we keep just a few signed sums?](../../journal/xi_bands.md#reproduce) | [bands.py](bands.py) | [integer tables and controls](out-bands.txt) |
 | [How large is the total absolute error?](../../journal/xi_budget.md#reproduce) | [budget.py](budget.py) | [sieve and block bounds](out-budget.txt) |
