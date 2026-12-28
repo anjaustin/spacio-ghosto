@@ -1,0 +1,20 @@
+Liouville signs, reset at N=4^k; last index X=4kN; small primes through k^2.
+k   X   sum |walk|   sum walk^2   grouped squares   at X/2   changed sum walk^2
+1   16   14   26   80   24   650
+2   128   544   3512   2030   1982   17488
+3   768   7732   119636   68582   215780   863956
+4   4096   88314   2876824   2023150   31706440   83617304
+5   20480   908204   64920564   57848422   3264490582   6385947344
+6   98304   8672066   1327260784   1523140196   290147829000   443408010260
+7   458752   81996850   24870234552   42554158622   23993785663048   28921298561636
+8   2097152   981753472   722132989028   993079690836   1861461625405382   2033408586930352
+9   9437184   10950004302   18734233682220   27573060750718   139950683884882318   147501625062508424
+Trial division and all ordered pairs through k=3; all sign assignments at k=1.
+Successive prime merges, excluding unchanged scores from the two counts:
+  k=1: 1 increases, 5 decreases, sum r_p 0.774271562, E/G 13/40
+  k=2: 17 increases, 12 decreases, sum r_p -0.654376077, E/G 1756/1015
+  k=3: 72 increases, 59 decreases, sum r_p -0.764458675, E/G 59818/34291
+  k=4: 255 increases, 303 decreases, sum r_p -0.566785689, E/G 1438412/1011575
+Exact divisor convolutions and interval checks of the smoothed sums at k=4:
+  first zeta zero: |d <= 256 part| 0.0018479779, |whole| 4.6262161
+  inserted double zero: |d <= 64 part| 0.00042291580, |whole| 2.6686610

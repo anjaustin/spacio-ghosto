@@ -25,6 +25,8 @@ There is no known winning round number for a positive run. If RH fails, our argu
 
 **How small can the table be?** At scale $2^k$, [three ranges of ordinary primes](../../journal/xi_bands.md) give a test with $2k+3$ signed counters. At $k=64$ the counters fit in 9,776 bytes. Collecting them would involve primes up to $2^{130}$. We constructed the tables through 9 and bounded the comparisons analytically through 64.
 
+**What happens when groups merge?** In a [walk based on prime-factor parity](../../journal/xi_liouville.md), each step is $+1$ or $-1$. We can bound the sum of squared balances in separate groups. We found a sufficient estimate for the correlations as we merge those groups, and proved why discarding the decreases cannot work. The signed estimate remains open in this investigation.
+
 Round 95 is the last round covered by [our estimate](../../journal/xi_signs.md#what-a-verified-finite-height-buys) using Platt and Trudgian's published verification through height three trillion. We calculated the full integers through round 8, then [bounded the rounding errors](../../journal/xi_scale.md) to certify their signs directly through round 13. A round number tells you the size of our calculation. The height tells you how far up the complex plane the zeros were checked.
 
 The [Clay Mathematics Institute rules](https://www.claymath.org/millennium-problems/rules/) require publication in a qualifying outlet, a wait of at least two years after publication, and general acceptance in the global mathematics community before CMI will consider a solution. CMI does not accept direct submissions. Its [23 December 2026 update](https://www.claymath.org/news/millennium-prize-problems-update-2/) discusses the announced proof and the work of understanding it. A successful computation or a repository release does not establish eligibility for the prize.
@@ -49,6 +51,7 @@ The scripts pin `python-flint` in their headers. Compare with [the saved output]
 
 | Question | Calculation | Output |
 |---|---|---|
+| [Can the prime-factor signs reinforce each other?](../../journal/xi_liouville.md#checks-and-reproduction) | [liouville.py](liouville.py) | [group sums and controls](out-liouville.txt) |
 | [Can we keep just a few signed sums?](../../journal/xi_bands.md#reproduce) | [bands.py](bands.py) | [integer tables and controls](out-bands.txt) |
 | [How large is the total absolute error?](../../journal/xi_budget.md#reproduce) | [budget.py](budget.py) | [sieve and block bounds](out-budget.txt) |
 | [How long can losses last?](../../journal/xi_gaps.md#reproduce) | [gaps.py](gaps.py) | [bit counts and models](out-gaps.txt) |

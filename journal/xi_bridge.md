@@ -128,16 +128,16 @@ $$
 D(t)\le C(1+t)^K\qquad(t\ge0). \tag{7}
 $$
 
-Indeed $D(t)=-c e^{t/2}<0$ for $t<0$, since $x=e^t<1$ and no prime power $r\ge2$ contributes to $S(x)$. Convolving (7) with the nonnegative kernel $B$ gives $B*D_+(t)=O((1+t)^K)$. Since $B*D$ is bounded, $B*D_-$ has the same bound, and hence $B*|D|(t)=2B*D_+(t)-B*D(t)=O((1+t)^K)$. Since $B\ge1/\sqrt2$ on $[0,\log2)$, two translates of this interval cover every unit interval. Thus
+Indeed $D(t)=-l e^{t/2}<0$ for $t<0$, since $x=e^t<1$ and no prime power $r\ge2$ contributes to $S(x)$. Convolving (7) with the nonnegative kernel $B$ gives $B*D_+(t)=O((1+t)^K)$ for $t\ge0$. Since $B*D$ is bounded, $B*D_-$ has the same bound, and hence $B*|D|(t)=2B*D_+(t)-B*D(t)=O((1+t)^K)$. Since $B\ge1/\sqrt2$ on $[0,\log2)$, two translates of this interval cover every unit interval. Thus
 
 $$
 \int_t^{t+1}|D(u)|\,du=O((1+|t|)^K). \tag{8}
 $$
 
-The kernel $g$ also depends on $n$, so (8) cannot be inserted into (3) without a bound on its moments. For fixed $m$, Cauchy–Schwarz and Plancherel reduce $\int(1+|u|)^m(|g(u)|+|g'(u)|)\,du$ to the $L^2$ norms of the first $m$ derivatives of $\widehat g$. In the formula before (3), each derivative of the two power factors brings a factor bounded by a constant multiple of $h+j=O(n)$. So, requiring $h$ large enough for the endpoint integrals to converge,
+The kernel $g$ also depends on $n$, so (8) needs a weighted estimate. Fix an integer $m\ge K$. In the Fourier formula above, derivatives of every fixed order of the logarithmic derivatives of the two bases are bounded on the real axis. By the product rule $\|\partial_u^a G_d\|_2=O_a(n^a)$ for $d=0,1$ and $0\le a\le m+1$, using the same integrable square majorant as before after dividing by $n^a$. Plancherel gives $\|(1+|t|/n)^{m+1}g^{(d)}\|_2=O_m(1)$. One extra power pays for Cauchy–Schwarz against $(1+|t|/n)^{-1}$, of norm $\sqrt{2n}$. Thus
 
 $$
-\int (1+|u|)^m\bigl(|g(u)|+|g'(u)|\bigr)\,du=O_m(n^{C_m}). \tag{9}
+\int (1+|u|)^m\bigl(|g(u)|+|g'(u)|\bigr)\,du=O_m(n^{m+1/2}). \tag{9}
 $$
 
 Split the integral $\int g(u)D(u+r\log2)\,du$ into unit intervals in $u$. By (8) and (9), its magnitude is at most $C(1+|r|)^K n^{C'}$ for every integer $r$. Equation (3) and the weights $2^{-|r|/2}$ therefore give
@@ -148,7 +148,7 @@ $$
 
 The boundary terms still tend to zero at fixed $n$ by the prime number theorem argument after (3). Hence the four readings divided by $Q$ are bounded by a fixed power of $n$, not only by $O(\sqrt n)$. In the last step an off-line zero still gives a factor $|w|^{n}$ times a polynomial, which beats every fixed power of $n$. Thus (7) would also prove RH.
 
-This does not make the missing estimate accessible. The classical prime number theorem error gives $D(t)=O(\exp(t/2-a\sqrt t))$, whose exponential rate tends to $1/2$, not $0$; the finite-height zero estimate has the same order $M/H^2$ after $M=e^{t/2}$. In the weighted-moment argument, allowing a positive exponential rate $\lambda$ would evaluate the power factor at $p-\lambda<3/2$, where $|1-3/(p-\lambda)|>1$; raised to the $j$-th power it costs $\exp(c_\lambda n)$ and cancels the gain. The polynomial bound (7) is therefore a substantially weaker sufficient target, but it is still out of reach of the estimates used here.
+Even $D(t)\le C_\epsilon e^{\epsilon t}$ for **each** $\epsilon>0$ would suffice. For each such rate the same positive average gives $\int_t^{t+1}|D|=O_\epsilon(e^{\epsilon t})$ for $t\ge0$. The [Mellin integral](xi_lcm.md#why-much-sparser-checking-would-suffice) then converges locally uniformly throughout $\operatorname{Re}s>1/2$. Any zero there would give a pole. One fixed positive rate would only give this argument to the right of $1/2+\epsilon$. The classical prime number theorem estimate $D(t)=O(\exp(t/2-a\sqrt t))$ does not give the family of bounds. The [prime-factor parity test](xi_liouville.md) takes a different approach to the missing cancellation.
 
 ## From the cap to 23
 
