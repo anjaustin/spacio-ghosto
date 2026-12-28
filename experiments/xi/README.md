@@ -19,6 +19,8 @@ There is no known winning round number for a positive run. If RH fails, our argu
 
 **A bit budget.** A [product of least common multiples](../../journal/xi_lcm.md) fits in $N^3$ binary digits for every $N$ checked through 10,240. We [derived a bound on all four readings](../../journal/xi_bridge.md) from the bit budget and separately obtained a sufficient estimate from an external arithmetic theorem.
 
+**Can factorials prove the bound?** In a [Lincoln Manifold Method pass](../../journal/xi_lmm_synth.md) we proved that a broad class of binomial products spends at least 35.64% too many bits. A signed factorial quotient removes the fixed percentage loss. We determined the best exponent for the continuous absolute error and the [actual extra bits of this quotient](../../journal/xi_lmm_mass.md). Both still depend on the unknown real parts of the zeros.
+
 **How long can losses last?** We can show [long winning streaks are guaranteed](../../journal/xi_gaps.md), even if we look only at the hundredth powers. If RH fails, equally long losing streaks must also recur. Counting both spare and excess bits gives a test on short blocks: proving it passes at arbitrarily large starting points would suffice.
 
 **Adding the errors.** We [bounded the total absolute bit error](../../journal/xi_budget.md) for every ordinary block starting from 2 through $2^{64}$. We used a sieve at the small end and published estimates on primes and zeros for the rest. This is a finite result. The part controlling how the row entries round holds at every scale.
@@ -55,6 +57,9 @@ The scripts pin `python-flint` in their headers. Compare with [the saved output]
 
 | Question | Calculation | Output |
 |---|---|---|
+| [Can entries share prime factors?](../../journal/xi_lmm_reflect.md) | [carries.py](carries.py) | [exact multiples and constants](out-carries.txt) |
+| [What if we can divide out factors?](../../journal/xi_lmm_signed.md) | [signed_carries.py](signed_carries.py) | [signed multiples and controls](out-signed-carries.txt) |
+| [What does the quotient actually cost?](../../journal/xi_lmm_mass.md) | [mass.py](mass.py) | [both signs and multiple zeros](out-mass.txt) |
 | [What limits a streak of misses?](../../journal/xi_streaks.md#checks-and-reproduction) | [streaks.cpp](streaks.cpp), [streaks.py](streaks.py) | [squares through 32,768²](out-streaks.txt) |
 | [What can a short block detect?](../../journal/xi_windows.md#checks-and-reproduction) | [windows.py](windows.py) | [multiple poles and no rightmost pair](out-windows.txt) |
 | [Which way does one merge go?](../../journal/xi_directions.md#checks-and-reproduction) | [directions.py](directions.py) | [counts and controls](out-directions.txt) |

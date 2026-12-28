@@ -48,6 +48,8 @@ $$
 
 That spends about **38.6% too many bits**. Even choosing a different split in $\binom{Y}{a}$ and allowing a polynomial multiplier cannot reduce the leading cost in this particular argument. Take $a\le Y/2$ by symmetry. Every prime in $(Y/2,Y-a]$ divides $A_j$ and misses the binomial. If $a\le(1/2-\epsilon)Y$ along a sequence, these missing primes have log product at least $(\epsilon+o(1))Y$ by the prime number theorem. No polynomial multiplier covers them. Thus $a/Y\to1/2$, still costing $Y+o(Y)$ bits. This obstruction concerns separate divisibility with the specified top indices.
 
+**Follow-up:** [Sharing prime factors across entries](xi_lmm_synth.md) saves some of that overhead. We proved a lower bound for joint products and constructed a signed factorial quotient that removes the full fixed percentage loss.
+
 ## The prime powers counted by a row
 
 Write $c=\log 2$, $x=N^2$ and $\psi(y)=\log L(y)=\sum_{r\le y}\Lambda(r)$, where $\Lambda(p^a)=\log p$ for $a\ge1$ and other weights vanish. Use the tent function

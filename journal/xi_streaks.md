@@ -108,6 +108,8 @@ $$
 
 For the positive sign use $|A|=-A+2A_+$ in that calculation. Each integral is at most $\sqrt{V(X)}\log X$. Let $\beta$ approach the supremum. When $\Theta=1/2$ the unit steps already supply the lower bound. This proves (1).
 
+**Follow-up:** [removing the logarithmic loss](xi_lmm_mass.md#from-the-estimates-to-integer-costs) gives $R(M)V(M^2)\gg_\rho M^{1+4\beta}(\log M)^{2m-2}$ for any such zero of multiplicity $m$.
+
 ## From swings to streaks
 
 We give the argument for the negative sign. Call an index good whenever $A_-(m^2)\le3mD_m$; declare $m=1$ good. Write $R$ for the longest run of bad indices through $M$. For each bad run let $a$ be the preceding good index and put

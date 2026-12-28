@@ -60,6 +60,8 @@ $$
 \int_1^Y L_-(t)\,\frac{dt}{t}\gg_\rho \frac{Y^\beta}{\log Y}. \tag{2}
 $$
 
+**Follow-up:** a [positive average with a shorter tail](xi_lmm_mass.md#a-positive-average-with-a-short-tail) removes the log loss for both signs, even with measure $dt/Y$.
+
 ### First recover the absolute size
 
 Let $c(j)=(-1)^{j-1}$. The [two cancellations](xi_liouville.md#two-cancellations) are

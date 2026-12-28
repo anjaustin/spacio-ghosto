@@ -1,0 +1,13 @@
+Exact factorial and LCM divisibility: 2 <= N <= 40.
+N=8: row 16 needs row 9's spare 37. Using it twice leaves a deficit of 37.
+Every integer in the band: N=8, 19, 50, 127, 256, 512, 1024.
+N  separate bits/N^3  shared bits/N^3
+8  1.30829649  1.30612052
+40  1.37308939  1.36797512
+256  1.38431066  1.37930461
+1024  1.38580476  1.38077610
+Limiting costs in units of N^3 bits:
+  weighted lower bound 1.356444649135
+  mirrored construction 1.381254092339
+  separate construction 1.386294361120
+Separate external graph comparison: square-root coefficient < 2.257

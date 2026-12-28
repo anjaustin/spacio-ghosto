@@ -1,0 +1,6 @@
+Positive kernel: rational grid through 512; removing the taper gives -1/2 at 2.
+Positive walk averages: exact integral on both sides for 2 <= Z <= 128.
+All three divisor identities through 128 in half steps; doubling Lambda(2) fails.
+Signed quotient: accumulated integer excess matches log(B) - N S(N^2) within 1e-50.
+Taper at 4096: first zero < 1e-5; 0.6+24i > 1 in modulus.
+Inserted zero: log-weighted magnitude > 1 for one copy and < 1e-5 for two.

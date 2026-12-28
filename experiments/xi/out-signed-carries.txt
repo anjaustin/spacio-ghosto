@@ -1,0 +1,12 @@
+Exact LCM multiple: 2 <= N <= 24; rational maxima and every real cut through 8.
+Cell integrals with harmonic weights match the first-period error within 1e-45.
+N=4 control: exact integer demands, but the floor sum is -1 on [2/9, 5/21).
+Period integrals at 1, first zero and 0.6+24i agree within 1e-45.
+First zero: coefficient of N^2 in the lower bound (rounded): 0.002695412534
+N  log2(multiple)/N^3  area/(N^3 log 2)  with absolute error charge
+4  2.35044600  2.95163560  5.00978302
+8  1.95393093  2.23705043  3.11325237
+16  1.60767919  1.74777240  2.16295783
+32  1.36600755  1.43426846  1.63339180
+64  1.21118071  1.24377432  1.34373569
+128  1.12081922  1.13693140  1.18583527
