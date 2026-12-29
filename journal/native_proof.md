@@ -442,7 +442,7 @@ Lean 4.23.0 accepts both files with no output: `ProofCorner.lean`, 462 lines and
 * **The models against the simulator.** Not asked for and earning nothing as proof. Lean ran its own definitions and the Python simulator ran the same cases (`out-proof-model.txt`, which also holds the scripts). One pulse: 98,514 cases over 21 shapes, every state and port; the same state and the same exit in 98,514. All together, two pulses: 71,344 cases over 6 shapes; 1,652 refused by the model and the same 1,652 refused by the simulator; the same final state in 69,692 of the 69,692 that ran. The first run of the second check was stopped after ten minutes, with no output read, because the script recomputed every tick from the start; the script was mended, not the model.
 * **Lean was not on the machine.** The release `lean-4.23.0-darwin_aarch64.zip` was fetched from the Lean project's release page into the scratch directory and run from there. Nothing was installed outside it. Mathlib is not used.
 * **Statement 4 was marked firm for columns and tentative for grids.** It is proved for every grid by one proof; no separate column proof was written.
-* `make proofs` checks `research/ca_*/*.lean` only. These two files are not in it, and the Makefile was not touched.
+* At the time of this experiment `make proofs` checked `research/ca_*/*.lean` only. It now also checks both native files with warnings treated as errors. `make proofs-check` checks their theorem axioms.
 
 ## Limits
 

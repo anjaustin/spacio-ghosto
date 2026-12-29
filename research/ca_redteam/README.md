@@ -16,6 +16,8 @@ Lean 4.23.0 with `Std` suffices. Omit `--lean` when `lean` is on the path. The [
 
 The [verifier](verify_redteam.py) checks the starting digest over 118 files, reruns both simulation scripts, checks their exact JSON stdout, regenerates the native headers and validates each capture. One reader reconstructs the trial schedule. Another uses the explicit group and side labels, checking block membership, adjacency and counterbalancing. Run the prior study's own `python3 -B -S research/ca_work/verify.py` to reproduce its original experiments.
 
+At `c1a10c8` the manifest digest was `a781e969f4575caa887226303eeba6fddcb2949c0be4518f26650256a22ff8da`. Two of the 118 files changed: `ca_routing/gpu.py` requires a fresh build destination outside `research/`, and `ca_routing/test_learning.py` checks the masks consistent with the actual lessons. [The current pin](attack.py) covers the complete revised set. The recordings and the expected simulation outputs are unchanged.
+
 For the individual outputs:
 
 ```sh

@@ -63,7 +63,9 @@ From a checkout, with a C compiler and Make:
 make
 ```
 
-The [native demo](src/main.c) uses NEON on ARM64. Other supported hosts use the scalar C reference. `make all` builds `build/sg` and `build/libsg.a` without running them. The program brings its own hashing, formatting, memory and page handling. It asks the operating system only for kernel calls, stack protection and, on request, a GPU driver. On Linux `make standalone` builds one file that links no library at all. [What it stands on](RUNTIME.md#what-it-stands-on) lists the rest. The build and its tests need neither Python nor an archive tool. `make dist` creates `build/spacio-ghosto-native.tar.gz`, a standalone source kit with the C runtime, examples, tests, replay data, original Lean sources and license. The full checkout also preserves the original research scripts.
+The [native demo](src/main.c) uses NEON on ARM64. Other supported hosts use the scalar C reference. `make all` builds `build/sg` and `build/libsg.a` without running them. The program brings its own hashing, formatting, memory and page handling. It asks the operating system only for kernel calls, stack protection and, on request, a GPU driver. On Linux `make standalone` builds one file that links no library at all. [What it stands on](RUNTIME.md#what-it-stands-on) lists the rest.
+
+The build uses `ar` for the static library. `make check` runs without Python and reads the archived replay data directly. `make dist` uses Python 3 and `tar` with gzip support to create `build/spacio-ghosto-native.tar.gz`, a standalone source kit with the C runtime, examples, tests, replay data, Lean sources and license. It stages fresh copies on every run. Only `RUNTIME.md` and `USAGE.md` are edited to label references to the full checkout. The journal retains its original bytes and hashes. The kit lists its external journal references at the end of `USAGE.md`.
 
 The demo cycles a nine-switch machine, tests all 256 queries after each trusted lesson, then runs a separate fault-tolerant session. That session withholds answers through a disagreement, installs the corrected pin and checks all 256 answers.
 
@@ -84,7 +86,7 @@ Each command is a new process. `observe` commits one to three rounds atomically.
 
 `record` and `renew` keep a hash-chained log of every observation instead. Each append also saves the expected head, and every read refuses a log whose head does not match it. Reads of the current state look at the current epoch only; `verify` checks every entry. `history` lists the entries, `verify` checks them and `replay` runs them again. Any past state or tick can be [reconstructed from the log](RUNTIME.md#history), and a new epoch continues after a session is sealed. See [the commands](USAGE.md#keep-the-whole-history) and [what was tested](journal/native_turbo.md#history-log).
 
-The recovery guarantee assumes one fixed hidden pin, reliable wiring and at most one bad observation round. An output that inverts a pin is outside it and is learned as another pin: the four test bytes give NOT x3 the answers of x4, and pin 4 then answers 128 of the 256 bytes as NOT x3 would. A constant output ends in conflict. The example uses disposable storage under `build/`. Keep real sessions elsewhere: `make clean` removes that directory.
+The recovery guarantee assumes one fixed hidden pin, reliable wiring and at most one bad observation round. An output that inverts a pin is outside it and is learned as another pin: the four test bytes give NOT x3 the answers of x4, and pin 4 then answers 128 of the 256 bytes as NOT x3 would. A constant output ends in conflict. The example uses disposable storage under `build/`. Keep real sessions elsewhere: `make clean` removes the entire directory when it bears the `made-by-make` marker.
 
 ## Execution and evidence
 
@@ -126,14 +128,17 @@ make wavefront-bench # compare the three outputs and the cost of changing templa
 make redteam    # independent clocks, loss corrections and counter widths, with Python 3
 make redteam-bench # ARM64: Hamming tables, setup costs and repeated tick requests
 make evidence   # the net tool against its witness, and the checks of the published research, with Python 3
+make arithmetic # independent AIE matrix reference, with Python 3 and NumPy
 make proofs     # run the original Lean sources and those of the native experiments directly, with Lean 4.23.0
-make proofs-check # theorem names, axioms and changed proofs that must fail, with Lean 4.23.0 and Python 3
+make proofs-check # every declaration's axioms, the theorem inventory and changed proofs that must fail, with Lean 4.23.0 and Python 3
 make dist       # independent native source archive under build/
 make standalone # Linux only: build/sg-standalone, one static file without a C library
 make standalone-check # Linux only: build it, then run the history and command tests with it
 ```
 
-Use `make proofs LEAN=/path/to/lean` if Lean is outside `PATH`. These are proofs about the published models. The C implementation is checked by differential and exhaustive tests. `make proofs-check` runs three of the historical proof-mutation harnesses. No Make target submits a job to a phone. `make android ANDROID_CC=/path/to/aarch64-linux-android34-clang` cross-compiles the executable and the original one-frame client.
+Use `make proofs LEAN=/path/to/lean` if Lean is outside `PATH`. Lean warnings fail this target. In the full checkout, `make proofs-check` compares the theorems Lean associates with source locations against the [named inventory](tests/theorems.txt). It rejects new axioms and checks every project declaration, including generated ones, for dependencies outside `propext`, `Quot.sound` and `Classical.choice`. It also runs [positive and negative controls](tests/proof_axioms.py) and the four historical mutation suites. Differential and exhaustive tests check the C implementation.
+
+No Make target submits a job to a phone. `make android ANDROID_CC=/path/to/aarch64-linux-android34-clang` cross-compiles the executable and the original one-frame client.
 
 The [activity](research/ca_work/README.md) and [red-team](research/ca_redteam/README.md) verifiers check exact source and capture digests. Keep new experiments and build outputs outside the pinned research directories. The red-team check also covers the original activity report and its five journal entries.
 
@@ -143,4 +148,4 @@ The [activity](research/ca_work/README.md) and [red-team](research/ca_redteam/RE
 
 Extracted from [Moltar `090bebb`](https://github.com/anjaustin/moltar/tree/090bebbf3a407e14bad2e50ebe7cebebf98599da), by Tripp Josserand-Austin and the Moltar contributors, under the [Moltar Research License](LICENSE). Commercial use requires written permission. The [original hardware work](https://github.com/anjaustin/moltar/commit/1aec399ea7ac83e155ff7a976fb57caf0716939b) and later activity studies remain available in Moltar.
 
-All 167 files under the five imported `research/` directories match the source snapshot byte for byte. The standalone runtime lives in `include/` and `src/`, with native experiments in `tests/`. The [driver note](research_notes/MediaTek%20AIE%20on%20Moto%20G%20Power/motorola_driver.md) names the original firmware inputs without linking to private files. Firmware, vendor binaries and Android Platform-Tools are excluded.
+Commit `c1a10c8` preserves the 167 imported files under `research/`. Since then, two routing scripts and three files documenting and checking the [evidence manifest](research/ca_redteam/README.md#offline-reproduction) have changed. The captured data and Lean sources are unchanged. The standalone runtime lives in `include/` and `src/`, its tests in `tests/`, and native experiments in `experiments/native/`. The [driver note](research_notes/MediaTek%20AIE%20on%20Moto%20G%20Power/motorola_driver.md) names the original firmware inputs without linking to private files. Firmware, vendor binaries and Android Platform-Tools are excluded.

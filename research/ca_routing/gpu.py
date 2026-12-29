@@ -23,8 +23,13 @@ MODES = ("live", "no-return", "no-error", "witness", "withhold", "basis", "rever
 
 
 def build(cc, dest):
+    # Compare directories by identity: the archive can also be reached
+    # through a symlink or another spelling on a case-insensitive volume.
+    if (dest is None or dest.exists() or dest.is_symlink() or not dest.parent.is_dir()
+            or any(p.samefile(HERE.parent) for p in dest.resolve().parents)):
+        raise ValueError("--build requires --directory with a new path outside research/")
     kernel = (HERE / "feedback.cl").read_text()
-    dest.mkdir(exist_ok=True)
+    dest.mkdir()
     with (dest / "feedback_source.h").open("x") as out:
         out.write("static const char kernel_source[] = "+json.dumps(kernel)+";\n")
     subprocess.run([cc, "-std=gnu11", "-O2", "-Wall", "-Wextra", "-Werror", "-fstack-protector-strong",
@@ -222,17 +227,21 @@ def check_trace(trace, response, digest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, help="NDK arm64 API 34 compiler")
-    parser.add_argument("--directory", type=Path)
+    parser.add_argument("--directory", type=Path, help="for --build: a new directory outside research/")
     parser.add_argument("--parity", action="store_true", help="the raw-input parity experiment")
     args = parser.parse_args()
-    dest = args.directory or (DATA / "parity" if args.parity else DATA)
     if args.build:
-        build(args.build, dest)
+        dest = args.directory
+        try:
+            build(args.build, dest)
+        except ValueError as error:
+            parser.error(str(error))
         frozen = plan(dest / "feedback", args.parity)
         with (dest / "gpu.json").open("xb") as out:
             out.write(serialized(frozen))
         print(sha(serialized(frozen)), frozen)
     else:
+        dest = args.directory or (DATA / "parity" if args.parity else DATA)
         frozen = (dest / "gpu.json").read_bytes()
         require(sha(frozen) == (PARITY_PLAN if args.parity else PLAN), "unrecognized prediction set")
         response = lzma.decompress((dest / "gpu.xz").read_bytes())

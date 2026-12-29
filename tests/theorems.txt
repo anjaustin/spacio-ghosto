@@ -1,0 +1,73 @@
+Applications Applications
+boundary columnSpec extend firstOverflow fullWidth pruning rankSpec reconstruct rowRestored strictlyLess
+taggedOrder undoOffset
+
+Audit Audit
+afterOne afterTwo firstAnswer lostInformation noDecoder onlyOne relay restored twoValid
+
+Bare Bare
+retained stopped teach
+
+Changes Changes
+detector exchange falling fromRest rising signs traces
+
+Frozen Frozen
+cache frozenStream permission preserved readOnly silent startup wake
+
+Learning Learning
+affineStep afterLabels ambiguity balanced charge consistent countImplies countOr covered criterion
+disjunction finiteClass forced generalization goodDraws halves logBound mistakeBound optimal physicalBank
+positive productCount remainsSymmetric retains sampleCount sharp shrink single singletonSymmetric
+splitCount subsetCount survives twoMistakes unionCount unrestricted version
+
+LearningCells LearningCells
+bothLaw everyTable frozen joinLaw originalLaw phaseLaw probeLaw rowLaw selectLaw streams trainLaw treeLaw
+
+NativeLimit NativeLimit
+footprint front noTwoTicks tooFar
+
+NativePair NativePair
+chain diagonal intermediate isolation localLaw lowBit pointwise twoTicks
+
+Persistence Persistence
+Ranking.less Stream.law alternating cause continuousPeriod edgeTick edgeVisits forcedVisit frozenForAll
+localBound noFreeze noPermanentFix noReset pathVisits period periodicRanks powerAdd powerTriangular
+rankReturn rectanglePeriod recurring sameStep triangular twice
+
+Prior Prior
+actualError comparePair correctedStream enrollment errorUpdate isolation lastObservation negation
+noBlindCorrection pairedRun pairedTick preserve protectedReading readCode replayEffect replayForecast
+restoredError sensors setup tailEffect update
+
+ProofCorner NativeCorner
+Closed.east Closed.north Closed.wire IsRun.flips IsRun.marks IsRun.moves clock_beats clock_cannot_gate
+corner_never_matters corner_same_refusals grid_corner grid_routed grid_rule kept_closed kept_with
+marks_stay meeting_of never_brought_together next_visit no_full_reset refused_of routed_congr
+routed_of_south routed_of_west routed_true wire_fires xor_cancel
+
+ProofGrid NativeGrid
+IsRun.first IsRun.flips IsRun.moves back back_parity batch_add batch_far batch_in batch_none batch_once
+batch_out column_adds column_clear column_finds column_finds_none column_set comp_comp comp_pulse
+corner_run count_first count_here count_mono count_next count_none count_one count_quiet count_reach
+count_wire diag east_add east_mono east_run east_step east_zero end_next flip_eq_upd flip_other flip_upd
+forgets_iff go_adds go_batch go_finds go_finds_none go_frame go_out go_outside go_undo go_upd leave_out
+leave_undo leave_upd loop_forgets miss_east miss_north north_add north_mono north_run north_step north_zero
+odd_add odd_one odd_toNat odd_zero one_at_a_time one_pulse one_step order pair_once pair_twice pulse_bit
+pulse_inverse pulse_is_batch pulse_one_to_one reach seen_bits seen_is_visits seen_le seen_step silent
+south_true step_east step_north timing_free toNat_or3 undo undo_exit undo_step unit_le unit_off
+upd_comp_flip val_congr val_determines val_flip val_lt visits_add visits_ahead visits_congr visits_eq
+visits_here visits_mono visits_unit visits_unit_le visits_zero west_true wire_count wire_forgets_column
+wire_frame wire_keeps wire_run wire_run_least wire_split
+
+Reconsider Reconsider
+Policy.hold Policy.initial Policy.pair ambiguity delay distinguish earliest everyCheck fromBlank isolated
+lastTwo meets nextControl noPerfectFilter previous reachable stable startup streams transition twoEqual
+unique
+
+Routing Routing
+addition allStates boot carryLaw change coefficients coldStart compareCuts fourthPower fullAdder gates
+oneFrame operations orderMemory rowLaw splitVisits streams twoVisits
+
+Work Work
+accounting blockBound cheaperTree difference disagreement emptyPath gateLaw lower noOtherWitness
+oneSurvivor pairedDifference protection recovery snapshotLaw strictBound symmetric twoBad upper

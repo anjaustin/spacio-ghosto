@@ -53,7 +53,7 @@ def labeled(raw, first):
 
 
 def main():
-    print(source_check(), "prior files unchanged", flush=True)
+    print(source_check(), "files match the pinned manifest", flush=True)
     for script, expected in EXPECTED.items():
         raw = subprocess.check_output([sys.executable, "-B", "-S", HERE / script])
         actual = hashlib.sha256(raw).hexdigest()

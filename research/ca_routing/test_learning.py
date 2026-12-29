@@ -49,10 +49,15 @@ class LearningTests(unittest.TestCase):
             h = lessons(target, query)
             self.assertEqual(h[0][0] | h[1][0], 15 ^ target)
             self.assertEqual(readout(4, 3, simulate(learn(4, h)))[-1], bool(query & target))
-        self.assertEqual(lessons(15, 3), ((0, 0), (0, 0), (3, None)))
-        self.assertEqual(readout(4, 3, simulate(learn(4, lessons(15, 3))))[-1], 1)
-        # The empty target is also consistent with two zeros at 0.
-        self.assertEqual(3 & 0, 0)
+        history = lessons(15, 3)
+        self.assertEqual(history, ((0, 0), (0, 0), (3, None)))
+        prediction = readout(4, 3, simulate(learn(4, history)))[-1]
+        self.assertEqual(prediction, 1)
+        # Without the teacher's selection rule the examples admit every
+        # mask, including the empty one, which would answer differently.
+        fits = [m for m in QUERIES if all(bool(x & m) == y for x, y in history[:-1])]
+        self.assertEqual(fits, list(QUERIES))
+        self.assertEqual({m for m in fits if bool(history[-1][0] & m) != prediction}, {0, 4, 8, 12})
 
     def test_teacher_isolation(self):
         # Vary each label even for contradictory repeated examples. Check the

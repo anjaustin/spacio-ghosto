@@ -182,6 +182,31 @@ static void recovery(sg_program *p) {
     CHECK(!status[0] && !memcmp(final, &s.field, sizeof s.field));
 }
 
+static void overlap(sg_program *p) {
+    sg_reset(p, 3);
+    OK(sg_grid(p, 1, 1));
+    sg_runtime *both[] = {scalar, host};
+    for (unsigned b = 0; b < 2; ++b) {
+        sg_runtime *rt = both[b];
+        sg_point a[] = {{0, 0, {{1, 0}}}, {1, 0, {{2, 0}}}, {2, 0, {{3, 0}}}};
+        sg_plane fields[3] = {{{0}}, {{0}}, {{0}}};
+        sg_error result[2] = {SG_LIMIT, SG_LIMIT};
+        CHECK(sg_execute_lanes(rt, p, fields, 1, a, 1, a, 1, fields, result) == SG_INVALID);
+        for (int i = 0; i < 2; ++i) {
+            CHECK(sg_execute_lanes(rt, p, fields, 2, a+i, 2, a+1-i, 2, NULL, result) == SG_INVALID);
+            CHECK(sg_execute_lanes(rt, p, fields+i, 2, a, 1, a+1, 2, fields+1-i, result) == SG_INVALID);
+        }
+        CHECK(result[0] == SG_LIMIT && result[1] == SG_LIMIT);
+        CHECK(a[0].lanes.w[0] == 1 && a[1].lanes.w[0] == 2 && a[2].lanes.w[0] == 3);
+        OK(sg_execute_lanes(rt, p, fields, 2, a, 2, a+2, 1, fields, result));
+        CHECK(!result[0] && !result[1] && !a[2].lanes.w[0]);
+        CHECK(fields[0].w[0] == 1 && fields[1].w[0] == 1);
+        OK(sg_execute_lanes(rt, p, fields, 2, a, 1, a, 0, NULL, result));
+        OK(sg_execute_lanes(rt, p, fields, 2, a, 0, a, 1, NULL, result));
+        CHECK(!a[0].lanes.w[0]);
+    }
+}
+
 static void refusals(sg_program *p) {
     sg_reset(p, 4);
     OK(sg_grid(p, 3, 3));
@@ -242,6 +267,7 @@ int main(void) {
     sg_program *p = sg_program_new(SG_TICKS);
     CHECK(copy && p);
     refusals(p);
+    overlap(p);
     last_tick(p);
     recovery(p);
     enum { ROUNDS = 480 };

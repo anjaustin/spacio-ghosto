@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L /* clockid_t in system.h */
 #include "internal.h"
 
 #ifdef SG_STANDALONE

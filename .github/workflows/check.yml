@@ -67,6 +67,24 @@ jobs:
           echo "a3f77c02916871f2f0cccfbb41efd8f478f2fff239f6ef7ba9178105ca0faf58  lean-4.23.0-darwin_aarch64.zip" | shasum -a 256 -c
           unzip -q lean-4.23.0-darwin_aarch64.zip
           echo "LEAN=$RUNNER_TEMP/lean-4.23.0-darwin_aarch64/bin/lean" >>"$GITHUB_ENV"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
       - run: make evidence
+      - name: Independent AIE arithmetic
+        run: |
+          python3 -m pip install numpy==2.2.6
+          make arithmetic
+      - name: Replay the original Android ITS chart
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          curl -fsSL --retry 3 'https://android.googlesource.com/platform/cts/+/ba4e27a1b61d09d46e50cc10103a784c80c2ff93/apps/CameraITS/tests/scene2_a/scene2_a.png?format=TEXT' |
+            base64 -D >"$RUNNER_TEMP/scene2_a.png"
+          AIE_ITS_CHART="$RUNNER_TEMP/scene2_a.png" python3 -B research/aie_file_input/test_devonn.py Replay.test_external_chart -v
       - run: make proofs
       - run: make proofs-check
+      - name: Check the extracted native kit
+        run: |
+          make dist
+          tar -xzf build/spacio-ghosto-native.tar.gz -C "$RUNNER_TEMP"
+          make -C "$RUNNER_TEMP/spacio-ghosto-native" check header-check

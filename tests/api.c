@@ -167,6 +167,8 @@ int main(int argc, char **argv) {
     NO(SG_INVALID, sg_execute_lanes(rt, p, starts, 3, NULL, 1, &tap, 1, ends, status));
     NO(SG_INVALID, sg_execute_lanes(rt, p, starts, 3, &input, 1, NULL, 1, ends, status));
     NO(SG_INVALID, sg_execute_lanes(rt, p, starts, 3, &input, 1, &tap, 1, ends, NULL));
+    NO(SG_INVALID, sg_execute_lanes(rt, p, starts, 3, &input, 1, &input, 1, ends, status));
+    NO(SG_INVALID, sg_execute_lanes(rt, p, starts, 2, &input, 1, &tap, 1, starts+1, status));
     NO(SG_COLLISION, sg_execute_lanes(rt, p, starts, 3, &(sg_point){0, 0, {{1, 0}}}, 1, &tap, 1, ends, status));
     NO(SG_UNAVAILABLE, sg_execute_lanes(device, p, starts, 3, &input, 1, &tap, 1, ends, status));
     IS(SG_OK, sg_execute_lanes(rt, p, starts, 3, &input, 1, &tap, 1, ends, status));

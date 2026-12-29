@@ -219,7 +219,11 @@ static sg_digest seal(const uint8_t *buf) {
     return sg_sha_end(&h);
 }
 
-static bool put_witness(int fd, witness *w) {
+enum written { NOTHING, PART, WHOLE };
+/* Writes the next record into the other slot. A write that stops in the
+ * middle may still have put every byte that differed, so its outcome is
+ * reported apart from a write that left nothing. */
+static enum written put_witness(int fd, witness *w) {
     uint8_t buf[SLOT] = "SGW1";
     ++w->turn;
     buf[PENDING] = w->pending;
@@ -229,7 +233,8 @@ static bool put_witness(int fd, witness *w) {
     memcpy(buf+NEXT, &w->next, 32);
     sg_digest sum = seal(buf);
     memcpy(buf+SEAL, &sum, 32);
-    return sg_os.pwrite(fd, buf, sizeof buf, (off_t)(w->turn%2*SLOT)) == (ssize_t)sizeof buf;
+    ssize_t n = sg_os.pwrite(fd, buf, sizeof buf, (off_t)(w->turn%2*SLOT));
+    return n == (ssize_t)sizeof buf ? WHOLE : n > 0 ? PART : NOTHING;
 }
 
 static bool same_file(const struct stat *a, const struct stat *b) {
@@ -249,7 +254,9 @@ static sg_error get_witness(int fd, witness *w, const struct stat *log) {
     ssize_t n = sg_os.pread(fd, both, sizeof both, 0);
     /* Read under the log's lock, so anything short of its size is an error. */
     if (n != (info.st_size < (off_t)sizeof both ? info.st_size : (off_t)sizeof both)) return SG_IO;
-    for (unsigned i = 0; i < 2; ++i) {
+    /* Only check whole slots. A missing last byte can be zero in the
+     * initialized buffer and make an interrupted first record look valid. */
+    for (unsigned i = 0; (i+1)*SLOT <= (size_t)n; ++i) {
         const uint8_t *buf = both+i*SLOT;
         sg_digest sum = seal(buf);
         uint64_t turn = get_le(buf+TURN, 8);
@@ -258,7 +265,8 @@ static sg_error get_witness(int fd, witness *w, const struct stat *log) {
         memcpy(&w->head, buf+HEAD, 32);
         memcpy(&w->next, buf+NEXT, 32);
     }
-    if (w->turn) return SG_OK;
+    /* Even the first complete record extends the file to the end of slot two. */
+    if (w->turn) return info.st_size == (off_t)sizeof both ? SG_OK : SG_CORRUPT;
     const uint8_t *first = both+SLOT;
     size_t magic = n <= SLOT ? 0 : n < SLOT+4 ? (size_t)n-SLOT : 4;
     return info.st_size <= 2*SLOT && !memcmp(both, blank, SLOT) &&
@@ -281,9 +289,9 @@ static bool named(const char *path, const struct stat *info) {
     return same;
 }
 
-/* An append that did not succeed leaves no log where there was none. The log
- * is still locked, so no other writer is using it. If it has lost its name,
- * that may be another file's by now. */
+/* Remove an empty log we created. The log is still locked, so no other
+ * writer is using it. If it has lost its name, that may be another file's
+ * by now. */
 static void close_store(const sg_log *log, store *s) {
     struct stat info;
     if (s->created && !sg_os.fstat(s->fd, &info) && !info.st_size && named(log->path, &info))
@@ -375,17 +383,27 @@ static sg_error open_store(const sg_log *log, enum access how, store *s) {
     return rc;
 }
 
+/* Equal prefixes through the final slash need only one directory flush.
+ * Different spellings of the same directory can cost a second flush. */
+static size_t prefix(const char *path) {
+    const char *cut = sg_last(path, '/');
+    return cut ? (size_t)(cut-path)+1 : 0;
+}
+
 /* Make a witness state durable, or with NULL the one already there. Creates
- * the file if needed. */
-static bool declare(store *s, const witness *w) {
+ * the file if needed. A previous adoption may have left a visible witness
+ * without flushing its name. A fresh copy may have two such names. */
+static bool declare(const sg_log *log, store *s, const witness *w) {
     if (w) {
         uint64_t turn = s->w.turn;
         s->w = *w;
         s->w.turn = turn;
         if (s->held < 0) s->held = open_file(s->name, O_RDWR|O_CREAT|O_EXCL);
-        if (s->held < 0 || !put_witness(s->held, &s->w)) return false;
+        if (s->held < 0 || put_witness(s->held, &s->w) != WHOLE) return false;
     }
-    return !sg_settle(s->held) && ((w && s->entries && s->w.turn > 1) || !sg_settle_name(s->name));
+    if (sg_settle(s->held) || sg_settle_name(s->name)) return false;
+    size_t n = prefix(log->path);
+    return (n == prefix(s->name) && !memcmp(log->path, s->name, n)) || !sg_settle_name(log->path);
 }
 
 static sg_error append(sg_runtime *rt, const sg_log *log, store *s, uint64_t at, sg_order order,
@@ -409,16 +427,30 @@ static sg_error append(sg_runtime *rt, const sg_log *log, store *s, uint64_t at,
     uint8_t buf[SG_LOG_ENTRY];
     encode(e, &prev, buf);
     off_t end = (off_t)(n*SG_LOG_ENTRY);
-    if (!n && sg_settle_name(log->path)) return SG_IO;
+    /* The pending writer may have left either a new entry or a truncation
+     * withdrawing it. Make the observed log durable before replacing the
+     * intent. Preserve the newest witness slot before we overwrite its
+     * fallback, even if the last writer's final flush failed. */
+    if (s->w.pending && sg_settle(s->fd)) return SG_IO;
+    if (s->w.turn && sg_settle(s->held)) return SG_IO;
     witness intent = {.entries = n, .head = prev, .next = e->hash, .pending = true};
-    if (!declare(s, &intent)) return SG_IO;
+    if (!declare(log, s, &intent)) return SG_IO;
     /* Also covers any shorter fragment left by an interrupted append. The
      * final record is flushed too: the intent it replaces would also accept
      * the log without this entry. Once that record is written the entry
      * stays, since the witness may already name it. */
     if (sg_os.pwrite(s->fd, buf, sizeof buf, end) == (ssize_t)sizeof buf && !sg_settle(s->fd)) {
         s->w = (witness){.turn = s->w.turn, .entries = n+1, .head = e->hash};
-        if (put_witness(s->held, &s->w)) return sg_settle(s->held) ? SG_IO : SG_OK;
+        enum written written = put_witness(s->held, &s->w);
+        /* The record may have been written in part and still name the entry:
+         * the bytes it did not reach may already have held the right ones.
+         * Its seal then holds, and nothing may remove what it names. A part
+         * that does not seal leaves the intent as the newest whole record,
+         * which accepts the log with the entry as well. Either way the entry
+         * stays, as after a failed flush; only a write that left no byte
+         * allows withdrawing it. */
+        if (written == WHOLE) return sg_settle(s->held) ? SG_IO : SG_OK;
+        if (written == PART) return SG_IO;
     }
     /* Withdraw it, so that the log is as it was. */
     (void)!sg_os.ftruncate(s->fd, end);
@@ -555,11 +587,12 @@ sg_error sg_log_adopt(const sg_log *log, sg_log_info *info) {
     store s;
     TRY(open_store(log, WRITE, &s));
     sg_error rc = walk(NULL, &s, NULL, NULL, NULL, info);
-    if (!rc && s.agrees == SG_WITNESS && !s.w.turn) {
+    if (!rc && (!s.agrees || (s.agrees == SG_WITNESS && !s.w.turn))) {
         witness w = {.entries = s.entries, .head = s.head, .pending = s.torn != 0};
-        s.agrees = declare(&s, &w) ? SG_OK : SG_IO;
-    } else if (!rc && !s.agrees && !declare(&s, NULL)) s.agrees = SG_IO;
-    if (!rc) rc = s.agrees;
+        /* The caller may have just copied this log. Settle its contents
+         * before its witness can vouch for them. */
+        if (sg_settle(s.fd) || !declare(log, &s, s.agrees ? &w : NULL)) rc = SG_IO;
+    } else if (!rc) rc = s.agrees;
     info->witnessed = !rc;
     close_store(log, &s);
     return rc;

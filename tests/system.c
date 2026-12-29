@@ -269,12 +269,13 @@ static void pages(void) {
         CHECK(p && !((uintptr_t)p%64));
         for (size_t j = 0; j < n; ++j) CHECK(!p[j]);
         memset(p, 255, n);
-        CHECK(!touch(p) && !touch(p+n-1) && touch(p+(n+63)/64*64));
+        size_t rounded = (n+63)/64*64;
+        CHECK(!touch(p) && !touch(p+n-1) && !touch(p+rounded-1) && touch(p+rounded));
         sg_unmap(p, n);
         CHECK(touch(p));
     }
     sg_unmap(NULL, 1);
-    puts("pages: zeroed, writable to the last byte; overrun and use after release stop the process");
+    puts("pages: zeroed, writable through 64-byte rounding; guard and freshly unmapped pages fault");
 }
 
 /* The same functions, and the digest, on bytes that lie against an
@@ -370,6 +371,75 @@ static void files(void) {
     puts("files: a changed name flushes its own directory");
 }
 
+/* A successful plain flush must never hide a full flush failure. */
+static unsigned full, plain, left;
+static int full_error, plain_error;
+static int stub_fcntl(int fd, int command, ...) {
+    (void)fd;
+#ifdef F_FULLFSYNC
+    CHECK(command == F_FULLFSYNC);
+#else
+    (void)command;
+#endif
+    ++full;
+    if (left) { --left; errno = EINTR; return -1; }
+    if (full_error) { errno = full_error; return -1; }
+    return 0;
+}
+static int stub_fsync(int fd) {
+    (void)fd;
+    ++plain;
+    if (plain_error) { errno = plain_error; return -1; }
+    return 0;
+}
+static void flushes(void) {
+    sg_system real = sg_os;
+    sg_os.fcntl = stub_fcntl;
+    sg_os.fsync = stub_fsync;
+#ifdef F_FULLFSYNC
+    static const int errors[] = {0, EIO, ENOTTY, ENOTSUP, EINVAL};
+    for (unsigned i = 0; i < sizeof errors/sizeof *errors; ++i) {
+        full = plain = 0;
+        full_error = errors[i];
+        int rc = sg_settle(7);
+        CHECK(rc == (full_error ? -1 : 0) && (!rc || errno == full_error));
+        CHECK(full == 1 && !plain);
+    }
+    full = plain = 0;
+    left = 2;
+    full_error = plain_error = 0;
+    CHECK(!sg_settle(7) && full == 3 && !plain); /* an interrupted one is repeated */
+#else
+    plain_error = EIO;
+    CHECK(sg_settle(7) == -1 && !full && plain == 1);
+    plain_error = 0;
+    CHECK(!sg_settle(7) && !full && plain == 2);
+#endif
+    sg_os = real;
+    puts("flushes: errors propagate, including unsupported full flushes");
+}
+
+/* A directory its owner may write but not read. Where the system has a
+ * search-only descriptor, that is enough to flush it; elsewhere it is not. */
+static void unreadable(void) {
+    char name[] = "settle.XXXXXX";
+    CHECK(mkdtemp(name) && !chmod(name, 0300));
+    char file[64];
+    CHECK(snprintf(file, sizeof file, "%s/file", name) < (int)sizeof file);
+    int fd = open(file, O_RDWR|O_CREAT, 0600);
+    CHECK(fd >= 0 && write(fd, "x", 1) == 1 && !close(fd));
+    int rc = sg_settle_name(file);
+    fd = open(name, O_RDONLY|O_DIRECTORY);
+    CHECK(fd >= 0 ? !close(fd) : errno == EACCES);
+    CHECK(!chmod(name, 0700) && !unlink(file) && !rmdir(name));
+    if (fd >= 0) { CHECK(!rc); return; } /* e.g. running as root */
+#if defined(__APPLE__) && defined(O_SEARCH)
+    CHECK(!rc);
+#else
+    CHECK(rc == -1);
+#endif
+}
+
 int main(void) {
     memory();
     text();
@@ -377,6 +447,8 @@ int main(void) {
     pages();
     edges();
     digests();
+    flushes();
+    unreadable();
     files();
     return 0;
 }

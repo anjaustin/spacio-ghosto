@@ -4,7 +4,9 @@ Run `make all` from the project root or an extracted native source kit. The outp
 
 ## Build and verify
 
-The host build uses Clang or GCC, Make, `ar` and the system headers. The source is C99 with their builtins; the default flags select C11, which measured 2% faster. No package has to be installed. `make` builds and runs the demo. An ARM64 build selects NEON by default. A change of compiler or flags rebuilds everything. To keep both builds, name another directory, for example `make BUILD=build/debug CFLAGS='-O0 -g' all`. `make clean` removes the directory `BUILD` names, `build` by default, and refuses one that `make` did not create.
+The host build uses Clang or GCC, GNU Make, `ar` and the system headers. On Linux the library also needs `objcopy`. The source is C99 with compiler builtins; the default flags select C11, which measured 2% faster. `make` builds and runs the demo. An ARM64 build selects NEON by default. A change of compiler or flags rebuilds everything. To keep both builds, name another directory, for example `make BUILD=build/debug CFLAGS='-O0 -g' all`.
+
+`make clean` removes the entire directory `BUILD` names, `build` by default. It requires a `made-by-make` marker, created only when the build makes that directory. A pre-existing unmarked directory stays unmarked even with `make -B`. With `make -i`, `--ignore-errors` or `MAKEFLAGS=i`, Make reports success after printing the refusal. The unmarked directory still stays intact.
 
 | Command | Dependencies and scope |
 |---|---|
@@ -18,13 +20,16 @@ The host build uses Clang or GCC, Make, `ar` and the system headers. The source 
 | `make wavefront` | Full checkout. Checks [individual alignment ticks](#inspect-an-alignment-tick), complete traces, match flags and the bare-rectangle cut. `make wavefront-bench` adds timings. |
 | `make redteam` | Python 3 and the full checkout. Independently checks counter sizes, cuts through mergers, small feedback programs and alignment snapshots. [Methods and limits](journal/native_redteam.md). |
 | `make redteam-bench` | Little-endian ARM64 and the full checkout. Times direct Hamming tables, template setup and repeated requests for the same query. |
-| `make evidence` | Python 3 and the full checkout. Includes `temporal`, `wavefront` and `redteam`, compares the net tool with [its witness](experiments/native/witness.py) and runs the tests and verifiers of the published research. |
-| `make proofs` | Lean 4.23.0 with `Std`. Set `LEAN` to the executable path if needed. `make proofs-check` also needs Python 3 and the full repository. |
+| `make evidence` | Python 3 and the full checkout. Includes `temporal`, `wavefront` and `redteam`, compares the net tool with [its witness](experiments/native/witness.py), checks the cell files and wall calculations, and runs the standard-library research tests and verifiers. |
+| `make arithmetic` | Full checkout and a Python interpreter with NumPy. Use `PYTHON=/path/to/python` to select it. Runs the independent matrix reference and its alternative-model controls. CI uses Python 3.12 and NumPy 2.2.6. |
+| `make proofs` | Lean 4.23.0 with `Std`, treating warnings as errors. Set `LEAN` to the executable path if needed. `make proofs-check` checks theorem names and axiom dependencies and rejects deliberate mutations; it also needs Python 3 and the full repository. |
 | `make standalone` | Linux on ARM64 or x86-64. Produces `build/sg-standalone`, a static file that links no library. It has every command and executor except OpenCL. Cross-compile with `CC=x86_64-linux-gnu-gcc`. `make standalone-check` also runs the history and command tests with it. |
 | `make android` | Android NDK. Set `ANDROID_CC` to `aarch64-linux-android34-clang`. Produces `build/sg-android` and `build/devonn` without deployment. |
-| `make dist` | `tar` with gzip support. Produces `build/spacio-ghosto-native.tar.gz`. Extract it into a fresh directory and run `make check` inside `spacio-ghosto-native/`. |
+| `make dist` | Python 3 and `tar` with gzip support. Produces `build/spacio-ghosto-native.tar.gz`. Extract it into a fresh directory and run `make check` inside `spacio-ghosto-native/`. |
 
-The native kit omits the historical scripts. It contains the exact captures consumed by [the C replay](tests/replay.c). The [verification record](journal/native_turbo.md) specifies what each comparison covers.
+The native kit omits the historical scripts. It contains the exact captures consumed by [the C replay](tests/replay.c). Only `RUNTIME.md` and `USAGE.md` change during packaging: “full checkout” identifies references to files outside the archive. To preserve the journal's published hashes, the kit lists its checkout-only links at the end of this guide and leaves every journal file intact. The [verification record](journal/native_turbo.md) specifies what each comparison covers.
+
+`make evidence` runs offline. CI separately checks the [original Android ITS chart](https://android.googlesource.com/platform/cts/+/ba4e27a1b61d09d46e50cc10103a784c80c2ff93/apps/CameraITS/tests/scene2_a/scene2_a.png) with Pillow 11.3.0. The test checks the recorded SHA-256 before decoding the image. The [vendor table test](research/aie_file_input/README.md#replay-the-captures-offline) requires a matching external `libmtkcam_fdvt.so`.
 
 ## Command reference
 
@@ -71,7 +76,7 @@ For pin 0 that gives `000000000111`. In the C API, store each triplet in the low
 
 Two valid, matching reports authorize immediately. One valid report and one impossible report also authorize under the same premise. Two different valid reports need a third. Supplying three rounds together always runs the full recovery clock. A decision cannot retract an answer issued by a separate trusted learner.
 
-`ask` accepts 1–256 decimal bytes or bytes with a lowercase `0x` prefix, each from 0 through 255. `all` enumerates the 256 byte values. Each output line is `decimal_input result`. A completed `hold` or `conflict` query exits successfully. Exit code 2 indicates an invalid command or input. Other execution failures return 1, including results that could not be written. Exit code 3 means that `observe`, `record`, `renew` or `adopt` saved its change but could not write its report: `status` or `verify` shows the result. Repeat a change only with `--at`. Inspect the status or answer text before acting on a successful command.
+`ask` accepts 1–256 decimal bytes or bytes with a lowercase `0x` prefix, each from 0 through 255. `all` enumerates the 256 byte values. Each output line is `decimal_input result`. A completed `hold` or `conflict` query exits successfully. Exit code 2 indicates an invalid command or input. Other execution failures return 1, including results that could not be written. Exit code 3 means that `observe`, `record`, `renew` or `adopt` saved its change but could not write its report. This also applies when both output streams go to the same broken pipe. Check `status` or `verify` before retrying. Give the original `--at` position when repeating an observation or append. `adopt` takes no position and can be repeated safely.
 
 ```sh
 build/sg observe build/first.sgs 111111000111 000000000111
@@ -162,6 +167,8 @@ Set `.witness` to a full file path to keep the head elsewhere. It must not name 
 
 For a custom clock, `sg_program_new`, `sg_grid`, `sg_drive`, `sg_wire`, `sg_record` and `sg_freeze` build a program and `sg_execute` runs it once with a full trace. The same program can be run again as it is; to build another, `sg_program_reset` empties it and is quicker than a new one. To run the same program from many starting states, or with pulses that differ between runs, call `sg_execute_lanes` with up to `SG_LANES` starts. Its return value covers the call. Each run reports its own code in `status`, and a failed run has no bit in a tap and zeros in `final`. Inputs must be sorted by tick, then site, and taps by tick. [How it runs](RUNTIME.md#many-runs-at-once).
 
+Keep the input and tap arrays separate. For an in-place update, pass the same array for `initial` and `final`. Partially overlapping state arrays or overlapping inputs and taps return `SG_INVALID` before any results are written.
+
 When only the totals matter, `sg_count` gives the pulses each site sees and the switches after, for any number of pulses at once. It takes the grids of a program and a list of standing wires, and no runtime. Build the program once and keep it. It is right for any timetable in which no two pulses arrive together, and it does not check yours. [How it works](RUNTIME.md#counting-without-running).
 
 `libsg.a` expects `memcpy`, `memmove`, `memset` and `memcmp` from the program that contains it, as every C compiler does, and [kernel calls](RUNTIME.md#what-it-stands-on) from the system. It exports the functions of the header and no other name, so it cannot collide with the program's own. The header compiles as C++ with C linkage, and `SG_VERSION_MAJOR`, `SG_VERSION_MINOR` and `SG_VERSION_PATCH` give its version, 0.2.0.
@@ -172,8 +179,8 @@ When only the totals matter, `sg_count` gives the pulses each site sees and the 
 * `SG_CORRUPT`: the saved length, checksum, evidence or reconstructed field failed validation. Restore a known-good copy. `observe` refuses to replace a damaged file. For a log, `verify` prints how many entries passed before the damage. An empty log, which an interrupted first append can leave, also counts as damaged; the next append uses it.
 * `SG_WITNESS`: the log is not the one its witness names, or the witness is missing. Nothing was changed. Check that the environment variable of the same name points to the right directory, then restore the matching pair. Use `adopt` only for a log that never had a witness and that you trust as it stands.
 * `SG_FOREIGN`: this build compiles a different circuit from the one recorded. `verify` still applies. Reproducing the ticks needs the original build.
-* `SG_STALE`: the file does not hold the rounds or entries given as the position. Nothing was changed. After an unclear failure this means that the earlier attempt landed, unless another writer moved the file on; `status` shows where it is.
-* `SG_IO`: check the directory, file access and space. A session path must refer to a regular file. Updates require permission to create a sibling temporary file and lock. An update or append that reports `SG_IO` may still have landed: repeat it with a position.
+* `SG_STALE`: the file does not hold the rounds or entries given as the position. Nothing was changed. The position check precedes comparison with the saved order. After an unclear failure this means that the earlier attempt landed, unless another writer moved the file on; `status` shows where it is.
+* `SG_IO`: check space, permissions and filesystem support for durable writes. A session path must refer to a regular file. Updates require permission to create a sibling temporary file and lock. The parent directories of the log and witness must allow a directory flush. Linux needs read access; macOS can use search access and requires `F_FULLFSYNC` on both files and directories. An update or append that reports `SG_IO` may still have landed: retry at the original position.
 * `SG_UNAVAILABLE` or `SG_DEVICE_ERROR`: the requested executor could not run. There is no automatic fallback. A validated saved session can be opened using an explicit alternative backend.
 * `SG_COLLISION`, `SG_FROZEN`, `SG_PENDING` or `SG_MISMATCH`: discard the outputs. For custom clocks check the injection times, delayed destinations, protections and final drain. `SG_LIMIT` can also indicate an exhausted frame budget.
 

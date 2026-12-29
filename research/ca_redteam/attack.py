@@ -26,7 +26,9 @@ from circuit import (
     word,
 )
 
-ARCHIVE = "a781e969f4575caa887226303eeba6fddcb2949c0be4518f26650256a22ff8da"
+# All 118 files, including the revised gpu.py build destination and
+# test_learning.py witness control. The original pin is in README.md.
+ARCHIVE = "b2d2c89a67641c4aced8a17603422dc8af152a411e07779801e4e332d3073140"
 PATTERNS = (170, 204, 240, 105)
 VALID = tuple(i+8*(count(i) % 2 == 0) for i in range(8))
 
@@ -38,7 +40,7 @@ def source_check():
     files.append(ROOT / "reports/Learning and computational activity.md")
     manifest = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     require(hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest() == ARCHIVE,
-            "original evidence or file set changed")
+            "pinned evidence or file set changed")
     return len(manifest)
 
 

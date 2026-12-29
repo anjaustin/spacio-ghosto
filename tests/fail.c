@@ -18,7 +18,7 @@ static sg_error hurt(sg_error rc) { return ++inner == inner_at ? SG_DEVICE_ERROR
 #define sg_observe(...) hurt(sg_observe(__VA_ARGS__))
 #define sg_query(...) hurt(sg_query(__VA_ARGS__))
 #define sg_probe(...) hurt(sg_probe(__VA_ARGS__))
-#define main program_main /* the program calls sg_main */
+#define main program_main
 #include "../src/main.c"
 #undef main
 #undef sg_gate
@@ -35,14 +35,15 @@ static sg_error hurt(sg_error rc) { return ++inner == inner_at ? SG_DEVICE_ERROR
  * report an error or give the right result, leave what it stores as it was
  * or as it should be, and give back every descriptor, mapping and driver
  * object it took. Flushes are counted but not passed on: what survives a
- * power cut is the subject of the crash test. A full flush that fails takes
- * the plain one after it down too, as a disk that cannot flush would. */
+ * power cut is the subject of the crash test. */
 enum { FAIL, INTERRUPT, SHORT };
+enum { SLOT = 120 }; /* one record of a witness */
+static bool short_final;
 static sg_system real;
 static sg_process real_client;
 static unsigned calls, target, mode, runs;
 static long held, mapped, objects;
-static bool doomed, swapped, struck, moving; /* struck: the call to fail was made; moving: it was a read or a send */
+static bool swapped, struck, moving; /* struck: the call to fail was made; moving: it was a read or a send */
 
 static bool hit(void) {
     bool now = ++calls == target;
@@ -112,6 +113,8 @@ static ssize_t w_read(int fd, void *p, size_t n) {
 }
 static ssize_t w_pread(int fd, void *p, size_t n, off_t at) { TRANSFER(real.pread(fd, p, n, at)); }
 static ssize_t w_pwrite(int fd, const void *p, size_t n, off_t at) {
+    if (calls+1 == target && mode == SHORT && n == SLOT && !((const uint8_t *)p)[4])
+        short_final = true;
     TRANSFER(real.pwrite(fd, p, n, at));
 }
 static ssize_t w_send(int fd, const void *p, size_t n, int flags) {
@@ -136,17 +139,10 @@ static int w_fstat(int fd, struct stat *s) {
 }
 static int w_fsync(int fd) {
     (void)fd;
-    bool failed = fails() || doomed;
-    doomed = false;
-    return failed ? refuse() : 0;
+    return fails() ? refuse() : 0;
 }
 static int w_fcntl(int fd, int command, ...) {
-    if (fails()) {
-#ifdef F_FULLFSYNC
-        doomed = command == F_FULLFSYNC && mode == FAIL;
-#endif
-        return refuse();
-    }
+    if (fails()) return refuse();
     if (command != F_SETFD) return 0;
     va_list args;
     va_start(args, command);
@@ -457,7 +453,6 @@ static sg_log_info verified(sg_error want) {
     return info;
 }
 /* Files as the library wrote them once, put back without flushing. */
-enum { SLOT = 120 }; /* one record of a witness */
 typedef struct { uint8_t data[512]; size_t size; } contents;
 static contents saved_state, saved_log, saved_witness;
 static void keep(const char *path, contents *c) {
@@ -499,7 +494,7 @@ static unsigned sweep(const operation *o) {
             if (o->setup) o->setup();
             long h = held, m = mapped, g = objects;
             calls = 0;
-            struck = moving = lost = false;
+            struck = moving = lost = short_final = false;
             target = at;
             alarm(60); /* a lock that is never released ends the test */
             sg_error rc = o->act();
@@ -629,27 +624,11 @@ static sg_error append(void) { return append_at(SG_LOG_HEAD); }
 /* Whether the newest whole record of the witness is final and names `n` entries. */
 static bool final_names(uint64_t n) {
     char w[1200];
-    snprintf(w, sizeof w, "%s", here.witness ? here.witness : lg);
-    if (!here.witness) strcat(w, ".head");
-    contents c;
-    keep(w, &c);
-    uint64_t newest = 0, named = 0;
-    bool pending = true;
-    for (unsigned i = 0; i < 2 && (i+1)*SLOT <= c.size; ++i) {
-        const uint8_t *b = c.data+i*SLOT;
-        sg_sha h;
-        sg_sha_start(&h);
-        sg_sha_add(&h, b, SLOT-32);
-        sg_digest seal = sg_sha_end(&h);
-        uint64_t turn = 0, entries = 0;
-        for (unsigned k = 0; k < 8; ++k) turn |= (uint64_t)b[8+k] << 8*k, entries |= (uint64_t)b[16+k] << 8*k;
-        if (memcmp(b, "SGW1", 4) || memcmp(&seal, b+SLOT-32, 32) || turn <= newest) continue;
-        newest = turn, named = entries, pending = b[4];
-    }
-    return newest && !pending && named == n;
+    snprintf(w, sizeof w, "%s.head", lg);
+    return witness_final(here.witness ? here.witness : w, n);
 }
-/* After a failure the log is as it was, unless the final record naming the
- * entry was already written. A repeat at the same position finds out which. */
+/* Only a failed final flush or a short final write can leave the new entry
+ * in this sweep. A repeat at the same position finds out which. */
 static unsigned empties; /* new logs left empty by an append that failed */
 static void appended(sg_error rc) {
     CHECK(!rc || rc == SG_IO);
@@ -661,6 +640,7 @@ static void appended(sg_error rc) {
     }
     sg_error now = sg_log_verify(NULL, &here, NULL, NULL, NULL, &info);
     uint64_t n = !now ? info.entries : 0;
+    if (short_final) CHECK(rc == SG_IO && !now && n == before+1 && !info.torn);
     if (!rc) {
         char w[1200];
         snprintf(w, sizeof w, "%s.head", lg);
@@ -670,7 +650,8 @@ static void appended(sg_error rc) {
     else CHECK(now ? now == SG_CORRUPT || now == SG_IO : info.witnessed);
     if (rc) {
         bool landed = !now && n == before+1;
-        CHECK(landed ? final_names(n) : !now ? n == before : true);
+        if (landed) CHECK(final_names(n) || short_final);
+        else if (!now) CHECK(n == before);
         CHECK(append_at(before) == (landed ? SG_STALE : SG_OK));
         landings += landed;
     }
@@ -775,8 +756,11 @@ static void answered(sg_error rc) {
 
 /* The command line, as a process would run it. */
 static int run(int argc, char **argv, char **envp) {
-    witnesses = NULL;
-    return sg_main(argc, argv, envp);
+    void (*prior)(int) = signal(SIGPIPE, SIG_DFL);
+    CHECK(prior != SIG_ERR);
+    int code = program_main(argc, argv, envp);
+    CHECK(signal(SIGPIPE, prior) == SIG_DFL);
+    return code;
 }
 static int command(char **envp, ...) {
     char *argv[8];
@@ -1137,7 +1121,8 @@ static unsigned commands(void) {
     many[2] = state;
     many[3+256] = NULL;
     CHECK(run(3+256, many, plain) == 0 && !unlink(state));
-    cases += 10;
+    CHECK(command(plain, "sg", "--order", "bad", (char *)NULL) == 2);
+    cases += 11;
     /* Without a time, an entry records none. */
     int (*clock)(clockid_t, struct timespec *) = sg_os.clock_gettime;
     sg_os.clock_gettime = zero_clock;
@@ -1308,10 +1293,11 @@ int main(int argc, char **argv) {
     printf("descriptors: %u files opened as 0, with either errno left behind, each used and closed\n",
            zeros(operations, sizeof operations/sizeof *operations));
     here.witness = NULL;
-    /* A flush that fails after the final record leaves the entry; a repeat at its position is refused. */
+    /* A flush that fails after the final record, or a final record written only in
+     * part, leaves the entry; a repeat at its position is refused. */
     CHECK(landings > 0);
     CHECK(empties == 5); /* only where the new log could not be locked, or examined before or after */
-    printf("appends: %u failed after naming their entry, which stayed, and refused a repeat\n", landings);
+    printf("appends: %u failed with their entry in the log, every one refused a repeat\n", landings);
     printf("GPU kernel: %" PRIu64 " complete steps as C, equal to scalar, with every batch size and %u links\n",
            kernel_steps(), SG_WIRES);
     unsigned d = devices(), g = drivers();

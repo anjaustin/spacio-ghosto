@@ -120,8 +120,8 @@ sg_error sg_update(sg_runtime *rt, const char *path, uint64_t at, sg_order order
         sg_start(&s, order);
         rc = load(path, &s, &was);
         before = s;
-        if (!rc && s.order != order) rc = SG_INVALID;
         if (!rc && at != SG_LOG_HEAD && at != s.rounds) rc = SG_STALE;
+        if (!rc && s.order != order) rc = SG_INVALID;
         if (!rc) rc = sg_observe(rt, &s, rounds, count, &measured);
         memcpy(name+n, ".tmp.sg", sizeof ".tmp.sg");
         if (!rc) rc = publish(path, name, &s, &before, &was);

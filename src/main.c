@@ -240,10 +240,7 @@ int sg_main(int argc, char **argv, char **envp) {
     uint64_t at = SG_LOG_HEAD;
     out = (sg_text){.buf = page, .size = sizeof page, .fd = 1};
     saved = false;
-    /* A closed pipe then fails a write, which is reported, instead of ending
-     * the program after a change was saved. Put back for the tests, which
-     * run this in their own process. */
-    void (*broken)(int) = signal(SIGPIPE, SIG_IGN);
+    witnesses = NULL;
     for (; *envp && !witnesses; ++envp)
         if (sg_starts(*envp, "SG_WITNESS=")) witnesses = *envp+11;
     if (argc > 0) { ++argv; --argc; }
@@ -291,7 +288,6 @@ int sg_main(int argc, char **argv, char **envp) {
         }
     }
     sg_close(rt);
-    (void)signal(SIGPIPE, broken);
     if (!rc && !written && saved) {
         sg_warn("sg: the change was saved, but its report could not be written\n");
         return 3;
@@ -307,4 +303,11 @@ int sg_main(int argc, char **argv, char **envp) {
     return rc == SG_INVALID ? usage() : 1;
 }
 
-int main(int argc, char **argv, char **envp) { return sg_main(argc, argv, envp); }
+int main(int argc, char **argv, char **envp) {
+    /* The warning about a lost report may go to the same closed pipe.
+     * Restore the caller's disposition on every exit, including usage. */
+    void (*broken)(int) = signal(SIGPIPE, SIG_IGN);
+    int code = sg_main(argc, argv, envp);
+    (void)signal(SIGPIPE, broken);
+    return code;
+}

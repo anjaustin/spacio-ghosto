@@ -229,6 +229,13 @@ static void together(const sg_program *p, const sg_plane *initial, unsigned lane
 }
 #endif
 
+/* Distance in elements on the supported flat address spaces. Do not
+ * subtract unrelated pointers or multiply caller-supplied lengths. */
+static bool overlaps(const void *a, size_t na, const void *b, size_t nb, size_t size) {
+    uintptr_t x = (uintptr_t)a, y = (uintptr_t)b;
+    return x <= y ? (y-x)/size < na : (x-y)/size < nb;
+}
+
 sg_error sg_execute_lanes(sg_runtime *rt, const sg_program *p, const sg_plane *initial,
                           unsigned lanes, const sg_point *inputs, size_t ninputs,
                           sg_point *taps, size_t ntaps, sg_plane *final, sg_error *status) {
@@ -236,6 +243,8 @@ sg_error sg_execute_lanes(sg_runtime *rt, const sg_program *p, const sg_plane *i
     if (!rt || !status || !lanes || lanes > SG_LANES || (ninputs && !inputs) || (ntaps && !taps))
         return SG_INVALID;
     TRY(sg_check_start(p, initial ? &empty : NULL));
+    if (ninputs && ntaps && overlaps(inputs, ninputs, taps, ntaps, sizeof *inputs)) return SG_INVALID;
+    if (final && final != initial && overlaps(initial, lanes, final, lanes, sizeof *initial)) return SG_INVALID;
     for (size_t i = 0; i < ninputs; ++i) {
         const sg_point *x = inputs+i;
         if (x->tick >= p->ticks || x->site >= p->sites || !has(&p->ports, x->site)) return SG_INVALID;

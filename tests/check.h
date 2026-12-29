@@ -49,6 +49,32 @@ static inline void rehash(uint8_t *log, unsigned from, unsigned entries) {
     }
 }
 
+/* Read the witness directly, outside the injected calls. Does the newest
+ * sealed slot name `n` entries as final, rather than as a pending append? */
+static inline bool witness_final(const char *path, uint64_t n) {
+    enum { RECORD = 120 };
+    uint8_t data[2*RECORD];
+    FILE *file = fopen(path, "rb");
+    CHECK(file && fread(data, 1, sizeof data, file) == sizeof data && !fclose(file));
+    uint64_t newest = 0, named = 0;
+    bool pending = true;
+    for (unsigned i = 0; i < 2; ++i) {
+        const uint8_t *b = data+i*RECORD;
+        sg_sha h;
+        sg_sha_start(&h);
+        sg_sha_add(&h, b, RECORD-32);
+        sg_digest seal = sg_sha_end(&h);
+        uint64_t turn = 0, entries = 0;
+        for (unsigned k = 0; k < 8; ++k) {
+            turn |= (uint64_t)b[8+k] << 8*k;
+            entries |= (uint64_t)b[16+k] << 8*k;
+        }
+        if (memcmp(b, "SGW1", 4) || memcmp(&seal, b+RECORD-32, 32) || turn <= newest) continue;
+        newest = turn, named = entries, pending = b[4];
+    }
+    return newest && !pending && named == n;
+}
+
 /* Fixed inputs give a fixed file. If this changes, so did its format, and
  * files already written can no longer be read. */
 static inline void fixed_file(const char *path, const char *digest) {

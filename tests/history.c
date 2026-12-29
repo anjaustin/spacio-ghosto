@@ -1,6 +1,7 @@
 #define _DARWIN_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
 #include "check.h"
+#include <errno.h>
 #include <fcntl.h>
 #include <spawn.h>
 #include <sys/stat.h>
@@ -585,6 +586,22 @@ static void witnessing(void) {
     memset(w, 0, sizeof w);
     store(lent, w, 2*SLOT+1);
     CHECK(check(&info) == SG_CORRUPT);
+    /* A valid first slot at the wrong file length must be left alone. */
+    {
+        uint8_t copy[4*SLOT] = {0}, after[sizeof copy+1];
+        memcpy(copy, done, sizeof done);
+        for (unsigned size = SLOT; size <= sizeof copy; ++size) {
+            if (size == sizeof done) continue;
+            store(lent, copy, size);
+            CHECK(check(&info) == SG_CORRUPT && sg_log_adopt(&there, &info) == SG_CORRUPT);
+            CHECK(sg_log_load(&there, SG_LOG_HEAD, &e) == SG_CORRUPT);
+            CHECK(sg_log_append(host, &there, SG_LOG_HEAD, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL) == SG_CORRUPT);
+            CHECK(fetch(lent, after, sizeof after) == size && !memcmp(after, copy, size));
+            CHECK(fetch(other, now, sizeof now) == n*E && !memcmp(now, log, n*E));
+        }
+        store(lent, done, sizeof done);
+        OK(check(&info));
+    }
     for (unsigned at = 0; at < SLOT+4; at += 41) {
         w[at] = 'x';
         for (unsigned size = SLOT+4; size <= 2*SLOT; size += 29) {
@@ -686,6 +703,46 @@ static void beginnings(void) {
     puts("beginnings: a refused first append leaves nothing; a log is never its own witness");
 }
 
+static void relative_names(void) {
+    int back = open(".", O_RDONLY);
+    CHECK(back >= 0 && !chdir(dir) && !mkdir("w", 0700));
+    /* No directory prefix, then distinct prefixes of equal length. */
+    const sg_log logs[] = {{"log", NULL}, {"./log", "w/head"}};
+    sg_round r = code(8);
+    sg_entry e;
+    sg_log_info info;
+    OK(sg_log_append(host, logs, 0, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL));
+    CHECK(!rename("log.head", "w/head"));
+    OK(sg_log_append(host, logs+1, 1, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL));
+    OK(sg_log_verify(host, logs+1, NULL, NULL, NULL, &info));
+    CHECK(info.entries == 2 && info.witnessed);
+    /* Remove read permission first on the witness directory, then the log's.
+     * Darwin can still flush each through a search-only descriptor. */
+    unsigned entries = 2;
+    if (geteuid()) {
+        for (unsigned i = 0; i < 2; ++i) {
+            const char *name = i ? "." : "w";
+            CHECK(!chmod(name, 0300));
+            sg_error rc = sg_log_append(host, logs+1, entries, SG_LOW_FIRST, true, &r, 1, NULL, NULL, &e, NULL);
+            int fd = open(name, O_RDONLY|O_DIRECTORY);
+            CHECK(fd >= 0 ? !close(fd) : errno == EACCES);
+            CHECK(!chmod(name, 0700));
+            bool accessible = fd >= 0;
+#if defined(__APPLE__) && defined(O_SEARCH)
+            accessible = true;
+#endif
+            CHECK(rc == (accessible ? SG_OK : SG_IO));
+            entries += accessible;
+            OK(sg_log_verify(host, logs+1, NULL, NULL, NULL, &info));
+            CHECK(info.entries == entries && info.witnessed);
+        }
+    }
+    OK(sg_log_verify(host, logs+1, NULL, NULL, NULL, &info));
+    CHECK(info.entries == entries && info.witnessed);
+    CHECK(!unlink("log") && !unlink("w/head") && !rmdir("w"));
+    CHECK(!fchdir(back) && !close(back));
+}
+
 /* Twice: the witness beside the log, then in the SG_WITNESS directory. Half of
  * the writers name a position the log never reaches. Those that find no log
  * yet make one and take it away again, under the others. */
@@ -737,6 +794,7 @@ int main(int argc, char **argv) {
     refusals();
     witnessing();
     beginnings();
+    relative_names();
     processes(argv[1]);
     sg_close(scalar);
     sg_close(host);

@@ -199,7 +199,7 @@ Neither was caught before. [The simulated disk](../tests/crash.c) treated what a
 
 **Left as they are.** `verify LOG HASH` succeeds when entries follow the hash, which the documents already call not vouched for. The hint after `SG_WITNESS` suggests `adopt`, which writes the default witness if the directory in `SG_WITNESS` was only forgotten. Any process that can open a log can hold a shared lock on it and make writers wait without limit; the files are private to their owner. A log rolled back together with its witness, and logs sharing a witness name, are described under [the witness](../RUNTIME.md#the-witness).
 
-**Limit.** Two faults in a row can still leave a log refused: a failed flush of the final record, then a power cut that tears the first record of the next append. A separate test of that tore the record after each of 1 to 119 of its 120 bytes. 111 of them left the log refused, also by `adopt` once it had two entries; removing the unacknowledged last entry, 136 bytes, restored each of those. With that entry alone, `adopt` accepted the log. The simulated disk does not combine a failure with a power cut.
+**Limit at the time of this test.** Two faults in a row could leave a log refused: a failed flush of the final record, then a power cut that tears the first record of the next append. A separate test of that tore the record after each of 1 to 119 of its 120 bytes. 111 of them left the log refused, also by `adopt` once it had two entries; removing the unacknowledged last entry, 136 bytes, restored each of those. With that entry alone, `adopt` accepted the log. [Successive writers](#successive-writers) records the fix and repeat test.
 
 **Speed.** Medians of 183 calls each, old and new alternating three times with nothing else running:
 
@@ -210,7 +210,7 @@ Neither was caught before. [The simulated disk](../tests/crash.c) treated what a
 
 The added flush costs an append 3 ms. Checking the position costs nothing measurable.
 
-`make check` and `make sanitize` passed on macOS and on Linux for ARM64 with GCC 14, `make test` as x86_64 on macOS, `make header-check` on both, and `make standalone-check` on Linux for ARM64 and, emulated, x86-64. Emulated x86-64 `make check` stops where a device client that does not exist must fail to start, at `06d6c01` as now; [the workflow](../.github/workflows/check.yml) runs it on x86-64 itself. On macOS the library follows a failed `F_FULLFSYNC` with `fsync`; on Linux a flush has no fallback, so there the simulated disk also fails the final flush itself: 4,184 disks for the log, 960 for the state file.
+`make check` and `make sanitize` passed on macOS and on Linux for ARM64 with GCC 14, `make test` as x86_64 on macOS, `make header-check` on both, and `make standalone-check` on Linux for ARM64 and, emulated, x86-64. Emulated x86-64 `make check` stops where a device client that does not exist must fail to start, at `06d6c01` as now; [the workflow](../.github/workflows/check.yml) runs it on x86-64 itself. At that revision the macOS library followed a failed `F_FULLFSYNC` with `fsync`. On Linux a flush had no fallback, so there the simulated disk also failed the final flush itself: 4,184 combinations for the log, 960 for the state file. [The later tests](#short-writes-and-flush-errors) explain why the fallback was removed.
 
 ## Audit
 
@@ -258,7 +258,31 @@ On macOS `sg` is 121,440 bytes, 400 fewer.
 
 `make check`, `make -j8 check`, `make sanitize`, `make header-check` and `make gpu` (63,360 dispatches, 6,590,464 steps compared) passed on macOS, and `make test` as x86_64, with `-std=c99 -pedantic`, without NEON and the SHA-256 instructions, and under ThreadSanitizer; `make check` also inside the unpacked kit. The static analyzer reported nothing, as for `478b11b`. On Linux for ARM64, `make check`, `make standalone-check` and `make header-check` passed with GCC and `make sanitize` with it, `make check` and `make standalone-check` with Clang. Emulated x86-64 passed `make standalone-check` and `make header-check`, and every test program but one, which stops where the device client cannot start, as at `478b11b`. Every command block in the documents ran and exited 0.
 
-**Not covered.** No phone and no GitHub workflow ran this tree. The limit of [Red team](#red-team), a failed flush followed by a power cut, stands. A name ending in `.tmp.sg` beside a state file is taken for one that a killed update left.
+**Not covered at the time.** No phone and no GitHub workflow ran this tree. This audit did not cover a failed flush followed by a power cut. A name ending in `.tmp.sg` beside a state file is taken for one that a killed update left.
+
+## Successive writers
+
+28 December 2026, compared with `c1a10c8`. [The disk test](../tests/crash.c) now stops one writer and starts another with the first writer's dirty files still visible. Only the subsequent power cut discards cached changes. It runs with the witness beside the log and in a second directory.
+
+* An `adopt` that failed or stopped before its directory flush left a visible witness that could disappear after a successful append. Each append now flushes the witness directory before writing the log.
+* A completed entry could be visible before its log flush. If the next writer accepted it, published a new intent and stopped, the witness could name a missing entry. A failed witness write could also leave a truncation in memory and the withdrawn entry on disk. The next writer now flushes the log in both cases. A failed flush stops the append.
+* After a failed final witness flush, a torn retry could destroy the only durable slot. The next append now flushes the existing witness before reusing its other slot. The test tears the retry after each of 1 through 119 bytes, and also tests an interrupted first intent on an empty log.
+* A fresh copy could disappear after a successful `adopt` or append. The test copies a log without flushing its bytes or its name. It then adopts it, or copies the witness too and appends. Adoption now flushes the log, and both operations flush both parent directories when they differ.
+
+In this first revision, the new sequences accounted for 1,968 simulated restart combinations on each system. Including the original sweeps, macOS ARM64 passed 6,524 log and 912 state combinations. Linux ARM64 (Alpine 3.22.8, GCC 14.2.0, virtual machine) passed 6,732 and 960. No acknowledged entry or update was lost under that version of the model. These timings and coverage counts precede the [short-write and flush changes](#short-writes-and-flush-errors).
+
+**Cost on the Apple M4.** On macOS 26.7.3, Apple Clang 21, `-O3`, a one-round `sg_log_append` starting a new epoch on a nonempty log made four file flushes and one flush per directory; the old version made three file flushes. All used `F_FULLFSYNC`. Twelve pairs of blocks per location alternated which build ran first. Each block used a fresh log, an untimed first entry, 128 timed appends with NEON, then an untimed append counting the flushes and a verification of all 130 entries. Times are nanoseconds from `CLOCK_MONOTONIC_RAW` for the timed calls only.
+
+| Witness location | Version | Appends | Median ns | Total ns |
+|---|---|---:|---:|---:|
+| Beside | `c1a10c8` | 1,536 | 9,973,646 | 15,006,852,339 |
+| Beside | Revised | 1,536 | 9,973,729.5 | 15,193,813,725 |
+| Second directory | `c1a10c8` | 1,536 | 9,973,249.5 | 15,016,437,864 |
+| Second directory | Revised | 1,536 | 9,977,520.5 | 15,110,940,071 |
+
+**Checks on this revision.** `make check header-check` passed on macOS ARM64, macOS x86-64 under Rosetta and Linux ARM64. The Linux standalone executable passed the history and CLI tests on ARM64 and under QEMU 10.0.0 for x86-64. The ARM64 macOS run compared 6,594,920 complete steps with scalar execution and 32,596 runs in 482 batches with individual runs. The CLI tests included a single closed pipe for both output streams: `observe`, `record`, `renew` and `adopt` each exited 3 after saving.
+
+On macOS ARM64, `make check` with `CFLAGS='-O2 -g -fprofile-instr-generate -fcoverage-mapping' MEMORY=` covered all 2,468 lines, 2,481 branch outcomes, 4,177 regions and 187 functions reported by `llvm-cov` for 17 C files. This includes `memory.c` through `tests/system.c`. The report used `sg` and the test executables except `api`, which links a second copy of the library. It excludes the Linux-only `linux.c`.
 
 ## Hardware and replay boundaries
 
@@ -318,3 +342,35 @@ block,slot,backend,recoveries,questions,observe_ns,execute_ns,query_ns
 11,0,neon,128,1048576,2407000,1336000,25000
 11,1,scalar,128,1048576,2723000,1695000,473204000
 ```
+
+## Short writes and flush errors
+
+28 December 2026. A second review reproduced two storage failures after the successive-writer changes. Both involved calls that returned to the writer, so a test that killed the process during the call missed them.
+
+**Final record.** A scalar log began with one untimed round `{0,0,0,7}`. A second append at position 1 used the same round and each clock reading from 1 through 1,024. The final witness write transferred 119 of 120 bytes. At 465, 503 and 548 the unwritten byte already matched: all 240 witness bytes equaled a successful control. The writer truncated the log, leaving the witness one entry ahead. Verification, adoption and retry all failed.
+
+The writer now retains the flushed entry after any positive final transfer. All 1,024 appends reported `SG_IO`, all 1,024 logs verified with both entries, and every retry at position 1 returned `SG_STALE`. At readings 465 and 466, all 119 positive short lengths worked with each witness location, including all 3,808 simulated restart combinations. The [permanent test](../tests/crash.c) uses different rounds and found four matching suffixes per 1,024 readings. These are deterministic fixtures; they give no frequency for real disks.
+
+**First record.** A short first intent leaves no new log entry. The reader must check only slots present in full. Otherwise a zero in the read buffer can stand in for the missing byte at file length 239. In a scalar sweep this blocked seven of 1,024 retries. After the change all 1,024 succeeded. Separately, [the format test](../tests/history.c) kept a complete first slot and tried all 360 wrong lengths from 120 through 480 bytes. Verification, adoption, load and append each returned `SG_CORRUPT` and left both files unchanged.
+
+**Darwin flushes.** In the model, the log and witness can be on separate devices. Losing the log's volatile writes after `F_FULLFSYNC` failed with `EIO` or `ENOTSUP` and `fsync` succeeded used to lose an acknowledged entry. Both failures now give `SG_IO`, make zero calls to `fsync` and leave the previous entry verifiable after restart. The tests also cover `EINVAL`, `ENOTTY` and interruptions. With mode `0300` on the shared directory, the log directory alone or the witness directory alone, macOS completed the append, verification and adoption through search access. Linux needs a readable directory to flush it.
+
+**Counting restarts.** `make check` exercised 960 state and 10,668 log combinations, including 5,904 with successive writers. No acknowledged update or entry was lost. Different choices can leave identical files. Per witness location the 2,952 successive-writer combinations covered 368 interruption scenarios. Counting distinct ordered pairs of visible log and witness bytes, including absence, gave 710 when counted separately by scenario and 242 when pooled. No physical power cut was made.
+
+**Test scope.** macOS ARM64, strict C99, x86-64 under Rosetta and the ARM64 address and undefined behavior sanitizer build passed `make check`. On Linux ARM64, Alpine 3.22.8 with GCC 14.2.0 passed `check`, `header-check` and `standalone-check` in a virtual machine. The system and history tests also passed as uid 65534. Under QEMU 10.0.0 the Linux x86-64 standalone executable passed the history and CLI tests. The Apple M4 OpenCL run compared 6,590,464 complete steps with scalar execution in 63,366 dispatches. The Android build was cross-compiled. There was no new handset run.
+
+With the [same profiling flags](#successive-writers), Apple LLVM 21 reported zero misses in each column on macOS ARM64. The first row sums the 17 C files, excluding Linux's `linux.c`. The second includes the inline code in `internal.h`. Neither counts the test code, research scripts or experiments.
+
+| Sources | Regions | Functions | Lines | Branch outcomes |
+|---|---:|---:|---:|---:|
+| 17 C files | 4,197 | 187 | 2,473 | 2,491 |
+| 17 C files and `internal.h` | 4,208 | 193 | 2,483 | 2,493 |
+
+## Checking the evidence and source kit
+
+* `make proofs proofs-check` with Lean 4.23.0 examined 3,915 declarations across 16 modules. The inventory matched 340 named theorems with source ranges, including 14 generated projections. Four valid controls passed, nine invalid controls failed, and the four original suites rejected 31 changes. A same-count rename of `NativeCorner.no_full_reset` was reported as one missing and one extra name.
+* `make evidence` checked 19 cell files and 2,240 cases. A separate comparison of C and Python on 14,497 cell structures gave 1,930 acceptances with zero verdict differences. The wall replay required all 40 recorded inputs and compared every site's readings using fractions. It accepted the original and reversed orders and rejected empty, duplicated and incomplete runs.
+* The net checker rejected all 20 altered reports from the review, 15 of which passed before. It accepted a grid named `every-start`. Across 317 captured layouts, 3,925 individual grid exit counts agreed with the independent simulator. Altering the stated number of successful cuts in each of the 28 reports giving a partial count was detected every time.
+* Failure counts can overlap. In eight layouts some starts had a pulse inside a grid at a flip, preventing both the flip at rest and a cut there. Changing the failed-cut count to zero was detected in all eight. A separate six-tick net had four unsettled flips with the pulse in a wire: all four runs could still be cut.
+* A disposable copy combined four changes: a protected theorem relying on an extra axiom, all starts counted as refused, forty empty wall grids and omission of `query8.cell`. Both Make targets had passed on this combination before the fixes. `proofs-check` now identifies the axiom and theorem; `evidence` fails the net, start-count, wall and cell-inventory tests.
+* In twelve cleanup trials, every unmarked directory survived, including under `-i`, `--ignore-errors` and inherited `MAKEFLAGS=i`. The source kit preserved all 48 journal files byte for byte and all 33 declared prefix hashes. Its two guides carry eight inline labels and an index of 86 journal/target pairs. All 124 file contents matched on a fresh repack and after replacing every staged file with a newer, incorrect copy. This comparison excludes tar metadata.

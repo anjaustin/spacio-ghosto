@@ -175,11 +175,14 @@ class Net:
         self.flip_ticks = sorted({f[0] for f in self.flips})
 
 
-def run(net, delays, bits, coming):
+def run(net, delays, bits, coming, report=None):
     """One run.  bits: a list, one bit per site (it is changed in place).
     coming: one truth value per maybe pulse.  Returns
     (collided, flip_not_at_rest, busy) where busy is the set of ticks e,
     0 < e <= T, such that a pulse is inside a grid after tick e-1.
+    With a dictionary as `report`, also record exits by direction and site,
+    the last active tick (zero for an idle net), deliveries before T, any
+    wire pulse due at T or later and whether two moving pulses met.
     Only ticks on which something happens are visited."""
     T, east, north = net.ticks, net.east, net.north
     due = {}                         # tick -> sites that get a pulse put on
@@ -197,12 +200,17 @@ def run(net, delays, bits, coming):
     todo = sorted(set(due) | set(flips))
     heapq.heapify(todo)
     busy, bad_flip = set(), False
+    if report is not None:
+        report.update(last=0, past=False, deliveries=0, meeting=False,
+                      exits=([0] * len(bits), [0] * len(bits)))
     in_wire_until = -1               # the latest delivery tick of any wire's pulse
     inside, t = [], -1               # pulses that moved onto a site for tick t+1
     while True:
         if inside:
             t += 1
             busy.add(t)
+            if report is not None:
+                report["meeting"] = len(set(inside)) != len(inside)
             if t >= T:
                 # CHOICE: two pulses moving at tick T-1 onto one site collide,
                 # though tick T is past the run ((1) names no tick for it).
@@ -224,6 +232,8 @@ def run(net, delays, bits, coming):
         here = inside + due.pop(t, [])
         if len(set(here)) != len(here):
             return True, bad_flip, busy
+        if here and report is not None:
+            report["last"] = t
         inside = []
         for s in here:
             for to, d in out.get(s, ()):
@@ -231,15 +241,21 @@ def run(net, delays, bits, coming):
                 if u > in_wire_until:
                     in_wire_until = u
                 if u < T:
+                    if report is not None:
+                        report["deliveries"] += 1
                     if u not in due:
                         due[u] = []
                         heapq.heappush(todo, u)
                     due[u].append(to)
+                elif report is not None:
+                    report["past"] = True
             b = bits[s]
             bits[s] = b ^ 1
             to = east[s] if b else north[s]
             if to >= 0:
                 inside.append(to)
+            elif report is not None:
+                report["exits"][b][s] += 1
     return False, bad_flip, busy
 
 

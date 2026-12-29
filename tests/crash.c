@@ -143,8 +143,8 @@ static int flushed(int fd) {
 }
 static int disk_fsync(int fd) {
     if (step()) return -1;
-#ifdef F_FULLFSYNC /* unless F_FULLFSYNC itself failed */
-    if (refers[fd] >= FIRST && how < FAIL) return 0;
+#ifdef F_FULLFSYNC /* A plain flush can leave the drive's cache dirty. */
+    if (refers[fd] >= FIRST) return 0;
 #endif
     return flushed(fd);
 }
@@ -400,9 +400,12 @@ static void check_state(bool reported) {
 
 static sg_log here = {.path = path};
 static sg_digest heads[4];
+static uint64_t stamp; /* the clock's reading for an entry given a time, else none */
+static uint64_t stamped(void *user) { (void)user; return stamp; }
 static sg_error add_at(uint64_t at) {
     sg_entry e;
-    return sg_log_append(rt, &here, at, SG_LOW_FIRST, true, evidence, 1+had%3, NULL, NULL, &e, NULL);
+    return sg_log_append(rt, &here, at, SG_LOW_FIRST, true, evidence, 1+had%3, stamp ? stamped : NULL,
+                         NULL, &e, NULL);
 }
 static sg_error add(void) { return add_at(SG_LOG_HEAD); }
 static void prepare_log(void) {
@@ -415,31 +418,11 @@ static void prepare_log(void) {
     }
 }
 /* Whether the newest sealed record of the witness is final and names n entries. */
+enum { SLOT = 120 };
 static bool final_names(uint64_t n) {
-    enum { SLOT = 120 };
-    uint8_t w[2*SLOT];
-    int fd = open(disk.name[1].path, O_RDONLY);
-    CHECK(fd >= 0);
-    ssize_t size = read(fd, w, sizeof w);
-    CHECK(!close(fd));
-    uint64_t newest = 0, named = 0;
-    bool pending = true;
-    for (unsigned i = 0; i < 2 && (ssize_t)((i+1)*SLOT) <= size; ++i) {
-        const uint8_t *b = w+i*SLOT;
-        sg_sha h;
-        sg_sha_start(&h);
-        sg_sha_add(&h, b, SLOT-32);
-        sg_digest seal = sg_sha_end(&h);
-        uint64_t turn = 0, entries = 0;
-        for (unsigned k = 0; k < 8; ++k) turn |= (uint64_t)b[8+k] << 8*k, entries |= (uint64_t)b[16+k] << 8*k;
-        if (memcmp(b, "SGW1", 4) || memcmp(&seal, b+SLOT-32, 32) || turn <= newest) continue;
-        newest = turn, named = entries, pending = b[4];
-    }
-    return newest && !pending && named == n;
+    return witness_final(disk.name[1].path, n);
 }
-/* As it was, absent if it was, unless the final record naming the entry was
- * already written: then the entry stays. Only a failed flush of that record leaves it so, and
- * only where no other flush follows it, as on Linux. */
+/* In the single-failure sweep only a failed final flush can leave a new entry. */
 static bool log_unchanged(void) {
     struct stat info;
     if (stat(path, &info)) return !had;
@@ -503,6 +486,279 @@ static void check_adopt(bool reported) {
     OK(sg_log_verify(rt, &here, NULL, NULL, NULL, &info));
     CHECK(info.witnessed && info.entries == had);
     OK(add());
+}
+
+/* Stop one writer, but leave the kernel and its dirty files running for
+ * the next writer. Only the second interruption loses cached changes. */
+static bool kill_adopter;
+static int stop_at_directory(const char *name, int flags, ...) {
+    if (strcmp(name, dir) && strcmp(name, apart)) return disk_open(name, flags, 0600);
+    if (kill_adopter) longjmp(power, 1);
+    errno = EIO;
+    return -1;
+}
+
+static void expect_two(bool reported) {
+    sg_log_info info;
+    OK(sg_log_verify(rt, &here, heads, NULL, NULL, &info));
+    CHECK(info.witnessed && info.entries == 2 && !info.torn && info.anchor == 0);
+    if (reported) CHECK(final_names(2));
+    CHECK(add_at(1) == SG_STALE);
+    OK(add_at(2));
+}
+
+static void continue_adopt(bool killed) {
+    prepare_adopt();
+    kill_adopter = killed;
+    sg_os.open = stop_at_directory;
+    sg_error rc;
+    CHECK(attempt(adopt, &rc) == !killed);
+    CHECK(killed || rc == SG_IO);
+    sg_os.open = disk_open;
+    /* The new name is visible but has never reached the disk. */
+    CHECK(disk.name[1].now >= 0 && disk.name[1].kept < 0);
+    OK(add_at(1));
+    aftermath(expect_two, true);
+}
+
+enum pause_at { AFTER_INTENT, AFTER_DATA, BEFORE_DATA, FAIL_FINAL, FAIL_RECORD, TEAR_INTENT, SHORT_FINAL };
+static enum pause_at pause_at;
+static size_t tear;
+static unsigned flush_hits;
+static int flush_error;
+static bool unflushed_log(int fd) {
+    return refers[fd] == FIRST+(unsigned)disk.name[0].now && disk.file[disk.name[0].now].changes;
+}
+static ssize_t pause_writer(int fd, const void *p, size_t n, off_t at) {
+    bool log = refers[fd] == FIRST+(unsigned)disk.name[0].now;
+    if (log && pause_at == BEFORE_DATA) longjmp(power, 1);
+    if (!log && pause_at == FAIL_RECORD && !((const uint8_t *)p)[4]) {
+        errno = EIO;
+        return -1;
+    }
+    if (!log && pause_at == TEAR_INTENT) {
+        CHECK(tear < n && disk_pwrite(fd, p, tear, at) == (ssize_t)tear);
+        longjmp(power, 1);
+    }
+    if (!log && pause_at == SHORT_FINAL && !((const uint8_t *)p)[4]) {
+        /* The write returns of its own accord with fewer bytes than asked. */
+        CHECK(tear < n);
+        return disk_pwrite(fd, p, tear, at);
+    }
+    ssize_t done = disk_pwrite(fd, p, n, at);
+    CHECK(done == (ssize_t)n);
+    if (!log && pause_at == AFTER_INTENT) longjmp(power, 1);
+    if (log && pause_at == AFTER_DATA) longjmp(power, 1);
+    if (!log && pause_at == FAIL_FINAL && !((const uint8_t *)p)[4]) {
+        how = DEAD;
+        stop = steps+1; /* fail the final flush */
+    }
+    return done;
+}
+
+static void continue_append(bool final) {
+    prepare_log();
+    sg_os.pwrite = pause_writer;
+    pause_at = final ? FAIL_FINAL : AFTER_DATA;
+    sg_error rc;
+    CHECK(attempt(add, &rc) == final);
+    CHECK(!final || rc == SG_IO);
+    stop = 0;
+    sg_log_info info;
+    OK(sg_log_verify(NULL, &here, heads, NULL, NULL, &info));
+    CHECK(info.entries == 2 && info.witnessed);
+    if (!final) {
+        /* If the visible log cannot be flushed, no new intent may be written. */
+        how = DEAD;
+        stop = steps+1;
+        CHECK(add_at(2) == SG_IO);
+        stop = 0;
+        OK(sg_log_verify(NULL, &here, heads, NULL, NULL, &info));
+        CHECK(info.entries == 2 && info.witnessed);
+    }
+    pause_at = final ? TEAR_INTENT : BEFORE_DATA;
+    CHECK(!attempt(add, &rc));
+    sg_os.pwrite = disk_pwrite;
+    aftermath(expect_two, false);
+}
+
+/* The first intent extends the witness to 240 bytes. Stop one byte short,
+ * including when the missing byte would be zero. No entry was written. */
+static unsigned zero_ends;
+static ssize_t short_intent(int fd, const void *p, size_t n, off_t at) {
+    const uint8_t *record = p;
+    CHECK(n == SLOT && at == SLOT && record[4]);
+    zero_ends += !record[SLOT-1];
+    return disk_pwrite(fd, p, SLOT-1, at);
+}
+static void first_intent(void) {
+    zero_ends = 0;
+    for (stamp = 1; stamp <= 1024; ++stamp) {
+        prepare_log();
+        sg_os.pwrite = short_intent;
+        CHECK(add_at(0) == SG_IO);
+        sg_os.pwrite = disk_pwrite;
+        CHECK(disk.name[0].now < 0 && disk.name[1].now >= 0);
+        CHECK(disk.file[disk.name[1].now].now.size == 2*SLOT-1);
+        OK(add_at(0));
+        sg_log_info info;
+        OK(sg_log_verify(rt, &here, NULL, NULL, NULL, &info));
+        CHECK(info.witnessed && info.entries == 1 && !info.torn);
+    }
+    CHECK(zero_ends && zero_ends < 1024);
+    stamp = 0;
+    printf("short first intent: 1024 retries accepted, %u missing a zero byte\n", zero_ends);
+}
+
+/* The final record stops short of its end, at every length it can. The
+ * bytes it did not reach may already have held the right ones, so the
+ * record may nevertheless name the entry: its seal holds, and at some
+ * clock readings it does. Or its seal fails, and the intent before it,
+ * which is durable, names the entry as the next head. In both cases the
+ * entry has reached the disk and nothing may withdraw it. */
+static void short_final(void) {
+    unsigned sealed = 0;
+    uint64_t seals = 0, plain = 0;
+    /* The entry's hash depends on the clock, and so do the bytes a short
+     * write leaves in the slot. Find a reading at which the part written is
+     * already the whole record, and one at which it is not. */
+    for (stamp = 1; stamp <= 1024; ++stamp) {
+        prepare_log();
+        sg_os.pwrite = pause_writer, pause_at = SHORT_FINAL, tear = SLOT-1;
+        sg_error rc;
+        CHECK(attempt(add, &rc) && rc == SG_IO);
+        sg_os.pwrite = disk_pwrite;
+        if (final_names(2)) {
+            ++sealed;
+            if (!seals) seals = stamp;
+        } else if (!plain) plain = stamp;
+    }
+    CHECK(seals && plain);
+    for (int pass = 0; pass < 2; ++pass) {
+        stamp = pass ? seals : plain;
+        for (tear = 1; tear < SLOT; ++tear) {
+            prepare_log();
+            sg_os.pwrite = pause_writer, pause_at = SHORT_FINAL;
+            sg_error rc;
+            CHECK(attempt(add, &rc) && rc == SG_IO);
+            sg_os.pwrite = disk_pwrite;
+            CHECK(final_names(2) == (pass && tear == SLOT-1));
+            aftermath(expect_two, false);
+        }
+    }
+    stamp = 0;
+    printf("short final records: %u of 1024 clock readings leave a sealed record; %u lengths tried at two readings\n",
+           sealed, (unsigned)SLOT-1);
+}
+
+/* The disk refuses the flush of the new entry. That is the operation's
+ * error, and no plain flush follows it: a plain flush that succeeded would
+ * not say that the entry survived. Nothing acknowledged is lost, and the
+ * next append works. */
+#ifdef F_FULLFSYNC
+static int refusing_flush(int fd, int command, ...) {
+    CHECK(command == F_FULLFSYNC);
+    if (!unflushed_log(fd)) return disk_fcntl(fd, command);
+#else
+static int refusing_flush(int fd) {
+    if (!unflushed_log(fd)) return disk_fsync(fd);
+#endif
+    ++flush_hits;
+    errno = flush_error;
+    return -1;
+}
+static void refused_flush(void) {
+    const int errors[] = {EIO, ENOTSUP, EINVAL, ENOTTY};
+    for (unsigned i = 0; i < sizeof errors/sizeof *errors; ++i) {
+        prepare_log();
+        flush_hits = 0;
+        flush_error = errors[i];
+#ifdef F_FULLFSYNC
+        sg_os.fcntl = refusing_flush;
+#else
+        sg_os.fsync = refusing_flush;
+#endif
+        CHECK(add() == SG_IO && flush_hits == 1);
+        watch();
+        CHECK(log_unchanged());
+        aftermath(check_log, false);
+    }
+}
+
+static sg_error different_append(void) {
+    sg_entry e;
+    return sg_log_append(rt, &here, had, SG_LOW_FIRST, true, evidence+1, 1, NULL, NULL, &e, NULL);
+}
+
+/* The entry reached disk, but its final witness write failed. The writer
+ * withdrew it. A different retry must not resurrect those bytes under a
+ * witness that no longer names them. */
+static void continue_withdrawal(void) {
+    prepare_log();
+    sg_os.pwrite = pause_writer;
+    pause_at = FAIL_RECORD;
+    CHECK(add() == SG_IO && log_unchanged());
+    pause_at = BEFORE_DATA;
+    sg_error rc;
+    CHECK(!attempt(different_append, &rc));
+    sg_os.pwrite = disk_pwrite;
+    aftermath(check_log, false);
+}
+
+/* Copy a log to fresh files without flushing them. Adopt the log alone,
+ * or append to a copy that came with its witness, then lose power. */
+static void copied_log(bool with_witness) {
+    prepare_log();
+    bytes log = disk.file[disk.name[0].now].now, witness = disk.file[disk.name[1].now].now;
+    remove_all();
+    settled();
+    int fd = disk_open(path, O_RDWR|O_CREAT|O_EXCL, 0600);
+    CHECK(fd >= 0 && !flock(fd, LOCK_EX) && log.size == SG_LOG_ENTRY);
+    CHECK(disk_pwrite(fd, log.data, log.size, 0) == SG_LOG_ENTRY);
+    if (with_witness) {
+        int head = disk_open(disk.name[1].path, O_RDWR|O_CREAT|O_EXCL, 0600);
+        CHECK(head >= 0 && witness.size == 2*SLOT);
+        for (unsigned i = 0; i < 2; ++i)
+            CHECK(disk_pwrite(head, witness.data+i*SLOT, SLOT, i*SLOT) == SLOT);
+        CHECK(!disk_close(head));
+    }
+    CHECK(!disk_close(fd));
+    if (with_witness) {
+        OK(add_at(1));
+        aftermath(expect_two, true);
+    } else {
+        OK(adopt());
+        aftermath(check_adopt, true);
+    }
+}
+
+static unsigned continuations(void) {
+    unsigned start = cases;
+    had = landed = 0;
+    first_intent();
+    /* The first writer left a visible intent but no data. Tear the
+     * replacement in the other slot and try again after a power cut. */
+    prepare_log();
+    sg_os.pwrite = pause_writer;
+    sg_error rc;
+    pause_at = AFTER_INTENT;
+    CHECK(!attempt(add, &rc));
+    pause_at = TEAR_INTENT;
+    tear = SLOT/2;
+    CHECK(!attempt(add, &rc));
+    sg_os.pwrite = disk_pwrite;
+    aftermath(check_log, false);
+    had = 1;
+    continue_adopt(false);
+    continue_adopt(true);
+    continue_append(false);
+    continue_withdrawal();
+    short_final();
+    refused_flush();
+    copied_log(false);
+    copied_log(true);
+    for (tear = 1; tear < SLOT; ++tear) continue_append(true);
+    return cases-start;
 }
 
 /* Run with each read failing in turn, then with each bit of each read wrong.
@@ -581,7 +837,7 @@ int main(int argc, char **argv) {
     remove_all();
     CHECK(!unlink(guard));
     CHECK(strays > 0);
-    printf("state file: %u disks left by faults at each of up to %u operations, %u with zeros, "
+    printf("state file: %u restart combinations at up to %u operations, %u with zeros, "
            "all readable, none lost an acknowledged update; %u temporary files replaced\n",
            cases, steps_taken, zeroed, strays);
     cases = steps_taken = zeroed = 0;
@@ -591,6 +847,7 @@ int main(int argc, char **argv) {
     NAME(disk.name[1].path, "%s.head", path);
     NAME(apart, "%s/apart", dir);
     CHECK(!mkdir(apart, 0700));
+    unsigned continued = 0;
     for (unsigned place = 0; place < 2; ++place) { /* the witness beside the log, then elsewhere */
         if (place) {
             NAME(disk.name[1].path, "%s/log.head", apart);
@@ -601,6 +858,7 @@ int main(int argc, char **argv) {
             if (n > steps_taken) steps_taken = n;
             if (had) sweep(prepare_adopt, adopt, check_adopt, log_unchanged, adopt_again);
         }
+        continued += continuations();
         remove_all();
     }
     CHECK(!rmdir(apart));
@@ -618,8 +876,8 @@ int main(int argc, char **argv) {
     remove_all();
     printf("reads: %u that failed were reported, %u with a wrong bit never gave a wrong answer\n",
            failed, lies);
-    printf("log: %u disks left by faults at each of up to %u operations, %u with zeros, none lost an "
-           "acknowledged entry\n", cases, steps_taken, zeroed);
+    printf("log: %u restart combinations at up to %u operations, %u with zeros, none lost an "
+           "acknowledged entry; %u in successive-writer tests\n", cases, steps_taken, zeroed, continued);
     sg_close(rt);
     CHECK(!rmdir(dir));
     return 0;

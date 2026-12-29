@@ -21,13 +21,16 @@ sg_system sg_os = {
 #endif
 };
 
+/* On Darwin fsync alone can leave data in the drive's volatile cache.
+ * If the file system cannot do a full flush, we cannot promise durability. */
 int sg_settle(int fd) {
-#ifdef F_FULLFSYNC /* On Darwin fsync alone leaves data in the drive's cache. */
+#ifdef F_FULLFSYNC
     int rc;
     do rc = sg_os.fcntl(fd, F_FULLFSYNC); while (rc && errno == EINTR);
-    if (!rc) return 0;
-#endif
+    return rc;
+#else
     return sg_os.fsync(fd);
+#endif
 }
 
 int sg_lock(int fd, int how) {
@@ -36,14 +39,20 @@ int sg_lock(int fd, int how) {
     return rc;
 }
 
-/* Flushes the directory that holds the name. */
+/* Darwin can also flush a directory through a search-only descriptor.
+ * On Linux O_PATH (called O_SEARCH in some headers) cannot be synced. */
 int sg_settle_name(const char *path) {
     const char *cut = sg_last(path, '/');
     char dir[SG_PATH] = ".";
-    size_t n = cut == path ? 1 : (size_t)(cut-path);
-    if (cut && n >= sizeof dir) return -1;
-    if (cut) memcpy(dir, path, n);
-    int fd = sg_os.open(dir, O_RDONLY|O_CLOEXEC);
+    if (cut) {
+        size_t n = cut == path ? 1 : (size_t)(cut-path);
+        if (n >= sizeof dir) return -1;
+        memcpy(dir, path, n);
+    }
+    int fd = sg_os.open(dir, O_RDONLY|O_DIRECTORY|O_CLOEXEC);
+#if defined(__APPLE__) && defined(O_SEARCH)
+    if (fd < 0 && errno == EACCES) fd = sg_os.open(dir, O_SEARCH|O_CLOEXEC);
+#endif
     if (fd < 0) return -1;
     int rc = sg_settle(fd);
     if (sg_os.close(fd)) rc = -1;
@@ -54,8 +63,8 @@ enum { UNIT = 65536 }; /* a multiple of every page size in use */
 static size_t whole(size_t size) { return (size+UNIT-1)/UNIT*UNIT; }
 static size_t lead(size_t size) { return whole(size)-(size+63)/64*64; }
 
-/* Zeroed memory that ends at an inaccessible page. An overrun stops the
- * program there, and so does any use after sg_unmap. */
+/* Zeroed, 64-byte aligned storage. The guard starts after the last
+ * 64-byte block, which may include padding. */
 void *sg_map(size_t size) {
     size_t n = whole(size);
     uint8_t *p = sg_os.mmap(NULL, n+UNIT, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANON, -1, 0);

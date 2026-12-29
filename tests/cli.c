@@ -21,7 +21,7 @@ static char dir[1024], state[1100], path[1100], head[1200], put_out[1100], put_e
 static char out[TEXT], err[TEXT], want[TEXT];
 static int code_, streams; /* the exit code; how run() connects the output */
 static unsigned runs;
-enum { APART, TOGETHER, LOST, BROKEN }; /* BROKEN: a pipe nobody reads */
+enum { APART, TOGETHER, LOST, BROKEN, BOTH_BROKEN }; /* a pipe nobody reads */
 
 static void slurp(const char *name, char *to) {
     FILE *f = fopen(name, "r");
@@ -42,7 +42,7 @@ static void run(const char *first, ...) {
     posix_spawn_file_actions_t to;
     CHECK(!posix_spawn_file_actions_init(&to));
     int pipe_[2] = {-1, -1};
-    if (streams == BROKEN) {
+    if (streams == BROKEN || streams == BOTH_BROKEN) {
         /* Its reading end is closed before the program starts. */
         CHECK(!pipe(pipe_) && !close(pipe_[0]));
         CHECK(!posix_spawn_file_actions_adddup2(&to, pipe_[1], 1));
@@ -51,7 +51,7 @@ static void run(const char *first, ...) {
         CHECK(!posix_spawn_file_actions_addopen(&to, 1, streams == LOST ? "/dev/null" : put_out,
                                                 streams == LOST ? O_RDONLY : make, 0600));
     }
-    if (streams == TOGETHER) CHECK(!posix_spawn_file_actions_adddup2(&to, 1, 2));
+    if (streams == TOGETHER || streams == BOTH_BROKEN) CHECK(!posix_spawn_file_actions_adddup2(&to, 1, 2));
     else CHECK(!posix_spawn_file_actions_addopen(&to, 2, put_err, make, 0600));
     /* Every other run finds no standard input, so files may open as 0. */
     if (runs%2) CHECK(!posix_spawn_file_actions_addclose(&to, 0));
@@ -63,8 +63,8 @@ static void run(const char *first, ...) {
     CHECK(waitpid(pid, &status, 0) == pid && WIFEXITED(status));
     code_ = WEXITSTATUS(status);
     *out = *err = 0;
-    if (streams != LOST && streams != BROKEN) slurp(put_out, out);
-    if (streams != TOGETHER) slurp(put_err, err);
+    if (streams == APART || streams == TOGETHER) slurp(put_out, out);
+    if (streams != TOGETHER && streams != BOTH_BROKEN) slurp(put_err, err);
     ++runs;
 }
 #define SG(...) run(__VA_ARGS__, (const char *)NULL)
@@ -358,6 +358,8 @@ static void positions(void) {
     CHECK(!code_ && strstr(out, "rounds=1 "));
     SG("--at", "0", "observe", state, a);
     FAILS("", stale);
+    SG("--order", "high", "--at", "0", "observe", state, a);
+    FAILS("", stale);
     SG("status", state);
     CHECK(!code_ && strstr(out, "rounds=1 "));
     SG("--at", "1", "observe", state, b);
@@ -379,6 +381,8 @@ static void positions(void) {
     SG("--at", "0", "record", other, a);
     CHECK(!code_ && !strncmp(out, "entry=0 ", 8));
     SG("--at", "0", "record", other, a);
+    FAILS("", stale);
+    SG("--order", "high", "--at", "0", "record", other, a);
     FAILS("", stale);
     SG("--at", "1", "renew", other, b);
     CHECK(!code_ && !strncmp(out, "entry=1 epoch=1 ", 16));
@@ -423,7 +427,29 @@ static void lost_reports(void) {
     SG("verify", lost);
     CHECK(!code_ && strstr(out, " witnessed=yes "));
     CHECK(!unlink(lost) && !unlink(lost_head));
-    puts("lost reports: a saved change exits 3 and says so, whether output is closed or a pipe nobody reads");
+    /* Both streams go down the same pipe (2>&1). Even the warning fails. */
+    streams = BOTH_BROKEN;
+    SG("observe", state, a);
+    CHECK(code_ == 3);
+    SG("record", lost, a);
+    CHECK(code_ == 3);
+    SG("renew", lost, b);
+    CHECK(code_ == 3);
+    CHECK(!unlink(lost_head));
+    SG("adopt", lost);
+    CHECK(code_ == 3);
+    SG("--at", "0", "observe", state, a);
+    CHECK(code_ == 1);
+    SG("--at", "bad", "observe", state, a);
+    CHECK(code_ == 2);
+    streams = APART;
+    SG("status", state);
+    CHECK(!code_ && strstr(out, "rounds=1 "));
+    SG("verify", lost);
+    CHECK(!code_ && strstr(out, "verified=2 epochs=2 witnessed=yes "));
+    forget();
+    CHECK(!unlink(lost) && !unlink(lost_head));
+    puts("lost reports: exit 3 after saving, including when stdout and stderr share a broken pipe");
 }
 
 static void refusals(void) {

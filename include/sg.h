@@ -83,7 +83,9 @@ sg_error sg_execute(sg_runtime *rt, const sg_program *p, const sg_plane *initial
  * only: an open port, in strictly rising order of tick, then site. A tap
  * returns the lanes with a pulse at its site and tick, in rising order of
  * tick. A failed lane has no bit in a tap and zeros in final, which may be
- * NULL. The return value covers the call, not the lanes. NEON runs all lanes
+ * NULL. `final` may equal `initial`. Other overlap of these two arrays,
+ * or any overlap of nonempty input and tap arrays, returns SG_INVALID
+ * before writing results. The return value covers the call. NEON runs all lanes
  * at once and the scalar backend one sg_execute each; others are unavailable. */
 enum { SG_LANES = 128 };
 typedef struct { uint64_t w[SG_LANES / 64]; } sg_lanes;
@@ -167,12 +169,13 @@ typedef struct {
     sg_digest circuit, trace, hash;
 } sg_entry;
 /* The witness is a small file holding the head the log must have. Every append
- * updates it and every read requires it, so a log that was shortened, extended
+ * updates it and ordinary reads require it, so a log that was shortened, extended
  * or replaced by itself is refused. An edited entry is refused by every read
  * that covers it; sg_log_verify covers them all. Its place decides what it
  * proves: keep it where whoever might alter the log cannot write. NULL means
  * `path` plus ".head", which exposes accidents and single-file tampering. The
- * log cannot be its own witness: SG_INVALID. */
+ * log cannot be its own witness: SG_INVALID. A witness containing a complete
+ * record must be exactly 240 bytes, else SG_CORRUPT. */
 typedef struct { const char *path, *witness; } sg_log;
 typedef struct {
     uint64_t entries, epochs, clock_reversals;
@@ -187,11 +190,14 @@ typedef struct {
 typedef uint64_t (*sg_clock)(void *user);
 /* Unless `at` is SG_LOG_HEAD the log must hold exactly `at` entries, so that
  * the new one is entry `at`, else SG_STALE. Success means the entry and the
- * witness naming it reached storage. SG_IO acknowledges nothing, yet the entry
- * may have landed: repeat with `at`, and a repeat of one that landed is
- * refused. Like the current state, an append reads only the current epoch.
+ * witness naming it were flushed, including both parent directories. Darwin
+ * requires F_FULLFSYNC. SG_IO acknowledges nothing, yet the entry may have
+ * landed: even a short final witness write that transferred any bytes leaves
+ * the flushed entry in place. Repeat with the original entry count as `at`;
+ * SG_LOG_HEAD skips this check. SG_STALE means the position has changed.
+ * Like the current state, an append reads only the current epoch.
  * SG_WITNESS, here and below: the witness is missing or names another head.
- * Nothing was changed. Refused as the first, it leaves no log behind. */
+ * The append leaves an existing log unchanged in that case. */
 sg_error sg_log_append(sg_runtime *rt, const sg_log *log, uint64_t at, sg_order order,
                        bool renew, const sg_round *rounds, size_t count, sg_clock clock,
                        void *user, sg_entry *out, sg_stats *stats);

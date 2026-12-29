@@ -21,7 +21,7 @@ FLAGS_FILE = $(BUILD)/flags
 COMMAND := $(CC) $(FLAGS) $(LDFLAGS) $(LIBS) $(MEMORY)
 
 .PHONY: demo all test check replay proofs sanitize bench gpu clean android standalone
-.PHONY: standalone-check dist force exports imports header-check evidence proofs-check
+.PHONY: standalone-check dist force exports imports header-check evidence arithmetic proofs-check
 .PHONY: temporal temporal-bench wavefront wavefront-bench redteam redteam-bench
 demo: $(SG)
 	$(SG) demo
@@ -34,10 +34,11 @@ android: | $(BUILD)
 	$(ANDROID_CC) $(FLAGS) $(addprefix src/,$(addsuffix .c,main $(MODULES))) -ldl -o $(BUILD)/sg-android
 	$(ANDROID_CC) -std=gnu11 -O2 -Wall -Wextra -Werror research/aie_file_input/devonn.c -ldl -o $(BUILD)/devonn
 
-# The mark lets `make clean` tell this directory from one it did not create.
+# Only mark a directory we created, even when make -B reruns this rule.
 $(BUILD):
-	mkdir -p "$@"
-	@touch "$@/made-by-make"
+	@if [ ! -d "$@" ]; then \
+	  mkdir -p -- "$(@D)" && mkdir -- "$@" && touch "$@/made-by-make"; \
+	fi
 
 $(FLAGS_FILE): force | $(BUILD)
 	@echo '$(subst ','\'',$(COMMAND))' | cmp -s - $@ || { \
@@ -56,9 +57,10 @@ $(PARTS): $(OBJECTS) Makefile
 	mv $@.tmp $@
 
 # One object that exports only what include/sg.h declares. The linker of
-# Darwin makes the hidden symbols local by itself.
+# Darwin makes the hidden symbols local by itself. Pass the target flags
+# (for example LDFLAGS=-arch x86_64) to the partial links as well.
 $(LIB): $(OBJECTS) Makefile
-	$(CC) -r -nostdlib $(OBJECTS) -o $(BUILD)/libsg.o
+	$(CC) $(LDFLAGS) -r -nostdlib $(OBJECTS) -o $(BUILD)/libsg.o
 	$(if $(filter Darwin,$(shell uname -s)),,$(OBJCOPY) --localize-hidden $(BUILD)/libsg.o)
 	$(RM) $@.tmp
 	ZERO_AR_DATE=1 $(AR) rcs $@.tmp $(BUILD)/libsg.o
@@ -103,7 +105,7 @@ exports: $(LIB)
 INSTRUMENTED = $(filter -fsanitize% -fprofile% --coverage,$(CFLAGS) $(CPPFLAGS) $(LDFLAGS))
 imports: $(SG)
 ifeq ($(MEMORY)$(INSTRUMENTED),$(BUILD)/memory.o)
-	@$(CC) -r -nostdlib $(BUILD)/main.o $(MEMORY) $(PARTS) -o $(BUILD)/sg.o
+	@$(CC) $(LDFLAGS) -r -nostdlib $(BUILD)/main.o $(MEMORY) $(PARTS) -o $(BUILD)/sg.o
 	@nm -u $(BUILD)/sg.o | awk '{n = $$NF; sub(/[@$$].*/, "", n)} n !~ /^_/ || n ~ /^_[a-z]/ {sub(/^_/, "", n); print n}' | \
 	  sort -u >$(BUILD)/imported
 	@awk -F'|' '/^[|] Needed for/ {t = 1} !/^[|]/ {t = 0} t {print $$3}' RUNTIME.md | grep -o '`[a-z_]*`' | \
@@ -146,16 +148,18 @@ bench: $(BUILD)/bench
 check: test
 	@$(MAKE) --no-print-directory demo replay
 
-sanitize:
+sanitize: | $(BUILD)
 	$(MAKE) BUILD=$(BUILD)/sanitize CFLAGS="-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all" MEMORY= check
 
 proofs:
-	@set -e; for f in $(wildcard research/ca_*/*.lean experiments/native/Proof*.lean); do "$(LEAN)" "$$f"; done
+	@set -e; for f in $(wildcard research/ca_*/*.lean experiments/native/Proof*.lean); do "$(LEAN)" -DwarningAsError=true "$$f"; done
 
 # Theorem names and axioms, and changed proofs that Lean must refuse.
 proofs-check:
 	@set -e; for d in work redteam applications; do \
 	  PYTHONDONTWRITEBYTECODE=1 "$(PYTHON)" research/ca_$$d/check_lean.py --lean "$(LEAN)"; done
+	$(PYTHON) -B -S research/ca_routing/check_proofs.py --lean "$(LEAN)" --mutations
+	$(PYTHON) -B -S tests/proof_axioms.py "$(LEAN)"
 
 $(BUILD)/net: experiments/native/net.c $(LIB) include/sg.h $(FLAGS_FILE)
 	$(CC) -std=c11 -Iinclude $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $< $(LIB) $(LIBS) -lpthread -o $@
@@ -202,36 +206,53 @@ $(BUILD)/redteam_bench: experiments/native/redteam_bench.c experiments/native/wa
 redteam-bench: $(BUILD)/redteam_bench
 	$(BUILD)/redteam_bench
 
+$(BUILD)/walls: experiments/native/walls.c $(FLAGS_FILE)
+	$(CC) $(FLAGS) $(LDFLAGS) $< -lm -o $@
+
 # The net tool against its witness, and the checks of the published research.
 # Python 3 and nothing else. Leaves no files in the pinned directories.
 evidence: export PYTHONDONTWRITEBYTECODE = 1
-evidence: $(BUILD)/net temporal wavefront redteam
+evidence: $(BUILD)/net $(BUILD)/walls temporal wavefront redteam
 	$(PYTHON) experiments/native/witness_test.py
+	$(PYTHON) -B -S tests/evidence.py $(BUILD)/net $(BUILD)/walls
 	$(PYTHON) experiments/native/check.py $(BUILD)/net
+	$(PYTHON) -S experiments/cellfile/verify.py experiments/cellfile/cells/*.cell
 	@set -e; for d in ca_applications ca_redteam ca_routing ca_work aie_file_input; do \
 	  echo "research/$$d"; $(PYTHON) -S -m unittest discover -s research/$$d; done
 	$(PYTHON) -S research/ca_work/verify.py
 	$(PYTHON) -S research/ca_redteam/verify_redteam.py
 
+# Separate dependency: the independent matrix calculation must actually run.
+arithmetic:
+	$(PYTHON) -B -c 'import numpy; print("NumPy", numpy.__version__)'
+	$(PYTHON) -B research/aie_file_input/test_devonn.py Challenge.test_independent_arithmetic_and_alternatives -v
+
 # This source kit can build and verify in a directory without the research
 # checkout. Include only the binary observations consumed by the C replays.
 KIT = spacio-ghosto-native
-FILES = Makefile LICENSE RUNTIME.md USAGE.md lean-toolchain include/sg.h \
+FILES = Makefile LICENSE RUNTIME.md USAGE.md lean-toolchain include/sg.h tools/kit_docs.py \
         $(wildcard src/*.c src/*.h tests/*.c tests/*.h tests/*.cpp research/ca_*/*.lean journal/native_*.md) \
+        $(wildcard experiments/native/Proof*.lean) \
         .github/workflows/check.yml research/aie_file_input/devonn.c \
         research/ca_work/moto/stdout.txt research/ca_work/crossover/stdout.txt \
         research/ca_routing/physical/gpu.xz research/ca_routing/physical/gpu-confirm.xz \
         research/ca_routing/physical/parity/gpu.xz \
         $(wildcard research/ca_routing/paired/*.xz)
 
-$(BUILD)/$(KIT)/%: %
+# Stage fresh copies before labeling checkout references in the two guides.
+$(BUILD)/$(KIT)/%: % force | $(BUILD)
 	@mkdir -p "$(@D)"
 	@cp "$<" "$@"
 
 dist: $(addprefix $(BUILD)/$(KIT)/,$(FILES))
+	$(PYTHON) -B -S tools/kit_docs.py "$(BUILD)/$(KIT)" $(FILES)
 	COPYFILE_DISABLE=1 tar -czf $(BUILD)/$(KIT).tar.gz -C $(BUILD) $(addprefix $(KIT)/,$(FILES))
 
+# One shell, so that a refusal ends the recipe before the removal, also under
+# -i or --ignore-errors: make then reports success but has removed nothing.
 clean:
-	@[ ! -e "$(BUILD)" ] || [ "$(BUILD)" = build ] || [ -f "$(BUILD)/made-by-make" ] || \
-	  { echo "$(BUILD) was not created by make. Nothing was removed." >&2; exit 1; }
-	rm -rf "$(BUILD)"
+	@if [ -f "$(BUILD)/made-by-make" ]; then \
+	  rm -rf -- "$(BUILD)"; \
+	elif [ -e "$(BUILD)" ] || [ -L "$(BUILD)" ]; then \
+	  echo "$(BUILD) was not created by make. Nothing was removed." >&2; exit 1; \
+	fi
